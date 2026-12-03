@@ -10,12 +10,25 @@ import {
 import { CATEGORY_LABELS, DETECTION, MIMIC, SIGNALS } from "../config";
 import type { MemeTemplate, Observation, SearchIndex, SearchResult } from "../types";
 import { extractObservation, FEATURE_MODEL } from "../vision/features";
-import { bestFrame, mimicAdvice, pickMimicTarget, scoreTemplate, searchCatalog, debugCandidates, type MimicFraming } from "../vision/matcher";
+import { bestFrame, mimicAdvice, scoreTemplate, searchCatalog, debugCandidates, type MimicFraming } from "../vision/matcher";
 import { MatchStabilizer } from "../vision/stabilizer";
 import { VisionDetector, VisionError, type LoadProgress } from "../vision/detector";
+import {
+  captureProgress,
+  countdownAnnouncement,
+  countdownNumber,
+  exportFileName,
+  formatBytes,
+  isWebmMime,
+  modelStagePercent,
+  pickWebmMime,
+} from "./game-utils";
+import { pickNonRepeatingMimic } from "./mimic-selection";
+import { orderedStepViewModel, type OrderedStepProgress } from "./ordered-steps";
 
 type Mode = "find" | "mimic";
-type CameraState = "idle" | "starting" | "loading-models" | "live" | "error";
+type CameraState = "idle" | "requesting" | "loading-models" | "live" | "error";
+type CameraErrorContext = "camera" | "model" | null;
 
 interface MimicSample {
   observation: Observation;
@@ -34,6 +47,15 @@ interface MimicState {
   lastSampleAt: number;
   captureStartedAt: number;
   timer: number | null;
+  /** Where the best snapshot came from. WebM is only offered for camera runs. */
+  captureSource: "camera" | "image";
+}
+
+interface RecordingSession {
+  recorder: MediaRecorder;
+  chunks: Blob[];
+  keep: boolean;
+  mime: string;
 }
 
 const $ = <T extends HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
@@ -81,6 +103,7 @@ export class MemeMirrorApp {
   private lastRenderedResultKey = "";
   private lastNoMatchKey = "";
   private lastStatusText = "";
+  private lastCountdownAnnouncement = "";
   private debug = new URLSearchParams(location.search).has("debug");
   private demoImage: HTMLCanvasElement | null = null;
   private demoBusy = false;
@@ -88,6 +111,14 @@ export class MemeMirrorApp {
   private rvfcHandle: number | null = null;
   private toastTimer: number | null = null;
   private destroyed = false;
+  private cameraToken = 0;
+  private cameraErrorText: string | null = null;
+  private cameraErrorContext: CameraErrorContext = null;
+  private recording: RecordingSession | null = null;
+  private recordingBlob: Blob | null = null;
+  private recordingMime = "";
+  private recordingError: string | null = null;
+  private orderedStepProgress: OrderedStepProgress | null = null;
 
   constructor(root: HTMLElement) {
     this.root = root;
@@ -96,6 +127,8 @@ export class MemeMirrorApp {
   async init(): Promise<void> {
     this.renderShell();
     this.bindShell();
+    this.renderCameraState();
+    this.updateCameraControls();
     await this.loadCatalogAndShots();
     this.renderExamples();
     this.renderInitialPanel();
@@ -132,7 +165,7 @@ export class MemeMirrorApp {
           <section class="workspace" aria-label="Камер ба мемийн талбар">
             <div class="column">
               <div class="camera-card">
-                <div class="camera-frame" id="cameraFrame">
+                <div class="camera-frame" id="cameraFrame" role="group" aria-label="Камерын харагдац">
                   <video id="video" playsinline muted aria-label="Камерын урьдчилж харах дүрс"></video>
                   <canvas class="overlay" id="overlay" aria-hidden="true"></canvas>
                   <div class="camera-empty" id="cameraEmpty">
@@ -140,8 +173,27 @@ export class MemeMirrorApp {
                     <h2>Камер асаахад бэлэн</h2>
                     <p>Камер зөвхөн та товч дарсны дараа асна. Хажуугийн жишээ мемүүдээс ямар хөдөлгөөн хайдагийг харна уу.</p>
                   </div>
+                  <div class="camera-state" id="cameraStatePanel" role="status" aria-live="polite" hidden>
+                    <div class="camera-state-card">
+                      <span class="camera-state-kicker" id="cameraStateKicker">Төлөв</span>
+                      <h2 id="cameraStateTitle">Камер бэлэн болж байна</h2>
+                      <p id="cameraStateText"></p>
+                      <div class="camera-progress" id="cameraProgress" hidden>
+                        <div class="camera-progress-track" aria-hidden="true"><span id="cameraProgressFill"></span></div>
+                        <span class="camera-progress-label" id="cameraProgressLabel" role="progressbar" aria-label="Загвар ачааллын явц" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</span>
+                      </div>
+                      <div class="camera-state-actions" id="cameraStateActions" hidden>
+                        <button class="primary-btn" id="cameraRetryBtn" type="button">Дахин оролдох</button>
+                        <button class="secondary-btn" id="cameraDemoBtn" type="button">Камергүй турших</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="full-body-guide" id="fullBodyGuide" aria-hidden="true">
+                    <span>Толгой</span><span>Хөл</span>
+                  </div>
                   <div class="camera-badge" id="cameraBadge"><span class="dot"></span><span id="cameraBadgeText">Камер унтарсан</span></div>
-                  <div class="countdown" id="countdown" role="timer" aria-live="off" hidden><strong id="countdownNum">3</strong><span id="countdownLabel">Бэлэн болоорой</span></div>
+                  <div class="framing-badge" id="framingBadge" hidden>Бүтэн бие · толгой, хөл кадрт</div>
+                  <div class="countdown" id="countdown" aria-hidden="true" hidden><strong id="countdownNum">3</strong><span id="countdownLabel">Бэлэн болоорой</span></div>
                 </div>
                 <div class="camera-controls">
                   <button class="primary-btn" id="startBtn" type="button">Камер асаах</button>
@@ -151,7 +203,7 @@ export class MemeMirrorApp {
                 </div>
               </div>
               <p class="privacy-line">${LOCK_ICON}<span>Камерын дүрс таны төхөөрөмж дээр боловсруулагдана. Видео, зураг сервер рүү илгээгдэхгүй. Микрофон ашиглахгүй.</span></p>
-              <div class="status-line" id="statusLine" role="status" aria-live="polite"><span class="dot"></span><span id="statusText">Камер асаахыг хүлээж байна.</span></div>
+              <div class="status-line" id="statusLine" role="status" aria-live="polite" aria-atomic="true"><span class="dot"></span><span id="statusText">Камер асаахыг хүлээж байна.</span></div>
               <div class="debug-panel" id="debugPanel" hidden></div>
             </div>
 
@@ -218,6 +270,7 @@ export class MemeMirrorApp {
       </dialog>
 
       <div class="sr-only" id="resultAnnounce" role="status" aria-live="polite"></div>
+      <div class="sr-only" id="countdownAnnounce" role="status" aria-live="polite" aria-atomic="true"></div>
       <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
     `;
     this.video = $("#video", this.root);
@@ -226,10 +279,18 @@ export class MemeMirrorApp {
 
   private bindShell(): void {
     $("#startBtn", this.root)?.addEventListener("click", () => void this.startCamera());
-    $("#stopBtn", this.root)?.addEventListener("click", () => this.stopCamera("Камер унтарлаа."));
+    $("#stopBtn", this.root)?.addEventListener("click", () => {
+      if (this.cameraState === "live") this.stopCamera("Камер унтарлаа.");
+      else if (this.cameraState === "requesting" || this.cameraState === "loading-models") {
+        this.stopCamera("Камерын эхлэл цуцлагдлаа. Камер автоматаар дахин асахгүй.");
+      }
+    });
     $("#demoBtn", this.root)?.addEventListener("click", () => void this.openDemo());
+    $("#cameraRetryBtn", this.root)?.addEventListener("click", () => void this.startCamera());
+    $("#cameraDemoBtn", this.root)?.addEventListener("click", () => void this.openDemo());
     $("#findTab", this.root)?.addEventListener("click", () => this.setMode("find"));
     $("#mimicTab", this.root)?.addEventListener("click", () => this.setMode("mimic"));
+    this.bindTabKeyboard();
     $("#aboutBtn", this.root)?.addEventListener("click", () => this.openAbout());
     $("#aboutBtn2", this.root)?.addEventListener("click", () => this.openAbout());
     $("#cameraSelect", this.root)?.addEventListener("change", (e) => {
@@ -243,12 +304,42 @@ export class MemeMirrorApp {
     }
     $("#demoFile", this.root)?.addEventListener("change", (e) => void this.handleFile(e));
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden" && this.stream) {
+      if (document.visibilityState !== "hidden") return;
+      if (this.cameraState === "requesting" || this.cameraState === "loading-models" || this.stream) {
         this.stopCamera("Таб идэвхгүй болсон тул камер унтарлаа. Камер автоматаар дахин асахгүй.");
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (this.root.querySelector("dialog[open]")) return;
+      if (this.cameraState === "live" || this.cameraState === "requesting" || this.cameraState === "loading-models") {
+        e.preventDefault();
+        this.stopCamera("Камер унтарлаа (Escape). Камер автоматаар дахин асахгүй.");
       }
     });
     window.addEventListener("pagehide", () => this.dispose());
     this.updateModeTabs();
+  }
+
+  private bindTabKeyboard(): void {
+    const tabs = [$("#findTab", this.root), $("#mimicTab", this.root)];
+    for (const tab of tabs) {
+      tab?.addEventListener("keydown", (event) => {
+        if (!(event instanceof KeyboardEvent)) return;
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        const next =
+          event.key === "Home"
+            ? "find"
+            : event.key === "End"
+              ? "mimic"
+              : this.mode === "find"
+                ? "mimic"
+                : "find";
+        this.setMode(next);
+        $(next === "find" ? "#findTab" : "#mimicTab", this.root)?.focus();
+      });
+    }
   }
 
   private async loadCatalogAndShots(): Promise<void> {
@@ -307,6 +398,11 @@ export class MemeMirrorApp {
     const input = e.target as HTMLInputElement;
     const file = input.files?.[0];
     if (!file) return;
+    if (file.type && !file.type.startsWith("image/")) {
+      this.setStatus("Зөвхөн зургийн файл сонгоно уу (JPEG, PNG, WebP).", "error");
+      input.value = "";
+      return;
+    }
     const dialog = $("#demoDialog", this.root) as HTMLDialogElement | null;
     dialog?.close();
     const url = URL.createObjectURL(file);
@@ -325,6 +421,10 @@ export class MemeMirrorApp {
     }
     if (this.demoBusy) return;
     this.demoBusy = true;
+    if (this.stream || this.cameraState === "requesting" || this.cameraState === "loading-models") {
+      this.stopCamera("Жишээ зураг ашиглаж байна. Камер унтарлаа.", false);
+    }
+    this.discardRecording();
     this.setStatus(`«${label}» зургийг боловсруулж байна…`, "loading");
     try {
       const detector = await this.ensureDetector();
@@ -351,6 +451,7 @@ export class MemeMirrorApp {
         this.mimic.bestSnapshot = snapshot;
         this.mimic.captureStartedAt = now;
         this.mimic.captureEnd = now + MIMIC.durationMs;
+        this.mimic.captureSource = "image";
         this.renderMimicDone(this.mimic, {
           observation,
           score: scored.best.score,
@@ -400,30 +501,37 @@ export class MemeMirrorApp {
   }
 
   private async loadDetector(): Promise<VisionDetector | null> {
-    this.cameraState = "loading-models";
     this.modelProgress = null;
     this.setStatus("Харааны загварууд ачаалж байна…", "loading", true);
-    this.updateCameraControls();
+    this.renderCameraState();
     const detector = new VisionDetector();
     try {
       await detector.load(import.meta.env.BASE_URL, (p) => {
         this.modelProgress = p;
         if (p.stage !== "ready") this.setStatus(p.detail ?? "Загвар ачаалж байна…", "loading", true);
+        if (this.cameraState === "loading-models") this.renderCameraState();
       });
+      if (this.destroyed) {
+        detector.close();
+        return null;
+      }
       this.detector = detector;
-      this.cameraState = "idle";
-      this.updateCameraControls();
+      if (this.cameraState === "error" && this.cameraErrorContext === "model") {
+        this.cameraErrorText = null;
+        this.cameraErrorContext = null;
+        this.cameraState = "idle";
+        this.renderCameraState();
+        this.updateCameraControls();
+      }
       this.setStatus("Харааны загварууд бэлэн.", "ok");
       if (detector.warnings.length) this.toast(detector.warnings[0]);
       return detector;
     } catch (e) {
-      this.cameraState = "error";
-      this.updateCameraControls();
       detector.close();
       const err = e as VisionError;
       console.error(err);
-      this.visionError = `${err.message ?? "Загвар ачаалагдсангүй."} ${err.detail ?? ""} Камергүй турших эсвэл хуудсыг дахин ачаална уу.`;
-      this.setStatus(this.visionError, "error");
+      this.visionError = `${err.message ?? "Загвар ачаалагдсангүй."} ${err.detail ?? ""} Хуудсыг дахин ачаална уу.`;
+      this.setCameraError(this.visionError, "model");
       return null;
     }
   }
@@ -433,19 +541,27 @@ export class MemeMirrorApp {
       this.setStatus("Каталог ачаалагдаагүй байна. Эхлээд каталогийн алдааг засна уу.", "error");
       return;
     }
-    if (this.cameraState === "starting" || this.cameraState === "live") return;
+    if (this.cameraState === "requesting" || this.cameraState === "loading-models" || this.cameraState === "live") return;
     if (!navigator.mediaDevices?.getUserMedia) {
-      this.setStatus("Энэ браузер камерын API дэмжихгүй байна. Камергүй туршихыг ашиглана уу.", "error");
+      this.setCameraError("Энэ браузер камерын API дэмжихгүй байна. Камергүй туршихыг ашиглана уу.", "camera");
       return;
     }
-    this.cameraState = "starting";
+    const token = ++this.cameraToken;
+    this.cameraState = "requesting";
+    this.cameraErrorText = null;
+    this.cameraErrorContext = null;
+    this.visionError = null;
+    this.modelProgress = null;
     this.firstMatchLatency = 0;
     this.stabilizer.reset();
     this.activeResult = null;
     this.latestCandidates = [];
     this.lastObservation = null;
     this.lastRenderedResultKey = "";
+    this.lastStatusText = "";
+    this.inferInterval = DETECTION.intervalMs;
     this.setStatus("Камерын зөвшөөрөл асууж байна…", "loading", true);
+    this.renderCameraState();
     this.updateCameraControls();
     let stream: MediaStream;
     try {
@@ -456,48 +572,86 @@ export class MemeMirrorApp {
           : { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } },
       });
     } catch (e) {
-      this.cameraState = "error";
-      this.updateCameraControls();
-      this.setStatus(this.cameraErrorMessage(e), "error");
+      if (token !== this.cameraToken) return;
+      this.setCameraError(this.cameraErrorMessage(e), "camera");
+      return;
+    }
+    if (token !== this.cameraToken || this.destroyed) {
+      for (const track of stream.getTracks()) track.stop();
       return;
     }
     if (document.visibilityState === "hidden") {
       for (const track of stream.getTracks()) track.stop();
       this.cameraState = "idle";
+      this.renderCameraState();
       this.updateCameraControls();
       this.setStatus("Таб идэвхгүй үед камер асахгүй. Дахин товчлоорой.", "default");
       return;
     }
-    this.stream = stream;
     const video = this.video;
-    if (!video) return;
+    if (!video) {
+      for (const track of stream.getTracks()) track.stop();
+      this.setCameraError("Камерын харагдах талбар олдсонгүй. Хуудсыг дахин ачаална уу.", "camera");
+      return;
+    }
+    this.stream = stream;
     video.srcObject = stream;
     $("#cameraFrame", this.root)?.classList.add("is-live");
+    document.body.classList.add("is-live");
     try {
       await video.play();
     } catch {
-      this.setStatus("Камерын дүрсийг эхлүүлж чадсангүй. Дахин товчлоод үзээрэй.", "error");
-      this.stopCamera("Камерын дүрсийг эхлүүлж чадсангүй.");
+      if (token !== this.cameraToken) {
+        this.stopCamera("", false);
+        return;
+      }
+      this.stopCamera("", false);
+      this.setCameraError("Камерын дүрсийг эхлүүлж чадсангүй. Дахин товчлоод үзээрэй.", "camera");
       return;
     }
-    $("#cameraBadgeText", this.root)!.textContent = "Камер асаалттай";
-    document.body.classList.add("is-live");
+    if (token !== this.cameraToken) {
+      this.stopCamera("", false);
+      return;
+    }
+    this.cameraState = "loading-models";
+    this.renderCameraState();
+    this.updateCameraControls();
+    this.setStatus("Камерын дүрс бэлэн. Харааны загварууд ачаалж байна…", "loading", true);
     await this.populateCameras();
     const detector = await this.ensureDetector();
-    if (!detector) {
-      const detail = this.visionError ?? "Загвар ачаалагдаагүй тул камер унтарлаа.";
+    if (token !== this.cameraToken || this.destroyed) {
       this.stopCamera("", false);
+      return;
+    }
+    if (!detector) {
+      const detail = this.cameraErrorText ?? this.visionError ?? "Загвар ачаалагдаагүй тул камер унтарлаа.";
+      this.stopCamera("", false, true);
       this.setStatus(detail, "error");
+      if (this.mode === "mimic" && this.mimic?.phase === "ready") this.renderMimicReady();
       return;
     }
     this.cameraState = "live";
     this.cameraStartedAt = performance.now();
+    this.cameraErrorText = null;
+    this.cameraErrorContext = null;
+    this.busy = false;
     this.setStatus("Камер бэлэн. Нүүрээ харуулаад хөдөлж эхэл.", "ok");
+    this.renderCameraState();
     this.updateCameraControls();
     this.startPreviewFps();
     this.lastInfer = 0;
     this.raf = requestAnimationFrame(this.loop);
-    this.renderInitialPanel();
+    if (this.mode === "find") this.renderInitialPanel();
+    else if (this.mimic?.phase === "ready") this.renderMimicReady();
+  }
+
+  private setCameraError(text: string, context: CameraErrorContext): void {
+    this.cameraErrorText = text;
+    this.cameraErrorContext = context;
+    this.cameraState = "error";
+    this.renderCameraState();
+    this.updateCameraControls();
+    this.setStatus(text, "error");
   }
 
   private cameraErrorMessage(e: unknown): string {
@@ -516,6 +670,8 @@ export class MemeMirrorApp {
         return "Сонгосон камер тохиромжгүй байна. Өөр камер сонгох эсвэл дахин оролдоно уу.";
       case "SecurityError":
         return "Камер ашиглахын тулд HTTPS эсвэл localhost шаардлагатай.";
+      case "AbortError":
+        return "Камерын эхлэл цуцлагдлаа. Дахин товчлоорой.";
       default:
         return `Камер асаахад алдаа гарлаа: ${(e as Error)?.message ?? "тодорхойгүй алдаа"}. Камергүй туршихыг ашиглаж болно.`;
     }
@@ -595,7 +751,10 @@ export class MemeMirrorApp {
       }
     }
     this.drawOverlay();
-    if (this.mimic && this.mimic.phase !== "ready" && this.mimic.phase !== "done") this.updateCountdownUi(now);
+    if (this.mimic?.phase === "capture" && now >= this.mimic.captureEnd) this.finishMimic();
+    if (this.mimic && (this.mimic.phase === "countdown" || this.mimic.phase === "capture")) {
+      this.updateCountdownUi(now);
+    }
     this.raf = requestAnimationFrame(this.loop);
   };
 
@@ -677,7 +836,9 @@ export class MemeMirrorApp {
 
   private setMode(mode: Mode): void {
     if (mode === this.mode) return;
-    if (this.stream) this.stopCamera("Горим солигдсон тул камер унтарлаа.", false);
+    if (this.stream || this.cameraState === "requesting" || this.cameraState === "loading-models") {
+      this.stopCamera("Горим солигдсон тул камер унтарлаа.", false);
+    }
     this.mode = mode;
     document.body.classList.toggle("is-mimic", mode === "mimic");
     this.activeResult = null;
@@ -688,6 +849,8 @@ export class MemeMirrorApp {
     if (mode === "find") {
       this.clearMimicTimer();
       this.mimic = null;
+      this.discardRecording();
+      this.applyFramingClass(null);
       this.setStatus("«Мемээ ол» горим. Камер асаагаад чөлөөтэй хөдөл.", "default");
       this.renderInitialPanel();
     } else {
@@ -700,24 +863,33 @@ export class MemeMirrorApp {
   private updateModeTabs(): void {
     const find = $("#findTab", this.root);
     const mimic = $("#mimicTab", this.root);
+    const panel = $("#memePanel", this.root);
     if (!find || !mimic) return;
     find.setAttribute("aria-selected", String(this.mode === "find"));
     mimic.setAttribute("aria-selected", String(this.mode === "mimic"));
+    find.setAttribute("tabindex", this.mode === "find" ? "0" : "-1");
+    mimic.setAttribute("tabindex", this.mode === "mimic" ? "0" : "-1");
+    panel?.setAttribute("aria-labelledby", this.mode === "find" ? "findTab" : "mimicTab");
   }
 
   private prepareMimic(framing: MimicFraming = this.mimicFraming): void {
     if (!this.index) return;
     this.mimicFraming = framing;
     this.clearMimicTimer();
-    const target = pickMimicTarget(this.index, this.recentMimic, framing);
-    if (!target) {
+    this.discardRecording();
+    this.orderedStepProgress = null;
+    const countdown = $("#countdown", this.root);
+    if (countdown) countdown.hidden = true;
+    const pick = pickNonRepeatingMimic(this.index, this.recentMimic, framing);
+    if (!pick) {
       this.mimic = null;
+      this.applyFramingClass(null);
       this.renderNoMatch(null, []);
       this.setStatus("Дуурайх мем олдсонгүй. Каталогт нүүр эсвэл гар-нүүрний мем нэмэгдээгүй байна.", "error");
       return;
     }
-    this.recentMimic.push(target.id, target.family);
-    this.recentMimic = this.recentMimic.slice(-10);
+    const target = pick.target;
+    this.recentMimic = pick.recentIds;
     this.mimic = {
       target,
       phase: "ready",
@@ -729,22 +901,39 @@ export class MemeMirrorApp {
       lastSampleAt: 0,
       captureStartedAt: 0,
       timer: null,
+      captureSource: "camera",
     };
+    this.applyFramingClass(target);
     this.renderMimicReady();
     this.clearOverlay();
   }
 
+  private applyFramingClass(target: MemeTemplate | null): void {
+    const full = !!target && (this.mimicFraming === "full" || target.categories.includes("full_body"));
+    document.body.classList.toggle("is-full-body", this.mode === "mimic" && full);
+    const badge = $("#framingBadge", this.root);
+    if (badge) badge.hidden = !(this.mode === "mimic" && full);
+  }
+
   private startMimicCapture(): void {
-    if (!this.mimic) return;
+    const m = this.mimic;
+    if (!m) return;
+    if (m.phase === "countdown" || m.phase === "capture") return;
+    if (this.cameraState === "requesting" || this.cameraState === "loading-models") {
+      this.setStatus("Камер бэлэн болохыг хүлээнэ үү.", "loading", true);
+      return;
+    }
     if (!this.stream || this.cameraState !== "live") {
       this.setStatus("Эхлээд камераа асаана уу. Камергүй бол «Камергүй турших»-ээр жишээ зургаар шалгаж болно.", "error");
       return;
     }
-    const m = this.mimic;
+    this.discardRecording();
+    this.lastCountdownAnnouncement = "";
     m.phase = "countdown";
     m.samples = [];
     m.best = null;
     m.bestSnapshot = null;
+    m.captureSource = "camera";
     m.countdownEnd = performance.now() + MIMIC.countdownMs;
     m.captureEnd = 0;
     m.lastSampleAt = 0;
@@ -753,27 +942,36 @@ export class MemeMirrorApp {
     if (countdown) countdown.hidden = false;
     this.setStatus("Бэлэн болоорой. 3 секундын дараа 5 секунд дуурайна.", "default");
     this.clearMimicTimer();
+    this.updateCountdownUi(performance.now());
     m.timer = window.setTimeout(() => {
-      if (!this.mimic) return;
-      this.mimic.phase = "capture";
-      this.mimic.captureStartedAt = performance.now();
-      this.mimic.captureEnd = this.mimic.captureStartedAt + MIMIC.durationMs;
+      if (this.mimic !== m || m.phase !== "countdown") return;
+      m.timer = null;
+      m.phase = "capture";
+      m.captureStartedAt = performance.now();
+      m.captureEnd = m.captureStartedAt + MIMIC.durationMs;
+      this.startRecording();
       this.setStatus("Одоо дуурай! 5 секунд.", "ok");
       this.renderMimicCapture();
+      this.updateCountdownUi(performance.now());
     }, MIMIC.countdownMs);
   }
 
   private updateMimic(observation: Observation, now: number): void {
     const m = this.mimic;
     if (!m || m.phase !== "capture") return;
+    if (now >= m.captureEnd) {
+      this.finishMimic();
+      return;
+    }
     if (now - m.lastSampleAt < MIMIC.sampleIntervalMs) return;
     m.lastSampleAt = now;
     const scored = scoreTemplate(m.target, observation);
     const sample: MimicSample = { observation, score: scored.best.score, at: now };
     m.samples.push(sample);
-    if (!m.best || sample.score > m.best.score) {
+    const snapshot = this.captureSnapshot();
+    if ((!m.best || sample.score > m.best.score) && snapshot) {
       m.best = sample;
-      m.bestSnapshot = this.captureSnapshot();
+      m.bestSnapshot = snapshot;
     }
     const live = $("#liveScore", this.root);
     if (live) live.textContent = `${Math.round(scored.best.score)}/100`;
@@ -782,12 +980,16 @@ export class MemeMirrorApp {
 
   private finishMimic(): void {
     const m = this.mimic;
-    if (!m) return;
+    if (!m || m.phase !== "capture") return;
     this.clearMimicTimer();
     m.phase = "done";
+    this.stopRecording(true);
     const countdown = $("#countdown", this.root);
     if (countdown) countdown.hidden = true;
-    if (!m.best) {
+    this.lastCountdownAnnouncement = "";
+    if (!m.best || !m.bestSnapshot) {
+      this.discardRecording();
+      m.phase = "ready";
       this.setStatus("Кадр боловсруулагдсангүй. Камерын гэрэл, зайг шалгаад дахин оролдоно уу.", "error");
       this.renderMimicReady();
       return;
@@ -798,7 +1000,6 @@ export class MemeMirrorApp {
       best && best.score >= MIMIC.passScore ? "ok" : "default",
     );
     this.renderMimicDone(m, best);
-    m.bestSnapshot = m.bestSnapshot;
   }
 
   private captureSnapshot(): string | null {
@@ -831,19 +1032,39 @@ export class MemeMirrorApp {
   }
 
   private updateCountdownUi(now: number): void {
-    if (!this.mimic) return;
+    const m = this.mimic;
+    if (!m) return;
     const el = $("#countdownNum", this.root);
     const label = $("#countdownLabel", this.root);
     if (!el || !label) return;
-    if (this.mimic.phase === "countdown") {
-      const left = Math.max(1, Math.ceil((this.mimic.countdownEnd - now) / 1000));
-      el.textContent = String(left);
-      label.textContent = "Бэлэн болоорой";
-    } else if (this.mimic.phase === "capture") {
-      const left = Math.max(0, (this.mimic.captureEnd - now) / 1000);
-      el.textContent = left.toFixed(1);
-      label.textContent = "Дуурайж байна";
+    const phase = m.phase === "countdown" ? "countdown" : m.phase === "capture" ? "capture" : null;
+    if (!phase) return;
+    const end = phase === "countdown" ? m.countdownEnd : m.captureEnd;
+    const remaining = Math.max(0, end - now);
+    el.textContent = countdownNumber(phase, remaining);
+    label.textContent = phase === "countdown" ? "Бэлэн болоорой" : "Дуурайж байна";
+    $("#countdown", this.root)?.classList.toggle("is-capture", phase === "capture");
+    const progress = $("#captureProgress", this.root);
+    const fill = $("#captureProgressFill", this.root);
+    if (progress && fill) {
+      const value = phase === "capture" ? captureProgress(remaining, MIMIC.durationMs) : 0;
+      progress.hidden = phase !== "capture";
+      fill.style.width = `${Math.round(value * 100)}%`;
+      progress.setAttribute("aria-valuenow", String(Math.round(value * 100)));
     }
+    const message = countdownAnnouncement(phase, remaining);
+    if (message !== this.lastCountdownAnnouncement) {
+      const live = $("#countdownAnnounce", this.root);
+      if (live) live.textContent = message;
+      this.lastCountdownAnnouncement = message;
+    }
+  }
+
+  private mimicStartLabel(): string {
+    if (this.cameraState === "live") return "Бэлэн — 5 секунд";
+    if (this.cameraState === "requesting" || this.cameraState === "loading-models") return "Камер бэлэн болж байна…";
+    if (this.cameraState === "error") return "Камерыг дахин асаах";
+    return "Камер асааж эхлэх";
   }
 
   private renderMimicReady(): void {
@@ -853,26 +1074,31 @@ export class MemeMirrorApp {
     const visual = $("#resultVisual", this.root);
     const content = $("#resultContent", this.root);
     if (!visual || !content) return;
+    const full = this.mimicFraming === "full" || t.categories.includes("full_body");
+    const cameraBusy = this.cameraState === "requesting" || this.cameraState === "loading-models";
+    const startLabel = this.mimicStartLabel();
     visual.innerHTML = `<img src="${esc(assetUrl(t.image.preview))}" alt="${esc(t.name)} мем" />`;
     content.innerHTML = `
       <div class="result-meta">
         <div><h2 class="result-title">${esc(t.name)}</h2><p class="result-aliases">${esc(t.aliases.slice(0, 2).join(" · ") || t.tags.slice(0, 2).join(" · "))}</p></div>
         <div class="score-box"><div class="score-value">${esc(CATEGORY_LABELS[t.categories[0]] ?? "мем")}</div><span class="score-label">${t.panels.length > 1 ? `${t.panels.length} хэсэгтэй` : "нэг байрлал"}</span></div>
       </div>
-      <div class="mimic-instruction">Энэ мемийг 5 секундийн турш дуурайна. Бэлэн болмогц «Бэлэн» товчийг дар. Камерт зөвхөн нүүрээ харуулж байвал бүтэн бие шаардахгүй.</div>
+      <div class="mimic-instruction">3 секунд бэлтгэл, дараа нь 5 секунд дуурайлт. Бэлэн болмогц «Бэлэн — 5 секунд» товчийг дар. Камерт зөвхөн нүүрээ харуулж байвал бүтэн бие шаардахгүй.</div>
+      <div class="ordered-steps" id="mimicSteps" hidden></div>
       <p class="reason">${esc(this.mimicInstruction(t))}</p>
+      ${full ? `<div class="full-body-note"><strong>Бүтэн биеийн хүрээ:</strong> камераас 2–3 алхам ухарч, толгой болон хөл хоёулаа кадрт багтах ёстой.</div>` : ""}
       <div class="frame-row" role="group" aria-label="Камерын хүрээ сонгох">
         <span>Камерын хүрээ:</span>
-        <button class="chip ${this.mimicFraming === "head" ? "accent" : ""}" id="frameHead" type="button">Нүүр / гар-нүүр</button>
-        <button class="chip ${this.mimicFraming === "upper" ? "accent" : ""}" id="frameUpper" type="button">Дээд бие</button>
-        <button class="chip ${this.mimicFraming === "full" ? "accent" : ""}" id="frameFull" type="button">Бүтэн бие</button>
+        <button class="chip ${this.mimicFraming === "head" ? "accent" : ""}" id="frameHead" type="button" aria-pressed="${this.mimicFraming === "head"}">Нүүр / гар-нүүр</button>
+        <button class="chip ${this.mimicFraming === "upper" ? "accent" : ""}" id="frameUpper" type="button" aria-pressed="${this.mimicFraming === "upper"}">Дээд бие</button>
+        <button class="chip ${this.mimicFraming === "full" ? "accent" : ""}" id="frameFull" type="button" aria-pressed="${this.mimicFraming === "full"}">Бүтэн бие</button>
       </div>
       <div class="button-row">
-        <button class="primary-btn" id="mimicStart" type="button">${this.cameraState === "live" ? "Бэлэн — 5 секунд" : "Камер асааж эхлэх"}</button>
+        <button class="primary-btn" id="mimicStart" type="button" ${cameraBusy ? "disabled" : ""}>${startLabel}</button>
         <button class="secondary-btn" id="mimicNext" type="button">Өөр мем</button>
         <button class="secondary-btn" id="mimicDemo" type="button">Жишээ зургаар турших</button>
       </div>
-      <div class="chip-row"><span class="chip accent">Төстэй байдлын оноо гарна</span><span class="chip">Зөвхөн таны төхөөрөмж дээр</span></div>
+      <div class="chip-row"><span class="chip accent">Төстэй байдлын оноо гарна</span><span class="chip">5 секунд</span><span class="chip">Зөвхөн таны төхөөрөмж дээр</span></div>
       <div class="tips"><strong>Зөвлөмж:</strong> Гэрэл нүүр рүүгээ тусч, камер тогтвортой байх нь сайнаар нөлөөлнө. Бүтэн биеийн мем сонговол камераас ухарч хөлөө харуулна уу.</div>
     `;
     $("#mimicStart", this.root)?.addEventListener("click", async () => {
@@ -888,6 +1114,7 @@ export class MemeMirrorApp {
     $("#frameHead", this.root)?.addEventListener("click", () => this.prepareMimic("head"));
     $("#frameUpper", this.root)?.addEventListener("click", () => this.prepareMimic("upper"));
     $("#frameFull", this.root)?.addEventListener("click", () => this.prepareMimic("full"));
+    this.renderOrderedStepProgress();
     this.updateHeroStat();
   }
 
@@ -904,16 +1131,20 @@ export class MemeMirrorApp {
     if (!this.mimic) return;
     const content = $("#resultContent", this.root);
     if (!content) return;
+    const full = document.body.classList.contains("is-full-body");
     content.innerHTML = `
       <div class="result-meta">
-        <div><h2 class="result-title">${esc(this.mimic.target.name)}</h2><p class="result-aliases">Одоо дуурай</p></div>
+        <div><h2 class="result-title">${esc(this.mimic.target.name)}</h2><p class="result-aliases">${full ? "Бүтэн бие · толгой, хөл кадрт" : "Одоо дуурай"}</p></div>
         <div class="score-box"><div class="score-value" id="liveScore">—<small>/100</small></div><span class="score-label">төстэй байдлын оноо</span></div>
       </div>
       <div class="mimic-instruction">Камерынхаа өмнө мемитэй ижил байрлалд ороод 5 секунд бариарай. Кадраас гарвал тооцохгүй.</div>
-      <div class="tips"><strong>Агшин бүр:</strong> хамгийн сайн кадрыг л хадгална. Бусад кадр санах ойд үлдэхгүй.</div>
+      <div class="ordered-steps" id="mimicSteps" hidden></div>
+      <div class="capture-progress" id="captureProgress" role="progressbar" aria-label="Дуурайлтын явц" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span id="captureProgressFill"></span></div>
+      <div class="tips"><strong>Агшин бүр:</strong> хамгийн сайн кадрыг л хадгална. Бусад кадр санах ойд үлдэхгүй. Видео сервер рүү явахгүй.</div>
     `;
     const countdown = $("#countdown", this.root);
     if (countdown) countdown.hidden = false;
+    this.renderOrderedStepProgress();
   }
 
   private renderMimicDone(m: MimicState, best: { observation: Observation; score: number; advice: string } | null): void {
@@ -921,6 +1152,7 @@ export class MemeMirrorApp {
     const content = $("#resultContent", this.root);
     const visual = $("#resultVisual", this.root);
     if (!content || !visual) return;
+    document.body.classList.add("has-result");
     visual.innerHTML = `<img src="${esc(assetUrl(t.image.preview))}" alt="${esc(t.name)} мем" />`;
     const score = best ? Math.round(best.score) : 0;
     const at = m.best && m.captureStartedAt ? Math.max(0, Math.min(MIMIC.durationMs / 1000, (m.best.at - m.captureStartedAt) / 1000)) : 0;
@@ -928,33 +1160,220 @@ export class MemeMirrorApp {
       score >= MIMIC.passScore
         ? "Сайн дуурайлт! Одоо дараагийн мемээр үргэлжлүүлээрэй."
         : "Дуурайлт болов. Доорх нэг зөвлөмжийг дагаад дахин оролдоорой.";
+    const canOfferWebm = m.captureSource === "camera" && this.webmRecorderSupported();
+    const webmControl = canOfferWebm
+      ? `<button class="secondary-btn" id="mimicExportWebm" type="button" disabled>WebM бэлтгэж байна…</button>`
+      : "";
     content.innerHTML = `
       <div class="result-meta">
-        <div><h2 class="result-title">${esc(t.name)}</h2><p class="result-aliases">Хамгийн сайн агшин${m.best ? ` · ${at.toFixed(1)} сек` : ""}</p></div>
-        <div class="score-box"><div class="score-value">${score}<small>/100</small></div><span class="score-label">төстэй байдлын оноо</span></div>
+        <div><h2 class="result-title">${esc(t.name)}</h2><p class="result-aliases">Хамгийн сайн агшин${m.captureSource === "camera" && m.best ? ` · ${at.toFixed(1)} сек` : ""}${m.captureSource === "image" ? " · жишээ зураг" : ""}</p></div>
+        <div class="score-box" aria-label="Төстэй байдлын оноо ${score} зуугаас"><div class="score-value">${score}<small>/100</small></div><span class="score-label">төстэй байдлын оноо</span></div>
       </div>
       <div class="mimic-result">
         <figure class="snapshot"><img src="${esc(m.bestSnapshot ?? assetUrl(t.image.thumb))}" alt="Таны хамгийн сайн агшин" /><figcaption>Таны агшин</figcaption></figure>
         <figure class="snapshot"><img src="${esc(assetUrl(t.image.preview))}" alt="${esc(t.name)}" /><figcaption>Зорилтот мем</figcaption></figure>
       </div>
       <p class="reason">${esc(summary)}</p>
+      <div class="ordered-steps" id="mimicSteps" hidden></div>
       <div class="button-row">
         <button class="primary-btn" id="mimicRetry" type="button">Дахин дуурайх</button>
         <button class="secondary-btn" id="mimicNext" type="button">Өөр мем</button>
         <button class="secondary-btn" id="mimicExport" type="button">PNG татах</button>
+        ${webmControl}
         <button class="secondary-btn" id="mimicAttr" type="button">Эх сурвалж</button>
       </div>
+      <p class="export-note" id="webmNote">${esc(this.webmStatusNote(m))}</p>
       <div class="tips"><strong>Нэг зөвлөмж:</strong> ${esc(best?.advice ?? "Гэрэлтэй газарт, камер тогтвортой байлгаарай.")}</div>
     `;
     $("#mimicRetry", this.root)?.addEventListener("click", () => {
+      this.discardRecording();
       this.mimic!.phase = "ready";
       this.renderMimicReady();
     });
     $("#mimicNext", this.root)?.addEventListener("click", () => this.prepareMimic());
     $("#mimicExport", this.root)?.addEventListener("click", () => void this.exportPng());
+    $("#mimicExportWebm", this.root)?.addEventListener("click", () => void this.exportWebm());
     $("#mimicAttr", this.root)?.addEventListener("click", () => this.openAttribution(t));
+    this.updateWebmControl();
+    this.renderOrderedStepProgress();
     const announce = $("#resultAnnounce", this.root);
-    if (announce) announce.textContent = `${t.name}. Төстэй байдлын оноо ${score} зуугаас. ${best?.advice ?? ""}`;
+    if (announce) {
+      announce.textContent = `${t.name}. Төстэй байдлын оноо ${score} зуугаас. ${best?.advice ?? ""} ${
+        canOfferWebm ? "WebM бичлэг мөн бэлэн болж байна." : ""
+      }`;
+    }
+  }
+
+  private webmRecorderSupported(): boolean {
+    if (typeof MediaRecorder === "undefined") return false;
+    try {
+      return pickWebmMime((mime) => MediaRecorder.isTypeSupported(mime)) !== null;
+    } catch {
+      return false;
+    }
+  }
+
+  private webmStatusNote(m: MimicState): string {
+    if (this.recordingError) return this.recordingError;
+    if (m.captureSource === "image") {
+      return "Жишээ зургаар WebM видео үүсэхгүй; PNG татах боломжтой.";
+    }
+    if (typeof MediaRecorder === "undefined") {
+      return "Энэ браузер MediaRecorder дэмжихгүй тул WebM үүсгэхгүй; PNG татах боломжтой.";
+    }
+    if (!this.webmRecorderSupported()) {
+      return "Энэ браузер WebM бичлэг дэмжихгүй байна (жишээ нь зарим Safari). PNG татах боломжтой.";
+    }
+    if (this.recordingBlob) return `WebM бэлэн · ${formatBytes(this.recordingBlob.size)} · зөвхөн төхөөрөмж дээр.`;
+    if (this.recording) return "5 секундын оролдлогыг локалаар бичиж байна…";
+    return "5 секундын оролдлогыг локалаар бичиж, зөвхөн таны товчны дараа WebM болгон татна.";
+  }
+
+  /**
+   * Clean UI hook for A3's ordered-sequence recognizer. It only displays state
+   * that the recognizer provides; it never advances a step on its own.
+   */
+  setOrderedStepProgress(progress: OrderedStepProgress | null): void {
+    this.orderedStepProgress = progress;
+    this.renderOrderedStepProgress();
+  }
+
+  private renderOrderedStepProgress(): void {
+    const host = $("#mimicSteps", this.root);
+    if (!host) return;
+    const labels = this.mimic?.target.panels.map((panel) => panel.label) ?? [];
+    const view = orderedStepViewModel(this.orderedStepProgress, labels);
+    if (!view) {
+      host.hidden = true;
+      host.innerHTML = "";
+      return;
+    }
+    host.hidden = false;
+    host.innerHTML = `
+      <div class="ordered-steps-head"><strong>${esc(view.label)}</strong><span>${view.percent}%</span></div>
+      <div class="ordered-steps-track" role="progressbar" aria-label="Дараалсан алхмын явц" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${view.percent}"><span style="width:${view.percent}%"></span></div>
+      <p>${esc(view.detail)}</p>
+    `;
+  }
+
+  private updateWebmControl(): void {
+    const btn = $("#mimicExportWebm", this.root) as HTMLButtonElement | null;
+    const note = $("#webmNote", this.root);
+    if (btn) {
+      if (this.recordingBlob) {
+        btn.disabled = false;
+        btn.textContent = "WebM татах";
+        btn.removeAttribute("title");
+      } else if (this.recording) {
+        btn.disabled = true;
+        btn.textContent = "WebM бэлтгэж байна…";
+        btn.title = "5 секундын бичлэг дуусахыг хүлээнэ үү.";
+      } else if (this.recordingError) {
+        btn.disabled = true;
+        btn.textContent = "WebM боломжгүй";
+        btn.title = this.recordingError;
+      } else {
+        btn.disabled = true;
+        btn.textContent = "WebM татах";
+      }
+    }
+    if (note && this.mimic) note.textContent = this.webmStatusNote(this.mimic);
+  }
+
+  private startRecording(): void {
+    this.discardRecording();
+    if (!this.stream) {
+      this.recordingError = "Камерын урсгал байхгүй тул WebM бичлэг үүсгэхгүй.";
+      this.updateWebmControl();
+      return;
+    }
+    if (typeof MediaRecorder === "undefined") {
+      this.recordingError = "Энэ браузер MediaRecorder дэмжихгүй тул WebM үүсгэхгүй; PNG татах боломжтой.";
+      this.updateWebmControl();
+      return;
+    }
+    const mime = pickWebmMime((type) => MediaRecorder.isTypeSupported(type));
+    if (!mime) {
+      this.recordingError = "Энэ браузер WebM бичлэг дэмжихгүй байна (жишээ нь зарим Safari). PNG татах боломжтой.";
+      this.updateWebmControl();
+      return;
+    }
+    try {
+      const recorder = new MediaRecorder(this.stream, {
+        mimeType: mime,
+        videoBitsPerSecond: 2_500_000,
+      });
+      const session: RecordingSession = { recorder, chunks: [], keep: false, mime };
+      this.recording = session;
+      recorder.ondataavailable = (event: BlobEvent) => {
+        if (event.data.size > 0) session.chunks.push(event.data);
+      };
+      recorder.onerror = () => {
+        session.keep = false;
+        this.recordingError = "WebM бичих үед алдаа гарлаа. PNG татах боломжтой.";
+        if (this.recording === session) this.recording = null;
+        this.updateWebmControl();
+      };
+      recorder.onstop = () => {
+        if (this.recording !== session) return;
+        this.recording = null;
+        if (session.keep) {
+          const type = recorder.mimeType || session.mime;
+          if (session.chunks.length && isWebmMime(type)) {
+            this.recordingBlob = new Blob(session.chunks, { type });
+            this.recordingMime = type;
+          } else {
+            this.recordingError = "WebM бичлэг үүсгэж чадсангүй. PNG татах боломжтой.";
+          }
+        }
+        this.updateWebmControl();
+      };
+      recorder.start(250);
+    } catch (e) {
+      console.error("MediaRecorder", e);
+      this.recording = null;
+      this.recordingError = "Энэ төхөөрөмж дээр WebM бичлэг эхлүүлж чадсангүй. PNG татах боломжтой.";
+      this.updateWebmControl();
+    }
+  }
+
+  private stopRecording(keep: boolean): void {
+    const session = this.recording;
+    if (!session) return;
+    session.keep = keep;
+    if (session.recorder.state === "inactive") {
+      this.recording = null;
+      this.updateWebmControl();
+      return;
+    }
+    try {
+      session.recorder.stop();
+    } catch (e) {
+      console.error("MediaRecorder stop", e);
+      this.recording = null;
+      if (keep) this.recordingError = "WebM бичлэг зогсооход алдаа гарлаа. PNG татах боломжтой.";
+      this.updateWebmControl();
+    }
+  }
+
+  private discardRecording(): void {
+    const session = this.recording;
+    this.recording = null;
+    this.recordingBlob = null;
+    this.recordingMime = "";
+    this.recordingError = null;
+    if (session) {
+      session.keep = false;
+      session.recorder.onstop = null;
+      session.recorder.onerror = null;
+      session.recorder.ondataavailable = null;
+      try {
+        if (session.recorder.state !== "inactive") session.recorder.stop();
+      } catch {
+        // The stream may already be gone; dropping the blob is enough.
+      }
+    }
+    this.updateWebmControl();
   }
 
   private showResult(result: SearchResult, statusReason: string): void {
@@ -1003,27 +1422,47 @@ export class MemeMirrorApp {
       </div>
     `;
     $("#resultAttr", this.root)?.addEventListener("click", () => this.openAttribution(t));
-    $("#mimicFromResult", this.root)?.addEventListener("click", () => {
-      this.mode = "mimic";
-      this.updateModeTabs();
-      this.mimic = {
-        target: t,
-        phase: "ready",
-        countdownEnd: 0,
-        captureEnd: 0,
-        samples: [],
-        best: null,
-        bestSnapshot: null,
-        lastSampleAt: 0,
-        captureStartedAt: 0,
-        timer: null,
-      };
-      this.renderMimicReady();
-    });
+    $("#mimicFromResult", this.root)?.addEventListener("click", () => this.openMimicFor(t));
     this.lastMatchAt = performance.now();
     const announce = $("#resultAnnounce", this.root);
     if (announce) announce.textContent = `${t.name}. Төстэй байдлын оноо ${result.score} зуугаас. ${statusReason || result.reason}`;
     if (this.debug) this.renderDebug();
+  }
+
+  private openMimicFor(target: MemeTemplate): void {
+    if (this.mode !== "mimic") {
+      this.mode = "mimic";
+      document.body.classList.add("is-mimic");
+      this.activeResult = null;
+      this.stabilizer.reset();
+      this.lastRenderedResultKey = "";
+      this.updateModeTabs();
+    }
+    this.clearMimicTimer();
+    this.discardRecording();
+    this.orderedStepProgress = null;
+    if (!this.recentMimic.includes(target.id)) this.recentMimic.push(target.id);
+    this.mimicFraming = target.categories.includes("full_body")
+      ? "full"
+      : target.categories.includes("upper_body")
+        ? "upper"
+        : "head";
+    this.mimic = {
+      target,
+      phase: "ready",
+      countdownEnd: 0,
+      captureEnd: 0,
+      samples: [],
+      best: null,
+      bestSnapshot: null,
+      lastSampleAt: 0,
+      captureStartedAt: 0,
+      timer: null,
+      captureSource: "camera",
+    };
+    this.applyFramingClass(target);
+    this.renderMimicReady();
+    this.updateHeroStat();
   }
 
   private renderNoMatch(observation: Observation | null, candidates: SearchResult[]): void {
@@ -1117,24 +1556,96 @@ export class MemeMirrorApp {
     const stop = $("#stopBtn", this.root) as HTMLButtonElement | null;
     const select = $("#cameraSelect", this.root) as HTMLSelectElement | null;
     const live = this.cameraState === "live";
-    const starting = this.cameraState === "starting" || this.cameraState === "loading-models";
+    const busy = this.cameraState === "requesting" || this.cameraState === "loading-models";
+    const error = this.cameraState === "error";
     if (start) {
-      start.hidden = live || starting;
-      start.disabled = starting;
-      start.textContent = this.cameraState === "error" ? "Дахин оролдох" : "Камер асаах";
+      start.hidden = live || busy;
+      start.disabled = busy || !!this.indexError;
+      start.textContent = error ? "Дахин оролдох" : "Камер асаах";
     }
-    if (stop) stop.hidden = !live;
-    if (select) select.disabled = starting;
-    const badge = $("#cameraBadgeText", this.root);
-    if (!badge) return;
-    if (starting) badge.textContent = "Ачаалж байна…";
-    else if (live) badge.textContent = "Камер асаалттай";
-    else if (this.cameraState === "error") badge.textContent = "Камерын алдаа";
-    else badge.textContent = "Камер унтарсан";
+    if (stop) {
+      stop.hidden = !(live || busy);
+      stop.textContent = live ? "Камер унтраах" : "Цуцлах";
+    }
+    if (select) select.disabled = busy || !live;
+    if (this.mode === "mimic" && this.mimic?.phase === "ready") {
+      const mimicStart = $("#mimicStart", this.root) as HTMLButtonElement | null;
+      if (mimicStart) {
+        mimicStart.disabled = busy;
+        mimicStart.textContent = this.mimicStartLabel();
+      }
+    }
+    const badge = $("#cameraBadge", this.root);
+    const badgeText = $("#cameraBadgeText", this.root);
+    badge?.classList.toggle("is-error", error);
+    badge?.classList.toggle("is-busy", busy);
+    if (!badgeText) return;
+    if (this.cameraState === "requesting") badgeText.textContent = "Зөвшөөрөл хүлээж байна…";
+    else if (this.cameraState === "loading-models") badgeText.textContent = "Загвар ачаалж байна…";
+    else if (live) badgeText.textContent = "Камер асаалттай";
+    else if (error) badgeText.textContent = "Камерын алдаа";
+    else badgeText.textContent = "Камер унтарсан";
   }
 
-  private stopCamera(message = "Камер унтарлаа.", render = true): void {
+  private renderCameraState(): void {
+    const panel = $("#cameraStatePanel", this.root);
+    const empty = $("#cameraEmpty", this.root);
+    const frame = $("#cameraFrame", this.root);
+    if (!panel || !empty) return;
+    const state = this.cameraState;
+    const live = state === "live";
+    const busy = state === "requesting" || state === "loading-models";
+    const error = state === "error";
+    frame?.setAttribute("aria-busy", String(busy));
+    frame?.classList.toggle("is-error", error);
+    empty.hidden = state !== "idle" || !!this.cameraErrorText;
+    if (live || state === "idle") {
+      panel.hidden = true;
+      return;
+    }
+    panel.hidden = false;
+    panel.classList.toggle("is-error", error);
+    panel.setAttribute("role", error ? "alert" : "status");
+    panel.setAttribute("aria-live", error ? "assertive" : "polite");
+    const kicker = $("#cameraStateKicker", this.root);
+    const title = $("#cameraStateTitle", this.root);
+    const text = $("#cameraStateText", this.root);
+    const progress = $("#cameraProgress", this.root);
+    const fill = $("#cameraProgressFill", this.root);
+    const label = $("#cameraProgressLabel", this.root);
+    const actions = $("#cameraStateActions", this.root);
+    if (!kicker || !title || !text || !progress || !fill || !label || !actions) return;
+    actions.hidden = !error;
+    if (error) {
+      kicker.textContent = "Алдаа";
+      title.textContent = "Камер асаах боломжгүй";
+      text.textContent = this.cameraErrorText ?? "Шалтгаан тодорхойгүй. Камергүй турших эсвэл хуудсыг дахин ачаална уу.";
+      progress.hidden = true;
+      return;
+    }
+    if (state === "requesting") {
+      kicker.textContent = "Зөвшөөрөл";
+      title.textContent = "Камерын зөвшөөрөл хүлээж байна";
+      text.textContent = "Хөтчийн цонхноос «Зөвшөөрөх» дарна уу. Микрофон хэзээ ч хүсэхгүй.";
+      progress.hidden = true;
+      return;
+    }
+    kicker.textContent = "Загвар";
+    title.textContent = "Харааны загвар ачаалж байна";
+    text.textContent =
+      this.modelProgress?.detail ?? "Эхний удаа 45 MB орчим татна. Дараа нь хөтчийн кэшээс ачаална.";
+    const percent = modelStagePercent(this.modelProgress?.stage);
+    progress.hidden = false;
+    fill.style.width = `${percent}%`;
+    label.textContent = `${percent}%`;
+    label.setAttribute("aria-valuenow", String(percent));
+  }
+
+  private stopCamera(message = "Камер унтарлаа.", render = true, preserveError = false): void {
+    this.cameraToken++;
     this.clearMimicTimer();
+    this.discardRecording();
+    this.orderedStepProgress = null;
     if (this.mimic) this.mimic.phase = "ready";
     if (this.stream) {
       for (const track of this.stream.getTracks()) track.stop();
@@ -1152,6 +1663,7 @@ export class MemeMirrorApp {
     if (this.raf) cancelAnimationFrame(this.raf);
     this.raf = 0;
     this.busy = false;
+    this.cameraStartedAt = 0;
     this.lastObservation = null;
     this.activeResult = null;
     this.latestCandidates = [];
@@ -1167,12 +1679,21 @@ export class MemeMirrorApp {
       this.mimic.phase = "ready";
     }
     this.lastRenderedResultKey = "";
+    this.lastStatusText = "";
+    this.lastCountdownAnnouncement = "";
     this.clearOverlay();
     $("#cameraFrame", this.root)?.classList.remove("is-live");
     document.body.classList.remove("is-live", "has-result");
     const countdown = $("#countdown", this.root);
     if (countdown) countdown.hidden = true;
-    this.cameraState = "idle";
+    const captureProgress = $("#captureProgress", this.root);
+    if (captureProgress) captureProgress.hidden = true;
+    if (!preserveError) {
+      this.cameraErrorText = null;
+      this.cameraErrorContext = null;
+    }
+    this.cameraState = preserveError && this.cameraErrorText ? "error" : "idle";
+    this.renderCameraState();
     this.updateCameraControls();
     if (render) {
       this.setStatus(message, "default");
@@ -1323,10 +1844,22 @@ export class MemeMirrorApp {
       <p><strong>Оноо:</strong> «төстэй байдлын оноо» 0–100 нь каталогийн лавлахтай харагдах шинжийн ойролцоо байдлыг илэрхийлнэ. Энэ нь магадлал эсвэл таны хэн болохын магадлал биш.</p>
       <p><strong>Харагдах байдал:</strong> Хөл харагдахгүй байхад зөвхөн хөлийн хөдөлгөөнөөр ялгарах мем хүчтэй тохирол болохгүй. Ширээний ард суусан хүний хөлийг «буруу» гэж оноохгүй.</p>
       <p><strong>Каталог:</strong> ${counts ? `${fmt(counts.templates)} нийтлэгдсэн лавлах, ${fmt(counts.cameraReady)} камерт бэлэн.` : "индекс ачаалагдаагүй."} Зөвхөн эх сурвалж, лиценз, давхардлын шалгалт, лавлах шинж бүрэн хангасан мөрүүд орно. Эрх нь тодорхойгүй мемийг нийтлэхгүй.</p>
-      <p><strong>Одоогийн хязгаарлалт:</strong> MediaPipe-ийн нэг агшны байрлалаас хөдөлгөөний чиглэлийг мэдэхгүй. Хоёр алхамт мемийг зөвхөн хэсгийн дарааллаар тусгайлан дэмжинэ. Хоёр хүний горим, GIF/WebM экспорт нь үндсэн урсгалын дараах нэмэлт юм.</p>
+      <p><strong>Одоогийн хязгаарлалт:</strong> MediaPipe-ийн нэг агшны байрлалаас хөдөлгөөний чиглэлийг мэдэхгүй. Хоёр алхамт дараалсан мемийн логик энэ хувилбарт бүрэн ороогүй. Хоёр хүний горим байхгүй. PNG болон 5 секундын WebM экспорт зөвхөн таны товчны дараа, browser дотор үүснэ; GIF байхгүй.</p>
       <p><a href="${esc(assetUrl("attribution.html"))}" target="_blank" rel="noopener">Бүх зургийн эх сурвалж, attribution</a> · <a href="${esc(assetUrl("data/catalog-report.json"))}" target="_blank" rel="noopener">Каталогийн бүрэн тайлан (JSON)</a></p>
     `;
     dialog.showModal();
+  }
+
+  private downloadBlob(blob: Blob, filename: string): void {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.style.display = "none";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
 
   private async exportPng(): Promise<void> {
@@ -1375,16 +1908,32 @@ export class MemeMirrorApp {
       ctx.fillText("PNG нь зөвхөн таны төхөөрөмж дээр үүссэн. Сервер рүү илгээгээгүй.", 40, 830);
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
       if (!blob) throw new Error("PNG үүсгэж чадсангүй.");
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `meme-mirror-${t.id}.png`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      this.downloadBlob(blob, exportFileName(t.id, "png"));
       this.toast("PNG татагдлаа. Сервер рүү илгээгээгүй.");
     } catch (e) {
       console.error(e);
       this.toast(`PNG үүсгэхэд алдаа гарлаа: ${(e as Error).message}`);
+    }
+  }
+
+  private async exportWebm(): Promise<void> {
+    const m = this.mimic;
+    const blob = this.recordingBlob;
+    if (!m || m.captureSource !== "camera" || !blob) {
+      this.toast("WebM бичлэг бэлэн болоогүй байна. PNG татах боломжтой.");
+      return;
+    }
+    const type = blob.type || this.recordingMime;
+    if (!isWebmMime(type)) {
+      this.toast("Файл жинхэнэ WebM биш тул татахгүй. PNG ашиглана уу.");
+      return;
+    }
+    try {
+      this.downloadBlob(blob, exportFileName(m.target.id, "webm"));
+      this.toast(`WebM татагдлаа (${formatBytes(blob.size)}). Сервер рүү илгээгээгүй.`);
+    } catch (e) {
+      console.error(e);
+      this.toast(`WebM татахад алдаа гарлаа: ${(e as Error).message}`);
     }
   }
 
@@ -1402,8 +1951,7 @@ export class MemeMirrorApp {
       `;
     }
     this.setStatus("Каталог ачаалагдаагүй. Камер асаах боломжгүй.", "error");
-    const start = $("#startBtn", this.root) as HTMLButtonElement | null;
-    if (start) start.disabled = true;
+    this.updateCameraControls();
   }
 
   private renderDebug(): void {
@@ -1437,10 +1985,16 @@ export class MemeMirrorApp {
 
   private dispose(): void {
     this.destroyed = true;
+    this.cameraToken++;
     if (this.stream) for (const track of this.stream.getTracks()) track.stop();
     this.stream = null;
+    if (this.video) {
+      this.video.pause();
+      this.video.srcObject = null;
+    }
     if (this.raf) cancelAnimationFrame(this.raf);
     this.clearMimicTimer();
+    this.discardRecording();
     this.detector?.close();
     this.detector = null;
   }
