@@ -438,6 +438,7 @@ export class MemeMirrorApp {
       return;
     }
     this.cameraState = "starting";
+    this.firstMatchLatency = 0;
     this.stabilizer.reset();
     this.activeResult = null;
     this.latestCandidates = [];
@@ -457,6 +458,13 @@ export class MemeMirrorApp {
       this.cameraState = "error";
       this.updateCameraControls();
       this.setStatus(this.cameraErrorMessage(e), "error");
+      return;
+    }
+    if (document.visibilityState === "hidden") {
+      for (const track of stream.getTracks()) track.stop();
+      this.cameraState = "idle";
+      this.updateCameraControls();
+      this.setStatus("Таб идэвхгүй үед камер асахгүй. Дахин товчлоорой.", "default");
       return;
     }
     this.stream = stream;
