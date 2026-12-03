@@ -79,6 +79,14 @@ export class VisionDetector {
   private delegate: "GPU" | "CPU" = "CPU";
   warnings: string[] = [];
 
+  /**
+   * Catalog extraction passes distinct still images through one detector.
+   * VIDEO mode keeps tracking state between those unrelated images, which can
+   * drop hands on the next meme. IMAGE mode treats every call independently;
+   * the live camera keeps the default VIDEO mode.
+   */
+  constructor(private readonly runningMode: "VIDEO" | "IMAGE" = "VIDEO") {}
+
   get ready(): boolean {
     return !!this.face && !!this.pose;
   }
@@ -132,7 +140,7 @@ export class VisionDetector {
       this.face = await create("face", (delegate) =>
         FaceLandmarker.createFromOptions(fileset, {
           baseOptions: { modelAssetPath: `${models}/face_landmarker.task`, delegate },
-          runningMode: "VIDEO",
+          runningMode: this.runningMode,
           numFaces: 2,
           outputFaceBlendshapes: true,
         }),
@@ -150,7 +158,7 @@ export class VisionDetector {
       this.pose = await create("pose", (delegate) =>
         PoseLandmarker.createFromOptions(fileset, {
           baseOptions: { modelAssetPath: `${models}/pose_landmarker_lite.task`, delegate },
-          runningMode: "VIDEO",
+          runningMode: this.runningMode,
           numPoses: 2,
         }),
       );
@@ -167,7 +175,7 @@ export class VisionDetector {
       this.hand = await create("hand", (delegate) =>
         HandLandmarker.createFromOptions(fileset, {
           baseOptions: { modelAssetPath: `${models}/hand_landmarker.task`, delegate },
-          runningMode: "VIDEO",
+          runningMode: this.runningMode,
           numHands: 2,
         }),
       );
@@ -180,6 +188,13 @@ export class VisionDetector {
 
   detect(source: Source, timestamp = performance.now()): RawObservation {
     if (!this.face || !this.pose) throw new VisionError("Загвар бэлэн биш байна.", "detect", "VisionDetector.load() дуудагдаагүй.");
+    if (this.runningMode === "IMAGE") {
+      const still = source as HTMLCanvasElement | HTMLImageElement | ImageBitmap;
+      const faces = faceResult(this.face.detect(still));
+      const poses = poseResult(this.pose.detect(still));
+      const hands = this.hand ? handResult(this.hand.detect(still)) : [];
+      return { faces, hands, poses };
+    }
     const ts = Math.max(this.lastTimestamp + 1, Math.round(timestamp));
     this.lastTimestamp = ts;
     const faces = faceResult(this.face.detectForVideo(source, ts));

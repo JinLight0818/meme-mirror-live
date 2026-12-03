@@ -18,6 +18,8 @@
     "catalog:build": "python3 python/build_catalog.py",
     "catalog:review": "python3 python/make_review.py",
     "catalog:verify": "python3 python/verify_catalog.py",
+    "catalog:diagnose:planking": "node scripts/planking-diagnose.mjs",
+    "catalog:benchmark": "python3 python/benchmark_catalog.py",
     "assets": "node scripts/prepare-assets.mjs"
   },
   "dependencies": {

@@ -1,19 +1,237 @@
 {
- "generatedAt": "2026-12-03T14:38:04+00:00",
+ "reportSchemaVersion": 1,
+ "generatedAt": "2026-12-03T13:43:02+00:00",
  "featureModel": "mediapipe-tasks-1.2.3/features-3",
+ "schemaVersion": 2,
+ "indexSchemaVersion": 2,
+ "buildFingerprint": "f44a5da54713fd27bdafa2d7128ad51b334bde5cc2988dd93f1b684b2c73d69c",
+ "contentSha256": "693361eb3e63182672657bf993a227fe070e667164dec2cc33221a4d8a6f682a",
  "target": 1000,
  "counts": {
+  "curatedSources": 7,
+  "preparedTemplates": 7,
   "preparedRows": 7,
+  "preparedReferences": 7,
   "downloadedFiles": 7,
-  "cameraReady": 6,
-  "templates": 6,
-  "panels": 6,
-  "candidateRegistry": 100,
+  "dedupedRows": 7,
   "duplicateRowsMerged": 0,
+  "reviewBlockedRows": 0,
+  "references": 6,
+  "templates": 6,
+  "verifiedMemeCount": 6,
+  "conceptGroups": 7,
+  "concepts": 6,
+  "poseOnlyReady": 5,
+  "cameraReady": 6,
+  "preparedPanels": 7,
+  "panels": 6,
+  "templatesWithMultipleRefs": 0,
+  "candidateRegistry": 100,
   "unresolvedDedupePairs": 0,
   "excluded": 1,
+  "newlyAdded": 0,
+  "removed": 0,
   "gapToTarget": 994,
+  "historicalGap": 994,
+  "gapDelta": 0,
   "target": 1000
+ },
+ "definitions": {
+  "curatedSources": "entries in data/curated_sources.json, regardless of rights",
+  "preparedRows": "templates with at least one rights-cleared, readable, checksum-matching reference",
+  "downloadedFiles": "cached source files available for prepared references",
+  "dedupedRows": "unique templates after exact-SHA/pHash/local-geometry/variant merging, including review-blocked groups",
+  "duplicateRowsMerged": "non-canonical template rows merged into a concept",
+  "reviewBlockedRows": "rows withheld because an unresolved borderline dedupe pair touches their group",
+  "cameraReady": "templates that passed rights, dedupe, preview, feature and readiness gates and are in the index",
+  "conceptGroups": "dedupe groups after merging, before readiness gates",
+  "references": "published source-reference images",
+  "preparedPanels": "reference panel definitions before the camera-readiness gate",
+  "panels": "reference panels published in the index",
+  "candidateRegistry": "rights-uncleared Imgflip candidates; never published",
+  "cameraReadyExclusions": "editorial camera-readiness blocks from data/camera_ready_exclusions.json",
+  "unresolvedDedupePairs": "borderline pairs without a decision; both groups are withheld",
+  "gapToTarget": "max(0, target - cameraReady); this is a gap, not an estimate"
+ },
+ "history": {
+  "baselineVerifiedMemeCount": 6,
+  "baselineIds": [
+   "dab",
+   "gangnam-style",
+   "ice-bucket-challenge",
+   "merkel-raute",
+   "owling",
+   "tebowing"
+  ],
+  "verifiedMemeCount": 6,
+  "added": [],
+  "removed": [],
+  "gap": 994,
+  "historicalGap": 994,
+  "gapDelta": 0,
+  "explanation": "Түүхэн 994-өөс зөрүү гараагүй."
+ },
+ "cameraReadyExclusions": [
+  {
+   "id": "planking",
+   "reason": "too-few-visible-signals",
+   "detail": "Хэвтээ биеийн pose landmark бүрэн тогтвортой гарсангүй; автомат fullBody/torsoAngle оноог хүний баталгаа гэж үзэхгүй. Дахин шалгах хүртэл нийтлэхгүй."
+  }
+ ],
+ "dedupe": {
+  "config": {
+   "schemaVersion": 2,
+   "sameMax": 4,
+   "reviewMax": 18,
+   "cropSameMax": 2,
+   "cropReviewMax": 18,
+   "localVerifyMax": 22,
+   "canonicalRules": [
+    "explicit canonical=true in curated_sources.json",
+    "canonical hint in data/dedupe_decisions.json",
+    "row whose templateId equals the conceptId",
+    "largest source image",
+    "lexicographic templateId"
+   ],
+   "notes": "Thresholds are applied to an 8x8 DCT pHash, mirrored and three centre crops. Exact SHA-256 always merges. Close pairs get ORB/RANSAC local evidence; weak evidence stays in review. Borderline pairs require data/dedupe_decisions.json; unresolved pairs never enter the index.",
+   "calibration": {
+    "identicalResizedAndCompressed": 0,
+    "mirrored": 0,
+    "textOverlay": "review",
+    "differentMeme": ">10",
+    "calibratedOn": "data/dedupe_calibration.json",
+    "note": "Auto-merge only near-identical hashes (0-4) or a strong local-geometry match. Cropped/text/border variants at 5-18 go to manual review; they are never auto-deleted. Closest distinct pair was 20 bits on the 6-template calibration set."
+   }
+  },
+  "calibration": "data/dedupe_calibration.json",
+  "decisionsFile": "data/dedupe_decisions.json",
+  "decisions": [],
+  "groups": [
+   {
+    "groupId": "dab",
+    "conceptId": "dab",
+    "canonicalId": "dab",
+    "memberIds": [
+     "dab"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "gangnam-style",
+    "conceptId": "gangnam-style",
+    "canonicalId": "gangnam-style",
+    "memberIds": [
+     "gangnam-style"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "ice-bucket-challenge",
+    "conceptId": "ice-bucket",
+    "canonicalId": "ice-bucket-challenge",
+    "memberIds": [
+     "ice-bucket-challenge"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "merkel-raute",
+    "conceptId": "merkel-raute",
+    "canonicalId": "merkel-raute",
+    "memberIds": [
+     "merkel-raute"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "owling",
+    "conceptId": "owling",
+    "canonicalId": "owling",
+    "memberIds": [
+     "owling"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "planking",
+    "conceptId": "planking",
+    "canonicalId": "planking",
+    "memberIds": [
+     "planking"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "tebowing",
+    "conceptId": "tebowing",
+    "canonicalId": "tebowing",
+    "memberIds": [
+     "tebowing"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   }
+  ],
+  "duplicates": [],
+  "reviewPairs": [],
+  "decisionsApplied": [],
+  "conflicts": [],
+  "counts": {
+   "groups": 7,
+   "duplicates": 0,
+   "reviewPairs": 0,
+   "decisionsApplied": 0,
+   "conflicts": 0,
+   "reviewBlockedRows": 0
+  }
  },
  "excludedByReason": {
   "too-few-visible-signals": 1
@@ -22,8 +240,9 @@
   {
    "id": "planking",
    "reason": "too-few-visible-signals",
-   "detail": "камерт бэлэн болгох шалгалт",
-   "name": "Planking"
+   "detail": "Хэвтээ биеийн pose landmark бүрэн тогтвортой гарсангүй; автомат fullBody/torsoAngle оноог хүний баталгаа гэж үзэхгүй. Дахин шалгах хүртэл нийтлэхгүй.",
+   "name": "Planking",
+   "source": "camera_ready_exclusions.json"
   }
  ],
  "duplicates": [],
@@ -40,6 +259,14 @@
   "CC BY-SA 4.0": 1,
   "Public domain": 2
  },
- "statement": "6 өөр, нийтлэх эрх нь шалгагдсан, камерт бэлэн мем индексжсэн. 1000-ийн зорилтоос 994 зөрүүтэй. Үлдсэн мөрүүдэд эх сурвалжийн зөвшөөрөл, лиценз, давхардлын хүний шийдвэр эсвэл камерт харагдах шинж дутуу байна.",
- "samples": 4
+ "statement": "6 өвөрмөц, нийтлэх эрх нь шалгагдсан, камерт бэлэн мем индексжсэн; үүний 5 нь зөвхөн позын лавлахтай. 1000-ийн зорилтоос 994 зөрүүтэй. Үлдсэн мөрүүдэд эх сурвалжийн зөвшөөрөл, лиценз, давхардлын шийдвэр эсвэл камерт харагдах шинж дутуу байна.",
+ "samples": 4,
+ "sampleExcluded": [],
+ "sampleExcludedByReason": {},
+ "attribution": {
+  "page": "public/attribution.html",
+  "cameraReadyRows": 6,
+  "referenceRows": 6,
+  "sampleRows": 4
+ }
 }

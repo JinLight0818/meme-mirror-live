@@ -1,0 +1,15 @@
+{
+ "notes": "Prior published state used to explain count changes honestly. IDs are canonical template IDs, not panels or references. historicalGap is the gap reported before this build.",
+ "schemaVersion": 1,
+ "featureModel": "mediapipe-tasks-1.2.3/features-3",
+ "verifiedMemeCount": 6,
+ "historicalGap": 994,
+ "ids": [
+  "dab",
+  "gangnam-style",
+  "ice-bucket-challenge",
+  "merkel-raute",
+  "owling",
+  "tebowing"
+ ]
+}

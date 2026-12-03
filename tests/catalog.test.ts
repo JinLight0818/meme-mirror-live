@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CatalogError, validateIndex } from "../src/catalog";
+import { CatalogError, resolveTemplateId, templateById, validateIndex } from "../src/catalog";
 import { FEATURE_MODEL } from "../src/vision/features";
 import type { SearchIndex } from "../src/types";
 
@@ -44,7 +44,7 @@ function template(id: string, preview = `media/${id}.webp`) {
 
 function index(templates = [template("a")]): SearchIndex {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     featureModel: FEATURE_MODEL,
     generatedAt: new Date(0).toISOString(),
     weightsVersion: "1",
@@ -93,5 +93,52 @@ describe("catalog diagnostics", () => {
     const idx = index();
     idx.counts.templates = 2;
     expect(() => validateIndex(idx, "test")).toThrow(/таарахгүй/);
+  });
+
+  it("accepts multiple references/panels as one template and resolves an old ID", () => {
+    const t = template("drake") as any;
+    t.formerIds = ["drake-old"];
+    t.references = [
+      {
+        id: "left",
+        label: "left panel",
+        role: "panel",
+        image: { ...t.image, preview: "media/drake-left.webp", thumb: "media/drake-left-thumb.webp" },
+        attribution: t.attribution,
+        panels: [0],
+      },
+      {
+        id: "right",
+        label: "right panel",
+        role: "panel",
+        image: { ...t.image, preview: "media/drake-right.webp", thumb: "media/drake-right-thumb.webp" },
+        attribution: t.attribution,
+        panels: [1],
+      },
+    ];
+    t.panels = [
+      { ...t.panels[0], referenceId: "left" },
+      { ...t.panels[0], referenceId: "right" },
+    ];
+    const idx = index([t]);
+    idx.counts.panels = 2;
+    idx.counts.references = 2;
+    expect(validateIndex(idx, "test").templates).toHaveLength(1);
+    expect(templateById(idx, "drake-old")?.id).toBe("drake");
+    expect(resolveTemplateId(idx, "missing")).toBeUndefined();
+  });
+
+  it("rejects a panel that points at an unknown reference", () => {
+    const t = template("a") as any;
+    t.panels[0].referenceId = "missing";
+    expect(() => validateIndex(index([t]), "test")).toThrow(/байхгүй лавлах/);
+  });
+
+  it("rejects a historical ID claimed by two templates", () => {
+    const a = template("a") as any;
+    const b = template("b") as any;
+    a.formerIds = ["old"];
+    b.formerIds = ["old"];
+    expect(() => validateIndex(index([a, b]), "test")).toThrow(/Хуучин ID/);
   });
 });

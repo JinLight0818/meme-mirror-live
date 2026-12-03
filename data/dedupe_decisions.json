@@ -1,4 +1,7 @@
 {
-  "notes": "Each decision is by an agent, not a human. Use decision=same|different. Unlisted borderline pairs stay excluded from the published index.",
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-03",
+  "reviewedBy": "agent",
+  "notes": "Each decision is by an agent, not a human. Use decision=same|different, reason, by, and optional canonical=<a|b>. Unlisted borderline pairs stay excluded from the published index. Exact SHA-256 cannot be marked different.",
   "decisions": []
 }

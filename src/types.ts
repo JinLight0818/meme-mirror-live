@@ -101,6 +101,33 @@ export interface TemplatePanel {
   box: [number, number, number, number];
   label: string;
   features: TemplateSignalSet;
+  /** Which publishable source image this panel belongs to. */
+  referenceId?: string;
+  referenceIndex?: number;
+  featureKey?: string;
+  sourceSha256?: string;
+  jobFingerprint?: string;
+  featureSha256?: string;
+}
+
+export interface TemplateReference {
+  id: string;
+  label: string;
+  role: string;
+  file?: string;
+  sourceSha256?: string;
+  image: {
+    preview: string;
+    thumb: string;
+    width: number;
+    height: number;
+    aspect: number;
+    sha256: string;
+  };
+  attribution: Attribution;
+  /** Indices into the template's flat panels array. */
+  panels: number[];
+  mergedFrom?: string;
 }
 
 export interface Attribution {
@@ -126,6 +153,8 @@ export interface MemeTemplate {
   id: string;
   name: string;
   aliases: string[];
+  /** Historical template IDs. Deep links resolve through these. */
+  formerIds?: string[];
   family: string;
   source: "wikimedia-commons" | "curated-free" | "imgflip-candidate";
   sourcePage: string;
@@ -143,6 +172,8 @@ export interface MemeTemplate {
   categories: CameraCategory[];
   modes: ("find" | "mimic")[];
   panels: TemplatePanel[];
+  /** One template may publish several panels/references but counts once. */
+  references?: TemplateReference[];
   tags: string[];
   notes: string;
   featureModel: string;
@@ -157,11 +188,15 @@ export interface SearchIndex {
   schemaVersion: number;
   featureModel: string;
   generatedAt: string;
+  contentSha256?: string;
   weightsVersion: string;
   counts: {
     templates: number;
     cameraReady: number;
     panels: number;
+    references?: number;
+    verifiedMemeCount?: number;
+    poseOnlyReady?: number;
     byCategory: Record<string, number>;
   };
   templates: MemeTemplate[];

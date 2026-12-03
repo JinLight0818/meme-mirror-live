@@ -1,3 +1,6 @@
 # Catalog preparation (Python 3.12+). MediaPipe runs in Chrome via Node.
 Pillow>=11,<14
 numpy>=2,<3
+# Local ORB/RANSAC verification for borderline dedupe pairs. The build falls
+# back to pHash-only review when OpenCV is unavailable.
+opencv-python-headless>=4.10,<6

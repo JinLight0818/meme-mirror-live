@@ -1,0 +1,77 @@
+{
+ "generatedAt": "2026-12-03T13:43:02+00:00",
+ "featureModel": "mediapipe-tasks-1.2.3/features-3",
+ "schemaVersion": 2,
+ "buildFingerprint": "f44a5da54713fd27bdafa2d7128ad51b334bde5cc2988dd93f1b684b2c73d69c",
+ "accepted": [
+  {
+   "id": "dab",
+   "name": "Dab",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "gangnam-style",
+   "name": "Gangnam Style",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "public-domain",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "ice-bucket-challenge",
+   "name": "Ice Bucket Challenge",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "public-domain",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "merkel-raute",
+   "name": "Merkel-Raute",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by-sa",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "owling",
+   "name": "Owling",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "tebowing",
+   "name": "Tebowing",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by-sa",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  }
+ ],
+ "rejected": [
+  {
+   "id": "planking",
+   "reason": "too-few-visible-signals",
+   "detail": "Хэвтээ биеийн pose landmark бүрэн тогтвортой гарсангүй; автомат fullBody/torsoAngle оноог хүний баталгаа гэж үзэхгүй. Дахин шалгах хүртэл нийтлэхгүй.",
+   "referenceId": null,
+   "action": "Эх сурвалж, лиценз эсвэл лавлах шинжийг зассаны дараа дахин build хийнэ."
+  }
+ ],
+ "counts": {
+  "accepted": 6,
+  "rejected": 1,
+  "verifiedMemeCount": 6,
+  "poseOnlyReady": 5
+ }
+}

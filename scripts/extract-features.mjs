@@ -3,15 +3,27 @@
  * Extract catalog reference features with the *same* browser code the live app
  * uses. This is the bridge that prevents Python/JS landmark drift.
  *
+ * Cache key = source SHA-256 + normalized panel box + FEATURE_MODEL. Adding one
+ * meme therefore reuses the unchanged rows instead of re-running MediaPipe for
+ * the whole catalog. The panel box is part of the key so moving a crop cannot
+ * silently reuse stale features.
+ *
  * Usage: node scripts/extract-features.mjs --manifest data/raw/feature_jobs.json --out data/features.json
  */
-import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, isAbsolute, join, resolve } from "node:path";
+import { dirname, isAbsolute, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 import puppeteer from "puppeteer-core";
 import sharp from "sharp";
+import {
+  EXTRACTOR_VERSION,
+  cacheHit,
+  jobFingerprint,
+  normalizeBox,
+  orientedSize,
+  sha256Hex,
+} from "./lib/feature-cache.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -21,6 +33,7 @@ const arg = (name, fallback) => {
 };
 const manifestPath = resolve(root, arg("--manifest", "data/raw/feature_jobs.json"));
 const outPath = resolve(root, arg("--out", "data/features.json"));
+const statsPath = arg("--stats-out", "");
 const port = Number(arg("--port", "5199"));
 
 function chromePath() {
@@ -55,17 +68,32 @@ async function main() {
   }
 
   const jobs = [];
+  let cacheHits = 0;
   for (const job of manifest.jobs) {
     if (!job.key || !job.sourcePath) throw new Error(`Invalid job: ${JSON.stringify(job)}`);
     const source = isAbsolute(job.sourcePath) ? job.sourcePath : resolve(root, job.sourcePath);
     if (!existsSync(source)) throw new Error(`Missing source for ${job.key}: ${source}`);
     const buf = readFileSync(source);
-    const sha = createHash("sha256").update(buf).digest("hex");
+    const sha = sha256Hex(buf);
+    const box = normalizeBox(Array.isArray(job.box) && job.box.length === 4 ? job.box : [0, 0, 1, 1]);
+    const fingerprint = jobFingerprint(sha, box, featureModel);
+    const wanted = {
+      key: job.key,
+      featureModel,
+      sourceSha256: sha,
+      box,
+      jobFingerprint: fingerprint,
+    };
     const hit = cached.get(job.key);
-    if (hit && hit.sourceSha256 === sha) continue;
-    jobs.push({ ...job, source, sha, buf });
+    if (cacheHit(hit, wanted)) {
+      cacheHits++;
+      continue;
+    }
+    jobs.push({ ...job, source, sha, box, jobFingerprint: fingerprint, buf });
   }
-  console.log(`Feature extraction: ${manifest.jobs.length} jobs, ${manifest.jobs.length - jobs.length} cached, ${jobs.length} to run`);
+  console.log(
+    `Feature extraction: ${manifest.jobs.length} jobs, ${cacheHits} cached, ${jobs.length} to run (${EXTRACTOR_VERSION})`,
+  );
 
   if (jobs.length) {
     if (!existsSync(dirname(outPath))) mkdirSync(dirname(outPath), { recursive: true });
@@ -76,9 +104,10 @@ async function main() {
       server: { host: "127.0.0.1", port, strictPort: false },
     });
     await server.listen();
+    const resolvedPort = server.config.server.port ?? port;
     let browser;
     try {
-      const url = server.resolvedUrls?.local?.[0] ?? `http://127.0.0.1:${port}/`;
+      const url = server.resolvedUrls?.local?.[0] ?? `http://127.0.0.1:${resolvedPort}/`;
       const labUrl = new URL("tools.html?cpu=1", url).toString();
       browser = await puppeteer.launch({
         executablePath: chromePath(),
@@ -105,14 +134,19 @@ async function main() {
 
       let done = 0;
       for (const job of jobs) {
-        const image = sharp(job.buf, { failOn: "error" });
-        const meta = await image.metadata();
-        const box = Array.isArray(job.box) && job.box.length === 4 ? job.box : [0, 0, 1, 1];
-        const left = Math.max(0, Math.floor(box[0] * meta.width));
-        const top = Math.max(0, Math.floor(box[1] * meta.height));
-        const width = Math.max(1, Math.min(meta.width - left, Math.round(box[2] * meta.width)));
-        const height = Math.max(1, Math.min(meta.height - top, Math.round(box[3] * meta.height)));
-        const cropped = image
+        // Auto-orient first, then crop. EXIF orientation must match what the
+        // published preview/panel box describes; sharp otherwise crops the
+        // unrotated pixels and the reference points at the wrong person.
+        const oriented = await sharp(job.buf, { failOn: "error" })
+          .rotate()
+          .toBuffer({ resolveWithObject: true });
+        const dims = orientedSize(oriented.info);
+        const [bx, by, bw, bh] = job.box;
+        const left = Math.max(0, Math.floor(bx * dims.width));
+        const top = Math.max(0, Math.floor(by * dims.height));
+        const width = Math.max(1, Math.min(dims.width - left, Math.round(bw * dims.width)));
+        const height = Math.max(1, Math.min(dims.height - top, Math.round(bh * dims.height)));
+        const cropped = sharp(oriented.data)
           .extract({ left, top, width, height })
           .resize({ width: 960, height: 960, fit: "inside", withoutEnlargement: true })
           .jpeg({ quality: 90 });
@@ -122,9 +156,13 @@ async function main() {
         const row = {
           key: job.key,
           templateId: job.templateId,
+          referenceId: job.referenceId,
           panelIndex: job.panelIndex,
           sourcePath: job.sourcePath,
           sourceSha256: job.sha,
+          box: job.box.map((value) => Number(value.toFixed(5))),
+          jobFingerprint: job.jobFingerprint,
+          extractorVersion: EXTRACTOR_VERSION,
           featureModel,
           extractedAt: new Date().toISOString(),
           extraction,
@@ -134,6 +172,7 @@ async function main() {
         else cache.rows.push(row);
         done++;
         if (done % 5 === 0 || done === jobs.length) {
+          cache.rows.sort((a, b) => String(a.key).localeCompare(String(b.key)));
           writeFileSync(outPath, JSON.stringify({ featureModel, generatedAt: new Date().toISOString(), rows: cache.rows }, null, 1));
           console.log(`  ${done}/${jobs.length}  ${job.key}  signals=${Object.keys(extraction.signals).length}`);
         }
@@ -143,6 +182,7 @@ async function main() {
       }
       cache.featureModel = featureModel;
       cache.generatedAt = new Date().toISOString();
+      cache.rows.sort((a, b) => String(a.key).localeCompare(String(b.key)));
       writeFileSync(outPath, JSON.stringify(cache, null, 1));
       console.log(`Wrote ${cache.rows.length} feature rows to ${outPath}`);
     } finally {
@@ -150,11 +190,24 @@ async function main() {
       await server.close();
     }
   } else {
-    cache.featureModel = featureModel;
-    cache.generatedAt = new Date().toISOString();
-    writeFileSync(outPath, JSON.stringify(cache, null, 1));
+    // All rows are cached. Do not touch the feature file: a rebuild with the
+    // same sources and model must not churn checksums or timestamps.
     console.log("All feature rows cached.");
   }
+  const stats = {
+    featureModel,
+    extractorVersion: EXTRACTOR_VERSION,
+    jobs: manifest.jobs.length,
+    cacheHits,
+    ran: jobs.length,
+    outPath,
+  };
+  if (statsPath) {
+    const target = resolve(root, statsPath);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, JSON.stringify(stats, null, 1));
+  }
+  console.log(`Cache: ${cacheHits} hit, ${jobs.length} miss`);
 }
 
 main().catch((e) => {

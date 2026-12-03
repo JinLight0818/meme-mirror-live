@@ -1,12 +1,16 @@
 {
- "schemaVersion": 1,
+ "schemaVersion": 2,
  "featureModel": "mediapipe-tasks-1.2.3/features-3",
- "generatedAt": "2026-12-03T14:38:04+00:00",
+ "generatedAt": "2026-12-03T13:43:02+00:00",
  "weightsVersion": "signals-1",
+ "buildFingerprint": "f44a5da54713fd27bdafa2d7128ad51b334bde5cc2988dd93f1b684b2c73d69c",
  "counts": {
   "templates": 6,
   "cameraReady": 6,
+  "verifiedMemeCount": 6,
+  "concepts": 6,
   "panels": 6,
+  "references": 6,
   "byCategory": {
    "full_body": 2,
    "hand_face": 1,
@@ -21,17 +25,54 @@
    "aliases": [
     "Dabbing"
    ],
+   "formerIds": [],
+   "conceptId": "dab",
+   "canonicalSource": true,
+   "sourceVariants": [],
    "family": "dab",
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Awesome_Con_DC_2018_(41261069231).jpg",
    "image": {
-    "preview": "media/dab.webp",
-    "thumb": "media/dab-thumb.webp",
+    "preview": "media/dab-83317e8ec1e8.webp",
+    "thumb": "media/dab-thumb-fb06ec9ad30b.webp",
     "width": 481,
     "height": 720,
     "aspect": 0.6681,
     "sha256": "83317e8ec1e8c7d6f794c6dd0e49e66441e7d07f6f039a08cc33e565abc34fc2"
    },
+   "references": [
+    {
+     "id": "primary",
+     "label": "бүтэн кадр",
+     "role": "source",
+     "file": "File:Awesome Con DC 2018 (41261069231).jpg",
+     "sourceSha256": "469742750ba27d2facf0326db44f4dabb008b3419741249b44d9fbdd749ace53",
+     "image": {
+      "preview": "media/dab-83317e8ec1e8.webp",
+      "thumb": "media/dab-thumb-fb06ec9ad30b.webp",
+      "width": 481,
+      "height": 720,
+      "aspect": 0.6681,
+      "sha256": "83317e8ec1e8c7d6f794c6dd0e49e66441e7d07f6f039a08cc33e565abc34fc2",
+      "bytes": 37502,
+      "thumbBytes": 9174,
+      "thumbWidth": 214,
+      "thumbHeight": 320
+     },
+     "attribution": {
+      "author": "S Pakhrin from DC, USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Awesome_Con_DC_2018_(41261069231).jpg",
+      "creditLine": "S Pakhrin from DC, USA · CC BY 2.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+      "checkedAt": "2026-12-03"
+     },
+     "panels": [
+      0
+     ],
+     "mergedFrom": "dab"
+    }
+   ],
    "attribution": {
     "author": "S Pakhrin from DC, USA",
     "license": "CC BY 2.0",
@@ -49,8 +90,23 @@
     "find",
     "mimic"
    ],
+   "panelCount": 1,
+   "roles": [
+    {
+     "roleId": "primary",
+     "label": "бүтэн кадр"
+    }
+   ],
    "panels": [
     {
+     "referenceId": "primary",
+     "referenceIndex": 0,
+     "panelId": "dab:primary:panel-1",
+     "order": 1,
+     "roleId": "primary",
+     "roleIds": [
+      "primary"
+     ],
      "box": [
       0.0,
       0.0,
@@ -62,13 +118,13 @@
       "signals": {
        "handRaised": 1.0,
        "armRaise": 1.0,
-       "lean": 0.5793,
+       "lean": 0.559,
        "shoulderTilt": -1.0,
-       "torsoAngle": 0.2528,
+       "torsoAngle": 0.2435,
        "handsOnHips": 0.0,
-       "handAcrossChest": 0.5187,
-       "handToHead": 0.5381,
-       "kneeBend": 0.2747
+       "handAcrossChest": 0.5011,
+       "handToHead": 0.4573,
+       "kneeBend": 0.263
       },
       "weights": {
        "handRaised": 1.0,
@@ -89,6 +145,10 @@
       "similarityMin": 0.56,
       "quality": 1.0
      },
+     "featureKey": "dab:primary:0",
+     "sourceSha256": "469742750ba27d2facf0326db44f4dabb008b3419741249b44d9fbdd749ace53",
+     "jobFingerprint": "2c4b7f2332c52becba334ffd116e64ea282964f41b713d42f841d41158a4a7c2",
+     "featureSha256": "b2dd69dd9863218562dc5ab6727e9a26ae0511123d71a333f0ec2822f61b13db",
      "signalQuality": {
       "handRaised": 1.0,
       "armRaise": 1.0,
@@ -123,17 +183,54 @@
     "Horse Dance",
     "Oppa Gangnam Style"
    ],
+   "formerIds": [],
+   "conceptId": "gangnam-style",
+   "canonicalSource": true,
+   "sourceVariants": [],
    "family": "gangnam-style",
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Nasa_gangnam_style.jpg",
    "image": {
-    "preview": "media/gangnam-style.webp",
-    "thumb": "media/gangnam-style-thumb.webp",
+    "preview": "media/gangnam-style-b5bc14e703f4.webp",
+    "thumb": "media/gangnam-style-thumb-b26640fd4288.webp",
     "width": 568,
     "height": 580,
     "aspect": 0.9793,
     "sha256": "b5bc14e703f434d92b25277e76625404e29746d0fc89788014798c0ca6ff0a83"
    },
+   "references": [
+    {
+     "id": "primary",
+     "label": "бүтэн кадр",
+     "role": "source",
+     "file": "File:Nasa gangnam style.jpg",
+     "sourceSha256": "b2db75d790f44aeb66b75f526aec87f296b5a435c270de779a03f2ced42fa72d",
+     "image": {
+      "preview": "media/gangnam-style-b5bc14e703f4.webp",
+      "thumb": "media/gangnam-style-thumb-b26640fd4288.webp",
+      "width": 568,
+      "height": 580,
+      "aspect": 0.9793,
+      "sha256": "b5bc14e703f434d92b25277e76625404e29746d0fc89788014798c0ca6ff0a83",
+      "bytes": 24562,
+      "thumbBytes": 10400,
+      "thumbWidth": 313,
+      "thumbHeight": 320
+     },
+     "attribution": {
+      "author": "NASA",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nasa_gangnam_style.jpg",
+      "creditLine": "NASA · Public domain · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+      "checkedAt": "2026-12-03"
+     },
+     "panels": [
+      0
+     ],
+     "mergedFrom": "gangnam-style"
+    }
+   ],
    "attribution": {
     "author": "NASA",
     "license": "Public domain",
@@ -151,8 +248,23 @@
     "find",
     "mimic"
    ],
+   "panelCount": 1,
+   "roles": [
+    {
+     "roleId": "primary",
+     "label": "бүтэн кадр"
+    }
+   ],
    "panels": [
     {
+     "referenceId": "primary",
+     "referenceIndex": 0,
+     "panelId": "gangnam-style:primary:panel-1",
+     "order": 1,
+     "roleId": "primary",
+     "roleIds": [
+      "primary"
+     ],
      "box": [
       0.0,
       0.0,
@@ -162,13 +274,13 @@
      "label": "бүтэн кадр",
      "features": {
       "signals": {
-       "armRaise": 0.5913,
-       "lean": -0.2666,
+       "armRaise": 0.4665,
+       "lean": -0.2898,
        "shoulderTilt": 1.0,
-       "torsoAngle": 0.1681,
+       "torsoAngle": 0.1832,
        "handsOnHips": 0.0,
-       "handAcrossChest": 0.7525,
-       "handToHead": 0.7952
+       "handAcrossChest": 0.706,
+       "handToHead": 0.547
       },
       "weights": {
        "armRaise": 1.4,
@@ -187,6 +299,10 @@
       "similarityMin": 0.56,
       "quality": 1.0
      },
+     "featureKey": "gangnam-style:primary:0",
+     "sourceSha256": "b2db75d790f44aeb66b75f526aec87f296b5a435c270de779a03f2ced42fa72d",
+     "jobFingerprint": "edccbc145586e2590ca76fb4050ae2d1cf8fc8091ced4f096aa6b83d0d7c4b4f",
+     "featureSha256": "b72a39cbf417462a102b259e32c1de7fce59df30dbec349e27214c44778a29b7",
      "signalQuality": {
       "armRaise": 1.0,
       "lean": 1.0,
@@ -218,17 +334,54 @@
    "aliases": [
     "ALS Ice Bucket"
    ],
+   "formerIds": [],
+   "conceptId": "ice-bucket",
+   "canonicalSource": true,
+   "sourceVariants": [],
    "family": "ice-bucket",
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Soldier_takes_ALS_bucket_challenge_after_deployment_to_honor_dad%E2%80%99s_memory_150123-A-DS387-054.jpg",
    "image": {
-    "preview": "media/ice-bucket-challenge.webp",
-    "thumb": "media/ice-bucket-challenge-thumb.webp",
+    "preview": "media/ice-bucket-challenge-1ad3665a67c3.webp",
+    "thumb": "media/ice-bucket-challenge-thumb-44aa2898430d.webp",
     "width": 480,
     "height": 720,
     "aspect": 0.6667,
     "sha256": "1ad3665a67c3c18f2769ba577dfd90b13515786cb983e5161ff4ad98ee1643b6"
    },
+   "references": [
+    {
+     "id": "primary",
+     "label": "бүтэн кадр",
+     "role": "source",
+     "file": "File:Soldier takes ALS bucket challenge after deployment to honor dad’s memory 150123-A-DS387-054.jpg",
+     "sourceSha256": "d9fe788c318d84972d2ee2e5ebbc2d8c4995c4c894aa7de4a87d49bbffc1d4b7",
+     "image": {
+      "preview": "media/ice-bucket-challenge-1ad3665a67c3.webp",
+      "thumb": "media/ice-bucket-challenge-thumb-44aa2898430d.webp",
+      "width": 480,
+      "height": 720,
+      "aspect": 0.6667,
+      "sha256": "1ad3665a67c3c18f2769ba577dfd90b13515786cb983e5161ff4ad98ee1643b6",
+      "bytes": 61530,
+      "thumbBytes": 14638,
+      "thumbWidth": 213,
+      "thumbHeight": 320
+     },
+     "attribution": {
+      "author": "Master Sgt. Kap Kim",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Soldier_takes_ALS_bucket_challenge_after_deployment_to_honor_dad%E2%80%99s_memory_150123-A-DS387-054.jpg",
+      "creditLine": "Master Sgt. Kap Kim · Public domain · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+      "checkedAt": "2026-12-03"
+     },
+     "panels": [
+      0
+     ],
+     "mergedFrom": "ice-bucket-challenge"
+    }
+   ],
    "attribution": {
     "author": "Master Sgt. Kap Kim",
     "license": "Public domain",
@@ -246,8 +399,23 @@
     "find",
     "mimic"
    ],
+   "panelCount": 1,
+   "roles": [
+    {
+     "roleId": "primary",
+     "label": "бүтэн кадр"
+    }
+   ],
    "panels": [
     {
+     "referenceId": "primary",
+     "referenceIndex": 0,
+     "panelId": "ice-bucket-challenge:primary:panel-1",
+     "order": 1,
+     "roleId": "primary",
+     "roleIds": [
+      "primary"
+     ],
      "box": [
       0.0,
       0.0,
@@ -257,24 +425,20 @@
      "label": "бүтэн кадр",
      "features": {
       "signals": {
-       "handRaised": 1.0,
-       "armRaise": 0.649,
-       "lean": -0.0517,
+       "armRaise": 0.5244,
+       "lean": 0.3939,
        "shoulderTilt": -1.0,
-       "torsoAngle": 0.0219,
-       "handsOnHips": 0.0,
-       "handAcrossChest": 0.6881,
-       "handToHead": 0.966
+       "torsoAngle": 0.1692,
+       "handsOnHips": 0.545,
+       "armExtendedSide": 0.7668
       },
       "weights": {
-       "handRaised": 1.0,
        "armRaise": 1.8,
        "lean": 0.7,
        "shoulderTilt": 0.6,
        "torsoAngle": 1.1,
        "handsOnHips": 1.1,
-       "handAcrossChest": 1.0,
-       "handToHead": 1.3
+       "armExtendedSide": 1.2
       },
       "required": [
        "armRaise"
@@ -283,15 +447,17 @@
       "similarityMin": 0.56,
       "quality": 1.0
      },
+     "featureKey": "ice-bucket-challenge:primary:0",
+     "sourceSha256": "d9fe788c318d84972d2ee2e5ebbc2d8c4995c4c894aa7de4a87d49bbffc1d4b7",
+     "jobFingerprint": "06e379b05414b81d5a7b3868cba50b3f70269bcbb046aa5b1885978147e46e69",
+     "featureSha256": "7a34ade9a15cbbd4c46a18a08a509c1a37c113dede4c35031bdfebb9a97ef0bb",
      "signalQuality": {
-      "handRaised": 1.0,
       "armRaise": 1.0,
       "lean": 1.0,
       "shoulderTilt": 1.0,
       "torsoAngle": 1.0,
       "handsOnHips": 1.0,
-      "handAcrossChest": 1.0,
-      "handToHead": 1.0
+      "armExtendedSide": 1.0
      },
      "referenceFaceBox": null,
      "referenceImageWidth": 640,
@@ -316,17 +482,54 @@
     "Merkel Diamond",
     "Merkel Hands"
    ],
+   "formerIds": [],
+   "conceptId": "merkel-raute",
+   "canonicalSource": true,
+   "sourceVariants": [],
    "family": "merkel-raute",
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Christine_Lagarde_at_Albright_Institute_public_forum.jpg",
    "image": {
-    "preview": "media/merkel-raute.webp",
-    "thumb": "media/merkel-raute-thumb.webp",
+    "preview": "media/merkel-raute-fb3a51f830e3.webp",
+    "thumb": "media/merkel-raute-thumb-2f187a956c8f.webp",
     "width": 720,
     "height": 480,
     "aspect": 1.5,
     "sha256": "fb3a51f830e3c7ea47144b3ffd5f9a2c7f4adfe382faa80e7870f5274c76a143"
    },
+   "references": [
+    {
+     "id": "primary",
+     "label": "бүтэн кадр",
+     "role": "source",
+     "file": "File:Christine Lagarde at Albright Institute public forum.jpg",
+     "sourceSha256": "0d56671ae28568d0be1b6ea2532c7540577aced32e188c99b103bd766d66defc",
+     "image": {
+      "preview": "media/merkel-raute-fb3a51f830e3.webp",
+      "thumb": "media/merkel-raute-thumb-2f187a956c8f.webp",
+      "width": 720,
+      "height": 480,
+      "aspect": 1.5,
+      "sha256": "fb3a51f830e3c7ea47144b3ffd5f9a2c7f4adfe382faa80e7870f5274c76a143",
+      "bytes": 37662,
+      "thumbBytes": 7836,
+      "thumbWidth": 320,
+      "thumbHeight": 213
+     },
+     "attribution": {
+      "author": "Brinacor",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Christine_Lagarde_at_Albright_Institute_public_forum.jpg",
+      "creditLine": "Brinacor · CC BY-SA 4.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+      "checkedAt": "2026-12-03"
+     },
+     "panels": [
+      0
+     ],
+     "mergedFrom": "merkel-raute"
+    }
+   ],
    "attribution": {
     "author": "Brinacor",
     "license": "CC BY-SA 4.0",
@@ -345,8 +548,23 @@
     "find",
     "mimic"
    ],
+   "panelCount": 1,
+   "roles": [
+    {
+     "roleId": "primary",
+     "label": "бүтэн кадр"
+    }
+   ],
    "panels": [
     {
+     "referenceId": "primary",
+     "referenceIndex": 0,
+     "panelId": "merkel-raute:primary:panel-1",
+     "order": 1,
+     "roleId": "primary",
+     "roleIds": [
+      "primary"
+     ],
      "box": [
       0.0,
       0.0,
@@ -356,19 +574,19 @@
      "label": "бүтэн кадр",
      "features": {
       "signals": {
-       "smile": 0.1792,
-       "mouthOpen": 0.0034,
-       "browRaise": 0.007,
-       "eyeOpen": 0.925,
-       "pucker": 0.0012,
+       "smile": 0.1996,
+       "mouthOpen": 0.0044,
+       "browRaise": 0.0121,
+       "eyeOpen": 0.9368,
+       "pucker": 0.0009,
        "frown": 0.0,
-       "headTilt": -0.1555,
-       "handCheek": 0.3114,
-       "handMouth": 0.6885,
-       "handChin": 0.9828,
-       "handNose": 0.4902,
+       "headTilt": -0.1526,
+       "handCheek": 0.312,
+       "handMouth": 0.6918,
+       "handChin": 0.9794,
+       "handNose": 0.4906,
        "palmOpen": 1.0,
-       "handsTogether": 0.9845
+       "handsTogether": 0.9826
       },
       "weights": {
        "smile": 1.2,
@@ -390,28 +608,32 @@
       ],
       "coverageMin": 0.45,
       "similarityMin": 0.56,
-      "quality": 0.9994
+      "quality": 0.9993
      },
+     "featureKey": "merkel-raute:primary:0",
+     "sourceSha256": "0d56671ae28568d0be1b6ea2532c7540577aced32e188c99b103bd766d66defc",
+     "jobFingerprint": "c4e62d3bf02075d7b5bfe5ac137167f814283664d226840915dce95522e516cc",
+     "featureSha256": "32149a90dac2afc06d51f27e38367bdec87a83a4c7af597d0a406e9d2c2ba7c1",
      "signalQuality": {
-      "smile": 0.7213,
-      "mouthOpen": 0.8014,
-      "browRaise": 0.8014,
-      "eyeOpen": 0.8014,
-      "pucker": 0.8014,
-      "frown": 0.8014,
-      "headTilt": 0.8014,
-      "handCheek": 0.9896,
-      "handMouth": 0.9896,
-      "handChin": 0.9896,
-      "handNose": 0.9896,
-      "palmOpen": 0.9994,
-      "handsTogether": 0.7422
+      "smile": 0.7172,
+      "mouthOpen": 0.7969,
+      "browRaise": 0.7969,
+      "eyeOpen": 0.7969,
+      "pucker": 0.7969,
+      "frown": 0.7969,
+      "headTilt": 0.7969,
+      "handCheek": 0.9844,
+      "handMouth": 0.9844,
+      "handChin": 0.9844,
+      "handNose": 0.9844,
+      "palmOpen": 0.9993,
+      "handsTogether": 0.7383
      },
      "referenceFaceBox": {
-      "x": 0.3600146174430847,
-      "y": 0.15877759456634521,
-      "w": 0.18226271867752075,
-      "h": 0.30822867155075073
+      "x": 0.36166056990623474,
+      "y": 0.1601382941007614,
+      "w": 0.18058374524116516,
+      "h": 0.3065008670091629
      },
      "referenceImageWidth": 960,
      "referenceImageHeight": 640
@@ -423,7 +645,7 @@
    ],
    "notes": "Хоёр алгаа цээжин дээрээ ромб хэлбэрээр нийлүүлж, шулуун сууна. Гар нь нүүртэйгээ ойрхон байна.",
    "featureModel": "mediapipe-tasks-1.2.3/features-3",
-   "referenceQuality": 0.9994,
+   "referenceQuality": 0.9993,
    "reviewedBy": "agent",
    "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
    "manualAdjustments": [],
@@ -435,17 +657,54 @@
    "aliases": [
     "Owling Meme"
    ],
+   "formerIds": [],
+   "conceptId": "owling",
+   "canonicalSource": true,
+   "sourceVariants": [],
    "family": "owling",
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Owling_man_RH.jpg",
    "image": {
-    "preview": "media/owling.webp",
-    "thumb": "media/owling-thumb.webp",
+    "preview": "media/owling-5bd23f03fb57.webp",
+    "thumb": "media/owling-thumb-b20ee33b4ae1.webp",
     "width": 480,
     "height": 720,
     "aspect": 0.6667,
     "sha256": "5bd23f03fb57f7f5660c01747387cff4695509c83139e260ba37f8a5dcd479db"
    },
+   "references": [
+    {
+     "id": "primary",
+     "label": "бүтэн кадр",
+     "role": "source",
+     "file": "File:Owling man RH.jpg",
+     "sourceSha256": "3c33c411b2e0d050eff9c6d47f5cbb8396deb50d37a6b2f08ab22d71cd6fc890",
+     "image": {
+      "preview": "media/owling-5bd23f03fb57.webp",
+      "thumb": "media/owling-thumb-b20ee33b4ae1.webp",
+      "width": 480,
+      "height": 720,
+      "aspect": 0.6667,
+      "sha256": "5bd23f03fb57f7f5660c01747387cff4695509c83139e260ba37f8a5dcd479db",
+      "bytes": 39098,
+      "thumbBytes": 10376,
+      "thumbWidth": 213,
+      "thumbHeight": 320
+     },
+     "attribution": {
+      "author": "Richard Heaven",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Owling_man_RH.jpg",
+      "creditLine": "Richard Heaven · CC BY 2.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+      "checkedAt": "2026-12-03"
+     },
+     "panels": [
+      0
+     ],
+     "mergedFrom": "owling"
+    }
+   ],
    "attribution": {
     "author": "Richard Heaven",
     "license": "CC BY 2.0",
@@ -463,8 +722,23 @@
     "find",
     "mimic"
    ],
+   "panelCount": 1,
+   "roles": [
+    {
+     "roleId": "primary",
+     "label": "бүтэн кадр"
+    }
+   ],
    "panels": [
     {
+     "referenceId": "primary",
+     "referenceIndex": 0,
+     "panelId": "owling:primary:panel-1",
+     "order": 1,
+     "roleId": "primary",
+     "roleIds": [
+      "primary"
+     ],
      "box": [
       0.0,
       0.0,
@@ -475,13 +749,13 @@
      "features": {
       "signals": {
        "armRaise": 0.0,
-       "lean": -0.0494,
+       "lean": -0.0477,
        "shoulderTilt": 1.0,
-       "torsoAngle": 0.021,
-       "handsOnHips": 0.1426,
-       "kneeBend": 0.9611,
-       "handsOnKnees": 0.1158,
-       "legVisible": 0.9813,
+       "torsoAngle": 0.0202,
+       "handsOnHips": 0.0834,
+       "kneeBend": 0.9428,
+       "handsOnKnees": 0.0581,
+       "legVisible": 0.97,
        "fullBody": 1.0
       },
       "weights": {
@@ -503,6 +777,10 @@
       "similarityMin": 0.56,
       "quality": 1.0
      },
+     "featureKey": "owling:primary:0",
+     "sourceSha256": "3c33c411b2e0d050eff9c6d47f5cbb8396deb50d37a6b2f08ab22d71cd6fc890",
+     "jobFingerprint": "90be6c01031d6e7710e8ccf17a50ff37324e30554a96209c620cfbcb8f24e455",
+     "featureSha256": "4a6314671121fa7fc08e7b49c05027eafeed2c2b0eb45fb0c0b6e7bc9c90bcc4",
      "signalQuality": {
       "armRaise": 1.0,
       "lean": 1.0,
@@ -511,8 +789,8 @@
       "handsOnHips": 1.0,
       "kneeBend": 1.0,
       "handsOnKnees": 1.0,
-      "legVisible": 0.9907,
-      "fullBody": 0.9798
+      "legVisible": 0.985,
+      "fullBody": 0.9679
      },
      "referenceFaceBox": null,
      "referenceImageWidth": 640,
@@ -536,17 +814,54 @@
    "aliases": [
     "Tebow Pose"
    ],
+   "formerIds": [],
+   "conceptId": "tebowing",
+   "canonicalSource": true,
+   "sourceVariants": [],
    "family": "tebowing",
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tim_Tebow_Tebowing.jpg",
    "image": {
-    "preview": "media/tebowing.webp",
-    "thumb": "media/tebowing-thumb.webp",
+    "preview": "media/tebowing-d2d15a84cc59.webp",
+    "thumb": "media/tebowing-thumb-6548bbd1635f.webp",
     "width": 478,
     "height": 720,
     "aspect": 0.6639,
     "sha256": "d2d15a84cc59d996f94d3e5eb402ea96055898d35fd7637a2d60da371f528013"
    },
+   "references": [
+    {
+     "id": "primary",
+     "label": "бүтэн кадр",
+     "role": "source",
+     "file": "File:Tim Tebow Tebowing.jpg",
+     "sourceSha256": "d7558f72393eacc0fa6fb99844396fd96bc5e5a31c3a00d1456c780d68fa27c3",
+     "image": {
+      "preview": "media/tebowing-d2d15a84cc59.webp",
+      "thumb": "media/tebowing-thumb-6548bbd1635f.webp",
+      "width": 478,
+      "height": 720,
+      "aspect": 0.6639,
+      "sha256": "d2d15a84cc59d996f94d3e5eb402ea96055898d35fd7637a2d60da371f528013",
+      "bytes": 113464,
+      "thumbBytes": 21518,
+      "thumbWidth": 213,
+      "thumbHeight": 320
+     },
+     "attribution": {
+      "author": "Ed Clemente Photography",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tim_Tebow_Tebowing.jpg",
+      "creditLine": "Ed Clemente Photography · CC BY-SA 3.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+      "checkedAt": "2026-12-03"
+     },
+     "panels": [
+      0
+     ],
+     "mergedFrom": "tebowing"
+    }
+   ],
    "attribution": {
     "author": "Ed Clemente Photography",
     "license": "CC BY-SA 3.0",
@@ -564,8 +879,23 @@
     "find",
     "mimic"
    ],
+   "panelCount": 1,
+   "roles": [
+    {
+     "roleId": "primary",
+     "label": "бүтэн кадр"
+    }
+   ],
    "panels": [
     {
+     "referenceId": "primary",
+     "referenceIndex": 0,
+     "panelId": "tebowing:primary:panel-1",
+     "order": 1,
+     "roleId": "primary",
+     "roleIds": [
+      "primary"
+     ],
      "box": [
       0.0,
       0.0,
@@ -576,13 +906,14 @@
      "features": {
       "signals": {
        "armRaise": 0.0,
-       "lean": -0.7194,
+       "lean": -0.7221,
        "shoulderTilt": 1.0,
-       "torsoAngle": 0.3174,
+       "torsoAngle": 0.3186,
        "handsOnHips": 0.0,
-       "handAcrossChest": 0.1512,
-       "kneeBend": 0.4998,
-       "legVisible": 0.989,
+       "handAcrossChest": 0.1347,
+       "kneeBend": 0.503,
+       "handsOnKnees": 0.0193,
+       "legVisible": 0.9873,
        "fullBody": 1.0
       },
       "weights": {
@@ -593,6 +924,7 @@
        "handsOnHips": 1.1,
        "handAcrossChest": 1.0,
        "kneeBend": 1.8,
+       "handsOnKnees": 1.0,
        "legVisible": 0.4,
        "fullBody": 0.5
       },
@@ -604,6 +936,10 @@
       "similarityMin": 0.56,
       "quality": 1.0
      },
+     "featureKey": "tebowing:primary:0",
+     "sourceSha256": "d7558f72393eacc0fa6fb99844396fd96bc5e5a31c3a00d1456c780d68fa27c3",
+     "jobFingerprint": "fdba82010944d59ba36a74a7f8bbe6841003c864bcc7912af33139d417c13912",
+     "featureSha256": "23a9fcb19e92ba71aee8f89d2b65828dc5e5841b2aeea13ff6dafafdd592927b",
      "signalQuality": {
       "armRaise": 1.0,
       "lean": 1.0,
@@ -612,8 +948,9 @@
       "handsOnHips": 1.0,
       "handAcrossChest": 1.0,
       "kneeBend": 1.0,
-      "legVisible": 0.9945,
-      "fullBody": 0.9875
+      "handsOnKnees": 1.0,
+      "legVisible": 0.9936,
+      "fullBody": 0.9842
      },
      "referenceFaceBox": null,
      "referenceImageWidth": 638,
@@ -631,5 +968,6 @@
    "manualAdjustments": [],
    "sequenceMode": "none"
   }
- ]
+ ],
+ "contentSha256": "693361eb3e63182672657bf993a227fe070e667164dec2cc33221a4d8a6f682a"
 }
