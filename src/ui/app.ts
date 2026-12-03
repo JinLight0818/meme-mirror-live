@@ -186,6 +186,7 @@ export class MemeMirrorApp {
           <nav aria-label="Доод цэс">
             <a href="${esc(assetUrl("attribution.html"))}" target="_blank" rel="noopener">Зургийн эх сурвалж</a>
             <button class="text-btn" id="aboutBtn2" type="button">Арга, хязгаарлалт</button>
+            <a href="${esc(assetUrl("data/catalog-report.json"))}" target="_blank" rel="noopener">Каталогийн тайлан</a>
             <a href="https://github.com/JinLight0818/meme-mirror-live" target="_blank" rel="noopener">GitHub</a>
           </nav>
         </footer>
@@ -1309,7 +1310,7 @@ export class MemeMirrorApp {
       <p><strong>Харагдах байдал:</strong> Хөл харагдахгүй байхад зөвхөн хөлийн хөдөлгөөнөөр ялгарах мем хүчтэй тохирол болохгүй. Ширээний ард суусан хүний хөлийг «буруу» гэж оноохгүй.</p>
       <p><strong>Каталог:</strong> ${counts ? `${fmt(counts.templates)} нийтлэгдсэн лавлах, ${fmt(counts.cameraReady)} камерт бэлэн.` : "индекс ачаалагдаагүй."} Зөвхөн эх сурвалж, лиценз, давхардлын шалгалт, лавлах шинж бүрэн хангасан мөрүүд орно. Эрх нь тодорхойгүй мемийг нийтлэхгүй.</p>
       <p><strong>Одоогийн хязгаарлалт:</strong> MediaPipe-ийн нэг агшны байрлалаас хөдөлгөөний чиглэлийг мэдэхгүй. Хоёр алхамт мемийг зөвхөн хэсгийн дарааллаар тусгайлан дэмжинэ. Хоёр хүний горим, GIF/WebM экспорт нь үндсэн урсгалын дараах нэмэлт юм.</p>
-      <p><a href="${esc(assetUrl("attribution.html"))}" target="_blank" rel="noopener">Бүх зургийн эх сурвалж, attribution</a></p>
+      <p><a href="${esc(assetUrl("attribution.html"))}" target="_blank" rel="noopener">Бүх зургийн эх сурвалж, attribution</a> · <a href="${esc(assetUrl("data/catalog-report.json"))}" target="_blank" rel="noopener">Каталогийн бүрэн тайлан (JSON)</a></p>
     `;
     dialog.showModal();
   }
