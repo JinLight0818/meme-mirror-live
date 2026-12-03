@@ -263,3 +263,33 @@ source into this branch:
   `AGENT_REPORT_A3.md`.
 - A3 should confirm that live VIDEO-mode pose detection works for horizontal
   planking (the catalog reference is now ready; the live pipeline is separate).
+
+## A1 final commit comparison (important for the coordinator)
+
+A1's final commit is `84e1e9b` (build commit `1468da0`). Its own branch published
+**25 / 975** on index schema 1 and `FEATURE_MODEL=features-3`, including
+`t-pose`. That index is not the authoritative integrated index:
+
+- Under the merged A3 `features-4` extractor, `t-pose` produces **zero pose
+  landmarks** on the full frame and on face/arm crops. It therefore cannot be
+  camera-ready in the final schema-2 index. The integrated result is **24 /
+  976**, with `t-pose` in `data/a1_handoff.json` as rejected.
+- A1's own source file also contains manual signals (`hide-the-pain-harold`
+  and `shrug`: `handsTogether=0`, `finger-heart`: `handAcrossChest=0.2`). A2 did
+  not adopt those into the public index because the task forbids filling the
+  public index with points that were not detected from the image. The same
+  matching problem is solved without synthetic values: Merkel's defining
+  `handsTogether` weight is raised, and the other required signals are mapped
+  to the zones features-4 actually emits.
+- A1's required lists for `facepalm`, `air-quotes`, `cheek-heart` and
+  `jazz-hands` include signals that features-4 does not emit for those frames
+  (`handForehead`, `handCheek`, `handMouth`). A2's corrected required lists and
+  `requiredReason` fields are what make those rows publishable.
+- A1's `jojo-pose` panel `[0.2, 0, 0.65, 1.0]` is also a real crop; A2 used a
+  tighter `[0.35, 0, 0.55, 0.65]` panel that detects the hand
+  (`handCheek=0.656`) instead of the full frame's zero hands.
+
+Action for A1: rebase the source list on the merged features-4/schema-2 branch,
+replace `t-pose` with a clear human full-body T-pose photo, and do not merge
+A1's `public/data/index.json`, `data/features.json` or `data/report.json` over
+the integrated build.
