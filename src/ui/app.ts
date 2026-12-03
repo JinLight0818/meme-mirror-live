@@ -669,6 +669,7 @@ export class MemeMirrorApp {
     if (mode === this.mode) return;
     if (this.stream) this.stopCamera("Горим солигдсон тул камер унтарлаа.", false);
     this.mode = mode;
+    document.body.classList.toggle("is-mimic", mode === "mimic");
     this.activeResult = null;
     this.stabilizer.reset();
     this.lastRenderedResultKey = "";
@@ -837,6 +838,7 @@ export class MemeMirrorApp {
 
   private renderMimicReady(): void {
     if (!this.mimic || !this.index) return;
+    document.body.classList.add("has-result");
     const t = this.mimic.target;
     const visual = $("#resultVisual", this.root);
     const content = $("#resultContent", this.root);
@@ -946,6 +948,7 @@ export class MemeMirrorApp {
   }
 
   private showResult(result: SearchResult, statusReason: string): void {
+    document.body.classList.add("has-result");
     const t = result.template;
     const visual = $("#resultVisual", this.root);
     const content = $("#resultContent", this.root);
@@ -1013,6 +1016,7 @@ export class MemeMirrorApp {
   }
 
   private renderNoMatch(observation: Observation | null, candidates: SearchResult[]): void {
+    document.body.classList.remove("has-result");
     const visual = $("#resultVisual", this.root);
     const content = $("#resultContent", this.root);
     if (!visual || !content) return;
@@ -1033,6 +1037,7 @@ export class MemeMirrorApp {
 
   private renderInitialPanel(): void {
     if (this.mode !== "find") return;
+    document.body.classList.remove("has-result");
     const visual = $("#resultVisual", this.root);
     const content = $("#resultContent", this.root);
     if (!visual || !content) return;
@@ -1149,7 +1154,7 @@ export class MemeMirrorApp {
     this.lastRenderedResultKey = "";
     this.clearOverlay();
     $("#cameraFrame", this.root)?.classList.remove("is-live");
-    document.body.classList.remove("is-live");
+    document.body.classList.remove("is-live", "has-result");
     const countdown = $("#countdown", this.root);
     if (countdown) countdown.hidden = true;
     this.cameraState = "idle";

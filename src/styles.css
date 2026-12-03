@@ -1360,3 +1360,8 @@ dialog::backdrop {
 body.is-live .examples {
   display: none;
 }
+
+body.has-result .examples,
+body.is-mimic .examples {
+  display: none;
+}
