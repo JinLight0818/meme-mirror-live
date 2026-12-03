@@ -167,6 +167,7 @@ npm run test:e2e           # production build + fake camera browser smoke
 | `npm run catalog:verify` | 6/6 индекс, preview, license, attribution OK; 994 зөрүүг warning-оор мэдээлсэн |
 | `npm run test:e2e` | Demo хайлт 60/100 (өөр Merkel зураг); mimic demo 62/100; fake camera live 60/100; 390×844 дээр horizontal overflow 0, camera + meme panel харагдана; stop хийсний дараа `video.srcObject=null`, автоматаар дахин асахгүй |
 | Fake camera live | Chrome 157 + 640×480 Y4M fixture; эхний тохирол камер асааснаас **0.8 сек**, бүхэл хуудас ачаалснаас **2.5 сек** (модель + индекс) |
+| Live HTTPS | `https://jinlight0818.github.io/meme-mirror-live/` дээр fake camera-аар **Merkel-Raute 60/100**, console error 0; model, WASM, WebP бүгд 200 |
 | Performance (headless) | preview 10 FPS, inference 6–11 FPS, input 640px; эдгээр нь headless CPU/SwiftShader орчны хэмжилт, утасны бодит FPS биш |
 
 **Хүний дуурайлтын 100 сорил хийгдээгүй.** Хүний зөвшөөрөлтэй бичлэг энэ орчинд байхгүй тул Top-1/Top-3, ангилал тус бүрийн үр дүнг зохиогоогүй. Оронд нь:
