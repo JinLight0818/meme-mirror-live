@@ -1,6 +1,6 @@
 import http from "node:http";
 import { createReadStream, existsSync, statSync } from "node:fs";
-import { extname, join, normalize, resolve } from "node:path";
+import { extname, join, normalize, resolve, sep } from "node:path";
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -23,6 +23,7 @@ const MIME = {
 export async function startPagesServer({ dist = resolve("dist"), base = "/meme-mirror-live/", port = 4173 } = {}) {
   if (!existsSync(join(dist, "index.html"))) throw new Error(`No production build at ${dist}. Run npm run build.`);
   const prefix = base.endsWith("/") ? base : `${base}/`;
+  const distRoot = resolve(dist);
   const server = http.createServer((req, res) => {
     try {
       const url = new URL(req.url || "/", "http://localhost");
@@ -35,17 +36,21 @@ export async function startPagesServer({ dist = resolve("dist"), base = "/meme-m
       let rel = pathname.slice(prefix.length);
       if (!rel || rel.endsWith("/")) rel += "index.html";
       const safe = normalize(rel).replace(/^(\.\.[/\\])+/, "");
-      let file = join(dist, safe);
-      if (!file.startsWith(resolve(dist))) {
+      let file = join(distRoot, safe);
+      if (file !== distRoot && !file.startsWith(`${distRoot}${sep}`)) {
         res.writeHead(403).end("Forbidden");
         return;
       }
       if (!existsSync(file) || !statSync(file).isFile()) {
         // Single-page fallback, like GitHub Pages for unknown routes.
-        file = join(dist, "index.html");
+        file = join(distRoot, "index.html");
       }
       const type = MIME[extname(file).toLowerCase()] || "application/octet-stream";
       res.writeHead(200, { "content-type": type, "cache-control": "no-cache" });
+      if (req.method === "HEAD") {
+        res.end();
+        return;
+      }
       createReadStream(file).pipe(res);
     } catch (e) {
       res.writeHead(500, { "content-type": "text/plain; charset=utf-8" });
