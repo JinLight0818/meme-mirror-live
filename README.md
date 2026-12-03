@@ -166,8 +166,8 @@ node tests/two-person-e2e.mjs      # American Gothic scene path
 | Fake camera live | Merkel-Raute **69/100**; video track live; worker runtime; stop → `srcObject=null` |
 | Two-person E2E | American Gothic **70/100**, `man 78/100`, `woman 62/100`, 2 panel highlight, 2 хүн chip |
 | Web Worker | `vision=worker`, backend CPU, preview 15 FPS, inference 5 FPS, эхний тохирол 0.7 сек (headless fake camera) |
-| WebM | A4-ийн Chrome 157 fake-camera шалгалтад VP9 WebM, 100 frame, сүүлийн PTS 4.949 сек; MIME/сэтгэгдэл шалгагдсан |
-| PNG | 752,102 байт, `89 50 4E 47` PNG гарын үсэг |
+| WebM | Final fake-camera export: 102,472 байт, EBML `1a45dfa3`; Chrome 157 MediaRecorder, MIME/сэтгэгдэл шалгагдсан |
+| PNG | 752,233 байт, `89504e470d0a1a0a` PNG гарын үсэг; зөвхөн товчны дараа browser дотор |
 
 **Хүний амьд вебкамер/100 хүний сорил хийгдээгүй.** Хүний зөвшөөрөлтэй бичлэг байхгүй тул Top-1/Top-3, ангиллын үр дүнг зохиогоогүй. Бүх баталгаа нь: фото лавлах + browser extraction, fake camera видео, синтетик landmark/sequence/scene тест, file upload scene тест. Хүний дуурайлтын протоколыг тусад нь хийх шаардлагатай.
 
