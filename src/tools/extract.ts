@@ -11,6 +11,7 @@ type RawExtraction = {
   raw: RawObservation;
   imageWidth: number;
   imageHeight: number;
+  featureModel: string;
 };
 
 declare global {
@@ -80,7 +81,7 @@ async function boot() {
       async detectRaw(dataUrl: string): Promise<RawExtraction> {
         const canvas = await canvasFrom(dataUrl);
         const raw = detector.detect(canvas, performance.now());
-        return { raw, imageWidth: canvas.width, imageHeight: canvas.height };
+        return { raw, imageWidth: canvas.width, imageHeight: canvas.height, featureModel: FEATURE_MODEL };
       },
       observeRaw(raw: RawObservation, aspect: number): Extraction {
         const obs = extractObservation(raw, aspect, performance.now());

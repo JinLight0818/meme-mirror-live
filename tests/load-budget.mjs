@@ -47,7 +47,7 @@ for (const shot of JSON.parse(readFileSync(resolve(root, "public/samples/index.j
 }
 
 const base = process.env.TEST_BASE || "/meme-mirror-live/";
-const server = await startPagesServer({ dist: resolve(root, "dist"), base, port: 4182 });
+const server = await startPagesServer({ dist: resolve(root, "dist"), base, port: 0 });
 let browser;
 try {
   browser = await puppeteer.launch({

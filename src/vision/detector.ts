@@ -49,6 +49,7 @@ function handResult(result: HandLandmarkerResult): RawHand[] {
   return result.landmarks.map((points, i) => ({
     points: points.map(toPoint),
     score: result.handedness?.[i]?.[0]?.score ?? 0.8,
+    handedness: result.handedness?.[i]?.[0]?.categoryName,
   }));
 }
 

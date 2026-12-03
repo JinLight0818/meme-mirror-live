@@ -20,16 +20,16 @@ Synthetic индекс, media нь `public/` руу бичигдэхгүй; 1000
 | Хэмжигдэхүүн | Утга |
 |---|---:|
 | Мөр | 1,000 |
-| JSON (Node serializer) | 3,714,647 байт · 3.54 MiB |
-| Gzip | 557,015 байт · 544 KiB |
-| Brotli | 18,465 байт · 18 KiB |
-| fetch + parse + validate (локал, gzip) | **78.9 ms** |
-| JSON.parse | 7.05 ms |
-| `validateIndex` | 1.07 ms |
-| `searchCatalog` (1000 мөр) | 9.25 ms |
+| JSON (Node serializer) | 3,655,599 байт · 3.49 MiB |
+| Gzip | 544,164 байт · 531.4 KiB |
+| Brotli | 18,612 байт · 18.2 KiB |
+| fetch + parse + validate (локал, gzip) | **97.6 ms** |
+| JSON.parse | 6.83 ms |
+| `validateIndex` | 1.08 ms |
+| `searchCatalog` (1000 мөр) | 17.2 ms |
 | Эхний нээлтэд татсан зураг | **3 / 28** (10.7%) |
-| Индекс transfer | 60,474 байт |
-| Индекс локал duration | 2.1 ms |
+| Индекс transfer | 59,422 байт |
+| Индекс локал duration | 5.3 ms |
 
 Brotli нь ижил 12 загварын давтагдсан бүтэцтэй synthetic өгөгдөл тул
 хамгийн сайн нөхцөл; бодит 1000 өөр мөрөнд gzip/brotli харьцаа өөр байна.
@@ -38,12 +38,12 @@ Brotli нь ижил 12 загварын давтагдсан бүтэцтэй s
 
 | Үе шат | Утга |
 |---|---:|
-| 1000 мөр assemble | 0.10 s |
-| JSON serialize | 0.03 s |
-| Python serializer хэмжээ | 4,911,024 байт |
-| Gzip | 604,710 байт · 590.5 KiB |
-| 1000 WebP preview (720px, q84) | **27.0 s** · 27.0 ms/мөр |
-| 1000 feature-cache lookup | 3.7 µs/мөр |
+| 1000 мөр assemble | 0.118 s |
+| JSON serialize | 0.028 s |
+| Python serializer хэмжээ | 4,823,288 байт |
+| Gzip | 590,225 байт · 576.4 KiB |
+| 1000 WebP preview (720px, q84) | **28.3 s** · 28.3 ms/мөр |
+| 1000 feature-cache lookup | 3.57 µs/мөр |
 
 Python serializers нь reference/panel талбаруудыг бүрэн хуулсан тул Node-ийн
 1000 хуулбараас том; хоёулаа synthetic.
@@ -52,9 +52,9 @@ Python serializers нь reference/panel талбаруудыг бүрэн хуу
 
 | Нөхцөл | Хугацаа |
 |---|---:|
-| Бүх feature кэштэй | **5.25 s** |
-| 7 шинэ/өөрчлөгдсөн feature extraction-тай | **7.36 s** |
-| 1000 мөр (кэштэй feature + 1000 preview + индекс) | **~27.2 s** |
+| Бүх feature кэштэй | **6.63 s** |
+| 13 шинэ features-4 extraction-тай | **12.41 s** |
+| 1000 мөр (кэштэй feature + 1000 preview + индекс) | **~28.5 s** |
 
 1000 мөрөнд хуучин 999 зургийн шинжийг дахин гаргахгүй: кэш нь
 `sourceSha256 + normalized panel box + FEATURE_MODEL + extractor version`

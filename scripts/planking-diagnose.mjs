@@ -161,6 +161,7 @@ async function main() {
         source: sourcePath,
         angle,
         maxSide,
+        featureModel: detected.featureModel,
         original: { width, height },
         rotated: { width: rotated.info.width, height: rotated.info.height },
         ...summarise(mapped, obs, width / height),
@@ -237,7 +238,7 @@ async function main() {
     };
     const output = {
       generatedAt: new Date().toISOString(),
-      featureModel: "mediapipe-tasks-1.2.3/features-3",
+      featureModel: experiment[0]?.featureModel ?? counterexamples[0]?.featureModel ?? null,
       method: "Rotate reference, detect raw landmarks, map points back to original coordinates, then call the shared extractObservation().",
       experiment,
       resolutions,

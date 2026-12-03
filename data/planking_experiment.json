@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-03T15:50:44.485Z",
- "featureModel": "mediapipe-tasks-1.2.3/features-3",
+ "generatedAt": "2026-12-03T16:09:26.980Z",
+ "featureModel": "mediapipe-tasks-1.2.3/features-4",
  "method": "Rotate reference, detect raw landmarks, map points back to original coordinates, then call the shared extractObservation().",
  "experiment": [
   {
@@ -8,6 +8,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 0,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -45,6 +46,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 90,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -82,6 +84,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 180,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -118,6 +121,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 270,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -154,6 +158,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 15,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -173,8 +178,8 @@
    "fullBody": 1,
    "legVisible": 0.6180860638618468,
    "signals": {
-    "armRaise": 0.9037,
-    "handsBothRaised": 1,
+    "armRaise": 0.6332,
+    "handsBothRaised": 0,
     "handRaised": 1,
     "handsOnKnees": 0.5869,
     "lean": 0.1452,
@@ -190,6 +195,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 30,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -215,6 +221,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 45,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -234,8 +241,8 @@
    "fullBody": null,
    "legVisible": 0.34998565912246704,
    "signals": {
-    "armRaise": 0.9801,
-    "handsBothRaised": 1,
+    "armRaise": 0.8981,
+    "handsBothRaised": 0,
     "handRaised": 1,
     "handsOnKnees": 0.4537,
     "kneeBend": 0.6842,
@@ -251,6 +258,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 315,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -270,8 +278,8 @@
    "fullBody": 1,
    "legVisible": 0.44199501872062685,
    "signals": {
-    "armRaise": 0.8028,
-    "handsBothRaised": 1,
+    "armRaise": 0.7403,
+    "handsBothRaised": 0,
     "handRaised": 1,
     "handsOnKnees": 0.2757,
     "kneeBend": 0.2606,
@@ -290,6 +298,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 0,
    "maxSide": 640,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -327,6 +336,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 90,
    "maxSide": 640,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -346,8 +356,8 @@
    "fullBody": null,
    "legVisible": 0.450525289773941,
    "signals": {
-    "armRaise": 0.9018,
-    "handsBothRaised": 1,
+    "armRaise": 0.856,
+    "handsBothRaised": 0,
     "handRaised": 1,
     "handsOnKnees": 0.2237,
     "lean": 0.1461,
@@ -362,6 +372,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 270,
    "maxSide": 640,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -398,6 +409,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 0,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -435,6 +447,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 90,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -472,6 +485,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 270,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -508,6 +522,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 0,
    "maxSide": 1280,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -545,6 +560,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 90,
    "maxSide": 1280,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -582,6 +598,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 270,
    "maxSide": 1280,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -618,6 +635,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 0,
    "maxSide": 1920,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -654,6 +672,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 90,
    "maxSide": 1920,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -690,6 +709,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
    "angle": 270,
    "maxSide": 1920,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1442
@@ -728,6 +748,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/dab.jpg",
    "angle": 0,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 2877
@@ -766,6 +787,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/dab.jpg",
    "angle": 90,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 2877
@@ -803,6 +825,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/dab.jpg",
    "angle": 270,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 2877
@@ -841,6 +864,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/ice-bucket-challenge.jpg",
    "angle": 0,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1000,
     "height": 1500
@@ -869,8 +893,7 @@
     "shoulderTilt": -1,
     "handsOnHips": 0.545,
     "legVisible": 0.5027,
-    "fullBody": 1,
-    "handsTogether": 0
+    "fullBody": 1
    }
   },
   {
@@ -878,6 +901,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/ice-bucket-challenge.jpg",
    "angle": 90,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1000,
     "height": 1500
@@ -913,6 +937,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/ice-bucket-challenge.jpg",
    "angle": 270,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1000,
     "height": 1500
@@ -940,8 +965,7 @@
     "torsoAngle": 0.2015,
     "shoulderTilt": -1,
     "handsOnHips": 0,
-    "legVisible": 0.3731,
-    "handsTogether": 0
+    "legVisible": 0.3731
    }
   },
   {
@@ -949,6 +973,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/mic-drop.jpg",
    "angle": 0,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1072
@@ -968,19 +993,19 @@
    "fullBody": null,
    "legVisible": null,
    "signals": {
-    "smile": 0.147,
+    "smile": 0.2352,
     "frown": 0.0001,
     "mouthOpen": 0.0155,
     "pucker": 0.5192,
     "browRaise": 0.0008,
     "eyeOpen": 0.949,
     "headTilt": -0.1613,
-    "handCheek": 0.6492,
-    "handMouth": 0.9493,
-    "handChin": 0.7026,
-    "handEar": 0.3858,
-    "handForehead": 0.3907,
-    "handNose": 0.8617,
+    "handCheek": 0,
+    "handMouth": 0.7927,
+    "handChin": 0.0317,
+    "handEar": 0,
+    "handForehead": 0,
+    "handNose": 0.1915,
     "pointing": 0,
     "palmOpen": 0,
     "armRaise": 0.576,
@@ -999,6 +1024,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/mic-drop.jpg",
    "angle": 90,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1072
@@ -1034,6 +1060,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/mic-drop.jpg",
    "angle": 270,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1072
@@ -1071,6 +1098,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/merkel-raute.jpg",
    "angle": 0,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1279
@@ -1085,31 +1113,31 @@
    "hipsVisible": false,
    "anklesVisible": false,
    "computedTorsoAngle": 0.0195,
-   "observedTorsoAngle": 0.0195,
+   "observedTorsoAngle": 0,
    "bodyVisible": true,
    "fullBody": null,
    "legVisible": null,
    "signals": {
-    "smile": 0.1996,
+    "smile": 0.2792,
     "frown": 0,
     "mouthOpen": 0.0044,
     "pucker": 0.0009,
     "browRaise": 0.0121,
     "eyeOpen": 0.9368,
     "headTilt": -0.1526,
-    "handCheek": 0.312,
-    "handMouth": 0.6918,
-    "handChin": 0.9794,
-    "handNose": 0.4906,
+    "handCheek": 0,
+    "handMouth": 0,
+    "handChin": 0.9229,
+    "handEar": 0,
+    "handForehead": 0,
+    "handNose": 0,
     "pointing": 0,
     "palmOpen": 1,
-    "armRaise": 0.2549,
+    "armRaise": 0.209,
     "handsBothRaised": 0,
     "handRaised": 0,
-    "handAcrossChest": 0.1946,
-    "handToHead": 0.1255,
-    "lean": -0.0204,
-    "torsoAngle": 0.0195,
+    "lean": 0,
+    "torsoAngle": 0,
     "shoulderTilt": 1,
     "handsOnHips": 0,
     "handsTogether": 0.9826
@@ -1120,6 +1148,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/merkel-raute.jpg",
    "angle": 90,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1279
@@ -1134,21 +1163,18 @@
    "hipsVisible": false,
    "anklesVisible": false,
    "computedTorsoAngle": 0.0159,
-   "observedTorsoAngle": 0.0159,
+   "observedTorsoAngle": 0,
    "bodyVisible": true,
    "fullBody": null,
    "legVisible": null,
    "signals": {
-    "armRaise": 0.2503,
+    "armRaise": 0.2106,
     "handsBothRaised": 0,
     "handRaised": 0,
-    "handAcrossChest": 0.1962,
-    "handToHead": 0.084,
-    "lean": -0.0166,
-    "torsoAngle": 0.0159,
+    "lean": 0,
+    "torsoAngle": 0,
     "shoulderTilt": 1,
-    "handsOnHips": 0,
-    "handsTogether": 0.9891
+    "handsOnHips": 0
    }
   },
   {
@@ -1156,6 +1182,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/merkel-raute.jpg",
    "angle": 270,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 1279
@@ -1170,29 +1197,25 @@
    "hipsVisible": false,
    "anklesVisible": false,
    "computedTorsoAngle": 0.0145,
-   "observedTorsoAngle": 0.0145,
+   "observedTorsoAngle": 0,
    "bodyVisible": true,
    "fullBody": null,
    "legVisible": null,
    "signals": {
-    "smile": 0.366,
+    "smile": 0.3862,
     "frown": 0.0204,
     "mouthOpen": 0.1243,
     "pucker": 0.0005,
     "browRaise": 0.1408,
     "eyeOpen": 0.8769,
     "headTilt": 0.2422,
-    "handMouth": 0.4698,
-    "handChin": 0.7438,
     "pointing": 0,
     "palmOpen": 1,
-    "armRaise": 0.2582,
+    "armRaise": 0.214,
     "handsBothRaised": 0,
     "handRaised": 0,
-    "handAcrossChest": 0.2261,
-    "handToHead": 0.0698,
-    "lean": -0.0151,
-    "torsoAngle": 0.0145,
+    "lean": 0,
+    "torsoAngle": 0,
     "shoulderTilt": 1,
     "handsOnHips": 0,
     "handsTogether": 0.9903
@@ -1203,6 +1226,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/tebowing.jpg",
    "angle": 0,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 2891
@@ -1233,8 +1257,7 @@
     "shoulderTilt": 1,
     "handsOnHips": 0,
     "legVisible": 0.9876,
-    "fullBody": 1,
-    "handsTogether": 0
+    "fullBody": 1
    }
   },
   {
@@ -1242,6 +1265,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/tebowing.jpg",
    "angle": 90,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 2891
@@ -1272,8 +1296,7 @@
     "shoulderTilt": 1,
     "handsOnHips": 0,
     "legVisible": 0.9906,
-    "fullBody": 1,
-    "handsTogether": 0
+    "fullBody": 1
    }
   },
   {
@@ -1281,6 +1304,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/tebowing.jpg",
    "angle": 270,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 1920,
     "height": 2891
@@ -1311,8 +1335,7 @@
     "shoulderTilt": 1,
     "handsOnHips": 0,
     "legVisible": 0.995,
-    "fullBody": 1,
-    "handsTogether": 0
+    "fullBody": 1
    }
   },
   {
@@ -1320,6 +1343,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/owling.jpg",
    "angle": 0,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 683,
     "height": 1024
@@ -1357,6 +1381,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/owling.jpg",
    "angle": 90,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 683,
     "height": 1024
@@ -1394,6 +1419,7 @@
    "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/owling.jpg",
    "angle": 270,
    "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "original": {
     "width": 683,
     "height": 1024

@@ -1,8 +1,8 @@
 {
  "generatedAt": "2026-12-03T15:44:59+00:00",
- "featureModel": "mediapipe-tasks-1.2.3/features-3",
+ "featureModel": "mediapipe-tasks-1.2.3/features-4",
  "schemaVersion": 2,
- "buildFingerprint": "edb8080a243a10827d5185b986f631830c677740652991898765dce9804cbb09",
+ "buildFingerprint": "f5d2be84e4fdc40966d9e3a10f59f2588905e936fb05a9617979bfe4ab93da31",
  "accepted": [
   {
    "id": "dab",

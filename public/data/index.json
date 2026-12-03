@@ -1,9 +1,9 @@
 {
  "schemaVersion": 2,
- "featureModel": "mediapipe-tasks-1.2.3/features-3",
+ "featureModel": "mediapipe-tasks-1.2.3/features-4",
  "generatedAt": "2026-12-03T15:44:59+00:00",
  "weightsVersion": "signals-1",
- "buildFingerprint": "edb8080a243a10827d5185b986f631830c677740652991898765dce9804cbb09",
+ "buildFingerprint": "f5d2be84e4fdc40966d9e3a10f59f2588905e936fb05a9617979bfe4ab93da31",
  "counts": {
   "templates": 12,
   "cameraReady": 12,
@@ -147,7 +147,7 @@
      },
      "featureKey": "dab:primary:0",
      "sourceSha256": "469742750ba27d2facf0326db44f4dabb008b3419741249b44d9fbdd749ace53",
-     "jobFingerprint": "2c4b7f2332c52becba334ffd116e64ea282964f41b713d42f841d41158a4a7c2",
+     "jobFingerprint": "43232c7d58aea571a66240aff0dad1df653e88fb9574436bd9133214ed0b4eb7",
      "featureSha256": "b2dd69dd9863218562dc5ab6727e9a26ae0511123d71a333f0ec2822f61b13db",
      "signalQuality": {
       "handRaised": 1.0,
@@ -169,7 +169,7 @@
     "upper_body"
    ],
    "notes": "Нэг гараа хажуу тийш сунган, нөгөө гараа нүүр/цээжийнхээ урдуур нугалав.",
-   "featureModel": "mediapipe-tasks-1.2.3/features-3",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "referenceQuality": 1.0,
    "reviewedBy": "agent",
    "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
@@ -274,7 +274,7 @@
      "label": "бүтэн кадр",
      "features": {
       "signals": {
-       "smile": 0.6903,
+       "smile": 0.6446,
        "mouthOpen": 0.1748,
        "browRaise": 0.9509,
        "eyeOpen": 0.9709,
@@ -301,10 +301,10 @@
      },
      "featureKey": "einstein-tongue:primary:0",
      "sourceSha256": "3bf44cbf97a18ffde5ca6b1a6ea7e400e79f48c8917d3fa5a0b2ba527ac2cb01",
-     "jobFingerprint": "cebe48ac5b1bde06207d31b020bb0ed94eec0219a1b587e996632afaf9d340ab",
-     "featureSha256": "a6e6615420827a78c57cb3e86be9e8a37e5473004029bbadbf9dc13a314af42c",
+     "jobFingerprint": "c878293dd9ed34680685e4a8d8854aaf066ed59fbcff62dda05d86410530656a",
+     "featureSha256": "f7f2e70e3445dab83944db22c4f7f4ac19ec62a5cb9e76fcbfe3869a29eb282a",
      "signalQuality": {
-      "smile": 0.9,
+      "smile": 1.0,
       "mouthOpen": 1.0,
       "browRaise": 1.0,
       "eyeOpen": 1.0,
@@ -326,7 +326,7 @@
     "head"
    ],
    "notes": "Альберт Эйнштейн хэлээ гаргасан 1951 оны алдартай зураг. Инээмсэглэл, хөмсөгний өргөлт, нээлттэй нүдээр танина.",
-   "featureModel": "mediapipe-tasks-1.2.3/features-3",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "referenceQuality": 1.0,
    "reviewedBy": "agent",
    "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
@@ -431,19 +431,14 @@
      "label": "бүтэн кадр",
      "features": {
       "signals": {
-       "smile": 0.2103,
+       "smile": 0.3358,
        "mouthOpen": 0.5856,
        "browRaise": 0.0898,
        "eyeOpen": 0.9628,
        "pucker": 0.8461,
        "frown": 0.0,
        "headTilt": -0.0627,
-       "handCheek": 0.9462,
-       "handMouth": 0.7004,
-       "handChin": 0.5303,
-       "handEar": 0.5904,
-       "handForehead": 0.4983,
-       "handNose": 0.6748,
+       "handCheek": 0.8575,
        "palmOpen": 1.0
       },
       "weights": {
@@ -455,16 +450,10 @@
        "frown": 0.8,
        "headTilt": 0.8,
        "handCheek": 1.6,
-       "handMouth": 1.4,
-       "handChin": 1.3,
-       "handEar": 1.3,
-       "handForehead": 1.4,
-       "handNose": 1.2,
        "palmOpen": 0.6
       },
       "required": [
-       "handCheek",
-       "handForehead"
+       "handCheek"
       ],
       "coverageMin": 0.45,
       "similarityMin": 0.56,
@@ -472,8 +461,8 @@
      },
      "featureKey": "facepalm:primary:0",
      "sourceSha256": "f01ade2d972f693e232ecea6cad22f5d259121982b6a6b9779af36f1da77487c",
-     "jobFingerprint": "c1199c74c891c3f3516cf9920a67248a394b6e36bc6911eac6c40e1be4b7bd23",
-     "featureSha256": "29dc05a029960091690f38b6d8049909547de919b6c0f24afe7a8526204dd63c",
+     "jobFingerprint": "94f7d226948b1938d0cdf349fc89e817647ef98d7d93fe280d180b890e474299",
+     "featureSha256": "9fc7d914d4acee9f17e7c1546c9c20ccac115d6311b0301f073f215080959804",
      "signalQuality": {
       "smile": 0.4902,
       "mouthOpen": 0.5447,
@@ -483,11 +472,6 @@
       "frown": 0.5447,
       "headTilt": 0.5447,
       "handCheek": 0.9952,
-      "handMouth": 0.9952,
-      "handChin": 0.9952,
-      "handEar": 0.9952,
-      "handForehead": 0.9952,
-      "handNose": 0.9952,
       "palmOpen": 0.9952
      },
      "referenceFaceBox": {
@@ -505,7 +489,7 @@
     "head"
    ],
    "notes": "Гараа нүүр, духан дээрээ тавьж, урам хугарсан байдлаа илэрхийлнэ.",
-   "featureModel": "mediapipe-tasks-1.2.3/features-3",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "referenceQuality": 0.9952,
    "reviewedBy": "agent",
    "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
@@ -637,7 +621,7 @@
      },
      "featureKey": "gangnam-style:primary:0",
      "sourceSha256": "b2db75d790f44aeb66b75f526aec87f296b5a435c270de779a03f2ced42fa72d",
-     "jobFingerprint": "edccbc145586e2590ca76fb4050ae2d1cf8fc8091ced4f096aa6b83d0d7c4b4f",
+     "jobFingerprint": "a96025ff0cfede0ffb60ee34a85c9a38a59d2c805998604f4776d986e9226ede",
      "featureSha256": "b72a39cbf417462a102b259e32c1de7fce59df30dbec349e27214c44778a29b7",
      "signalQuality": {
       "armRaise": 1.0,
@@ -657,7 +641,7 @@
     "upper_body"
    ],
    "notes": "Хөлөө өргөн тавин бөхийж, нэг гараа дээш өргөх «морь унах» байрлал.",
-   "featureModel": "mediapipe-tasks-1.2.3/features-3",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "referenceQuality": 1.0,
    "reviewedBy": "agent",
    "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
@@ -762,7 +746,7 @@
      "label": "бүтэн кадр",
      "features": {
       "signals": {
-       "smile": 0.1327,
+       "smile": 0.2122,
        "mouthOpen": 0.0051,
        "browRaise": 0.073,
        "eyeOpen": 0.8753,
@@ -789,8 +773,8 @@
      },
      "featureKey": "hide-the-pain-harold:primary:0",
      "sourceSha256": "2156e1bd67cccd70a1c94125a9311111ff1f27e3e368932da9afdfb214f13b59",
-     "jobFingerprint": "796a009bab94c62e92256ab6c5205edf29e3f0f888d4f6616ee555ec89a9b588",
-     "featureSha256": "ee2e74d25e16e7cbe272d875e6dbf7a7dfee737aa5e2321049df41e499082cca",
+     "jobFingerprint": "d333bb9d56c8e111b368d9d882e7dc3c82ffd1306e46d2a36f0cc1165b5e6f5f",
+     "featureSha256": "dfcfaeee94198fefe5cbbb375f743039fa63a1c05d72a7cde6586b908473daa0",
      "signalQuality": {
       "smile": 0.9,
       "mouthOpen": 1.0,
@@ -814,7 +798,7 @@
     "head"
    ],
    "notes": "Алдартай сток зургийн баатар Андраш Арато. Энэ нь түүний зөвшөөрөлтэй хөрөг; анхны сток кадр биш.",
-   "featureModel": "mediapipe-tasks-1.2.3/features-3",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "referenceQuality": 1.0,
    "reviewedBy": "agent",
    "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
@@ -942,7 +926,7 @@
      },
      "featureKey": "ice-bucket-challenge:primary:0",
      "sourceSha256": "d9fe788c318d84972d2ee2e5ebbc2d8c4995c4c894aa7de4a87d49bbffc1d4b7",
-     "jobFingerprint": "06e379b05414b81d5a7b3868cba50b3f70269bcbb046aa5b1885978147e46e69",
+     "jobFingerprint": "37cc099fc282bf02744c5aa5a7b6eb3fbad8649e9db299d6217358a3c0f8a4f3",
      "featureSha256": "7a34ade9a15cbbd4c46a18a08a509c1a37c113dede4c35031bdfebb9a97ef0bb",
      "signalQuality": {
       "armRaise": 1.0,
@@ -961,7 +945,7 @@
     "upper_body"
    ],
    "notes": "Хоёр гараа толгой дээрээ өргөөд мөрөө тэнийлгэнэ. Ус шаардлагагүй; гол дохио нь өргөсөн гар.",
-   "featureModel": "mediapipe-tasks-1.2.3/features-3",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "referenceQuality": 1.0,
    "reviewedBy": "agent",
    "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
@@ -1067,17 +1051,14 @@
      "label": "бүтэн кадр",
      "features": {
       "signals": {
-       "smile": 0.1996,
+       "smile": 0.2792,
        "mouthOpen": 0.0044,
        "browRaise": 0.0121,
        "eyeOpen": 0.9368,
        "pucker": 0.0009,
        "frown": 0.0,
        "headTilt": -0.1526,
-       "handCheek": 0.312,
-       "handMouth": 0.6918,
-       "handChin": 0.9794,
-       "handNose": 0.4906,
+       "handChin": 0.9229,
        "palmOpen": 1.0,
        "handsTogether": 0.9826
       },
@@ -1089,10 +1070,7 @@
        "pucker": 0.9,
        "frown": 0.8,
        "headTilt": 0.8,
-       "handCheek": 1.5,
-       "handMouth": 1.4,
        "handChin": 1.3,
-       "handNose": 1.2,
        "palmOpen": 0.6,
        "handsTogether": 2.0
       },
@@ -1105,8 +1083,8 @@
      },
      "featureKey": "merkel-raute:primary:0",
      "sourceSha256": "0d56671ae28568d0be1b6ea2532c7540577aced32e188c99b103bd766d66defc",
-     "jobFingerprint": "c4e62d3bf02075d7b5bfe5ac137167f814283664d226840915dce95522e516cc",
-     "featureSha256": "32149a90dac2afc06d51f27e38367bdec87a83a4c7af597d0a406e9d2c2ba7c1",
+     "jobFingerprint": "33ff03cdc31a6df8d3548a76e789bc1583b820c98f6b1d4b7c053a3bc4a66140",
+     "featureSha256": "f81fa34ae5aa424c793eab0fb5b6696fcd3e1e736ae91ceb262182643badbcbf",
      "signalQuality": {
       "smile": 0.7172,
       "mouthOpen": 0.7969,
@@ -1115,10 +1093,7 @@
       "pucker": 0.7969,
       "frown": 0.7969,
       "headTilt": 0.7969,
-      "handCheek": 0.9844,
-      "handMouth": 0.9844,
       "handChin": 0.9844,
-      "handNose": 0.9844,
       "palmOpen": 0.9993,
       "handsTogether": 0.7383
      },
@@ -1137,7 +1112,7 @@
     "hand_face"
    ],
    "notes": "Хоёр алгаа цээжин дээрээ ромб хэлбэрээр нийлүүлж, шулуун сууна. Гар нь нүүртэйгээ ойрхон байна.",
-   "featureModel": "mediapipe-tasks-1.2.3/features-3",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "referenceQuality": 0.9993,
    "reviewedBy": "agent",
    "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
@@ -1241,19 +1216,14 @@
      "label": "бүтэн кадр",
      "features": {
       "signals": {
-       "smile": 0.147,
+       "smile": 0.2352,
        "mouthOpen": 0.0155,
        "browRaise": 0.0008,
        "eyeOpen": 0.949,
        "pucker": 0.5192,
        "frown": 0.0001,
        "headTilt": -0.1613,
-       "handCheek": 0.6492,
-       "handMouth": 0.9493,
-       "handChin": 0.7026,
-       "handEar": 0.3858,
-       "handForehead": 0.3907,
-       "handNose": 0.8617,
+       "handMouth": 0.7927,
        "armRaise": 0.576,
        "lean": -0.0202,
        "shoulderTilt": 1.0,
@@ -1270,12 +1240,7 @@
        "pucker": 0.9,
        "frown": 0.8,
        "headTilt": 0.8,
-       "handCheek": 1.5,
        "handMouth": 1.2,
-       "handChin": 1.3,
-       "handEar": 1.3,
-       "handForehead": 1.1,
-       "handNose": 1.2,
        "armRaise": 1.5,
        "lean": 0.7,
        "shoulderTilt": 0.6,
@@ -1294,8 +1259,8 @@
      },
      "featureKey": "mic-drop:primary:0",
      "sourceSha256": "448fadda1c8d000ec44253ad7a77b112e68064e578a6702f7c1ec19315eeb9e0",
-     "jobFingerprint": "b2f387acb039a10f9777cfe8d96661f9067ed49ddf52a882947ed3b29cc0bead",
-     "featureSha256": "4bd391ef7ef21a58d0add5f7e0ad3701b6f3be59d5ef64792bc05aec7d1b8fb6",
+     "jobFingerprint": "b665ae00d6490b7996ecfa6bfbbca1e2506360eec7ed4f9b12700c456f2308a9",
+     "featureSha256": "cca6f693390301927ed9b88fd77c416fc4202315c7301d83935c65d4b6e88ac0",
      "signalQuality": {
       "smile": 0.501,
       "mouthOpen": 0.5567,
@@ -1304,12 +1269,7 @@
       "pucker": 0.5567,
       "frown": 0.5567,
       "headTilt": 0.5567,
-      "handCheek": 0.9927,
       "handMouth": 0.9927,
-      "handChin": 0.9927,
-      "handEar": 0.9927,
-      "handForehead": 0.9927,
-      "handNose": 0.9927,
       "armRaise": 1.0,
       "lean": 1.0,
       "shoulderTilt": 1.0,
@@ -1332,7 +1292,7 @@
     "upper_body"
    ],
    "notes": "Барак Обама 2016 оны White House Correspondents’ Dinner дээр микрофоноо өргөөд «Obama out» гэж хэлсэн мөч.",
-   "featureModel": "mediapipe-tasks-1.2.3/features-3",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "referenceQuality": 1.0,
    "reviewedBy": "agent",
    "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
@@ -1467,7 +1427,7 @@
      },
      "featureKey": "owling:primary:0",
      "sourceSha256": "3c33c411b2e0d050eff9c6d47f5cbb8396deb50d37a6b2f08ab22d71cd6fc890",
-     "jobFingerprint": "90be6c01031d6e7710e8ccf17a50ff37324e30554a96209c620cfbcb8f24e455",
+     "jobFingerprint": "d4d1b84b78a30317a14ccad0d637ef0d293fb66ce21c441b6ef4cc2eabf90c0d",
      "featureSha256": "4a6314671121fa7fc08e7b49c05027eafeed2c2b0eb45fb0c0b6e7bc9c90bcc4",
      "signalQuality": {
       "armRaise": 1.0,
@@ -1489,7 +1449,7 @@
     "full_body"
    ],
    "notes": "Гүнзгий бөхийж, хоёр гараа өвдөг/хөлийн ойролцоо тавиад дээшээ харна.",
-   "featureModel": "mediapipe-tasks-1.2.3/features-3",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "referenceQuality": 1.0,
    "reviewedBy": "agent",
    "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
@@ -1628,7 +1588,7 @@
      },
      "featureKey": "planking:primary:0",
      "sourceSha256": "200efce595ff1e2ca87bac7cd6827c931dda2527f77447b7b361c945eda8d3ec",
-     "jobFingerprint": "50628aa5f67eb19f52b59140b19f989aa15be70ef28bcaded9804d5146d58496",
+     "jobFingerprint": "ca684fb519bcf086e90c35b7d99337dc3f9c7a9be568c7512dbdcd209a3cabfe",
      "featureSha256": "80e7a532dd1b40ffaec4d60609b905e9be3155efd76ce4703a7c84e570c72a84",
      "signalQuality": {
       "handRaised": 1.0,
@@ -1652,7 +1612,7 @@
     "full_body"
    ],
    "notes": "Нүүр доош хатуу хэвтэж, хөлөө шулуун бариад, гарaa биеийн хажууд байрлуулна. Камераас бүтэн биеэ харуулна.",
-   "featureModel": "mediapipe-tasks-1.2.3/features-3",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "referenceQuality": 1.0,
    "reviewedBy": "agent",
    "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
@@ -1757,7 +1717,7 @@
      "label": "бүтэн кадр",
      "features": {
       "signals": {
-       "smile": 0.1794,
+       "smile": 0.2713,
        "mouthOpen": 0.0026,
        "browRaise": 0.0005,
        "eyeOpen": 0.8001,
@@ -1803,8 +1763,8 @@
      },
      "featureKey": "slav-squat:primary:0",
      "sourceSha256": "1d286a8fbdc3ab46e8dd596edce3ad1362a00cdab75a48075696efa21939aba1",
-     "jobFingerprint": "da2649f0d8e20228094bdf000abe78ead6adec0db4e488dc7c2be967c42106bd",
-     "featureSha256": "1239de4adcebded1615a4c99803c6a90f93b4384d0a9d840a29ec61f18554d1e",
+     "jobFingerprint": "2f2e9fd83cd5318e446e01c09afb05508f8cbebafbb7500be886f945d945ab38",
+     "featureSha256": "8b329c7cb9f29376a9b638844983bf38c92ff7995b36061863a016e3a2c114fe",
      "signalQuality": {
       "smile": 0.4109,
       "mouthOpen": 0.4566,
@@ -1837,7 +1797,7 @@
     "full_body"
    ],
    "notes": "Өсгий дээрээ гүнзгий бөхийж, өвдгөө ангижирч, гарaa өвдөг дээрээ тавьсан «Slav squat» поз.",
-   "featureModel": "mediapipe-tasks-1.2.3/features-3",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "referenceQuality": 1.0,
    "reviewedBy": "agent",
    "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
@@ -1974,7 +1934,7 @@
      },
      "featureKey": "tebowing:primary:0",
      "sourceSha256": "d7558f72393eacc0fa6fb99844396fd96bc5e5a31c3a00d1456c780d68fa27c3",
-     "jobFingerprint": "fdba82010944d59ba36a74a7f8bbe6841003c864bcc7912af33139d417c13912",
+     "jobFingerprint": "da47fe623641c215249ff6fe30a561baed4ada6dade75e5d0bd7dfdb5391dbd5",
      "featureSha256": "23a9fcb19e92ba71aee8f89d2b65828dc5e5841b2aeea13ff6dafafdd592927b",
      "signalQuality": {
       "armRaise": 1.0,
@@ -1997,7 +1957,7 @@
     "full_body"
    ],
    "notes": "Нэг өвдгөөрөө сөхрөөд, тохойгоо өвдөг дээрээ тавина. Гар духан дээр байх нь мемийн гол поза; камерт бүтэн биеэ харуулна.",
-   "featureModel": "mediapipe-tasks-1.2.3/features-3",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
    "referenceQuality": 1.0,
    "reviewedBy": "agent",
    "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
@@ -2005,5 +1965,5 @@
    "sequenceMode": "none"
   }
  ],
- "contentSha256": "513c5b700d44aca51f87aed0dac6dc5d247ceb517fdbc216424539e39438e044"
+ "contentSha256": "053275233b6d7ceb670cddc30dbcd2051245246d05ed06e3678fd7f57f41faae"
 }

@@ -50,42 +50,42 @@
   },
   "handCheek": {
     "label": "хуруу шанаа/хөмсөгний хажууд",
-    "tolerance": 0.34,
+    "tolerance": 0.4,
     "weight": 1.5,
     "source": "hand",
     "characteristic": 0.42
   },
   "handMouth": {
     "label": "хуруу амны ойролцоо",
-    "tolerance": 0.32,
+    "tolerance": 0.4,
     "weight": 1.4,
     "source": "hand",
     "characteristic": 0.42
   },
   "handChin": {
     "label": "гар эрүүнд",
-    "tolerance": 0.34,
+    "tolerance": 0.4,
     "weight": 1.3,
     "source": "hand",
     "characteristic": 0.42
   },
   "handEar": {
     "label": "гар чихэнд",
-    "tolerance": 0.34,
+    "tolerance": 0.4,
     "weight": 1.3,
     "source": "hand",
     "characteristic": 0.42
   },
   "handForehead": {
     "label": "гар духан дээр",
-    "tolerance": 0.36,
+    "tolerance": 0.4,
     "weight": 1.1,
     "source": "hand",
     "characteristic": 0.4
   },
   "handNose": {
     "label": "хуруу хамар дээр",
-    "tolerance": 0.32,
+    "tolerance": 0.38,
     "weight": 1.2,
     "source": "hand",
     "characteristic": 0.4

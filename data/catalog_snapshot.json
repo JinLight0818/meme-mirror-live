@@ -1,8 +1,8 @@
 {
  "generatedAt": "2026-12-03T15:44:59+00:00",
  "schemaVersion": 2,
- "featureModel": "mediapipe-tasks-1.2.3/features-3",
- "contentSha256": "513c5b700d44aca51f87aed0dac6dc5d247ceb517fdbc216424539e39438e044",
+ "featureModel": "mediapipe-tasks-1.2.3/features-4",
+ "contentSha256": "053275233b6d7ceb670cddc30dbcd2051245246d05ed06e3678fd7f57f41faae",
  "verifiedMemeCount": 12,
  "poseOnlyReady": 6,
  "ids": [

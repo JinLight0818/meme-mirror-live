@@ -149,7 +149,7 @@ npm run test:e2e           # production build + fake camera browser smoke
 
 ## Хэрхэн харьцуулдаг вэ
 
-Камер болон каталог хоёул **нэг `FEATURE_MODEL`** (`mediapipe-tasks-1.2.3/features-3`) болон нэг `src/signals.json` ашиглана. Python нь зураг бэлтгэхэд, браузер нь амьд камерт ажиллана; лавлах шинжийг Python дахин бичихгүй, Chrome доторх ижил TypeScript кодоор гаргана.
+Камер болон каталог хоёул **нэг `FEATURE_MODEL`** (`mediapipe-tasks-1.2.3/features-4`, A3-ийн эцсийн загвар) болон нэг `src/signals.json` ашиглана. Python нь зураг бэлтгэхэд, браузер нь амьд камерт ажиллана; лавлах шинжийг Python дахин бичихгүй, Chrome доторх ижил TypeScript кодоор гаргана. Каталогийн offline extraction нь `IMAGE` горим, амьд камер нь `VIDEO` горим ашигладаг ч шинж гаргах `extractObservation()` код ижил.
 
 - Нүүр: инээмсэглэл, амны нээлт, хөмсөг, нүдний нээлт, уруул, толгойн хазайлт. MediaPipe blendshape + геометр.
 - Гар-нүүр: долоовор/дунд хуруу, алганы төвөөс шанаа, ам, эрүү, чих, дух, хамар хүртэлх зайг нүүрний өргөнөөр нормчилно. «Хуруу шанаанд», «ам руу», «чихэнд», «эрүүнд» гэж тусад нь.
@@ -166,10 +166,10 @@ npm run test:e2e           # production build + fake camera browser smoke
 
 | Шалгалт | Үр дүн |
 |---|---|
-| `npm test` | 31/31 OK (1000-row benchmark тест `BENCH=1` үед л ажиллана) |
+| `npm test` | 106/106 OK, 12 файл (1000-row benchmark тест `BENCH=1` үед л ажиллана) |
 | `npm run test:python` | 35/35 OK |
 | `npm run catalog:verify` | 12/12 индекс, preview, license, attribution, alias, checksum OK; 988 зөрүүг warning-оор мэдээлсэн |
-| `npm run test:load-budget` | Эхний нээлтэд 28 нийтлэгдсэн зургийн **3**-ыг л татсан (10.7%), индекс 60,474 байт, локал 2.1ms |
+| `npm run test:load-budget` | Эхний нээлтэд 28 нийтлэгдсэн зургийн **3**-ыг л татсан (10.7%), индекс 59,422 байт, локал 5.3ms |
 | `npm run test:e2e` | Demo хайлт 60/100 (өөр Merkel зураг); mimic demo 62/100; fake camera live 60/100; 390×844 дээр horizontal overflow 0, camera + meme panel харагдана; stop хийсний дараа `video.srcObject=null`, автоматаар дахин асахгүй |
 | Fake camera live | Chrome 157 + 640×480 Y4M fixture; эхний тохирол камер асааснаас **0.8 сек**, бүхэл хуудас ачаалснаас **2.5 сек** (модель + индекс) |
 | Live HTTPS | `https://jinlight0818.github.io/meme-mirror-live/` дээр fake camera-аар **Merkel-Raute 60/100**, console error 0; model, WASM, WebP бүгд 200 |
@@ -182,16 +182,16 @@ npm run test:e2e           # production build + fake camera browser smoke
 
 | Хэмжигдэхүүн | Утга |
 |---|---:|
-| Browser index (Node) | 3,714,647 байт · 3.54 MiB |
-| Gzip / Brotli | 557,015 байт (544 KiB) / 18,465 байт (18 KiB) |
-| Python serializer | 4,911,024 байт · 590.5 KiB gzip |
-| HTTP fetch + parse + validate | **78.9 ms** (локал Pages server, gzip) |
-| JSON parse / validate / search | 7.05 ms / 1.07 ms / 9.25 ms |
-| 1000 WebP preview encode | **27.0 сек** (27.0 ms/мөр) |
-| 1000 feature-cache lookup | 3.7 µs/мөр |
-| 1000-row assemble + serialize | 0.10 сек + 0.03 сек |
+| Browser index (Node) | 3,655,599 байт · 3.49 MiB |
+| Gzip / Brotli | 544,164 байт (531.4 KiB) / 18,612 байт (18.2 KiB) |
+| Python serializer | 4,823,288 байт · 576.4 KiB gzip |
+| HTTP fetch + parse + validate | **97.6 ms** (локал Pages server, gzip) |
+| JSON parse / validate / search | 6.83 ms / 1.08 ms / 17.2 ms |
+| 1000 WebP preview encode | **28.3 сек** (28.3 ms/мөр) |
+| 1000 feature-cache lookup | 3.57 µs/мөр |
+| 1000-row assemble + serialize | 0.118 сек + 0.028 сек |
 
-Бодит 13 мөрийн build кэштэйгээр **5.25 сек**, 7 шинэ feature extraction-тайгаар **7.36 сек** болсон. 1000 мөрөнд feature extraction-ийг дахин хийхгүй (checksum + box + `FEATURE_MODEL` + extractor хувилбар), зөвхөн шинэ мөрүүд л extract хийгдэнэ. Дэлгэрэнгүй: `docs/benchmark-1000.md`.
+Бодит 13 мөрийн build кэштэйгээр **6.63 сек**, 13 шинэ features-4 extraction-тайгаар **12.41 сек** болсон. 1000 мөрөнд feature extraction-ийг дахин хийхгүй (checksum + box + `FEATURE_MODEL` + extractor хувилбар), зөвхөн шинэ мөрүүд л extract хийгдэнэ. Дэлгэрэнгүй: `docs/benchmark-1000.md`.
 
 **Хүний дуурайлтын 100 сорил хийгдээгүй.** Хүний зөвшөөрөлтэй бичлэг энэ орчинд байхгүй тул Top-1/Top-3, ангилал тус бүрийн үр дүнг зохиогоогүй. Оронд нь:
 - синтетик landmark/feature unit тест;

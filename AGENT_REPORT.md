@@ -55,6 +55,12 @@ a body but not the required `fullBody` + `armExtendedSide`; no manual/fake
 signal was injected. A1 should replace it with a clear human full-body T-pose
 photo before rebuilding.
 
+One A1 row needed a source-level correction: under features-4 the `facepalm`
+image maps the palm to `handCheek` (0.858), while `handForehead` is 0. The
+required list was changed from `["handCheek","handForehead"]` to
+`["handCheek"]` with `requiredReason` recorded in `data/curated_sources.json`.
+This uses the signal that is actually visible, not a fabricated value.
+
 Dedupe interaction: A1's only decision (`dab` vs `facepalm` = different,
 16-bit mirrored pHash) is required and is preserved. Without it the pair would
 block both rows in review; with it both publish. There are no unresolved pairs
@@ -142,10 +148,11 @@ reasoned `different` decision is what allows both to publish.
 Actual stable hashes after the final build:
 
 ```text
-contentSha256  = 513c5b700d44aca5…  (see public/data/index.json)
-index bytes    = 60,174
+contentSha256  = 053275233b6d7ceb…  (see public/data/index.json)
+index bytes    = 59,122
 templates      = 12
 verifiedMemeCount = 12
+featureModel   = mediapipe-tasks-1.2.3/features-4
 ```
 
 ## 1000-row benchmark (synthetic only)
@@ -155,27 +162,28 @@ benchmark fixture, never published.
 
 | Metric | Value |
 |---|---:|
-| Browser index (Node) | 3,714,647 bytes / 3.54 MiB |
-| Gzip / Brotli | 557,015 bytes (544 KiB) / 18,465 bytes (18 KiB) |
-| Python serializer | 4,911,024 bytes / 590.5 KiB gzip |
-| HTTP fetch + parse + validate | 78.9 ms (local Pages server, gzip) |
-| JSON parse / validate / search | 7.05 / 1.07 / 9.25 ms |
-| 1000 WebP previews | 27.0 s (27.0 ms/row) |
-| 1000 feature-cache lookups | 3.7 µs/row |
-| Assemble + serialize | 0.10 s + 0.03 s |
+| Browser index (Node) | 3,655,599 bytes / 3.49 MiB |
+| Gzip / Brotli | 544,164 bytes (531.4 KiB) / 18,612 bytes (18.2 KiB) |
+| Python serializer | 4,823,288 bytes / 576.4 KiB gzip |
+| HTTP fetch + parse + validate | 97.6 ms (local Pages server, gzip) |
+| JSON parse / validate / search | 6.83 / 1.08 / 17.2 ms |
+| 1000 WebP previews | 28.3 s (28.3 ms/row) |
+| 1000 feature-cache lookups | 3.57 µs/row |
+| Assemble + serialize | 0.118 s + 0.028 s |
 
-Real 13-row build: **5.25 s** fully cached, **7.36 s** when 7 rows needed new
-feature extraction. Adding one meme reuses every unchanged row via
+Real 13-row build: **6.63 s** fully cached, **12.41 s** when all 13 rows needed
+new features-4 extraction. Adding one meme reuses every unchanged row via
 `sourceSha256 + normalized box + FEATURE_MODEL + extractor version`; the A1
-wave extracted 7 new/changed rows and reused 6.
+wave extracted 7 new/changed rows and reused 6, and the A3 model bump correctly
+invalidated all 13.
 
 Initial page load: **3 of 28** published images requested (10.7%), index
-transfer 60,474 bytes, local index duration 2.1 ms. The page never preloads the
+transfer 59,422 bytes, local index duration 5.3 ms. The page never preloads the
 whole catalog.
 
 ## Feature extraction / schema alignment for A3
 
-- `FEATURE_MODEL` remains `mediapipe-tasks-1.2.3/features-3`.
+- `FEATURE_MODEL` is `mediapipe-tasks-1.2.3/features-4` after the A3 merge.
 - Index schema is **2** (`INDEX_SCHEMA_VERSION = 2` in `src/catalog.ts` and
   `python/common.py`). Build fails if the two disagree.
 - `VisionDetector` now takes an explicit `"VIDEO" | "IMAGE"` mode. Live camera
@@ -195,8 +203,8 @@ whole catalog.
 
 ```text
 npm test
-  Test Files  5 passed | 1 skipped (6)
-  Tests       31 passed | 1 skipped (32)
+  Test Files  12 passed | 1 skipped (13)
+  Tests       106 passed | 1 skipped (107)
 
 npm run test:python
   Ran 35 tests ... OK
@@ -211,7 +219,7 @@ npm run test:load-budget
   indexTransferBytes=60474 indexDurationMs=2.1
 
 BENCH=1 npx vitest run tests/benchmark.test.ts
-  1000 rows, load 78.9 ms, search 9.25 ms
+  1000 rows, load 97.6 ms, search 17.2 ms
 ```
 
 `npm run build` (tsc + Vite production build) passes.
@@ -226,3 +234,21 @@ BENCH=1 npx vitest run tests/benchmark.test.ts
   review, never to a silent merge. `requirements.txt` lists
   `opencv-python-headless`.
 - The synthetic 1000-row index/media must never be committed or deployed.
+
+## A3 integration (features-4, sequences, scenes)
+
+A3 committed `62ac502` + `3d67244` (`feat/pose-matching`). A2 merged that
+source into this branch:
+
+- `FEATURE_MODEL` is now `mediapipe-tasks-1.2.3/features-4`; the final index and
+  WebP/attribution below were regenerated once with features-4, not copied
+  from either branch's old data.
+- `src/vision/features.ts`, `matcher.ts`, `stabilizer.ts`, `signals.json`,
+  `sequence.ts`, `scene.ts` and `personTracker.ts` come from A3.
+- A2 keeps index schema **2** and the `references`/`formerIds`/panel IDs.
+  A3's old `public/data/index.json` was schema 1; it is superseded by the
+  regenerated schema-2 index.
+- A3's detailed handoff and schema requests are preserved in
+  `AGENT_REPORT_A3.md`.
+- A3 should confirm that live VIDEO-mode pose detection works for horizontal
+  planking (the catalog reference is now ready; the live pipeline is separate).

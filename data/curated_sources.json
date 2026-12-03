@@ -304,12 +304,10 @@
     "mimic"
    ],
    "required": [
-    "handCheek",
-    "handForehead"
+    "handCheek"
    ],
    "weightOverrides": {
-    "handCheek": 1.6,
-    "handForehead": 1.4
+    "handCheek": 1.6
    },
    "coverageMin": 0.45,
    "notes": "Гараа нүүр, духан дээрээ тавьж, урам хугарсан байдлаа илэрхийлнэ.",
@@ -322,7 +320,8 @@
     "origin": "A gesture meme rather than a single image template.",
     "imageType": "photograph",
     "keyMotion": "Palm covers the face or forehead while the head bows."
-   }
+   },
+   "requiredReason": "features-4 maps this palm to handCheek; handForehead is 0 in the checked extraction. The required signal is the actually visible hand-to-face zone, not a fabricated one."
   },
   {
    "templateId": "mic-drop",
