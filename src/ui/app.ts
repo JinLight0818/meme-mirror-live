@@ -137,7 +137,7 @@ export class MemeMirrorApp {
                   <div class="camera-empty" id="cameraEmpty">
                     <span class="big" aria-hidden="true">◉</span>
                     <h2>Камер асаахад бэлэн</h2>
-                    <p>Камер зөвхөн та товч дарсны дараа асна. Эхлээд доорх жишээ мемүүдээс ямар хөдөлгөөн хайдагийг харна уу.</p>
+                    <p>Камер зөвхөн та товч дарсны дараа асна. Хажуугийн жишээ мемүүдээс ямар хөдөлгөөн хайдагийг харна уу.</p>
                   </div>
                   <div class="camera-badge" id="cameraBadge"><span class="dot"></span><span id="cameraBadgeText">Камер унтарсан</span></div>
                   <div class="countdown" id="countdown" role="timer" aria-live="off" hidden><strong id="countdownNum">3</strong><span id="countdownLabel">Бэлэн болоорой</span></div>

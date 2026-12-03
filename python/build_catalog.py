@@ -465,7 +465,7 @@ def write_attribution(index_rows: list[dict], report: dict, model: str, samples:
                 f"""<article class="item" id="{esc(t['id'])}">
                 <h3>{esc(t['name'])}</h3>
                 <p><strong>Зохиогч:</strong> {esc(a['author'])}</p>
-                <p><strong>Лиценз:</strong> <a href="{esc(a['licenseUrl'])}" rel="noopener">{esc(a['license'])}</a></p>
+                <p><strong>Лиценз:</strong> {f'<a href="{esc(a["licenseUrl"])}" rel="noopener">{esc(a["license"])}</a>' if a.get("licenseUrl") else esc(a['license'])}</p>
                 <p><strong>Эх хуудас:</strong> <a href="{esc(a['sourceUrl'])}" rel="noopener">{esc(a['sourceUrl'])}</a></p>
                 <p><strong>Attribution:</strong> {esc(a['creditLine'])}</p>
                 <p><strong>Шалгасан:</strong> {esc(a['checkedAt'])} · <strong>Үндэслэл:</strong> {esc(t['rightsBasis'])}</p>

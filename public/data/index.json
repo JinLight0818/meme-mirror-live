@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "featureModel": "mediapipe-tasks-1.2.3/features-3",
- "generatedAt": "2026-12-03T14:28:15+00:00",
+ "generatedAt": "2026-12-03T14:38:04+00:00",
  "weightsVersion": "signals-1",
  "counts": {
   "templates": 6,
