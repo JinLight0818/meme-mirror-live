@@ -143,6 +143,16 @@ describe("evidence-aware matching", () => {
     expect(explainMatch(scoreTemplate(t, observation({ smile: 0.8 })).best)).toContain("инээмсэглэл");
   });
 
+  it("does not strongly match a full-body meme when the legs are not visible", () => {
+    const full = template("Full body", { torsoAngle: 0.8, fullBody: 1 }, { required: ["torsoAngle", "fullBody"] });
+    const obs = observation({ torsoAngle: 0.1 });
+    obs.bodyVisible = false;
+    const scored = scoreTemplate(full, obs);
+    expect(scored.eligible).toBe(false);
+    expect(scored.best.missingRequired).toContain("fullBody");
+    expect(scored.best.coverage).toBeLessThan(0.7);
+  });
+
   it("gives non-identity advice when a required hand is not visible", () => {
     const t = template("Hand on cheek", { smile: 0.6, handCheek: 0.8 }, { required: ["handCheek"] });
     const advice = mimicAdvice(t, observation({ smile: 0.6 }));
