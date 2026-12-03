@@ -210,7 +210,7 @@ npm run test:e2e           # production build + fake camera browser smoke
 - `public/data/catalog-report.json` — нийтэд нээлттэй тооны тайлан.
 - `public/attribution.html` — мем бүрийн зохиогч, лиценз, эх хуудас, өөрчлөлт, шалгасан огноо, жишээ зургуудын attribution.
 - `public/media/*.webp` — зөвхөн 720px preview/320px thumb; бүрэн эх зураг репод байхгүй.
-- Код: MIT (`LICENSE`). Зургийн лиценз тусдаа; индекс дэх `attribution`, `rightsBasis` талбараас харна.
+- Код: MIT (`LICENSE`). Зургийн лиценз тусдаа (`NOTICE.md`); индекс дэх `attribution`, `rightsBasis` талбараас харна.
 
 Лицензийн шалгалт: CC0/Public Domain/CC BY/CC BY-SA-г л автоматаар нээлттэй гэж үзнэ. NC, ND, GFDL-only, эсвэл лиценз ба тайлбар зөрчилтэй мөрийг **blocked/review-needed** болгож, каталогт оруулахгүй. Attribution шаардлагатай бүх эх дээр зохиогч, лиценз, эх хуудас, өөрчилсөн эсэхийг бичнэ.
 
