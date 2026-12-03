@@ -30,7 +30,7 @@ export function isWebmMime(mime: string): boolean {
 }
 
 /** A predictable, path-safe local download name. */
-export function exportFileName(templateId: string, ext: "png" | "webm"): string {
+export function exportFileName(templateId: string, ext: "png" | "webm" | "gif"): string {
   const safe = templateId
     .toLowerCase()
     .replace(/[^a-z0-9_-]+/g, "-")

@@ -92,6 +92,7 @@ describe("WebM export helpers", () => {
 
   it("uses the real extension and a safe local filename", () => {
     expect(exportFileName("merkel-raute", "webm")).toBe("meme-mirror-merkel-raute.webm");
+    expect(exportFileName("merkel-raute", "gif")).toBe("meme-mirror-merkel-raute.gif");
     expect(exportFileName("Meme / ../x", "png")).toBe("meme-mirror-meme-x.png");
     expect(exportFileName("", "png")).toBe("meme-mirror-meme.png");
   });
