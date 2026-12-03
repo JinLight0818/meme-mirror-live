@@ -136,7 +136,7 @@ npm run catalog:build -- --skip-fetch   # cached sources/features
 npm run catalog:review     # unresolved dedupe pairs + review page
 npm run catalog:verify     # index, license, preview, attribution, count
 npm test                   # TypeScript unit tests (22)
-npm run test:python        # Python pipeline tests (11)
+npm run test:python        # Python pipeline tests (14)
 npm run test:e2e           # production build + fake camera browser smoke
 ```
 
@@ -162,7 +162,7 @@ npm run test:e2e           # production build + fake camera browser smoke
 | Шалгалт | Үр дүн |
 |---|---|
 | `npm test` | 22/22 OK |
-| `npm run test:python` | 11/11 OK |
+| `npm run test:python` | 14/14 OK |
 | `npm run catalog:verify` | 6/6 индекс, preview, license, attribution OK; 994 зөрүүг warning-оор мэдээлсэн |
 | `npm run test:e2e` | Demo хайлт 60/100 (өөр Merkel зураг); mimic demo 62/100; fake camera live 60/100; 390×844 дээр horizontal overflow 0, camera + meme panel харагдана; stop хийсний дараа `video.srcObject=null`, автоматаар дахин асахгүй |
 | Fake camera live | Chrome 157 + 640×480 Y4M fixture; эхний тохирол камер асааснаас **0.8 сек**, бүхэл хуудас ачаалснаас **2.5 сек** (модель + индекс) |

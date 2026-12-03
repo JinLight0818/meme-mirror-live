@@ -13,12 +13,15 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
 
 from common import (  # noqa: E402
+    DATA,
     classify_license,
     hamming,
     min_hash_distance,
     normalize_panel,
     phash_variants,
+    read_json,
 )
+from build_catalog import deduplicate  # noqa: E402
 
 
 class LicenseTests(unittest.TestCase):
@@ -96,6 +99,41 @@ class HashTests(unittest.TestCase):
 
     def test_hamming_is_symmetric(self):
         self.assertEqual(hamming(0b1010, 0b0011), hamming(0b0011, 0b1010))
+
+
+class DedupeTests(unittest.TestCase):
+    def setUp(self):
+        self.cfg = read_json(DATA / "dedupe_config.json", {})
+
+    def test_exact_sha_merges_to_one_canonical(self):
+        rows = [
+            {"templateId": "a", "sourceSha256": "same", "phash": {"full": 1}},
+            {"templateId": "b", "sourceSha256": "same", "phash": {"full": 2}},
+        ]
+        canonical, duplicates, review, _ = deduplicate(rows, self.cfg, {})
+        self.assertEqual([r["templateId"] for r in canonical], ["a"])
+        self.assertEqual(duplicates[0]["duplicateOf"], "a")
+        self.assertEqual(review, [])
+
+    def test_borderline_is_review_not_auto_delete(self):
+        rows = [
+            {"templateId": "a", "sourceSha256": "x", "phash": {"full": 0b000000}},
+            {"templateId": "b", "sourceSha256": "y", "phash": {"full": 0b111111}},
+        ]
+        canonical, duplicates, review, _ = deduplicate(rows, self.cfg, {})
+        self.assertEqual(len(review), 1)
+        self.assertEqual(canonical, [])
+        self.assertEqual(duplicates, [])
+
+    def test_manual_different_decision_keeps_both(self):
+        rows = [
+            {"templateId": "a", "sourceSha256": "x", "phash": {"full": 0}},
+            {"templateId": "b", "sourceSha256": "y", "phash": {"full": 0b111111}},
+        ]
+        decisions = {"a|b": {"a": "a", "b": "b", "decision": "different", "reason": "test", "by": "agent"}}
+        canonical, duplicates, review, _ = deduplicate(rows, self.cfg, decisions)
+        self.assertEqual(len(canonical), 2)
+        self.assertEqual(review, [])
 
 
 class PanelTests(unittest.TestCase):
