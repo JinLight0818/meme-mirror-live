@@ -98,7 +98,7 @@ E2E_DIST=/tmp/opencode/a5-final-dist2 E2E_PORT=4297 FAKE_E2E_PORT=4197 npm run t
 
 - `browser-smoke`: OK; demo 60/100, mimic demo 62/100, fake camera live 60/100, mobile 390×844 overflow 0, stop cleanup OK.
 - `fake-camera-e2e`: OK; track `live`, Merkel-Raute 60/100.
-- `runtime-e2e`: OK; 94 GET, 0 POST, 0 WebSocket; runtime errors 0.
+- `runtime-e2e`: OK; 94–95 GET, 0 POST, 0 WebSocket; runtime errors 0.
 - `npm test`: 32/32 OK.
 - `npm run test:python`: 14/14 OK.
 - `npm run catalog:verify`: 6/6 OK; 994 gap warning.
@@ -116,7 +116,7 @@ E2E_DIST=/tmp/opencode/a5-final-dist2 E2E_PORT=4297 FAKE_E2E_PORT=4197 npm run t
 - Worker блоклогдоход main-thread fallback ажиллаж Merkel-Raute 60/100; `?worker=0` мөн OK.
 - Camera denied / not found: ойлгомжтой монгол мессеж, stream үлдэхгүй, demo dialog нээгдэнэ.
 - Model/WASM fetch тасархад: ойлгомжтой error, spinner үлдэхгүй, stream cleanup.
-- PNG export: `png-export-*.js` lazy chunk нэг удаа, PNG signature `89 50 4E 47`, 840,654 байт (тухайн кадр/мемээс хамаарна).
+- PNG export: `png-export-*.js` lazy chunk нэг удаа, PNG signature `89 50 4E 47`, 0.7–0.85 MB (тухайн кадр/мемээс хамаарна; жишээ run 840,654 ба 706,661 байт).
 - Mobile 390×844: `scrollWidth=390`, camera top 47, meme top 423; landscape 844×390: overflow 0, camera top 288.6. Эдгээр нь **Chromium viewport emulation**, Android/iPhone hardware биш.
 - Network privacy: бүх request GET, same-origin, base path дотор, POST body 0, WebSocket 0.
 
