@@ -360,7 +360,7 @@ export class MemeMirrorApp {
       const results = searchCatalog(this.index, observation, 3);
       this.latestCandidates = results;
       if (results.length) {
-        this.showResult(results[0], `«${label}» зургаас бодит хайлт хийлээ. Энэ нь камерын амьд урсгал биш.`);
+        this.showResult(results[0], `${results[0].reason} «${label}» зургаар туршсан; амьд камер биш.`);
         this.setStatus("Зураг дээр бодит хайлт ажиллалаа.", "ok");
       } else {
         this.activeResult = null;
