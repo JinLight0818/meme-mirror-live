@@ -8,11 +8,13 @@ import {
   type DemoShot,
 } from "../catalog";
 import { CATEGORY_LABELS, DETECTION, MIMIC, SIGNALS } from "../config";
-import type { MemeTemplate, Observation, SearchIndex, SearchResult } from "../types";
+import type { FrameTracking, MemeTemplate, Observation, SearchIndex, SearchResult } from "../types";
 import { extractObservation, FEATURE_MODEL } from "../vision/features";
 import { bestFrame, mimicAdvice, scoreTemplate, searchCatalog, debugCandidates, type MimicFraming } from "../vision/matcher";
 import { MatchStabilizer } from "../vision/stabilizer";
-import { VisionDetector, VisionError, type LoadProgress } from "../vision/detector";
+import { VisionError, type LoadProgress } from "../vision/detector";
+import { VisionCancelledError, VisionRuntime } from "../vision/runtime";
+import { selectDetectionProfile } from "../vision/performance";
 import {
   captureProgress,
   countdownAnnouncement,
@@ -75,8 +77,8 @@ export class MemeMirrorApp {
   private stream: MediaStream | null = null;
   private video: HTMLVideoElement | null = null;
   private canvas: HTMLCanvasElement | null = null;
-  private detector: VisionDetector | null = null;
-  private detectorPromise: Promise<VisionDetector | null> | null = null;
+  private runtime: VisionRuntime | null = null;
+  private runtimePromise: Promise<VisionRuntime | null> | null = null;
   private detectionCanvas: HTMLCanvasElement | null = null;
   private firstMatchLatency = 0;
   private visionError: string | null = null;
@@ -84,7 +86,12 @@ export class MemeMirrorApp {
   private raf = 0;
   private lastInfer = 0;
   private inferInterval: number = DETECTION.intervalMs;
+  private inputWidth: number = DETECTION.inputMaxWidth;
   private busy = false;
+  private sessionId = 0;
+  private frameSeq = 0;
+  private demoSeq = 0;
+  private personTrackId: string | null = null;
   private lastObservation: Observation | null = null;
   private activeResult: SearchResult | null = null;
   private latestCandidates: SearchResult[] = [];
@@ -427,8 +434,8 @@ export class MemeMirrorApp {
     this.discardRecording();
     this.setStatus(`«${label}» зургийг боловсруулж байна…`, "loading");
     try {
-      const detector = await this.ensureDetector();
-      if (!detector) return;
+      const runtime = await this.ensureDetector();
+      if (!runtime) return;
       const img = await this.loadImage(url);
       const canvas = document.createElement("canvas");
       const max = 960;
@@ -438,8 +445,18 @@ export class MemeMirrorApp {
       const ctx = canvas.getContext("2d");
       if (!ctx) throw new Error("Canvas 2D context үүсгэж чадсангүй.");
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      const raw = detector.detect(canvas, performance.now());
-      const observation = extractObservation(raw, canvas.width / canvas.height, performance.now());
+      const capturedAt = performance.now();
+      const result = await runtime.detect(canvas, capturedAt, {
+        runHands: true,
+        frameSeq: ++this.demoSeq,
+      });
+      const observation = extractObservation(result.raw, canvas.width / canvas.height, result.capturedAt);
+      observation.tracking = {
+        sessionId: this.sessionId,
+        frameSeq: result.frameSeq,
+        source: "demo",
+        personTrackId: `demo-${this.sessionId}-${result.frameSeq}`,
+      };
       this.lastObservation = observation;
       if (this.mode === "mimic" && this.mimic) {
         const scored = scoreTemplate(this.mimic.target, observation);
@@ -491,31 +508,35 @@ export class MemeMirrorApp {
     });
   }
 
-  private ensureDetector(): Promise<VisionDetector | null> {
-    if (this.detector?.ready) return Promise.resolve(this.detector);
-    if (this.detectorPromise) return this.detectorPromise;
-    this.detectorPromise = this.loadDetector().finally(() => {
-      this.detectorPromise = null;
+  private ensureDetector(): Promise<VisionRuntime | null> {
+    if (this.runtime?.isReady) return Promise.resolve(this.runtime);
+    if (this.runtimePromise) return this.runtimePromise;
+    this.runtimePromise = this.loadDetector().finally(() => {
+      this.runtimePromise = null;
     });
-    return this.detectorPromise;
+    return this.runtimePromise;
   }
 
-  private async loadDetector(): Promise<VisionDetector | null> {
+  private async loadDetector(): Promise<VisionRuntime | null> {
     this.modelProgress = null;
     this.setStatus("Харааны загварууд ачаалж байна…", "loading", true);
     this.renderCameraState();
-    const detector = new VisionDetector();
+    const runtime = new VisionRuntime({
+      maxPeople: DETECTION.maxPeople,
+      handMaxAgeMs: DETECTION.handMaxAgeMs,
+      search: location.search,
+    });
     try {
-      await detector.load(import.meta.env.BASE_URL, (p) => {
+      await runtime.load(import.meta.env.BASE_URL, (p) => {
         this.modelProgress = p;
         if (p.stage !== "ready") this.setStatus(p.detail ?? "Загвар ачаалж байна…", "loading", true);
         if (this.cameraState === "loading-models") this.renderCameraState();
       });
       if (this.destroyed) {
-        detector.close();
+        runtime.close();
         return null;
       }
-      this.detector = detector;
+      this.runtime = runtime;
       if (this.cameraState === "error" && this.cameraErrorContext === "model") {
         this.cameraErrorText = null;
         this.cameraErrorContext = null;
@@ -524,10 +545,10 @@ export class MemeMirrorApp {
         this.updateCameraControls();
       }
       this.setStatus("Харааны загварууд бэлэн.", "ok");
-      if (detector.warnings.length) this.toast(detector.warnings[0]);
-      return detector;
+      if (runtime.warnings.length) this.toast(runtime.warnings[0]);
+      return runtime;
     } catch (e) {
-      detector.close();
+      runtime.close();
       const err = e as VisionError;
       console.error(err);
       this.visionError = `${err.message ?? "Загвар ачаалагдсангүй."} ${err.detail ?? ""} Хуудсыг дахин ачаална уу.`;
@@ -547,6 +568,16 @@ export class MemeMirrorApp {
       return;
     }
     const token = ++this.cameraToken;
+    const sessionId = ++this.sessionId;
+    const profile = selectDetectionProfile({
+      viewportWidth: window.innerWidth,
+      devicePixelRatio: window.devicePixelRatio,
+    });
+    this.inputWidth = profile.inputMaxWidth;
+    this.inferInterval = profile.intervalMs;
+    this.frameSeq = 0;
+    this.demoSeq = 0;
+    this.personTrackId = `person-${sessionId}-primary`;
     this.cameraState = "requesting";
     this.cameraErrorText = null;
     this.cameraErrorContext = null;
@@ -618,18 +649,19 @@ export class MemeMirrorApp {
     this.updateCameraControls();
     this.setStatus("Камерын дүрс бэлэн. Харааны загварууд ачаалж байна…", "loading", true);
     await this.populateCameras();
-    const detector = await this.ensureDetector();
+    const runtime = await this.ensureDetector();
     if (token !== this.cameraToken || this.destroyed) {
       this.stopCamera("", false);
       return;
     }
-    if (!detector) {
+    if (!runtime) {
       const detail = this.cameraErrorText ?? this.visionError ?? "Загвар ачаалагдаагүй тул камер унтарлаа.";
       this.stopCamera("", false, true);
       this.setStatus(detail, "error");
       if (this.mode === "mimic" && this.mimic?.phase === "ready") this.renderMimicReady();
       return;
     }
+    runtime.setSession(sessionId);
     this.cameraState = "live";
     this.cameraStartedAt = performance.now();
     this.cameraErrorText = null;
@@ -718,31 +750,54 @@ export class MemeMirrorApp {
     const now = performance.now();
     const video = this.video;
     if (video && video.readyState >= 2 && !this.busy && now - this.lastInfer >= this.inferInterval) {
-      this.busy = true;
-      const started = performance.now();
-      try {
-        const frame = this.detectionFrame(video);
-        if (!frame) throw new Error("video frame not ready");
-        const raw = this.detector!.detect(frame, now);
-        const observation = extractObservation(raw, frame.width / Math.max(1, frame.height), now);
-        this.lastObservation = observation;
-        this.inferFrames++;
-        this.handleObservation(observation, now);
-        if (!this.firstMatchLatency && this.activeResult) {
-          this.firstMatchLatency = now - this.cameraStartedAt;
-        }
-      } catch (e) {
-        console.error("inference", e);
-        if (this.cameraState === "live") {
-          this.setStatus("Кадр боловсруулахад алдаа гарлаа. Камерыг унтрааж дахин асаана уу.", "error");
-        }
-      } finally {
-        const dt = performance.now() - started;
-        if (dt > 210) this.inferInterval = Math.min(DETECTION.maxIntervalMs, this.inferInterval + 20);
-        else if (dt < 90) this.inferInterval = Math.max(DETECTION.minIntervalMs, this.inferInterval - 10);
+      const frame = this.detectionFrame(video);
+      if (!frame) {
         this.busy = false;
+      } else if (!this.runtime) {
+        this.busy = false;
+      } else {
+        this.busy = true;
+        const session = this.sessionId;
+        const frameSeq = ++this.frameSeq;
+        this.lastInfer = now;
+        this.runtime
+          .detect(frame, now, { frameSeq })
+          .then((result) => {
+            if (this.destroyed || !this.stream || this.sessionId !== session) return;
+            const observation = extractObservation(result.raw, frame.width / Math.max(1, frame.height), result.capturedAt);
+            observation.tracking = {
+              sessionId: session,
+              frameSeq: result.frameSeq,
+              source: "camera",
+              personTrackId: observation.facePresent || observation.bodyVisible ? this.personTrackId : null,
+            };
+            this.lastObservation = observation;
+            this.inferFrames++;
+            this.handleObservation(observation, result.capturedAt);
+            if (!this.firstMatchLatency && this.activeResult) {
+              this.firstMatchLatency = result.capturedAt - this.cameraStartedAt;
+            }
+            const profile = selectDetectionProfile({
+              viewportWidth: window.innerWidth,
+              devicePixelRatio: window.devicePixelRatio,
+              lastInferenceMs: result.inferenceMs,
+              currentWidth: this.inputWidth,
+              currentInterval: this.inferInterval,
+            });
+            this.inputWidth = profile.inputMaxWidth;
+            this.inferInterval = profile.intervalMs;
+          })
+          .catch((e: unknown) => {
+            if (e instanceof VisionCancelledError) return;
+            console.error("inference", e);
+            if (this.cameraState === "live") {
+              this.setStatus("Кадр боловсруулахад алдаа гарлаа. Камерыг унтрааж дахин асаана уу.", "error");
+            }
+          })
+          .finally(() => {
+            this.busy = false;
+          });
       }
-      this.lastInfer = now;
       if (now - this.lastStatsAt > 1000) {
         this.inferFps = this.inferFrames;
         this.inferFrames = 0;
@@ -1711,7 +1766,7 @@ export class MemeMirrorApp {
 
   private detectionFrame(video: HTMLVideoElement): HTMLCanvasElement | null {
     if (!video.videoWidth || !video.videoHeight) return null;
-    const max = DETECTION.inputMaxWidth;
+    const max = this.inputWidth;
     const scale = Math.min(1, max / video.videoWidth);
     const w = Math.max(2, Math.round(video.videoWidth * scale));
     const h = Math.max(2, Math.round(video.videoHeight * scale));
@@ -1963,8 +2018,8 @@ export class MemeMirrorApp {
     const cands = this.index && obs ? debugCandidates(this.index, obs, 6) : [];
     panel.textContent = [
       `model=${FEATURE_MODEL}`,
-      `backend=${this.detector?.activeDelegate ?? "-"} hand=${this.detector?.hasHands ? "on" : "off"}`,
-      `previewFPS=${this.previewFps} inferFPS=${this.inferFps} interval=${this.inferInterval | 0}ms firstMatch=${this.firstMatchLatency ? `${(this.firstMatchLatency / 1000).toFixed(1)}s` : "—"}`,
+      `vision=${this.runtime?.activeMode ?? "-"} backend=${this.runtime?.activeDelegate ?? "-"} hand=${this.runtime?.hasHands ? "on" : "off"}`,
+      `previewFPS=${this.previewFps} inferFPS=${this.inferFps} interval=${this.inferInterval | 0}ms input=${this.inputWidth}px firstMatch=${this.firstMatchLatency ? `${(this.firstMatchLatency / 1000).toFixed(1)}s` : "—"}`,
       `faces=${obs?.faceCount ?? 0} hands=${obs?.handsInFrame ?? 0} body=${obs?.bodyVisible ? "yes" : "no"}`,
       `signals=${obs ? Object.entries(obs.signals).map(([k, v]) => `${k}=${(v as number).toFixed(2)}`).join(" ") : "-"}`,
       `index=${this.index?.counts.templates ?? 0} cameraReady=${this.index?.counts.cameraReady ?? 0}`,
@@ -1995,7 +2050,7 @@ export class MemeMirrorApp {
     if (this.raf) cancelAnimationFrame(this.raf);
     this.clearMimicTimer();
     this.discardRecording();
-    this.detector?.close();
-    this.detector = null;
+    this.runtime?.close();
+    this.runtime = null;
   }
 }
