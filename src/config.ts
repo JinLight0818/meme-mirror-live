@@ -62,7 +62,10 @@ export const DETECTION = {
   minIntervalMs: 90,
   maxIntervalMs: 280,
   handEveryNthFrame: 2,
+  handMaxAgeMs: 1200,
   inputMaxWidth: 640,
+  /** One-person runtime default; two-person mode can construct a runtime with 2. */
+  maxPeople: 1,
 } as const;
 
 export function signalLabel(key: SignalKey): string {
