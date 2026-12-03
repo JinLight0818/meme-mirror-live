@@ -78,8 +78,12 @@ def clone_index(count: int) -> tuple[dict, list[dict]]:
 
 def preview_benchmark(rows: list[dict], work: Path, repeats: int) -> dict:
     """Encode real WebP previews from the published source previews."""
-    sources = [MEDIA / Path(r["image"]["preview"]).name for r in rows[:6]]
-    sources = [p for p in sources if p.exists()]
+    # clone_index rewrites preview paths, so read the real content-addressed
+    # media directory instead of trusting the synthetic row paths.
+    sources = sorted(
+        p for p in MEDIA.glob("*.webp") if "-thumb-" not in p.name and not p.name.startswith(".tmp-")
+    )
+    sources = sources[:6]
     if not sources:
         return {"skipped": "no published media"}
     out = work / "previews"

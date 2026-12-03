@@ -1676,17 +1676,47 @@ def main() -> int:
                 "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн.",
             }
         )
-    rejected = [
-        {
-            "id": e["id"],
-            "reason": e["reason"],
-            "detail": e.get("detail", ""),
-            "referenceId": e.get("referenceId"),
-            "action": "Эх сурвалж, лиценз эсвэл лавлах шинжийг зассаны дараа дахин build хийнэ.",
-        }
-        for e in excluded
-        if e["reason"] not in ("reference-no-metadata",)
-    ]
+    rejected = []
+    for e in excluded:
+        if e["reason"] == "reference-no-metadata":
+            continue
+        evidence = []
+        for fr in feature_rows.values():
+            if fr.get("templateId") != e["id"]:
+                continue
+            ext = fr.get("extraction") or {}
+            evidence.append(
+                {
+                    "key": fr.get("key"),
+                    "referenceId": fr.get("referenceId"),
+                    "bodyVisible": bool(ext.get("bodyVisible")),
+                    "facePresent": bool(ext.get("facePresent")),
+                    "handsInFrame": ext.get("handsInFrame", 0),
+                    "signals": sorted((ext.get("signals") or {}).keys()),
+                    "notes": ext.get("notes") or [],
+                }
+            )
+        if e["reason"] == "too-few-visible-signals":
+            action = (
+                "Бүтэн кадрт нүүр/биеийн landmark хангалттай гараагүй. "
+                "Илүү тод, бүтэн биетэй (эсвэл нүүр/гар нь саадгүй) эх зураг сонгоод дахин build хийнэ."
+            )
+        elif e["reason"].startswith("rights-"):
+            action = "Лицензийг баталгаажуулж, зөвшөөрөгдсөн эх сурвалжаар солино."
+        elif e["reason"] == "unresolved-dedupe":
+            action = "data/dedupe_decisions.json дээр шалтгаантай same/different шийдвэр бичнэ."
+        else:
+            action = "Эх сурвалж, лиценз эсвэл лавлах шинжийг зассаны дараа дахин build хийнэ."
+        rejected.append(
+            {
+                "id": e["id"],
+                "reason": e["reason"],
+                "detail": e.get("detail", ""),
+                "referenceId": e.get("referenceId"),
+                "action": action,
+                "evidence": evidence,
+            }
+        )
     write_json(
         A1_HANDOFF,
         {

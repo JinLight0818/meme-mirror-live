@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T15:44:39+00:00",
+ "generatedAt": "2026-12-03T15:57:19+00:00",
  "samePairs": [
   {
    "template": "dab",
@@ -202,6 +202,406 @@
    "outcome": "merge-local-geometry"
   },
   {
+   "template": "einstein-tongue",
+   "transform": "resized_jpeg",
+   "distance": 0,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1730
+    ],
+    "good": 728,
+    "inliers": 712,
+    "inlierRatio": 0.978,
+    "det": 0.3158,
+    "inlierArea": 0.5296,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "einstein-tongue",
+   "transform": "mirrored",
+   "distance": 0,
+   "matchedVariants": "full:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 26,
+    "inliers": 5,
+    "inlierRatio": 0.1923,
+    "det": 39.2566,
+    "inlierArea": 0.0605,
+    "strong": false
+   },
+   "outcome": "merge-phash"
+  },
+  {
+   "template": "einstein-tongue",
+   "transform": "bordered",
+   "distance": 4,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1080,
+    "inliers": 1039,
+    "inlierRatio": 0.962,
+    "det": 0.8504,
+    "inlierArea": 0.5964,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "einstein-tongue",
+   "transform": "cropped",
+   "distance": 16,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 902,
+    "inliers": 866,
+    "inlierRatio": 0.9601,
+    "det": 1.179,
+    "inlierArea": 0.5552,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "einstein-tongue",
+   "transform": "crop65",
+   "distance": 12,
+   "matchedVariants": "crop55:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1945
+    ],
+    "good": 372,
+    "inliers": 352,
+    "inlierRatio": 0.9462,
+    "det": 1.2592,
+    "inlierArea": 0.1623,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "einstein-tongue",
+   "transform": "text",
+   "distance": 0,
+   "matchedVariants": "crop55:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1649,
+    "inliers": 1647,
+    "inlierRatio": 0.9988,
+    "det": 0.9994,
+    "inlierArea": 0.5484,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "einstein-tongue",
+   "transform": "bordertext",
+   "distance": 2,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1062,
+    "inliers": 1020,
+    "inlierRatio": 0.9605,
+    "det": 0.8418,
+    "inlierArea": 0.5956,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "einstein-tongue",
+   "transform": "aspect_square",
+   "distance": 6,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1445,
+    "inliers": 1409,
+    "inlierRatio": 0.9751,
+    "det": 0.9993,
+    "inlierArea": 0.5971,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "einstein-tongue",
+   "transform": "screenshot",
+   "distance": 6,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1185,
+    "inliers": 1157,
+    "inlierRatio": 0.9764,
+    "det": 0.7754,
+    "inlierArea": 0.5979,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "einstein-tongue",
+   "transform": "frame_text_aspect",
+   "distance": 10,
+   "matchedVariants": "full:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1027,
+    "inliers": 989,
+    "inlierRatio": 0.963,
+    "det": 0.8549,
+    "inlierArea": 0.5897,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "facepalm",
+   "transform": "resized_jpeg",
+   "distance": 0,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1497,
+     864
+    ],
+    "good": 504,
+    "inliers": 479,
+    "inlierRatio": 0.9504,
+    "det": 0.3163,
+    "inlierArea": 0.4484,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "facepalm",
+   "transform": "mirrored",
+   "distance": 0,
+   "matchedVariants": "full:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1497,
+     1500
+    ],
+    "good": 25,
+    "inliers": 7,
+    "inlierRatio": 0.28,
+    "det": 0.0093,
+    "inlierArea": 0.0175,
+    "strong": false
+   },
+   "outcome": "merge-phash"
+  },
+  {
+   "template": "facepalm",
+   "transform": "bordered",
+   "distance": 8,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1497,
+     1585
+    ],
+    "good": 933,
+    "inliers": 916,
+    "inlierRatio": 0.9818,
+    "det": 0.8573,
+    "inlierArea": 0.5265,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "facepalm",
+   "transform": "cropped",
+   "distance": 14,
+   "matchedVariants": "crop90:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1497,
+     1328
+    ],
+    "good": 710,
+    "inliers": 693,
+    "inlierRatio": 0.9761,
+    "det": 1.1797,
+    "inlierArea": 0.4812,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "facepalm",
+   "transform": "crop65",
+   "distance": 6,
+   "matchedVariants": "crop55:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1497,
+     675
+    ],
+    "good": 412,
+    "inliers": 383,
+    "inlierRatio": 0.9296,
+    "det": 1.2749,
+    "inlierArea": 0.2436,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "facepalm",
+   "transform": "text",
+   "distance": 0,
+   "matchedVariants": "crop55:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1497,
+     1329
+    ],
+    "good": 1108,
+    "inliers": 1102,
+    "inlierRatio": 0.9946,
+    "det": 0.9991,
+    "inlierArea": 0.478,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "facepalm",
+   "transform": "bordertext",
+   "distance": 12,
+   "matchedVariants": "crop90:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1497,
+     1574
+    ],
+    "good": 838,
+    "inliers": 822,
+    "inlierRatio": 0.9809,
+    "det": 0.8543,
+    "inlierArea": 0.5203,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "facepalm",
+   "transform": "aspect_square",
+   "distance": 16,
+   "matchedVariants": "full:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1497,
+     1741
+    ],
+    "good": 1192,
+    "inliers": 1171,
+    "inlierRatio": 0.9824,
+    "det": 1.0107,
+    "inlierArea": 0.529,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "facepalm",
+   "transform": "screenshot",
+   "distance": 8,
+   "matchedVariants": "crop55:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1497,
+     1383
+    ],
+    "good": 965,
+    "inliers": 947,
+    "inlierRatio": 0.9813,
+    "det": 0.7774,
+    "inlierArea": 0.5212,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "facepalm",
+   "transform": "frame_text_aspect",
+   "distance": 16,
+   "matchedVariants": "crop55:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1497,
+     1653
+    ],
+    "good": 805,
+    "inliers": 789,
+    "inlierRatio": 0.9801,
+    "det": 0.8582,
+    "inlierArea": 0.4999,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
    "template": "gangnam-style",
    "transform": "resized_jpeg",
    "distance": 0,
@@ -397,6 +797,206 @@
     "inlierRatio": 0.9684,
     "det": 0.9741,
     "inlierArea": 0.5257,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "hide-the-pain-harold",
+   "transform": "resized_jpeg",
+   "distance": 0,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1680
+    ],
+    "good": 652,
+    "inliers": 646,
+    "inlierRatio": 0.9908,
+    "det": 0.3229,
+    "inlierArea": 0.3203,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "hide-the-pain-harold",
+   "transform": "mirrored",
+   "distance": 0,
+   "matchedVariants": "full:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 25,
+    "inliers": 6,
+    "inlierRatio": 0.24,
+    "det": 0.1795,
+    "inlierArea": 0.0387,
+    "strong": false
+   },
+   "outcome": "merge-phash"
+  },
+  {
+   "template": "hide-the-pain-harold",
+   "transform": "bordered",
+   "distance": 0,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1079,
+    "inliers": 1044,
+    "inlierRatio": 0.9676,
+    "det": 0.7976,
+    "inlierArea": 0.5468,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "hide-the-pain-harold",
+   "transform": "cropped",
+   "distance": 22,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 958,
+    "inliers": 906,
+    "inlierRatio": 0.9457,
+    "det": 1.2208,
+    "inlierArea": 0.4443,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "hide-the-pain-harold",
+   "transform": "crop65",
+   "distance": 4,
+   "matchedVariants": "crop55:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1900
+    ],
+    "good": 616,
+    "inliers": 582,
+    "inlierRatio": 0.9448,
+    "det": 1.2288,
+    "inlierArea": 0.2031,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "hide-the-pain-harold",
+   "transform": "text",
+   "distance": 0,
+   "matchedVariants": "crop55:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1763,
+    "inliers": 1754,
+    "inlierRatio": 0.9949,
+    "det": 1.0008,
+    "inlierArea": 0.4627,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "hide-the-pain-harold",
+   "transform": "bordertext",
+   "distance": 4,
+   "matchedVariants": "crop55:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1065,
+    "inliers": 1029,
+    "inlierRatio": 0.9662,
+    "det": 0.8035,
+    "inlierArea": 0.4916,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "hide-the-pain-harold",
+   "transform": "aspect_square",
+   "distance": 6,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1365,
+    "inliers": 1318,
+    "inlierRatio": 0.9656,
+    "det": 1.0008,
+    "inlierArea": 0.4124,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "hide-the-pain-harold",
+   "transform": "screenshot",
+   "distance": 2,
+   "matchedVariants": "crop90:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1506,
+    "inliers": 1466,
+    "inlierRatio": 0.9734,
+    "det": 0.9936,
+    "inlierArea": 0.5065,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "hide-the-pain-harold",
+   "transform": "frame_text_aspect",
+   "distance": 10,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 922,
+    "inliers": 873,
+    "inlierRatio": 0.9469,
+    "det": 0.793,
+    "inlierArea": 0.3955,
     "strong": true
    },
    "outcome": "merge-local-geometry"
@@ -802,6 +1402,206 @@
    "outcome": "merge-local-geometry"
   },
   {
+   "template": "mic-drop",
+   "transform": "resized_jpeg",
+   "distance": 0,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1751,
+     916
+    ],
+    "good": 507,
+    "inliers": 499,
+    "inlierRatio": 0.9842,
+    "det": 0.3286,
+    "inlierArea": 0.3093,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "mic-drop",
+   "transform": "mirrored",
+   "distance": 0,
+   "matchedVariants": "full:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1751,
+     1749
+    ],
+    "good": 53,
+    "inliers": 11,
+    "inlierRatio": 0.2075,
+    "det": 0.3528,
+    "inlierArea": 0.1663,
+    "strong": false
+   },
+   "outcome": "merge-phash"
+  },
+  {
+   "template": "mic-drop",
+   "transform": "bordered",
+   "distance": 0,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1751,
+     1773
+    ],
+    "good": 807,
+    "inliers": 782,
+    "inlierRatio": 0.969,
+    "det": 0.7971,
+    "inlierArea": 0.3642,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "mic-drop",
+   "transform": "cropped",
+   "distance": 12,
+   "matchedVariants": "crop90:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1751,
+     1732
+    ],
+    "good": 810,
+    "inliers": 772,
+    "inlierRatio": 0.9531,
+    "det": 1.2422,
+    "inlierArea": 0.3425,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "mic-drop",
+   "transform": "crop65",
+   "distance": 4,
+   "matchedVariants": "crop55:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1751,
+     1256
+    ],
+    "good": 425,
+    "inliers": 403,
+    "inlierRatio": 0.9482,
+    "det": 1.1777,
+    "inlierArea": 0.2024,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "mic-drop",
+   "transform": "text",
+   "distance": 0,
+   "matchedVariants": "crop55:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1751,
+     1742
+    ],
+    "good": 1323,
+    "inliers": 1315,
+    "inlierRatio": 0.994,
+    "det": 0.9966,
+    "inlierArea": 0.2965,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "mic-drop",
+   "transform": "bordertext",
+   "distance": 8,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1751,
+     1773
+    ],
+    "good": 798,
+    "inliers": 775,
+    "inlierRatio": 0.9712,
+    "det": 0.8098,
+    "inlierArea": 0.3605,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "mic-drop",
+   "transform": "aspect_square",
+   "distance": 18,
+   "matchedVariants": "crop90:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1751,
+     2000
+    ],
+    "good": 1012,
+    "inliers": 987,
+    "inlierRatio": 0.9753,
+    "det": 0.9669,
+    "inlierArea": 0.3589,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "mic-drop",
+   "transform": "screenshot",
+   "distance": 8,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1751,
+     1874
+    ],
+    "good": 1210,
+    "inliers": 1198,
+    "inlierRatio": 0.9901,
+    "det": 1.0062,
+    "inlierArea": 0.371,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "mic-drop",
+   "transform": "frame_text_aspect",
+   "distance": 20,
+   "matchedVariants": "crop90:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1751,
+     1998
+    ],
+    "good": 696,
+    "inliers": 665,
+    "inlierRatio": 0.9555,
+    "det": 0.8281,
+    "inlierArea": 0.3437,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
    "template": "owling",
    "transform": "resized_jpeg",
    "distance": 0,
@@ -1010,13 +1810,13 @@
     "available": true,
     "keypoints": [
      2000,
-     1595
+     1804
     ],
-    "good": 736,
-    "inliers": 714,
-    "inlierRatio": 0.9701,
-    "det": 0.316,
-    "inlierArea": 0.416,
+    "good": 718,
+    "inliers": 704,
+    "inlierRatio": 0.9805,
+    "det": 0.317,
+    "inlierArea": 0.4376,
     "strong": true
    },
    "outcome": "merge-local-geometry"
@@ -1032,11 +1832,11 @@
      2000,
      2000
     ],
-    "good": 71,
-    "inliers": 17,
-    "inlierRatio": 0.2394,
-    "det": 2.2543,
-    "inlierArea": 0.0189,
+    "good": 30,
+    "inliers": 8,
+    "inlierRatio": 0.2667,
+    "det": 0.1221,
+    "inlierArea": 0.006,
     "strong": false
    },
    "outcome": "merge-phash"
@@ -1044,7 +1844,7 @@
   {
    "template": "planking",
    "transform": "bordered",
-   "distance": 0,
+   "distance": 2,
    "matchedVariants": "full:crop90",
    "local": {
     "available": true,
@@ -1052,11 +1852,11 @@
      2000,
      2000
     ],
-    "good": 1076,
-    "inliers": 1054,
-    "inlierRatio": 0.9796,
-    "det": 0.812,
-    "inlierArea": 0.5567,
+    "good": 998,
+    "inliers": 967,
+    "inlierRatio": 0.9689,
+    "det": 0.8129,
+    "inlierArea": 0.5015,
     "strong": true
    },
    "outcome": "merge-local-geometry"
@@ -1064,19 +1864,19 @@
   {
    "template": "planking",
    "transform": "cropped",
-   "distance": 8,
-   "matchedVariants": "crop90:full",
+   "distance": 16,
+   "matchedVariants": "crop75:crop90",
    "local": {
     "available": true,
     "keypoints": [
      2000,
      2000
     ],
-    "good": 987,
-    "inliers": 956,
-    "inlierRatio": 0.9686,
-    "det": 1.237,
-    "inlierArea": 0.4977,
+    "good": 746,
+    "inliers": 711,
+    "inlierRatio": 0.9531,
+    "det": 1.2537,
+    "inlierArea": 0.3798,
     "strong": true
    },
    "outcome": "merge-local-geometry"
@@ -1090,13 +1890,13 @@
     "available": true,
     "keypoints": [
      2000,
-     1861
+     1955
     ],
-    "good": 610,
-    "inliers": 570,
-    "inlierRatio": 0.9344,
-    "det": 1.2673,
-    "inlierArea": 0.2279,
+    "good": 463,
+    "inliers": 426,
+    "inlierRatio": 0.9201,
+    "det": 1.3289,
+    "inlierArea": 0.1848,
     "strong": true
    },
    "outcome": "merge-local-geometry"
@@ -1112,11 +1912,11 @@
      2000,
      2000
     ],
-    "good": 1642,
-    "inliers": 1637,
-    "inlierRatio": 0.997,
-    "det": 0.9996,
-    "inlierArea": 0.5027,
+    "good": 1424,
+    "inliers": 1415,
+    "inlierRatio": 0.9937,
+    "det": 0.9985,
+    "inlierArea": 0.4965,
     "strong": true
    },
    "outcome": "merge-local-geometry"
@@ -1124,19 +1924,19 @@
   {
    "template": "planking",
    "transform": "bordertext",
-   "distance": 6,
-   "matchedVariants": "full:crop90",
+   "distance": 2,
+   "matchedVariants": "crop55:crop55",
    "local": {
     "available": true,
     "keypoints": [
      2000,
      2000
     ],
-    "good": 1040,
-    "inliers": 1014,
-    "inlierRatio": 0.975,
-    "det": 0.82,
-    "inlierArea": 0.5491,
+    "good": 942,
+    "inliers": 909,
+    "inlierRatio": 0.965,
+    "det": 0.8111,
+    "inlierArea": 0.4857,
     "strong": true
    },
    "outcome": "merge-local-geometry"
@@ -1144,19 +1944,19 @@
   {
    "template": "planking",
    "transform": "aspect_square",
-   "distance": 8,
-   "matchedVariants": "full:full",
+   "distance": 10,
+   "matchedVariants": "crop90:crop75",
    "local": {
     "available": true,
     "keypoints": [
      2000,
      2000
     ],
-    "good": 1495,
-    "inliers": 1464,
-    "inlierRatio": 0.9793,
-    "det": 0.9958,
-    "inlierArea": 0.5674,
+    "good": 1410,
+    "inliers": 1387,
+    "inlierRatio": 0.9837,
+    "det": 0.9997,
+    "inlierArea": 0.5754,
     "strong": true
    },
    "outcome": "merge-local-geometry"
@@ -1164,19 +1964,19 @@
   {
    "template": "planking",
    "transform": "screenshot",
-   "distance": 0,
-   "matchedVariants": "crop75:crop75",
+   "distance": 6,
+   "matchedVariants": "crop90:crop75",
    "local": {
     "available": true,
     "keypoints": [
      2000,
      2000
     ],
-    "good": 1607,
-    "inliers": 1582,
-    "inlierRatio": 0.9844,
-    "det": 1.0001,
-    "inlierArea": 0.5665,
+    "good": 1486,
+    "inliers": 1466,
+    "inlierRatio": 0.9865,
+    "det": 1.0006,
+    "inlierArea": 0.6059,
     "strong": true
    },
    "outcome": "merge-local-geometry"
@@ -1184,19 +1984,219 @@
   {
    "template": "planking",
    "transform": "frame_text_aspect",
-   "distance": 8,
-   "matchedVariants": "full:crop90",
+   "distance": 12,
+   "matchedVariants": "crop90:crop55",
    "local": {
     "available": true,
     "keypoints": [
      2000,
      2000
     ],
-    "good": 985,
-    "inliers": 957,
-    "inlierRatio": 0.9716,
-    "det": 0.8116,
-    "inlierArea": 0.5521,
+    "good": 924,
+    "inliers": 895,
+    "inlierRatio": 0.9686,
+    "det": 0.8119,
+    "inlierArea": 0.4906,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "slav-squat",
+   "transform": "resized_jpeg",
+   "distance": 0,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1978,
+     1385
+    ],
+    "good": 768,
+    "inliers": 741,
+    "inlierRatio": 0.9648,
+    "det": 0.3183,
+    "inlierArea": 0.6379,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "slav-squat",
+   "transform": "mirrored",
+   "distance": 0,
+   "matchedVariants": "full:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1978,
+     1983
+    ],
+    "good": 46,
+    "inliers": 6,
+    "inlierRatio": 0.1304,
+    "det": 2.3469,
+    "inlierArea": 0.1572,
+    "strong": false
+   },
+   "outcome": "merge-phash"
+  },
+  {
+   "template": "slav-squat",
+   "transform": "bordered",
+   "distance": 4,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1978,
+     2000
+    ],
+    "good": 1023,
+    "inliers": 1003,
+    "inlierRatio": 0.9804,
+    "det": 0.8103,
+    "inlierArea": 0.7495,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "slav-squat",
+   "transform": "cropped",
+   "distance": 16,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1978,
+     1835
+    ],
+    "good": 847,
+    "inliers": 808,
+    "inlierRatio": 0.954,
+    "det": 1.2347,
+    "inlierArea": 0.6092,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "slav-squat",
+   "transform": "crop65",
+   "distance": 6,
+   "matchedVariants": "crop55:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1978,
+     566
+    ],
+    "good": 346,
+    "inliers": 313,
+    "inlierRatio": 0.9046,
+    "det": 1.2654,
+    "inlierArea": 0.2428,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "slav-squat",
+   "transform": "text",
+   "distance": 0,
+   "matchedVariants": "crop55:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1978,
+     1982
+    ],
+    "good": 1405,
+    "inliers": 1378,
+    "inlierRatio": 0.9808,
+    "det": 1.0001,
+    "inlierArea": 0.6421,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "slav-squat",
+   "transform": "bordertext",
+   "distance": 6,
+   "matchedVariants": "crop75:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1978,
+     2000
+    ],
+    "good": 1019,
+    "inliers": 995,
+    "inlierRatio": 0.9764,
+    "det": 0.8103,
+    "inlierArea": 0.693,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "slav-squat",
+   "transform": "aspect_square",
+   "distance": 4,
+   "matchedVariants": "crop75:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1978,
+     2000
+    ],
+    "good": 1397,
+    "inliers": 1356,
+    "inlierRatio": 0.9707,
+    "det": 1.0012,
+    "inlierArea": 0.7737,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "slav-squat",
+   "transform": "screenshot",
+   "distance": 6,
+   "matchedVariants": "crop75:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1978,
+     2000
+    ],
+    "good": 1303,
+    "inliers": 1263,
+    "inlierRatio": 0.9693,
+    "det": 0.9841,
+    "inlierArea": 0.7659,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "slav-squat",
+   "transform": "frame_text_aspect",
+   "distance": 12,
+   "matchedVariants": "crop75:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1978,
+     2000
+    ],
+    "good": 952,
+    "inliers": 929,
+    "inlierRatio": 0.9758,
+    "det": 0.8042,
+    "inlierArea": 0.6844,
     "strong": true
    },
    "outcome": "merge-local-geometry"
@@ -1405,6 +2405,46 @@
  "differentPairs": [
   {
    "a": "dab",
+   "b": "einstein-tongue",
+   "distance": 24,
+   "matchedVariants": "crop75:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 23,
+    "inliers": 6,
+    "inlierRatio": 0.2609,
+    "det": 0.1978,
+    "inlierArea": 0.0268,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "dab",
+   "b": "facepalm",
+   "distance": 16,
+   "matchedVariants": "full:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1497
+    ],
+    "good": 27,
+    "inliers": 5,
+    "inlierRatio": 0.1852,
+    "det": 0.2465,
+    "inlierArea": 0.0791,
+    "strong": false
+   },
+   "outcome": "review"
+  },
+  {
+   "a": "dab",
    "b": "gangnam-style",
    "distance": 24,
    "matchedVariants": "full:crop90",
@@ -1419,6 +2459,26 @@
     "inlierRatio": 0.2632,
     "det": 0.0124,
     "inlierArea": 0.1104,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "dab",
+   "b": "hide-the-pain-harold",
+   "distance": 20,
+   "matchedVariants": "crop55:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 18,
+    "inliers": 4,
+    "inlierRatio": 0.2222,
+    "det": 0.0033,
+    "inlierArea": 0.1202,
     "strong": false
    },
    "outcome": "separate"
@@ -1465,6 +2525,26 @@
   },
   {
    "a": "dab",
+   "b": "mic-drop",
+   "distance": 24,
+   "matchedVariants": "crop55:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1751
+    ],
+    "good": 19,
+    "inliers": 8,
+    "inlierRatio": 0.4211,
+    "det": 0.0082,
+    "inlierArea": 0.104,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "dab",
    "b": "owling",
    "distance": 24,
    "matchedVariants": "full:crop75",
@@ -1486,19 +2566,39 @@
   {
    "a": "dab",
    "b": "planking",
-   "distance": 24,
-   "matchedVariants": "crop75:crop75",
+   "distance": 26,
+   "matchedVariants": "full:crop90",
    "local": {
     "available": true,
     "keypoints": [
      2000,
      2000
     ],
-    "good": 29,
-    "inliers": 6,
-    "inlierRatio": 0.2069,
-    "det": 0.0031,
-    "inlierArea": 0.1025,
+    "good": 26,
+    "inliers": 7,
+    "inlierRatio": 0.2692,
+    "det": 0.0003,
+    "inlierArea": 0.1586,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "dab",
+   "b": "slav-squat",
+   "distance": 22,
+   "matchedVariants": "mirror:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1978
+    ],
+    "good": 38,
+    "inliers": 4,
+    "inlierRatio": 0.1053,
+    "det": 0.0,
+    "inlierArea": 0.1255,
     "strong": false
    },
    "outcome": "separate"
@@ -1519,6 +2619,406 @@
     "inlierRatio": 0.24,
     "det": 0.4127,
     "inlierArea": 0.0282,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "einstein-tongue",
+   "b": "facepalm",
+   "distance": 24,
+   "matchedVariants": "crop75:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1497
+    ],
+    "good": 18,
+    "inliers": 5,
+    "inlierRatio": 0.2778,
+    "det": 0.0887,
+    "inlierArea": 0.0457,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "einstein-tongue",
+   "b": "gangnam-style",
+   "distance": 22,
+   "matchedVariants": "full:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 23,
+    "inliers": 6,
+    "inlierRatio": 0.2609,
+    "det": 0.0478,
+    "inlierArea": 0.1727,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "einstein-tongue",
+   "b": "hide-the-pain-harold",
+   "distance": 24,
+   "matchedVariants": "mirror:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 17,
+    "inliers": 3,
+    "inlierRatio": 0.1765,
+    "det": 0.0036,
+    "inlierArea": 0.0002,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "einstein-tongue",
+   "b": "ice-bucket-challenge",
+   "distance": 28,
+   "matchedVariants": "full:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 21,
+    "inliers": 6,
+    "inlierRatio": 0.2857,
+    "det": 0.1809,
+    "inlierArea": 0.1536,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "einstein-tongue",
+   "b": "merkel-raute",
+   "distance": 22,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 21,
+    "inliers": 5,
+    "inlierRatio": 0.2381,
+    "det": 0.0976,
+    "inlierArea": 0.0301,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "einstein-tongue",
+   "b": "mic-drop",
+   "distance": 24,
+   "matchedVariants": "mirror:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1751
+    ],
+    "good": 19,
+    "inliers": 8,
+    "inlierRatio": 0.4211,
+    "det": 0.1752,
+    "inlierArea": 0.1856,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "einstein-tongue",
+   "b": "owling",
+   "distance": 22,
+   "matchedVariants": "crop90:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 25,
+    "inliers": 8,
+    "inlierRatio": 0.32,
+    "det": 0.0002,
+    "inlierArea": 0.1239,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "einstein-tongue",
+   "b": "planking",
+   "distance": 22,
+   "matchedVariants": "mirror:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 19,
+    "inliers": 5,
+    "inlierRatio": 0.2632,
+    "det": 10.0503,
+    "inlierArea": 0.057,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "einstein-tongue",
+   "b": "slav-squat",
+   "distance": 26,
+   "matchedVariants": "crop55:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1978
+    ],
+    "good": 27,
+    "inliers": 6,
+    "inlierRatio": 0.2222,
+    "det": 0.008,
+    "inlierArea": 0.1798,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "einstein-tongue",
+   "b": "tebowing",
+   "distance": 24,
+   "matchedVariants": "crop75:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 26,
+    "inliers": 7,
+    "inlierRatio": 0.2692,
+    "det": 0.0001,
+    "inlierArea": 0.1628,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "facepalm",
+   "b": "gangnam-style",
+   "distance": 22,
+   "matchedVariants": "full:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1497,
+     2000
+    ],
+    "good": 27,
+    "inliers": 4,
+    "inlierRatio": 0.1481,
+    "det": 0.0007,
+    "inlierArea": 0.0605,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "facepalm",
+   "b": "hide-the-pain-harold",
+   "distance": 26,
+   "matchedVariants": "mirror:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1497,
+     2000
+    ],
+    "good": 28,
+    "inliers": 9,
+    "inlierRatio": 0.3214,
+    "det": 0.2664,
+    "inlierArea": 0.132,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "facepalm",
+   "b": "ice-bucket-challenge",
+   "distance": 20,
+   "matchedVariants": "full:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1497,
+     2000
+    ],
+    "good": 12,
+    "inliers": 5,
+    "inlierRatio": 0.4167,
+    "det": 0.0292,
+    "inlierArea": 0.0213,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "facepalm",
+   "b": "merkel-raute",
+   "distance": 24,
+   "matchedVariants": "mirror:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1497,
+     2000
+    ],
+    "good": 21,
+    "inliers": 6,
+    "inlierRatio": 0.2857,
+    "det": 0.0496,
+    "inlierArea": 0.0573,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "facepalm",
+   "b": "mic-drop",
+   "distance": 28,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1497,
+     1751
+    ],
+    "good": 26,
+    "inliers": 5,
+    "inlierRatio": 0.1923,
+    "det": 0.0002,
+    "inlierArea": 0.0027,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "facepalm",
+   "b": "owling",
+   "distance": 22,
+   "matchedVariants": "crop75:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1497,
+     2000
+    ],
+    "good": 17,
+    "inliers": 7,
+    "inlierRatio": 0.4118,
+    "det": 0.0083,
+    "inlierArea": 0.0441,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "facepalm",
+   "b": "planking",
+   "distance": 22,
+   "matchedVariants": "mirror:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1497,
+     2000
+    ],
+    "good": 25,
+    "inliers": 7,
+    "inlierRatio": 0.28,
+    "det": 0.0016,
+    "inlierArea": 0.2036,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "facepalm",
+   "b": "slav-squat",
+   "distance": 24,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1497,
+     1978
+    ],
+    "good": 33,
+    "inliers": 7,
+    "inlierRatio": 0.2121,
+    "det": 0.0642,
+    "inlierArea": 0.1011,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "facepalm",
+   "b": "tebowing",
+   "distance": 22,
+   "matchedVariants": "mirror:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1497,
+     2000
+    ],
+    "good": 24,
+    "inliers": 7,
+    "inlierRatio": 0.2917,
+    "det": 0.0331,
+    "inlierArea": 0.0474,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "gangnam-style",
+   "b": "hide-the-pain-harold",
+   "distance": 26,
+   "matchedVariants": "crop90:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 23,
+    "inliers": 6,
+    "inlierRatio": 0.2609,
+    "det": 0.0041,
+    "inlierArea": 0.1682,
     "strong": false
    },
    "outcome": "separate"
@@ -1565,6 +3065,26 @@
   },
   {
    "a": "gangnam-style",
+   "b": "mic-drop",
+   "distance": 28,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1751
+    ],
+    "good": 23,
+    "inliers": 0,
+    "inlierRatio": 0.0,
+    "det": 0.0004,
+    "inlierArea": 0.0,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "gangnam-style",
    "b": "owling",
    "distance": 22,
    "matchedVariants": "full:crop90",
@@ -1586,19 +3106,39 @@
   {
    "a": "gangnam-style",
    "b": "planking",
-   "distance": 26,
-   "matchedVariants": "crop90:crop55",
+   "distance": 24,
+   "matchedVariants": "crop75:full",
    "local": {
     "available": true,
     "keypoints": [
      2000,
      2000
     ],
-    "good": 23,
+    "good": 36,
     "inliers": 6,
-    "inlierRatio": 0.2609,
-    "det": 0.7278,
-    "inlierArea": 0.1113,
+    "inlierRatio": 0.1667,
+    "det": 1.1311,
+    "inlierArea": 0.0761,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "gangnam-style",
+   "b": "slav-squat",
+   "distance": 24,
+   "matchedVariants": "mirror:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1978
+    ],
+    "good": 30,
+    "inliers": 6,
+    "inlierRatio": 0.2,
+    "det": 1.2096,
+    "inlierArea": 0.0782,
     "strong": false
    },
    "outcome": "separate"
@@ -1624,6 +3164,146 @@
    "outcome": "separate"
   },
   {
+   "a": "hide-the-pain-harold",
+   "b": "ice-bucket-challenge",
+   "distance": 24,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 7,
+    "inliers": 0,
+    "inlierRatio": 0.0,
+    "det": 0.0,
+    "inlierArea": 0.0,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "hide-the-pain-harold",
+   "b": "merkel-raute",
+   "distance": 24,
+   "matchedVariants": "mirror:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 21,
+    "inliers": 5,
+    "inlierRatio": 0.2381,
+    "det": 0.0776,
+    "inlierArea": 0.0372,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "hide-the-pain-harold",
+   "b": "mic-drop",
+   "distance": 26,
+   "matchedVariants": "crop75:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1751
+    ],
+    "good": 18,
+    "inliers": 5,
+    "inlierRatio": 0.2778,
+    "det": 0.0218,
+    "inlierArea": 0.0479,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "hide-the-pain-harold",
+   "b": "owling",
+   "distance": 26,
+   "matchedVariants": "crop55:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 17,
+    "inliers": 6,
+    "inlierRatio": 0.3529,
+    "det": 0.0012,
+    "inlierArea": 0.034,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "hide-the-pain-harold",
+   "b": "planking",
+   "distance": 22,
+   "matchedVariants": "mirror:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 19,
+    "inliers": 5,
+    "inlierRatio": 0.2632,
+    "det": 0.0114,
+    "inlierArea": 0.0126,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "hide-the-pain-harold",
+   "b": "slav-squat",
+   "distance": 26,
+   "matchedVariants": "crop90:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1978
+    ],
+    "good": 18,
+    "inliers": 6,
+    "inlierRatio": 0.3333,
+    "det": 0.0518,
+    "inlierArea": 0.0436,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "hide-the-pain-harold",
+   "b": "tebowing",
+   "distance": 26,
+   "matchedVariants": "crop55:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 15,
+    "inliers": 5,
+    "inlierRatio": 0.3333,
+    "det": 0.1274,
+    "inlierArea": 0.0802,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
    "a": "ice-bucket-challenge",
    "b": "merkel-raute",
    "distance": 26,
@@ -1639,6 +3319,26 @@
     "inlierRatio": 0.2941,
     "det": 0.0425,
     "inlierArea": 0.0321,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "ice-bucket-challenge",
+   "b": "mic-drop",
+   "distance": 24,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1751
+    ],
+    "good": 14,
+    "inliers": 7,
+    "inlierRatio": 0.5,
+    "det": 0.1261,
+    "inlierArea": 0.143,
     "strong": false
    },
    "outcome": "separate"
@@ -1667,18 +3367,38 @@
    "a": "ice-bucket-challenge",
    "b": "planking",
    "distance": 26,
-   "matchedVariants": "full:crop90",
+   "matchedVariants": "crop90:mirror",
    "local": {
     "available": true,
     "keypoints": [
      2000,
      2000
     ],
-    "good": 15,
+    "good": 14,
+    "inliers": 5,
+    "inlierRatio": 0.3571,
+    "det": 15.6883,
+    "inlierArea": 0.0725,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "ice-bucket-challenge",
+   "b": "slav-squat",
+   "distance": 26,
+   "matchedVariants": "crop75:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1978
+    ],
+    "good": 29,
     "inliers": 6,
-    "inlierRatio": 0.4,
-    "det": 3.3111,
-    "inlierArea": 0.2013,
+    "inlierRatio": 0.2069,
+    "det": 0.0145,
+    "inlierArea": 0.0855,
     "strong": false
    },
    "outcome": "separate"
@@ -1699,6 +3419,26 @@
     "inlierRatio": 0.3333,
     "det": 0.2132,
     "inlierArea": 0.0154,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "merkel-raute",
+   "b": "mic-drop",
+   "distance": 24,
+   "matchedVariants": "mirror:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1751
+    ],
+    "good": 20,
+    "inliers": 5,
+    "inlierRatio": 0.25,
+    "det": 0.078,
+    "inlierArea": 0.0394,
     "strong": false
    },
    "outcome": "separate"
@@ -1726,19 +3466,39 @@
   {
    "a": "merkel-raute",
    "b": "planking",
-   "distance": 26,
-   "matchedVariants": "crop55:full",
+   "distance": 22,
+   "matchedVariants": "mirror:crop55",
    "local": {
     "available": true,
     "keypoints": [
      2000,
      2000
     ],
-    "good": 16,
-    "inliers": 5,
-    "inlierRatio": 0.3125,
-    "det": 0.0203,
-    "inlierArea": 0.0938,
+    "good": 22,
+    "inliers": 6,
+    "inlierRatio": 0.2727,
+    "det": 0.0,
+    "inlierArea": 0.0091,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "merkel-raute",
+   "b": "slav-squat",
+   "distance": 22,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1978
+    ],
+    "good": 31,
+    "inliers": 6,
+    "inlierRatio": 0.1935,
+    "det": 0.0056,
+    "inlierArea": 0.0446,
     "strong": false
    },
    "outcome": "separate"
@@ -1764,21 +3524,121 @@
    "outcome": "separate"
   },
   {
-   "a": "owling",
+   "a": "mic-drop",
+   "b": "owling",
+   "distance": 22,
+   "matchedVariants": "crop90:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1751,
+     2000
+    ],
+    "good": 13,
+    "inliers": 5,
+    "inlierRatio": 0.3846,
+    "det": 0.1814,
+    "inlierArea": 0.1561,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "mic-drop",
    "b": "planking",
    "distance": 24,
-   "matchedVariants": "crop55:full",
+   "matchedVariants": "crop55:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1751,
+     2000
+    ],
+    "good": 18,
+    "inliers": 6,
+    "inlierRatio": 0.3333,
+    "det": 109.4185,
+    "inlierArea": 0.0148,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "mic-drop",
+   "b": "slav-squat",
+   "distance": 24,
+   "matchedVariants": "full:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1751,
+     1978
+    ],
+    "good": 13,
+    "inliers": 5,
+    "inlierRatio": 0.3846,
+    "det": 0.8425,
+    "inlierArea": 0.0548,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "mic-drop",
+   "b": "tebowing",
+   "distance": 26,
+   "matchedVariants": "crop75:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1751,
+     2000
+    ],
+    "good": 17,
+    "inliers": 5,
+    "inlierRatio": 0.2941,
+    "det": 0.1186,
+    "inlierArea": 0.0135,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "owling",
+   "b": "planking",
+   "distance": 28,
+   "matchedVariants": "full:crop75",
    "local": {
     "available": true,
     "keypoints": [
      2000,
      2000
     ],
-    "good": 23,
-    "inliers": 7,
-    "inlierRatio": 0.3043,
-    "det": 0.5639,
-    "inlierArea": 0.1441,
+    "good": 33,
+    "inliers": 6,
+    "inlierRatio": 0.1818,
+    "det": 0.1061,
+    "inlierArea": 0.0288,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "owling",
+   "b": "slav-squat",
+   "distance": 28,
+   "matchedVariants": "crop75:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1978
+    ],
+    "good": 15,
+    "inliers": 5,
+    "inlierRatio": 0.3333,
+    "det": 0.0447,
+    "inlierArea": 0.0358,
     "strong": false
    },
    "outcome": "separate"
@@ -1805,27 +3665,67 @@
   },
   {
    "a": "planking",
-   "b": "tebowing",
+   "b": "slav-squat",
    "distance": 24,
-   "matchedVariants": "full:full",
+   "matchedVariants": "crop75:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1978
+    ],
+    "good": 23,
+    "inliers": 6,
+    "inlierRatio": 0.2609,
+    "det": 0.0704,
+    "inlierArea": 0.1316,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "planking",
+   "b": "tebowing",
+   "distance": 26,
+   "matchedVariants": "crop55:crop90",
    "local": {
     "available": true,
     "keypoints": [
      2000,
      2000
     ],
-    "good": 30,
+    "good": 27,
     "inliers": 7,
-    "inlierRatio": 0.2333,
-    "det": 0.0791,
-    "inlierArea": 0.0923,
+    "inlierRatio": 0.2593,
+    "det": 0.334,
+    "inlierArea": 0.025,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "slav-squat",
+   "b": "tebowing",
+   "distance": 24,
+   "matchedVariants": "full:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     1978,
+     2000
+    ],
+    "good": 28,
+    "inliers": 5,
+    "inlierRatio": 0.1786,
+    "det": 0.2408,
+    "inlierArea": 0.2094,
     "strong": false
    },
    "outcome": "separate"
   }
  ],
- "sameMax": 18,
- "differentMin": 20,
+ "sameMax": 22,
+ "differentMin": 16,
  "thresholds": {
   "schemaVersion": 2,
   "sameMax": 4,
@@ -1844,21 +3744,30 @@
   "calibration": {
    "identicalResizedAndCompressed": 0,
    "mirrored": 0,
-   "textOverlay": "review",
-   "differentMeme": ">10",
+   "textOverlay": "auto-merge (pHash or local geometry)",
+   "differentMeme": "16-28 bits; 16-bit dab/facepalm is review + explicit different decision",
    "calibratedOn": "data/dedupe_calibration.json",
-   "note": "Auto-merge only near-identical hashes (0-4) or a strong local-geometry match. Cropped/text/border variants at 5-18 go to manual review; they are never auto-deleted. Closest distinct pair was 20 bits on the 6-template calibration set."
+   "note": "Auto-merge only near-identical hashes (0-4) or a strong local-geometry match. Cropped/text/border/aspect/screenshot variants at 5-22 merge when ORB+RANSAC is strong; weak close pairs stay in review and are never auto-deleted. On the 12-template calibration set the worst same-source distance was 22 and the closest different-meme distance was 16 (dab/facepalm, settled as different in data/dedupe_decisions.json)."
   }
  },
  "summary": {
-  "samePairs": 70,
-  "autoMergedSame": 70,
+  "samePairs": 120,
+  "autoMergedSame": 120,
   "reviewSame": 0,
   "wronglySeparatedSame": 0,
-  "differentPairs": 21,
+  "differentPairs": 66,
+  "differentReviewPairs": 1,
   "wronglyMergedDifferent": 0,
-  "strongLocalSame": 63,
+  "strongLocalSame": 108,
   "strongLocalDifferent": 0
  },
- "statement": "Calibration: worst same-source pHash distance 18, closest different-meme distance 20. 70/70 same-source variants merge (pHash or local ORB+RANSAC); 0 stay in review; 0 different-meme pairs merged incorrectly. Text, border, aspect-ratio, screenshot and 65% crop variants are real pixels from the six catalog previews."
+ "differentReview": [
+  {
+   "a": "dab",
+   "b": "facepalm",
+   "distance": 16,
+   "matchedVariants": "full:mirror"
+  }
+ ],
+ "statement": "Calibration: worst same-source pHash distance 22, closest different-meme distance 16. 120/120 same-source variants merge (pHash or local ORB+RANSAC); 0 same-source variants stay in review; 1 different-meme pairs fall in the review band and need an explicit decision (dab/facepalm is settled as different in data/dedupe_decisions.json); 0 different-meme pairs merged incorrectly. Text, border, aspect-ratio, screenshot and 65% crop variants are real pixels from the 12 catalog previews."
 }

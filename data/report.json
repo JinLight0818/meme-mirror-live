@@ -1,39 +1,39 @@
 {
  "reportSchemaVersion": 1,
- "generatedAt": "2026-12-03T13:43:02+00:00",
+ "generatedAt": "2026-12-03T15:44:59+00:00",
  "featureModel": "mediapipe-tasks-1.2.3/features-3",
  "schemaVersion": 2,
  "indexSchemaVersion": 2,
- "buildFingerprint": "f44a5da54713fd27bdafa2d7128ad51b334bde5cc2988dd93f1b684b2c73d69c",
- "contentSha256": "693361eb3e63182672657bf993a227fe070e667164dec2cc33221a4d8a6f682a",
+ "buildFingerprint": "edb8080a243a10827d5185b986f631830c677740652991898765dce9804cbb09",
+ "contentSha256": "513c5b700d44aca51f87aed0dac6dc5d247ceb517fdbc216424539e39438e044",
  "target": 1000,
  "counts": {
-  "curatedSources": 7,
-  "preparedTemplates": 7,
-  "preparedRows": 7,
-  "preparedReferences": 7,
-  "downloadedFiles": 7,
-  "dedupedRows": 7,
+  "curatedSources": 13,
+  "preparedTemplates": 13,
+  "preparedRows": 13,
+  "preparedReferences": 13,
+  "downloadedFiles": 13,
+  "dedupedRows": 13,
   "duplicateRowsMerged": 0,
   "reviewBlockedRows": 0,
-  "references": 6,
-  "templates": 6,
-  "verifiedMemeCount": 6,
-  "conceptGroups": 7,
-  "concepts": 6,
-  "poseOnlyReady": 5,
-  "cameraReady": 6,
-  "preparedPanels": 7,
-  "panels": 6,
+  "references": 12,
+  "templates": 12,
+  "verifiedMemeCount": 12,
+  "conceptGroups": 13,
+  "concepts": 12,
+  "poseOnlyReady": 6,
+  "cameraReady": 12,
+  "preparedPanels": 13,
+  "panels": 12,
   "templatesWithMultipleRefs": 0,
   "candidateRegistry": 100,
   "unresolvedDedupePairs": 0,
   "excluded": 1,
-  "newlyAdded": 0,
+  "newlyAdded": 6,
   "removed": 0,
-  "gapToTarget": 994,
+  "gapToTarget": 988,
   "historicalGap": 994,
-  "gapDelta": 0,
+  "gapDelta": -6,
   "target": 1000
  },
  "definitions": {
@@ -63,21 +63,22 @@
    "owling",
    "tebowing"
   ],
-  "verifiedMemeCount": 6,
-  "added": [],
+  "verifiedMemeCount": 12,
+  "added": [
+   "einstein-tongue",
+   "facepalm",
+   "hide-the-pain-harold",
+   "mic-drop",
+   "planking",
+   "slav-squat"
+  ],
   "removed": [],
-  "gap": 994,
+  "gap": 988,
   "historicalGap": 994,
-  "gapDelta": 0,
-  "explanation": "Түүхэн 994-өөс зөрүү гараагүй."
+  "gapDelta": -6,
+  "explanation": "Зөрүү -6: нэмэгдсэн 6, хасагдсан 0."
  },
- "cameraReadyExclusions": [
-  {
-   "id": "planking",
-   "reason": "too-few-visible-signals",
-   "detail": "Хэвтээ биеийн pose landmark бүрэн тогтвортой гарсангүй; автомат fullBody/torsoAngle оноог хүний баталгаа гэж үзэхгүй. Дахин шалгах хүртэл нийтлэхгүй."
-  }
- ],
+ "cameraReadyExclusions": [],
  "dedupe": {
   "config": {
    "schemaVersion": 2,
@@ -105,7 +106,16 @@
   },
   "calibration": "data/dedupe_calibration.json",
   "decisionsFile": "data/dedupe_decisions.json",
-  "decisions": [],
+  "decisions": [
+   {
+    "a": "dab",
+    "b": "facepalm",
+    "decision": "different",
+    "reason": "Dab is a full-body dance pose with one arm extended sideways; Facepalm is a hand-to-face frustration gesture. The 16-bit pHash match is a mirrored whole-frame coincidence, not the same source or meme.",
+    "by": "agent",
+    "reviewedAt": ""
+   }
+  ],
   "groups": [
    {
     "groupId": "dab",
@@ -124,11 +134,59 @@
     "variants": []
    },
    {
+    "groupId": "einstein-tongue",
+    "conceptId": "einstein-tongue",
+    "canonicalId": "einstein-tongue",
+    "memberIds": [
+     "einstein-tongue"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "facepalm",
+    "conceptId": "facepalm",
+    "canonicalId": "facepalm",
+    "memberIds": [
+     "facepalm"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
     "groupId": "gangnam-style",
     "conceptId": "gangnam-style",
     "canonicalId": "gangnam-style",
     "memberIds": [
      "gangnam-style"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "hide-the-pain-harold",
+    "conceptId": "hide-the-pain-harold",
+    "canonicalId": "hide-the-pain-harold",
+    "memberIds": [
+     "hide-the-pain-harold"
     ],
     "status": "single",
     "publishable": true,
@@ -172,6 +230,22 @@
     "variants": []
    },
    {
+    "groupId": "mic-drop",
+    "conceptId": "mic-drop",
+    "canonicalId": "mic-drop",
+    "memberIds": [
+     "mic-drop"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
     "groupId": "owling",
     "conceptId": "owling",
     "canonicalId": "owling",
@@ -204,6 +278,38 @@
     "variants": []
    },
    {
+    "groupId": "slav-squat",
+    "conceptId": "slav-squat",
+    "canonicalId": "slav-squat",
+    "memberIds": [
+     "slav-squat"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "t-pose",
+    "conceptId": "t-pose",
+    "canonicalId": "t-pose",
+    "memberIds": [
+     "t-pose"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
     "groupId": "tebowing",
     "conceptId": "tebowing",
     "canonicalId": "tebowing",
@@ -222,13 +328,24 @@
   ],
   "duplicates": [],
   "reviewPairs": [],
-  "decisionsApplied": [],
+  "decisionsApplied": [
+   {
+    "a": "dab",
+    "b": "facepalm",
+    "decision": "different",
+    "reason": "Dab is a full-body dance pose with one arm extended sideways; Facepalm is a hand-to-face frustration gesture. The 16-bit pHash match is a mirrored whole-frame coincidence, not the same source or meme.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   }
+  ],
   "conflicts": [],
   "counts": {
-   "groups": 7,
+   "groups": 13,
    "duplicates": 0,
    "reviewPairs": 0,
-   "decisionsApplied": 0,
+   "decisionsApplied": 1,
    "conflicts": 0,
    "reviewBlockedRows": 0
   }
@@ -238,35 +355,42 @@
  },
  "excluded": [
   {
-   "id": "planking",
+   "id": "t-pose",
    "reason": "too-few-visible-signals",
-   "detail": "Хэвтээ биеийн pose landmark бүрэн тогтвортой гарсангүй; автомат fullBody/torsoAngle оноог хүний баталгаа гэж үзэхгүй. Дахин шалгах хүртэл нийтлэхгүй.",
-   "name": "Planking",
-   "source": "camera_ready_exclusions.json"
+   "detail": "камерт бэлэн болгох шалгалт",
+   "name": "T-pose",
+   "references": [
+    {
+     "referenceId": "primary",
+     "reason": "too-few-visible-signals"
+    }
+   ]
   }
  ],
  "duplicates": [],
  "reviewPairs": [],
  "categories": {
-  "full_body": 2,
-  "hand_face": 1,
-  "head": 1,
-  "upper_body": 3
+  "full_body": 4,
+  "hand_face": 2,
+  "head": 4,
+  "upper_body": 4
  },
  "licenses": {
   "CC BY 2.0": 2,
+  "CC BY 3.0": 1,
+  "CC BY-SA 2.0": 1,
   "CC BY-SA 3.0": 1,
-  "CC BY-SA 4.0": 1,
-  "Public domain": 2
+  "CC BY-SA 4.0": 3,
+  "Public domain": 4
  },
- "statement": "6 өвөрмөц, нийтлэх эрх нь шалгагдсан, камерт бэлэн мем индексжсэн; үүний 5 нь зөвхөн позын лавлахтай. 1000-ийн зорилтоос 994 зөрүүтэй. Үлдсэн мөрүүдэд эх сурвалжийн зөвшөөрөл, лиценз, давхардлын шийдвэр эсвэл камерт харагдах шинж дутуу байна.",
+ "statement": "12 өвөрмөц, нийтлэх эрх нь шалгагдсан, камерт бэлэн мем индексжсэн; үүний 6 нь зөвхөн позын лавлахтай. 1000-ийн зорилтоос 988 зөрүүтэй. Үлдсэн мөрүүдэд эх сурвалжийн зөвшөөрөл, лиценз, давхардлын шийдвэр эсвэл камерт харагдах шинж дутуу байна.",
  "samples": 4,
  "sampleExcluded": [],
  "sampleExcludedByReason": {},
  "attribution": {
   "page": "public/attribution.html",
-  "cameraReadyRows": 6,
-  "referenceRows": 6,
+  "cameraReadyRows": 12,
+  "referenceRows": 12,
   "sampleRows": 4
  }
 }

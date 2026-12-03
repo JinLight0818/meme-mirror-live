@@ -1,7 +1,13 @@
 {
-  "schemaVersion": 1,
-  "updatedAt": "2026-12-03",
-  "reviewedBy": "agent",
-  "notes": "Each decision is by an agent, not a human. Use decision=same|different, reason, by, and optional canonical=<a|b>. Unlisted borderline pairs stay excluded from the published index. Exact SHA-256 cannot be marked different.",
-  "decisions": []
+ "notes": "Each decision is by an agent, not a human. Use decision=same|different. Unlisted borderline pairs stay excluded from the published index.",
+ "decisions": [
+  {
+   "a": "dab",
+   "b": "facepalm",
+   "decision": "different",
+   "reason": "Dab is a full-body dance pose with one arm extended sideways; Facepalm is a hand-to-face frustration gesture. The 16-bit pHash match is a mirrored whole-frame coincidence, not the same source or meme.",
+   "by": "agent",
+   "checkedAt": "2026-12-03"
+  }
+ ]
 }

@@ -1,12 +1,30 @@
 {
- "generatedAt": "2026-12-03T13:43:02+00:00",
+ "generatedAt": "2026-12-03T15:44:59+00:00",
  "featureModel": "mediapipe-tasks-1.2.3/features-3",
  "schemaVersion": 2,
- "buildFingerprint": "f44a5da54713fd27bdafa2d7128ad51b334bde5cc2988dd93f1b684b2c73d69c",
+ "buildFingerprint": "edb8080a243a10827d5185b986f631830c677740652991898765dce9804cbb09",
  "accepted": [
   {
    "id": "dab",
    "name": "Dab",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "einstein-tongue",
+   "name": "Einstein Tongue",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "public-domain",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "facepalm",
+   "name": "Facepalm",
    "status": "ready",
    "references": 1,
    "panels": 1,
@@ -20,6 +38,15 @@
    "references": 1,
    "panels": 1,
    "rightsBasis": "public-domain",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "hide-the-pain-harold",
+   "name": "Hide the Pain Harold",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by-sa",
    "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
   },
   {
@@ -41,12 +68,39 @@
    "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
   },
   {
+   "id": "mic-drop",
+   "name": "Mic Drop",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "public-domain",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
    "id": "owling",
    "name": "Owling",
    "status": "ready",
    "references": 1,
    "panels": 1,
    "rightsBasis": "cc-by",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "planking",
+   "name": "Planking",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by-sa",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "slav-squat",
+   "name": "Slav Squat",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by-sa",
    "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
   },
   {
@@ -61,17 +115,28 @@
  ],
  "rejected": [
   {
-   "id": "planking",
+   "id": "t-pose",
    "reason": "too-few-visible-signals",
-   "detail": "Хэвтээ биеийн pose landmark бүрэн тогтвортой гарсангүй; автомат fullBody/torsoAngle оноог хүний баталгаа гэж үзэхгүй. Дахин шалгах хүртэл нийтлэхгүй.",
+   "detail": "камерт бэлэн болгох шалгалт",
    "referenceId": null,
-   "action": "Эх сурвалж, лиценз эсвэл лавлах шинжийг зассаны дараа дахин build хийнэ."
+   "action": "Бүтэн кадрт нүүр/биеийн landmark хангалттай гараагүй. Илүү тод, бүтэн биетэй (эсвэл нүүр/гар нь саадгүй) эх зураг сонгоод дахин build хийнэ.",
+   "evidence": [
+    {
+     "key": "t-pose:primary:0",
+     "referenceId": "primary",
+     "bodyVisible": false,
+     "facePresent": false,
+     "handsInFrame": 0,
+     "signals": [],
+     "notes": []
+    }
+   ]
   }
  ],
  "counts": {
-  "accepted": 6,
+  "accepted": 12,
   "rejected": 1,
-  "verifiedMemeCount": 6,
-  "poseOnlyReady": 5
+  "verifiedMemeCount": 12,
+  "poseOnlyReady": 6
  }
 }

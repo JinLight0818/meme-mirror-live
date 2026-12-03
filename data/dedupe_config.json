@@ -16,9 +16,9 @@
   "calibration": {
     "identicalResizedAndCompressed": 0,
     "mirrored": 0,
-    "textOverlay": "review",
-    "differentMeme": ">10",
+    "textOverlay": "auto-merge (pHash or local geometry)",
+    "differentMeme": "16-28 bits; 16-bit dab/facepalm is review + explicit different decision",
     "calibratedOn": "data/dedupe_calibration.json",
-    "note": "Auto-merge only near-identical hashes (0-4) or a strong local-geometry match. Cropped/text/border variants at 5-18 go to manual review; they are never auto-deleted. Closest distinct pair was 20 bits on the 6-template calibration set."
+    "note": "Auto-merge only near-identical hashes (0-4) or a strong local-geometry match. Cropped/text/border/aspect/screenshot variants at 5-22 merge when ORB+RANSAC is strong; weak close pairs stay in review and are never auto-deleted. On the 12-template calibration set the worst same-source distance was 22 and the closest different-meme distance was 16 (dab/facepalm, settled as different in data/dedupe_decisions.json)."
   }
 }

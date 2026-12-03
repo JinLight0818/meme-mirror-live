@@ -2,163 +2,227 @@
 
 Branch: `feat/catalog-index`  
 Base: `903c794ba6e2ae44fe3c58a86de98da540875172`  
-Worktree: `/home/jinlight/meme-mirror-worktrees/A2`
+Worktree: `/home/jinlight/meme-mirror-worktrees/A2`  
+Previous A2 commit: `19df1b9` (dedupe, deterministic index, panel metadata)
 
-## What changed
+## Final published state
 
-### Dedupe / grouping
+| Metric | Value |
+|---|---:|
+| Curated source entries | 13 |
+| Prepared / rights-cleared rows | 13 |
+| Downloaded source files | 13 |
+| Deduped template groups | 13 |
+| Duplicate rows merged | 0 |
+| Review-blocked rows | 0 |
+| Verified camera-ready template IDs | **12** |
+| Pose-only-ready templates | 6 |
+| Published references | 12 |
+| Published panels | 12 |
+| Prepared panels | 13 |
+| Imgflip candidate registry (unpublished) | 100 |
+| Previously published IDs | 6 |
+| Newly added IDs | 6 |
+| Removed IDs | 0 |
+| Gap to 1000 (`max(0, 1000 - verifiedMemeCount)`) | **988** |
+| Historical gap before this wave | 994 |
+| Gap delta | **-6** |
+
+Published IDs: `dab`, `einstein-tongue`, `facepalm`, `gangnam-style`,
+`hide-the-pain-harold`, `ice-bucket-challenge`, `merkel-raute`, `mic-drop`,
+`owling`, `planking`, `slav-squat`, `tebowing`.
+
+Rejected: `t-pose` — `too-few-visible-signals`.
+
+`data/a1_handoff.json` is the machine-readable accepted/rejected package for A1.
+`data/report.json` and `public/data/catalog-report.json` are byte-identical and
+derive every count above; no number is hand-written in the README.
+
+## A1 package processing (13 curated entries)
+
+A1 supplied 13 rights-cleared entries: the previous 6, a replacement
+`planking` source (`File:Planking in a bookstore.jpg`), and 6 new concepts
+(`einstein-tongue`, `facepalm`, `mic-drop`, `t-pose`, `slav-squat`,
+`hide-the-pain-harold`). A2 ran them through fetch metadata, license gate,
+dedupe, feature extraction and camera readiness.
+
+Accepted (12): the 6 previous IDs plus `einstein-tongue`, `facepalm`,
+`mic-drop`, `slav-squat`, `hide-the-pain-harold`, and the rechecked `planking`.
+
+Rejected (1): `t-pose`. The full frame produces zero pose landmarks (the
+fursuit costumes confuse the pose model). Crops of the front fursuiter produce
+a body but not the required `fullBody` + `armExtendedSide`; no manual/fake
+signal was injected. A1 should replace it with a clear human full-body T-pose
+photo before rebuilding.
+
+Dedupe interaction: A1's only decision (`dab` vs `facepalm` = different,
+16-bit mirrored pHash) is required and is preserved. Without it the pair would
+block both rows in review; with it both publish. There are no unresolved pairs
+and no merged duplicates in the final index.
+
+## Planking recheck (task 3)
+
+The old `too-few-visible-signals` exclusion was stale for the old source. With
+the new A1 source and the current shared extractor:
+
+- EXIF orientation = 1; source is 1920×1442; the whole body is in frame.
+- Three independent IMAGE-mode extractions produced identical signals:
+  `fullBody=1`, `torsoAngle≈1.0`, `legVisible≈0.95`, 11 pose signals.
+- Rotating the reference by 0/90/180/270°, detecting raw landmarks, mapping
+  every point back to the original coordinates and re-running
+  `extractObservation()` gave `torsoAngle=1.0` and `fullBody=1` at every
+  rotation (15/30/45/315° also detected the body).
+- Counterexample: 9/9 runs of genuinely upright sources (`dab`,
+  `ice-bucket-challenge`, `mic-drop`) stayed upright after the same mapping.
+  Kneeling/crouching poses (`tebowing`, `owling`, `merkel-raute`) are recorded
+  separately as pose variants, not used as vertical counterexamples.
+- `data/planking_experiment.json` contains the full experiment.
+- The editorial exclusion was removed after this recheck. This is still an
+  agent check, not the human camera trial required by the README protocol.
+
+Live-camera caveat for A3: the experiment uses still references. Before
+claiming live planking matching, A3 should confirm the runtime VIDEO-mode pose
+landmarker detects a horizontal person at 640px. The catalog reference is now
+ready, but the live pipeline is a separate gate.
+
+## Dedupe / grouping
 
 - Exact SHA-256 always merges. A manual `different` decision cannot split one
-  identical file; that conflict is reported.
-- pHash over full, mirrored, and 90/75/55% centre crops proposes pairs. Close
-  pairs are verified with ORB + RANSAC local geometry when OpenCV is available;
-  weak local evidence stays in `review`, never silently deleted.
-- Review pairs block their whole group until `data/dedupe_decisions.json`
-  records `same` or `different` with `reason` + `by`. Invalid/self/duplicate
-  decisions are build errors.
-- Canonical source selection is deterministic and auditable:
-  explicit `canonical: true` → decision `canonical` hint → template ID equals
-  `conceptId` → largest source → lexicographic template ID.
-- Merged sources are grouped under one concept/template ID. `formerIds` keeps
-  the old IDs resolvable. `sourceVariants` records which rows merged and why.
-- Dedupe audit data is written to `data/report.json` under `dedupe`:
-  `groups`, `duplicates`, `reviewPairs`, `decisionsApplied`, `conflicts`,
-  `counts`, thresholds and calibration path.
-- `data/camera_ready_exclusions.json` records editorial camera-readiness blocks
-  with a reason (currently `planking`). This keeps the 994 gap honest even if a
-  future automated extraction happens to score the horizontal pose.
+  identical file; the conflict is reported.
+- pHash over full, mirrored and 90/75/55% centre crops proposes candidates.
+  Close candidates are verified with ORB + RANSAC local geometry when OpenCV is
+  available. Weak local evidence stays in `review`; nothing is silently
+  deleted.
+- Borderline/review pairs block their whole group until
+  `data/dedupe_decisions.json` records `same` or `different` with `reason` and
+  `by`. Invalid/self/duplicate decisions are build errors.
+- Canonical source selection is deterministic: explicit `canonical: true` →
+  decision canonical hint → template ID equals `conceptId` → largest source →
+  lexicographic template ID.
+- Merged sources become one concept/template ID. `formerIds` keeps old IDs
+  resolvable; `sourceVariants` records the merge and reason.
+- `data/report.json` contains the full dedupe audit (`groups`, `duplicates`,
+  `reviewPairs`, `decisionsApplied`, `conflicts`, counts, thresholds).
 
-### Deterministic build and counts
+Calibration on 12 real previews with 8 realistic transforms each:
 
-- `generatedAt` is derived from the newest rights-check timestamp
+| Metric | Value |
+|---|---:|
+| Same-source pairs (resized/mirror/text/border/aspect/screenshot/crop) | 120 |
+| Merged (pHash or ORB+RANSAC) | 120/120 |
+| Wrongly separated same-source | 0 |
+| Different-meme pairs | 66 |
+| Wrongly merged different memes | 0 |
+| Different pairs in review band | 1 (`dab`/`facepalm`, 16 bits) |
+| Strong local matches among different memes | 0 |
+
+Worst same-source pHash distance was 22; closest different-meme distance was
+16. A 16-bit different pair is exactly why the review band exists; A1's
+reasoned `different` decision is what allows both to publish.
+
+## Determinism and atomic publish
+
+- `generatedAt` comes from the newest rights-check timestamp
   (`SOURCE_DATE_EPOCH` overrides), not wall-clock time.
 - `buildFingerprint` hashes curated sources, source metadata, dedupe config,
   decisions, feature model, schema version and signals.
 - `contentSha256` covers schema/featureModel/generatedAt/buildFingerprint/
-  counts/templates. Two consecutive
-  `python3 python/build_catalog.py --skip-fetch --skip-features` runs produced
+  counts/templates.
+- Previews are content-addressed (`<id>-<sha12>.webp`). New media is written
+  first; the index is replaced atomically last; only then are stale media
+  removed. A failed build cannot leave an old index pointing at overwritten
+  media.
+- Interruption test: `--fail-before-index` exits after writing new media but
+  before the index commit. The old index checksum stayed unchanged and every
+  media file it referenced still existed with a matching checksum.
+- Two consecutive `npm run catalog:build -- --skip-fetch` runs produced
   byte-identical `index.json`, `report.json`, `catalog-report.json`,
-  `attribution.html` and `features.json`.
-- Index schema version and FEATURE_MODEL are read from source
-  (`src/catalog.ts`, `src/vision/features.ts`), and build/verify fail on drift.
-- Report counts distinguish curated sources, prepared rows/references,
-  downloaded files, deduped rows, duplicates merged, review-blocked rows,
-  camera-ready templates, prepared/published panels, concept groups, candidate
-  registry and the honest gap.
-- `public/data/catalog-report.json` is byte-identical to `data/report.json`.
-- Source downloads use `.part` + HTTP Range resume and sidecar checks. Fetching
-  preserves `checkedAt` when metadata/license/bytes are unchanged.
-- Sample shots use a cached Commons metadata file and are fully offline under
-  `--skip-fetch`; sample exclusions no longer contaminate catalog exclusions.
+  `attribution.html` and media. `contentSha256` was identical.
 
-### Panels / two-person / sequence (forward-compatible JSON only)
+Actual stable hashes after the final build:
 
-- Added per template: `panelCount`, `roles[{roleId,label}]`, `conceptId`,
-  `canonicalSource`, `sourceVariants`.
-- Added per panel: `panelId`, `order`, `roleId`, `roleIds` (plus existing
-  `referenceId`, `referenceIndex`, `featureKey`).
-- No shared type/UI edits were made for these fields by this task. Current
-  TypeScript types simply ignore the extras.
+```text
+contentSha256  = 513c5b700d44aca5…  (see public/data/index.json)
+index bytes    = 60,174
+templates      = 12
+verifiedMemeCount = 12
+```
 
-### Verify / attribution
+## 1000-row benchmark (synthetic only)
 
-- `verify_catalog.py` now checks schema/feature-model linkage, fingerprint and
-  content checksum, every count definition, dedupe groups/decisions, public
-  report equality, feature-cache checksums/crops, panel IDs/order/roles,
-  aliases, attribution anchors/source URLs/authors/licenses/dates, attribution
-  meta tags, sample URLs and page counts.
-- Added machine-readable verify output: `--json` and `--json-out`.
-
-## Actual counts (this branch, after build)
+Run with the current 12 templates cloned to 1000 unique IDs. This is a
+benchmark fixture, never published.
 
 | Metric | Value |
 |---|---:|
-| Curated source entries | 7 |
-| Prepared rows | 7 |
-| Downloaded source files | 7 |
-| Deduped rows (groups) | 7 |
-| Duplicate rows merged | 0 |
-| Review-blocked rows | 0 |
-| Camera-ready templates | 6 |
-| Published references | 6 |
-| Published panels | 6 |
-| Prepared panels | 7 |
-| Concept groups before readiness | 7 |
-| Imgflip candidate registry (unpublished) | 100 |
-| Gap to 1000 | **994** |
+| Browser index (Node) | 3,714,647 bytes / 3.54 MiB |
+| Gzip / Brotli | 557,015 bytes (544 KiB) / 18,465 bytes (18 KiB) |
+| Python serializer | 4,911,024 bytes / 590.5 KiB gzip |
+| HTTP fetch + parse + validate | 78.9 ms (local Pages server, gzip) |
+| JSON parse / validate / search | 7.05 / 1.07 / 9.25 ms |
+| 1000 WebP previews | 27.0 s (27.0 ms/row) |
+| 1000 feature-cache lookups | 3.7 µs/row |
+| Assemble + serialize | 0.10 s + 0.03 s |
 
-Camera-ready IDs: `dab`, `gangnam-style`, `ice-bucket-challenge`,
-`merkel-raute`, `owling`, `tebowing`.
+Real 13-row build: **5.25 s** fully cached, **7.36 s** when 7 rows needed new
+feature extraction. Adding one meme reuses every unchanged row via
+`sourceSha256 + normalized box + FEATURE_MODEL + extractor version`; the A1
+wave extracted 7 new/changed rows and reused 6.
 
-Excluded: `planking` — `too-few-visible-signals`. No artificial row was added.
+Initial page load: **3 of 28** published images requested (10.7%), index
+transfer 60,474 bytes, local index duration 2.1 ms. The page never preloads the
+whole catalog.
 
-Calibration: worst same-source pHash distance 18, closest different-meme
-distance 20; 70/70 same-source transformed variants merged (pHash or local
-ORB+RANSAC), 0 stayed in review, and 0/21 different-meme pairs were wrongly
-merged. pHash 0–4 auto-merges; 5–18 goes to review unless local geometry is
-strong; unresolved pairs never enter the index.
+## Feature extraction / schema alignment for A3
 
-## Tests run
+- `FEATURE_MODEL` remains `mediapipe-tasks-1.2.3/features-3`.
+- Index schema is **2** (`INDEX_SCHEMA_VERSION = 2` in `src/catalog.ts` and
+  `python/common.py`). Build fails if the two disagree.
+- `VisionDetector` now takes an explicit `"VIDEO" | "IMAGE"` mode. Live camera
+  keeps `VIDEO`; catalog extraction uses `IMAGE` so unrelated stills do not
+  inherit hand/pose tracking state from the previous meme. Both use the same
+  `extractObservation()` code.
+- Panel features now carry `referenceId`, `featureKey`, `sourceSha256`,
+  `jobFingerprint` and `featureSha256`. `verify_catalog.py` recomputes the
+  fingerprint and feature checksum, so a hand-edited or stale feature cannot
+  hide in the index.
+- `src/types.ts` / `src/catalog.ts` understand `references`, `formerIds`,
+  multi-panel templates and historical-ID resolution (`templateById`).
+- `data/template_aliases.json` maps old IDs to current IDs. Aliases must not
+  collide with live IDs or form cycles.
+
+## Tests / verification run
 
 ```text
 npm test
   Test Files  5 passed | 1 skipped (6)
   Tests       31 passed | 1 skipped (32)
 
-python3 -m unittest discover -s python/tests -v
+npm run test:python
   Ran 35 tests ... OK
 
-python3 python/build_catalog.py --skip-fetch --skip-features
-  cameraReady: 6, panels: 6, gapToTarget: 994
-
-python3 python/verify_catalog.py
+npm run catalog:verify
+  Catalog: 12 verified memes, 12 references, 12 panels
   OK: index, previews, attribution, rights, aliases and checksums are consistent.
-  warning: target not met: 6 camera-ready, 994 short (reported, not hidden)
+  warning: target not met: 12 camera-ready, 988 short (reported, not hidden)
+
+npm run test:load-budget
+  publishedImages=28 initialImageRequests=3 (10.7%)
+  indexTransferBytes=60474 indexDurationMs=2.1
+
+BENCH=1 npx vitest run tests/benchmark.test.ts
+  1000 rows, load 78.9 ms, search 9.25 ms
 ```
 
-Tests cover: exact-SHA merge, resized/mirrored/text/border/cropped variants
-merged or sent to review (never dropped), different memes separate, decisions
-audit/validation, canonical selection, concept conflicts, panel IDs/order/role
-fields, two-reference panels, index counts/schema, deterministic timestamp,
-fingerprint ordering, report count identities, and HTTP Range resume.
+`npm run build` (tsc + Vite production build) passes.
 
-## Exact schema requests for the coordinator
+## Limits / notes
 
-These fields are already emitted in `public/data/index.json`; please extend
-`src/types.ts` when convenient. Units are normative.
-
-| Path | Type/unit | Legacy default | Example |
-|---|---|---|---|
-| `templates[].panelCount` | integer, count | `panels.length` | `2` |
-| `templates[].roles` | `{roleId:string,label:string}[]` | `[{"roleId":"primary","label":"primary"}]` | `[{"roleId":"person-left","label":"left"},{"roleId":"person-right","label":"right"}]` |
-| `templates[].conceptId` | string, stable concept key | `family` or `id` | `"merkel-raute"` |
-| `templates[].canonicalSource` | boolean | `true` for published rows | `true` |
-| `templates[].sourceVariants` | `{id,duplicateOf,groupId,conceptId,reason,evidence,published}[]` | `[]` | `[{"id":"drake-alt","duplicateOf":"drake",...}]` |
-| `panels[].panelId` | string, stable per template | `${templateId}:${referenceId}:panel-${n}` 1-based | `"drake:left:panel-1"` |
-| `panels[].order` | integer, 1-based flat panel order | array index + 1 | `1` |
-| `panels[].roleId` | string, primary role in panel | reference id (`"primary"` for single source) | `"person-left"` |
-| `panels[].roleIds` | string[], all roles visible in panel | `[roleId]` | `["person-left","person-right"]` |
-
-`sequenceMode` keeps its existing `"none" | "ordered-panels"` contract. For a
-two-person ordered template, emit two references/panels with distinct role IDs
-and `sequenceMode: "ordered-panels"`; no new sequence field is required.
-
-## Risks / notes
-
-- `planking` remains excluded by `data/camera_ready_exclusions.json`. A full
-  browser feature extraction is environment-sensitive: the latest cache does
-  detect `fullBody` on the horizontal planking source, but that automated score
-  is not treated as human confirmation. Merkel/Owling are published from the
-  current checked cache. Re-run readiness checks after any extraction; the
-  cache is pinned by `sourceSha256 + box + featureModel` job fingerprints.
-- ORB/RANSAC is optional: without OpenCV the pipeline degrades to pHash-only
-  review, never to silent merge. Requirements now list
-  `opencv-python-headless`; installation is not required for the fallback path.
-- The worktree also contains pre-existing parallel work for multi-reference
-  sources and index schema v2 (`src/types.ts`, `src/catalog.ts`,
-  `scripts/extract-features.mjs`). This report did not add panel fields to
-  those shared types.
-- `data/dedupe_decisions.json` is empty. Any future borderline pair will block
-  publication until a human/agent records a reasoned decision.
-- The 994 gap is the real gap, not a target to paper over with panels,
-  translations, placeholders or unlicensed Imgflip images.
+- `t-pose` still needs a better source; it is the only rejected A1 row.
+- `planking` passed the automated recheck but has not had a human camera trial.
+- The 988 gap is real: 13 curated rows, 12 published, no translations,
+  placeholders, panels, or unlicensed Imgflip images counted as memes.
+- ORB/RANSAC is optional. Without OpenCV the pipeline degrades to pHash-only
+  review, never to a silent merge. `requirements.txt` lists
+  `opencv-python-headless`.
+- The synthetic 1000-row index/media must never be committed or deployed.

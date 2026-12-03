@@ -13,6 +13,7 @@
     "test:catalog": "python3 python/verify_catalog.py",
     "test:python": "python3 -m unittest discover -s python/tests -v",
     "test:e2e": "node tests/browser-smoke.mjs",
+    "test:load-budget": "node tests/load-budget.mjs",
     "catalog:fetch": "python3 python/fetch_catalog.py",
     "catalog:features": "python3 python/extract_features.py",
     "catalog:build": "python3 python/build_catalog.py",

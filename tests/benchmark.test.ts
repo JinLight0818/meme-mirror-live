@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
-import { writeFileSync, mkdirSync } from "node:fs";
-import { gzipSync } from "node:zlib";
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { resolve } from "node:path";
+import { brotliCompressSync, gzipSync } from "node:zlib";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { INDEX_SCHEMA_VERSION, loadCatalog, validateIndex } from "../src/catalog";
 import { searchCatalog } from "../src/vision/matcher";
@@ -10,87 +11,52 @@ import type { Observation, SearchIndex, SignalKey, SignalMap } from "../src/type
 const enabled = process.env.BENCH === "1";
 const suite = enabled ? describe : describe.skip;
 
-function syntheticIndex(count: number): SearchIndex {
-  const base = validateIndex(
-    {
-      schemaVersion: INDEX_SCHEMA_VERSION,
-      featureModel: FEATURE_MODEL,
-      generatedAt: new Date(0).toISOString(),
-      weightsVersion: "signals-1",
-      counts: { templates: 1, cameraReady: 1, panels: 1, byCategory: {} },
-      templates: [
-        {
-          id: "bench-base",
-          name: "Bench base",
-          aliases: [],
-          family: "bench-base",
-          source: "curated-free",
-          sourcePage: "https://example.test",
-          image: { preview: "media/bench-base.webp", thumb: "media/bench-base-thumb.webp", width: 720, height: 720, aspect: 1, sha256: "x" },
-          attribution: { author: "A", license: "CC0", licenseUrl: "https://example.test", sourceUrl: "https://example.test", creditLine: "A", checkedAt: "2026-12-03" },
-          rightsBasis: "cc0",
-          rightsStatus: "cleared",
-          categories: ["upper_body"],
-          modes: ["find", "mimic"],
-          panels: [
-            {
-              box: [0, 0, 1, 1],
-              label: "full",
-              features: {
-                signals: { armRaise: 0.8, handAcrossChest: 0.7, torsoAngle: 0.2, shoulderTilt: 0.1 },
-                weights: { armRaise: 1.5, handAcrossChest: 1.6, torsoAngle: 1.1, shoulderTilt: 0.6 },
-                required: ["armRaise", "handAcrossChest"],
-                coverageMin: 0.45,
-                similarityMin: 0.56,
-                quality: 0.95,
-              },
-            },
-          ],
-          tags: [],
-          notes: "",
-          featureModel: FEATURE_MODEL,
-          referenceQuality: 0.95,
-          reviewedBy: "agent",
-          reviewNotes: "",
-          manualAdjustments: [],
-          sequenceMode: "none",
-        },
-      ],
-    },
-    "benchmark",
-  ).templates[0];
+function benchmarkIndex(count: number): SearchIndex {
+  const path = resolve(process.cwd(), "public/data/index.json");
+  if (!existsSync(path)) throw new Error("Run npm run catalog:build before the benchmark");
+  const real = JSON.parse(readFileSync(path, "utf8")) as SearchIndex;
   const templates = Array.from({ length: count }, (_, i) => {
+    const base = JSON.parse(JSON.stringify(real.templates[i % real.templates.length]));
     const id = `bench-${String(i + 1).padStart(4, "0")}`;
-    return {
-      ...JSON.parse(JSON.stringify(base)),
-      id,
-      name: `Bench ${i + 1}`,
-      family: id,
-      image: { ...base.image, preview: `media/${id}.webp`, thumb: `media/${id}-thumb.webp`, sha256: id },
-    };
+    base.id = id;
+    base.name = `${base.name} ${String(i + 1).padStart(4, "0")}`;
+    base.family = id;
+    base.aliases = [];
+    base.formerIds = [];
+    base.image = { ...base.image, preview: `media/${id}.webp`, thumb: `media/${id}-thumb.webp`, sha256: id };
+    for (const [j, ref] of (base.references ?? []).entries()) {
+      ref.image = {
+        ...ref.image,
+        preview: `media/${id}-ref-${j}.webp`,
+        thumb: `media/${id}-ref-${j}-thumb.webp`,
+      };
+    }
+    return base;
   });
   const counts = {
     templates: templates.length,
     cameraReady: templates.length,
-    panels: templates.length,
-    references: 0,
+    concepts: templates.length,
+    panels: templates.reduce((sum, t) => sum + (t.panels?.length ?? 0), 0),
+    references: templates.reduce((sum, t) => sum + (t.references?.length ?? 0), 0),
     verifiedMemeCount: templates.length,
     poseOnlyReady: 0,
-    byCategory: { upper_body: templates.length },
+    byCategory: {},
   };
-  const index = {
+  const stable = {
     schemaVersion: INDEX_SCHEMA_VERSION,
     featureModel: FEATURE_MODEL,
     generatedAt: new Date(0).toISOString(),
     weightsVersion: "signals-1",
+    buildFingerprint: "benchmark",
     counts,
     templates,
-  } as SearchIndex;
-  return validateIndex(index, "benchmark");
+  };
+  return validateIndex({ ...stable, contentSha256: "benchmark" }, "benchmark");
 }
 
-function observation(): Observation {
-  const signals: SignalMap = { armRaise: 0.8, handAcrossChest: 0.7, torsoAngle: 0.2, shoulderTilt: 0.1 };
+function observation(input: SignalMap = { armRaise: 0.8, handAcrossChest: 0.7, torsoAngle: 0.2, shoulderTilt: 0.1 }): Observation {
+  const signals: SignalMap = { ...input };
   const quality: SignalMap = {};
   for (const key of Object.keys(signals) as SignalKey[]) quality[key] = 0.95;
   return {
@@ -116,7 +82,7 @@ suite("synthetic 1000-row benchmark (BENCH=1)", () => {
   let index: SearchIndex;
 
   beforeAll(async () => {
-    index = syntheticIndex(1000);
+    index = benchmarkIndex(1000);
     payload = JSON.stringify(index);
     server = createServer((req, res) => {
       if (req.url?.endsWith("/data/index.json")) {
@@ -140,6 +106,7 @@ suite("synthetic 1000-row benchmark (BENCH=1)", () => {
   it("measures index bytes, parse, validation, load and search", async () => {
     const rawBytes = Buffer.byteLength(payload);
     const gzipBytes = gzipSync(Buffer.from(payload)).byteLength;
+    const brotliBytes = brotliCompressSync(Buffer.from(payload)).byteLength;
 
     const parseStart = performance.now();
     const parsed = JSON.parse(payload);
@@ -152,7 +119,7 @@ suite("synthetic 1000-row benchmark (BENCH=1)", () => {
     const loaded = await loadCatalog(baseUrl);
     const loadMs = performance.now() - loadStart;
 
-    const obs = observation();
+    const obs = observation(loaded.templates[0].panels[0].features.signals);
     const searchStart = performance.now();
     let results = 0;
     for (let i = 0; i < 5; i++) results = searchCatalog(loaded, obs, 3).length;
@@ -164,6 +131,8 @@ suite("synthetic 1000-row benchmark (BENCH=1)", () => {
       indexKiB: Number((rawBytes / 1024).toFixed(1)),
       gzipBytes,
       gzipKiB: Number((gzipBytes / 1024).toFixed(1)),
+      brotliBytes,
+      brotliKiB: Number((brotliBytes / 1024).toFixed(1)),
       parseMs: Number(parseMs.toFixed(2)),
       validateMs: Number(validateMs.toFixed(2)),
       loadMs: Number(loadMs.toFixed(2)),
