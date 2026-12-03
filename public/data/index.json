@@ -1,0 +1,635 @@
+{
+ "schemaVersion": 1,
+ "featureModel": "mediapipe-tasks-1.2.3/features-3",
+ "generatedAt": "2026-12-03T14:28:15+00:00",
+ "weightsVersion": "signals-1",
+ "counts": {
+  "templates": 6,
+  "cameraReady": 6,
+  "panels": 6,
+  "byCategory": {
+   "full_body": 2,
+   "hand_face": 1,
+   "head": 1,
+   "upper_body": 3
+  }
+ },
+ "templates": [
+  {
+   "id": "dab",
+   "name": "Dab",
+   "aliases": [
+    "Dabbing"
+   ],
+   "family": "dab",
+   "source": "wikimedia-commons",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Awesome_Con_DC_2018_(41261069231).jpg",
+   "image": {
+    "preview": "media/dab.webp",
+    "thumb": "media/dab-thumb.webp",
+    "width": 481,
+    "height": 720,
+    "aspect": 0.6681,
+    "sha256": "83317e8ec1e8c7d6f794c6dd0e49e66441e7d07f6f039a08cc33e565abc34fc2"
+   },
+   "attribution": {
+    "author": "S Pakhrin from DC, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Awesome_Con_DC_2018_(41261069231).jpg",
+    "creditLine": "S Pakhrin from DC, USA · CC BY 2.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+    "checkedAt": "2026-12-03"
+   },
+   "rightsBasis": "cc-by",
+   "rightsStatus": "cleared",
+   "categories": [
+    "upper_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "panels": [
+    {
+     "box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "label": "бүтэн кадр",
+     "features": {
+      "signals": {
+       "handRaised": 1.0,
+       "armRaise": 1.0,
+       "lean": 0.5793,
+       "shoulderTilt": -1.0,
+       "torsoAngle": 0.2528,
+       "handsOnHips": 0.0,
+       "handAcrossChest": 0.5187,
+       "handToHead": 0.5381,
+       "kneeBend": 0.2747
+      },
+      "weights": {
+       "handRaised": 1.0,
+       "armRaise": 1.5,
+       "lean": 0.7,
+       "shoulderTilt": 0.6,
+       "torsoAngle": 1.1,
+       "handsOnHips": 1.1,
+       "handAcrossChest": 1.6,
+       "handToHead": 1.3,
+       "kneeBend": 0.8
+      },
+      "required": [
+       "armRaise",
+       "handAcrossChest"
+      ],
+      "coverageMin": 0.45,
+      "similarityMin": 0.56,
+      "quality": 1.0
+     },
+     "signalQuality": {
+      "handRaised": 1.0,
+      "armRaise": 1.0,
+      "lean": 1.0,
+      "shoulderTilt": 1.0,
+      "torsoAngle": 1.0,
+      "handsOnHips": 1.0,
+      "handAcrossChest": 1.0,
+      "handToHead": 1.0,
+      "kneeBend": 1.0
+     },
+     "referenceFaceBox": null,
+     "referenceImageWidth": 641,
+     "referenceImageHeight": 960
+    }
+   ],
+   "tags": [
+    "upper_body"
+   ],
+   "notes": "Нэг гараа хажуу тийш сунган, нөгөө гараа нүүр/цээжийнхээ урдуур нугалав.",
+   "featureModel": "mediapipe-tasks-1.2.3/features-3",
+   "referenceQuality": 1.0,
+   "reviewedBy": "agent",
+   "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
+   "manualAdjustments": [],
+   "sequenceMode": "none"
+  },
+  {
+   "id": "gangnam-style",
+   "name": "Gangnam Style",
+   "aliases": [
+    "Horse Dance",
+    "Oppa Gangnam Style"
+   ],
+   "family": "gangnam-style",
+   "source": "wikimedia-commons",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Nasa_gangnam_style.jpg",
+   "image": {
+    "preview": "media/gangnam-style.webp",
+    "thumb": "media/gangnam-style-thumb.webp",
+    "width": 568,
+    "height": 580,
+    "aspect": 0.9793,
+    "sha256": "b5bc14e703f434d92b25277e76625404e29746d0fc89788014798c0ca6ff0a83"
+   },
+   "attribution": {
+    "author": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nasa_gangnam_style.jpg",
+    "creditLine": "NASA · Public domain · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+    "checkedAt": "2026-12-03"
+   },
+   "rightsBasis": "public-domain",
+   "rightsStatus": "cleared",
+   "categories": [
+    "upper_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "panels": [
+    {
+     "box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "label": "бүтэн кадр",
+     "features": {
+      "signals": {
+       "armRaise": 0.5913,
+       "lean": -0.2666,
+       "shoulderTilt": 1.0,
+       "torsoAngle": 0.1681,
+       "handsOnHips": 0.0,
+       "handAcrossChest": 0.7525,
+       "handToHead": 0.7952
+      },
+      "weights": {
+       "armRaise": 1.4,
+       "lean": 0.7,
+       "shoulderTilt": 0.6,
+       "torsoAngle": 1.1,
+       "handsOnHips": 1.1,
+       "handAcrossChest": 1.5,
+       "handToHead": 1.3
+      },
+      "required": [
+       "armRaise",
+       "handAcrossChest"
+      ],
+      "coverageMin": 0.45,
+      "similarityMin": 0.56,
+      "quality": 1.0
+     },
+     "signalQuality": {
+      "armRaise": 1.0,
+      "lean": 1.0,
+      "shoulderTilt": 1.0,
+      "torsoAngle": 1.0,
+      "handsOnHips": 1.0,
+      "handAcrossChest": 1.0,
+      "handToHead": 1.0
+     },
+     "referenceFaceBox": null,
+     "referenceImageWidth": 568,
+     "referenceImageHeight": 580
+    }
+   ],
+   "tags": [
+    "upper_body"
+   ],
+   "notes": "Хөлөө өргөн тавин бөхийж, нэг гараа дээш өргөх «морь унах» байрлал.",
+   "featureModel": "mediapipe-tasks-1.2.3/features-3",
+   "referenceQuality": 1.0,
+   "reviewedBy": "agent",
+   "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
+   "manualAdjustments": [],
+   "sequenceMode": "none"
+  },
+  {
+   "id": "ice-bucket-challenge",
+   "name": "Ice Bucket Challenge",
+   "aliases": [
+    "ALS Ice Bucket"
+   ],
+   "family": "ice-bucket",
+   "source": "wikimedia-commons",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Soldier_takes_ALS_bucket_challenge_after_deployment_to_honor_dad%E2%80%99s_memory_150123-A-DS387-054.jpg",
+   "image": {
+    "preview": "media/ice-bucket-challenge.webp",
+    "thumb": "media/ice-bucket-challenge-thumb.webp",
+    "width": 480,
+    "height": 720,
+    "aspect": 0.6667,
+    "sha256": "1ad3665a67c3c18f2769ba577dfd90b13515786cb983e5161ff4ad98ee1643b6"
+   },
+   "attribution": {
+    "author": "Master Sgt. Kap Kim",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Soldier_takes_ALS_bucket_challenge_after_deployment_to_honor_dad%E2%80%99s_memory_150123-A-DS387-054.jpg",
+    "creditLine": "Master Sgt. Kap Kim · Public domain · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+    "checkedAt": "2026-12-03"
+   },
+   "rightsBasis": "public-domain",
+   "rightsStatus": "cleared",
+   "categories": [
+    "upper_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "panels": [
+    {
+     "box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "label": "бүтэн кадр",
+     "features": {
+      "signals": {
+       "handRaised": 1.0,
+       "armRaise": 0.649,
+       "lean": -0.0517,
+       "shoulderTilt": -1.0,
+       "torsoAngle": 0.0219,
+       "handsOnHips": 0.0,
+       "handAcrossChest": 0.6881,
+       "handToHead": 0.966
+      },
+      "weights": {
+       "handRaised": 1.0,
+       "armRaise": 1.8,
+       "lean": 0.7,
+       "shoulderTilt": 0.6,
+       "torsoAngle": 1.1,
+       "handsOnHips": 1.1,
+       "handAcrossChest": 1.0,
+       "handToHead": 1.3
+      },
+      "required": [
+       "armRaise"
+      ],
+      "coverageMin": 0.45,
+      "similarityMin": 0.56,
+      "quality": 1.0
+     },
+     "signalQuality": {
+      "handRaised": 1.0,
+      "armRaise": 1.0,
+      "lean": 1.0,
+      "shoulderTilt": 1.0,
+      "torsoAngle": 1.0,
+      "handsOnHips": 1.0,
+      "handAcrossChest": 1.0,
+      "handToHead": 1.0
+     },
+     "referenceFaceBox": null,
+     "referenceImageWidth": 640,
+     "referenceImageHeight": 960
+    }
+   ],
+   "tags": [
+    "upper_body"
+   ],
+   "notes": "Хоёр гараа толгой дээрээ өргөөд мөрөө тэнийлгэнэ. Ус шаардлагагүй; гол дохио нь өргөсөн гар.",
+   "featureModel": "mediapipe-tasks-1.2.3/features-3",
+   "referenceQuality": 1.0,
+   "reviewedBy": "agent",
+   "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
+   "manualAdjustments": [],
+   "sequenceMode": "none"
+  },
+  {
+   "id": "merkel-raute",
+   "name": "Merkel-Raute",
+   "aliases": [
+    "Merkel Diamond",
+    "Merkel Hands"
+   ],
+   "family": "merkel-raute",
+   "source": "wikimedia-commons",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Christine_Lagarde_at_Albright_Institute_public_forum.jpg",
+   "image": {
+    "preview": "media/merkel-raute.webp",
+    "thumb": "media/merkel-raute-thumb.webp",
+    "width": 720,
+    "height": 480,
+    "aspect": 1.5,
+    "sha256": "fb3a51f830e3c7ea47144b3ffd5f9a2c7f4adfe382faa80e7870f5274c76a143"
+   },
+   "attribution": {
+    "author": "Brinacor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Christine_Lagarde_at_Albright_Institute_public_forum.jpg",
+    "creditLine": "Brinacor · CC BY-SA 4.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+    "checkedAt": "2026-12-03"
+   },
+   "rightsBasis": "cc-by-sa",
+   "rightsStatus": "cleared",
+   "categories": [
+    "head",
+    "hand_face"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "panels": [
+    {
+     "box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "label": "бүтэн кадр",
+     "features": {
+      "signals": {
+       "smile": 0.1792,
+       "mouthOpen": 0.0034,
+       "browRaise": 0.007,
+       "eyeOpen": 0.925,
+       "pucker": 0.0012,
+       "frown": 0.0,
+       "headTilt": -0.1555,
+       "handCheek": 0.3114,
+       "handMouth": 0.6885,
+       "handChin": 0.9828,
+       "handNose": 0.4902,
+       "palmOpen": 1.0,
+       "handsTogether": 0.9845
+      },
+      "weights": {
+       "smile": 1.2,
+       "mouthOpen": 1.0,
+       "browRaise": 0.7,
+       "eyeOpen": 0.6,
+       "pucker": 0.9,
+       "frown": 0.8,
+       "headTilt": 0.8,
+       "handCheek": 1.5,
+       "handMouth": 1.4,
+       "handChin": 1.3,
+       "handNose": 1.2,
+       "palmOpen": 0.6,
+       "handsTogether": 2.0
+      },
+      "required": [
+       "handsTogether"
+      ],
+      "coverageMin": 0.45,
+      "similarityMin": 0.56,
+      "quality": 0.9994
+     },
+     "signalQuality": {
+      "smile": 0.7213,
+      "mouthOpen": 0.8014,
+      "browRaise": 0.8014,
+      "eyeOpen": 0.8014,
+      "pucker": 0.8014,
+      "frown": 0.8014,
+      "headTilt": 0.8014,
+      "handCheek": 0.9896,
+      "handMouth": 0.9896,
+      "handChin": 0.9896,
+      "handNose": 0.9896,
+      "palmOpen": 0.9994,
+      "handsTogether": 0.7422
+     },
+     "referenceFaceBox": {
+      "x": 0.3600146174430847,
+      "y": 0.15877759456634521,
+      "w": 0.18226271867752075,
+      "h": 0.30822867155075073
+     },
+     "referenceImageWidth": 960,
+     "referenceImageHeight": 640
+    }
+   ],
+   "tags": [
+    "head",
+    "hand_face"
+   ],
+   "notes": "Хоёр алгаа цээжин дээрээ ромб хэлбэрээр нийлүүлж, шулуун сууна. Гар нь нүүртэйгээ ойрхон байна.",
+   "featureModel": "mediapipe-tasks-1.2.3/features-3",
+   "referenceQuality": 0.9994,
+   "reviewedBy": "agent",
+   "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
+   "manualAdjustments": [],
+   "sequenceMode": "none"
+  },
+  {
+   "id": "owling",
+   "name": "Owling",
+   "aliases": [
+    "Owling Meme"
+   ],
+   "family": "owling",
+   "source": "wikimedia-commons",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Owling_man_RH.jpg",
+   "image": {
+    "preview": "media/owling.webp",
+    "thumb": "media/owling-thumb.webp",
+    "width": 480,
+    "height": 720,
+    "aspect": 0.6667,
+    "sha256": "5bd23f03fb57f7f5660c01747387cff4695509c83139e260ba37f8a5dcd479db"
+   },
+   "attribution": {
+    "author": "Richard Heaven",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Owling_man_RH.jpg",
+    "creditLine": "Richard Heaven · CC BY 2.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+    "checkedAt": "2026-12-03"
+   },
+   "rightsBasis": "cc-by",
+   "rightsStatus": "cleared",
+   "categories": [
+    "full_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "panels": [
+    {
+     "box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "label": "бүтэн кадр",
+     "features": {
+      "signals": {
+       "armRaise": 0.0,
+       "lean": -0.0494,
+       "shoulderTilt": 1.0,
+       "torsoAngle": 0.021,
+       "handsOnHips": 0.1426,
+       "kneeBend": 0.9611,
+       "handsOnKnees": 0.1158,
+       "legVisible": 0.9813,
+       "fullBody": 1.0
+      },
+      "weights": {
+       "armRaise": 1.0,
+       "lean": 0.7,
+       "shoulderTilt": 0.6,
+       "torsoAngle": 1.1,
+       "handsOnHips": 1.1,
+       "kneeBend": 1.7,
+       "handsOnKnees": 1.0,
+       "legVisible": 0.4,
+       "fullBody": 0.5
+      },
+      "required": [
+       "kneeBend",
+       "fullBody"
+      ],
+      "coverageMin": 0.5,
+      "similarityMin": 0.56,
+      "quality": 1.0
+     },
+     "signalQuality": {
+      "armRaise": 1.0,
+      "lean": 1.0,
+      "shoulderTilt": 1.0,
+      "torsoAngle": 1.0,
+      "handsOnHips": 1.0,
+      "kneeBend": 1.0,
+      "handsOnKnees": 1.0,
+      "legVisible": 0.9907,
+      "fullBody": 0.9798
+     },
+     "referenceFaceBox": null,
+     "referenceImageWidth": 640,
+     "referenceImageHeight": 960
+    }
+   ],
+   "tags": [
+    "full_body"
+   ],
+   "notes": "Гүнзгий бөхийж, хоёр гараа өвдөг/хөлийн ойролцоо тавиад дээшээ харна.",
+   "featureModel": "mediapipe-tasks-1.2.3/features-3",
+   "referenceQuality": 1.0,
+   "reviewedBy": "agent",
+   "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
+   "manualAdjustments": [],
+   "sequenceMode": "none"
+  },
+  {
+   "id": "tebowing",
+   "name": "Tebowing",
+   "aliases": [
+    "Tebow Pose"
+   ],
+   "family": "tebowing",
+   "source": "wikimedia-commons",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Tim_Tebow_Tebowing.jpg",
+   "image": {
+    "preview": "media/tebowing.webp",
+    "thumb": "media/tebowing-thumb.webp",
+    "width": 478,
+    "height": 720,
+    "aspect": 0.6639,
+    "sha256": "d2d15a84cc59d996f94d3e5eb402ea96055898d35fd7637a2d60da371f528013"
+   },
+   "attribution": {
+    "author": "Ed Clemente Photography",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tim_Tebow_Tebowing.jpg",
+    "creditLine": "Ed Clemente Photography · CC BY-SA 3.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+    "checkedAt": "2026-12-03"
+   },
+   "rightsBasis": "cc-by-sa",
+   "rightsStatus": "cleared",
+   "categories": [
+    "full_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "panels": [
+    {
+     "box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "label": "бүтэн кадр",
+     "features": {
+      "signals": {
+       "armRaise": 0.0,
+       "lean": -0.7194,
+       "shoulderTilt": 1.0,
+       "torsoAngle": 0.3174,
+       "handsOnHips": 0.0,
+       "handAcrossChest": 0.1512,
+       "kneeBend": 0.4998,
+       "legVisible": 0.989,
+       "fullBody": 1.0
+      },
+      "weights": {
+       "armRaise": 1.0,
+       "lean": 0.7,
+       "shoulderTilt": 0.6,
+       "torsoAngle": 1.1,
+       "handsOnHips": 1.1,
+       "handAcrossChest": 1.0,
+       "kneeBend": 1.8,
+       "legVisible": 0.4,
+       "fullBody": 0.5
+      },
+      "required": [
+       "kneeBend",
+       "fullBody"
+      ],
+      "coverageMin": 0.5,
+      "similarityMin": 0.56,
+      "quality": 1.0
+     },
+     "signalQuality": {
+      "armRaise": 1.0,
+      "lean": 1.0,
+      "shoulderTilt": 1.0,
+      "torsoAngle": 1.0,
+      "handsOnHips": 1.0,
+      "handAcrossChest": 1.0,
+      "kneeBend": 1.0,
+      "legVisible": 0.9945,
+      "fullBody": 0.9875
+     },
+     "referenceFaceBox": null,
+     "referenceImageWidth": 638,
+     "referenceImageHeight": 960
+    }
+   ],
+   "tags": [
+    "full_body"
+   ],
+   "notes": "Нэг өвдгөөрөө сөхрөөд, тохойгоо өвдөг дээрээ тавина. Гар духан дээр байх нь мемийн гол поза; камерт бүтэн биеэ харуулна.",
+   "featureModel": "mediapipe-tasks-1.2.3/features-3",
+   "referenceQuality": 1.0,
+   "reviewedBy": "agent",
+   "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
+   "manualAdjustments": [],
+   "sequenceMode": "none"
+  }
+ ]
+}

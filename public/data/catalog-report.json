@@ -1,0 +1,45 @@
+{
+ "generatedAt": "2026-12-03T14:28:15+00:00",
+ "featureModel": "mediapipe-tasks-1.2.3/features-3",
+ "target": 1000,
+ "counts": {
+  "preparedRows": 7,
+  "downloadedFiles": 7,
+  "cameraReady": 6,
+  "templates": 6,
+  "panels": 6,
+  "candidateRegistry": 100,
+  "duplicateRowsMerged": 0,
+  "unresolvedDedupePairs": 0,
+  "excluded": 1,
+  "gapToTarget": 994,
+  "target": 1000
+ },
+ "excludedByReason": {
+  "too-few-visible-signals": 1
+ },
+ "excluded": [
+  {
+   "id": "planking",
+   "reason": "too-few-visible-signals",
+   "detail": "камерт бэлэн болгох шалгалт",
+   "name": "Planking"
+  }
+ ],
+ "duplicates": [],
+ "reviewPairs": [],
+ "categories": {
+  "full_body": 2,
+  "hand_face": 1,
+  "head": 1,
+  "upper_body": 3
+ },
+ "licenses": {
+  "CC BY 2.0": 2,
+  "CC BY-SA 3.0": 1,
+  "CC BY-SA 4.0": 1,
+  "Public domain": 2
+ },
+ "statement": "6 өөр, нийтлэх эрх нь шалгагдсан, камерт бэлэн мем индексжсэн. 1000-ийн зорилтоос 994 зөрүүтэй. Үлдсэн мөрүүдэд эх сурвалжийн зөвшөөрөл, лиценз, давхардлын хүний шийдвэр эсвэл камерт харагдах шинж дутуу байна.",
+ "samples": 4
+}

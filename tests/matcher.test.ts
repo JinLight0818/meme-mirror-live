@@ -1,0 +1,151 @@
+import { describe, expect, it } from "vitest";
+import { searchCatalog, scoreTemplate, explainMatch, mimicAdvice } from "../src/vision/matcher";
+import type {
+  MemeTemplate,
+  Observation,
+  SearchIndex,
+  SignalKey,
+  SignalMap,
+  TemplateSignalSet,
+} from "../src/types";
+
+function observation(signals: SignalMap): Observation {
+  const quality: SignalMap = {};
+  for (const key of Object.keys(signals) as SignalKey[]) quality[key] = 0.95;
+  return {
+    capturedAt: 0,
+    aspect: 1,
+    faceCount: 1,
+    facePresent: true,
+    faceQuality: 0.9,
+    faceBox: { x: 0.3, y: 0.2, w: 0.4, h: 0.5 },
+    bodyVisible: true,
+    handsInFrame: signals.handCheek !== undefined ? 1 : 0,
+    signals,
+    quality,
+    raw: { faces: [], hands: [], poses: [] },
+    notes: [],
+  };
+}
+
+function features(signals: SignalMap, required: SignalKey[] = []): TemplateSignalSet {
+  const weights: SignalMap = {};
+  for (const key of Object.keys(signals) as SignalKey[]) weights[key] = 1;
+  return { signals, weights, required, coverageMin: 0.5, similarityMin: 0.56, quality: 0.8 };
+}
+
+let seq = 0;
+function template(name: string, signals: SignalMap, opts: { required?: SignalKey[]; family?: string } = {}): MemeTemplate {
+  seq++;
+  return {
+    id: `mm_test_${seq}`,
+    name,
+    aliases: [],
+    family: opts.family ?? name.toLowerCase(),
+    source: "curated-free",
+    sourcePage: "https://example.test",
+    image: { preview: `media/${seq}.webp`, thumb: `media/${seq}t.webp`, width: 800, height: 600, aspect: 1.33, sha256: "x" },
+    attribution: {
+      author: "Test",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      sourceUrl: "https://example.test",
+      creditLine: "Test",
+      checkedAt: "2026-12-03",
+    },
+    rightsBasis: "cc0",
+    rightsStatus: "cleared",
+    categories: ["head"],
+    modes: ["find", "mimic"],
+    panels: [{ box: [0, 0, 1, 1], label: "panel", features: features(signals, opts.required) }],
+    tags: [],
+    notes: "",
+    featureModel: "test",
+    referenceQuality: 0.8,
+    reviewedBy: "agent",
+    reviewNotes: "",
+    manualAdjustments: [],
+    sequenceMode: "none",
+  };
+}
+
+function index(templates: MemeTemplate[]): SearchIndex {
+  return {
+    schemaVersion: 1,
+    featureModel: "test",
+    generatedAt: new Date(0).toISOString(),
+    weightsVersion: "test",
+    counts: {
+      templates: templates.length,
+      cameraReady: templates.length,
+      panels: templates.reduce((n, t) => n + t.panels.length, 0),
+      byCategory: {},
+    },
+    templates,
+  };
+}
+
+describe("evidence-aware matching", () => {
+  it("does not let a visible smile alone win a template that requires a hand", () => {
+    const handMeme = template("Hand on cheek", { smile: 0.8, handCheek: 0.9 }, { required: ["handCheek"] });
+    const smileMeme = template("Smile", { smile: 0.8 }, { required: ["smile"] });
+    const obs = observation({ smile: 0.82, mouthOpen: 0.1, eyeOpen: 0.9 });
+    const handScore = scoreTemplate(handMeme, obs);
+    expect(handScore.eligible).toBe(false);
+    expect(handScore.best.missingRequired).toContain("handCheek");
+    expect(handScore.best.coverage).toBeLessThan(0.8);
+    const results = searchCatalog(index([handMeme, smileMeme]), obs, 3);
+    expect(results.map((r) => r.template.name)).toEqual(["Smile"]);
+  });
+
+  it("passes the gate only when similarity, coverage and quality are sufficient", () => {
+    const t = template("Smile", { smile: 0.8 }, { required: ["smile"] });
+    const good = scoreTemplate(t, observation({ smile: 0.8 }));
+    expect(good.eligible).toBe(true);
+    expect(good.best.score).toBeGreaterThan(60);
+    const bad = scoreTemplate(t, observation({ smile: 0.1 }));
+    expect(bad.eligible).toBe(false);
+  });
+
+  it("matches a mirrored head tilt without claiming mirror-as-identity", () => {
+    const t = template("Tilted", { smile: 0.6, headTilt: 0.5 }, { required: ["headTilt"] });
+    const obs = observation({ smile: 0.6, headTilt: -0.5 });
+    const scored = scoreTemplate(t, obs);
+    expect(scored.eligible).toBe(true);
+    expect(scored.best.mirrored).toBe(true);
+  });
+
+  it("never returns three variants from the same family", () => {
+    const a1 = template("Drake A", { smile: 0.5 }, { family: "drake" });
+    const a2 = template("Drake B", { smile: 0.5 }, { family: "drake" });
+    const a3 = template("Drake C", { smile: 0.5 }, { family: "drake" });
+    const b = template("Other", { smile: 0.5 });
+    const c = template("Third", { smile: 0.5 });
+    const results = searchCatalog(index([a1, a2, a3, b, c]), observation({ smile: 0.5 }), 3);
+    expect(results).toHaveLength(3);
+    expect(new Set(results.map((r) => r.template.family)).size).toBe(3);
+  });
+
+  it("returns nothing when nobody is in frame", () => {
+    const t = template("Smile", { smile: 0.8 });
+    const obs = observation({ smile: 0.8 });
+    obs.facePresent = false;
+    obs.bodyVisible = false;
+    expect(searchCatalog(index([t]), obs, 3)).toEqual([]);
+  });
+
+  it("reports a Mongolian similarity reason, not a probability", () => {
+    const t = template("Smile", { smile: 0.8 });
+    const result = searchCatalog(index([t]), observation({ smile: 0.8 }), 1)[0];
+    expect(result.reason).toContain("Яагаад таарсан");
+    expect(result.reason).not.toContain("%");
+    expect(result.score).toBeGreaterThan(0);
+    expect(explainMatch(scoreTemplate(t, observation({ smile: 0.8 })).best)).toContain("инээмсэглэл");
+  });
+
+  it("gives non-identity advice when a required hand is not visible", () => {
+    const t = template("Hand on cheek", { smile: 0.6, handCheek: 0.8 }, { required: ["handCheek"] });
+    const advice = mimicAdvice(t, observation({ smile: 0.6 }));
+    expect(advice.toLowerCase()).toContain("гараа");
+  });
+});

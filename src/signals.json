@@ -1,0 +1,224 @@
+{
+  "smile": {
+    "label": "инээмсэглэл",
+    "tolerance": 0.32,
+    "weight": 1.2,
+    "source": "face",
+    "characteristic": 0.38
+  },
+  "mouthOpen": {
+    "label": "ам нээлттэй",
+    "tolerance": 0.36,
+    "weight": 1.0,
+    "source": "face",
+    "characteristic": 0.35
+  },
+  "browRaise": {
+    "label": "хөмсөг өргөгдсөн",
+    "tolerance": 0.38,
+    "weight": 0.7,
+    "source": "face",
+    "characteristic": 0.3
+  },
+  "eyeOpen": {
+    "label": "нүд том нээлттэй",
+    "tolerance": 0.38,
+    "weight": 0.6,
+    "source": "face",
+    "characteristic": 0.3
+  },
+  "pucker": {
+    "label": "уруул бүржсэн",
+    "tolerance": 0.4,
+    "weight": 0.9,
+    "source": "face",
+    "characteristic": 0.3
+  },
+  "frown": {
+    "label": "уруулын булан доош",
+    "tolerance": 0.4,
+    "weight": 0.8,
+    "source": "face",
+    "characteristic": 0.3
+  },
+  "headTilt": {
+    "label": "толгой хазайсан",
+    "tolerance": 0.35,
+    "weight": 0.8,
+    "source": "face",
+    "characteristic": 0.3
+  },
+  "handCheek": {
+    "label": "хуруу шанаа/хөмсөгний хажууд",
+    "tolerance": 0.34,
+    "weight": 1.5,
+    "source": "hand",
+    "characteristic": 0.42
+  },
+  "handMouth": {
+    "label": "хуруу амны ойролцоо",
+    "tolerance": 0.32,
+    "weight": 1.4,
+    "source": "hand",
+    "characteristic": 0.42
+  },
+  "handChin": {
+    "label": "гар эрүүнд",
+    "tolerance": 0.34,
+    "weight": 1.3,
+    "source": "hand",
+    "characteristic": 0.42
+  },
+  "handEar": {
+    "label": "гар чихэнд",
+    "tolerance": 0.34,
+    "weight": 1.3,
+    "source": "hand",
+    "characteristic": 0.42
+  },
+  "handForehead": {
+    "label": "гар духан дээр",
+    "tolerance": 0.36,
+    "weight": 1.1,
+    "source": "hand",
+    "characteristic": 0.4
+  },
+  "handNose": {
+    "label": "хуруу хамар дээр",
+    "tolerance": 0.32,
+    "weight": 1.2,
+    "source": "hand",
+    "characteristic": 0.4
+  },
+  "pointing": {
+    "label": "долоовор хуруу тэнийсэн",
+    "tolerance": 0.5,
+    "weight": 0.7,
+    "source": "hand",
+    "characteristic": 0.5
+  },
+  "palmOpen": {
+    "label": "алга нээлттэй",
+    "tolerance": 0.5,
+    "weight": 0.6,
+    "source": "hand",
+    "characteristic": 0.5
+  },
+  "handRaised": {
+    "label": "гар мөрнөөс дээш",
+    "tolerance": 0.48,
+    "weight": 1.0,
+    "source": "hand",
+    "characteristic": 0.45
+  },
+  "handsBothRaised": {
+    "label": "хоёр гар дээшээ",
+    "tolerance": 0.5,
+    "weight": 1.3,
+    "source": "hand",
+    "characteristic": 0.5
+  },
+  "handsTogether": {
+    "label": "хоёр гар нийлсэн",
+    "tolerance": 0.36,
+    "weight": 1.3,
+    "source": "hand",
+    "characteristic": 0.45
+  },
+  "armRaise": {
+    "label": "гар өргөсөн",
+    "tolerance": 0.5,
+    "weight": 1.0,
+    "source": "pose",
+    "characteristic": 0.45,
+    "needsBody": true
+  },
+  "lean": {
+    "label": "бие хажуу тийш налсан",
+    "tolerance": 0.45,
+    "weight": 0.7,
+    "source": "pose",
+    "characteristic": 0.3,
+    "needsBody": true
+  },
+  "shoulderTilt": {
+    "label": "мөр хазайсан",
+    "tolerance": 0.35,
+    "weight": 0.6,
+    "source": "pose",
+    "characteristic": 0.3,
+    "needsBody": true
+  },
+  "torsoAngle": {
+    "label": "бие хэвтээ байрлалд",
+    "tolerance": 0.4,
+    "weight": 1.1,
+    "source": "pose",
+    "characteristic": 0.45,
+    "needsBody": true
+  },
+  "handsOnHips": {
+    "label": "гар ташаан дээр",
+    "tolerance": 0.45,
+    "weight": 1.1,
+    "source": "pose",
+    "characteristic": 0.42,
+    "needsBody": true
+  },
+  "legVisible": {
+    "label": "хөл харагдаж байна",
+    "tolerance": 0.5,
+    "weight": 0.4,
+    "source": "pose",
+    "characteristic": 0.4,
+    "needsBody": true
+  },
+  "fullBody": {
+    "label": "бүтэн бие харагдаж байна",
+    "tolerance": 0.5,
+    "weight": 0.5,
+    "source": "pose",
+    "characteristic": 0.5,
+    "needsBody": true
+  },
+  "armExtendedSide": {
+    "label": "нэг гар хажуу тийш тэнийсэн",
+    "tolerance": 0.5,
+    "weight": 1.2,
+    "source": "pose",
+    "characteristic": 0.5,
+    "needsBody": true
+  },
+  "handAcrossChest": {
+    "label": "гар цээж/нүүрний урдуур",
+    "tolerance": 0.4,
+    "weight": 1.0,
+    "source": "pose",
+    "characteristic": 0.45,
+    "needsBody": true
+  },
+  "kneeBend": {
+    "label": "өвдөг бөхийсөн",
+    "tolerance": 0.4,
+    "weight": 0.8,
+    "source": "pose",
+    "characteristic": 0.4,
+    "needsBody": true
+  },
+  "handsOnKnees": {
+    "label": "гар өвдөг дээр",
+    "tolerance": 0.4,
+    "weight": 1.0,
+    "source": "pose",
+    "characteristic": 0.45,
+    "needsBody": true
+  },
+  "handToHead": {
+    "label": "гар/нударга толгойдоо хүрсэн",
+    "tolerance": 0.38,
+    "weight": 1.3,
+    "source": "pose",
+    "characteristic": 0.45,
+    "needsBody": true
+  }
+}

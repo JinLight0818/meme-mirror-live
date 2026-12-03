@@ -1,0 +1,4 @@
+{
+  "notes": "Each decision is by an agent, not a human. Use decision=same|different. Unlisted borderline pairs stay excluded from the published index.",
+  "decisions": []
+}

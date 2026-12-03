@@ -1,0 +1,183 @@
+{
+ "notes": "Curated, license-checked Commons sources. One entry = one stable template concept. Images are downloaded only by fetch_catalog.py; full sources are never committed.",
+ "sources": [
+  {
+   "templateId": "merkel-raute",
+   "file": "File:Christine Lagarde at Albright Institute public forum.jpg",
+   "name": "Merkel-Raute",
+   "aliases": [
+    "Merkel Diamond",
+    "Merkel Hands"
+   ],
+   "family": "merkel-raute",
+   "categories": [
+    "head",
+    "hand_face"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "handsTogether"
+   ],
+   "weightOverrides": {
+    "handsTogether": 2.0
+   },
+   "coverageMin": 0.45,
+   "notes": "Хоёр алгаа цээжин дээрээ ромб хэлбэрээр нийлүүлж, шулуун сууна. Гар нь нүүртэйгээ ойрхон байна."
+  },
+  {
+   "templateId": "ice-bucket-challenge",
+   "file": "File:Soldier takes ALS bucket challenge after deployment to honor dad’s memory 150123-A-DS387-054.jpg",
+   "name": "Ice Bucket Challenge",
+   "aliases": [
+    "ALS Ice Bucket"
+   ],
+   "family": "ice-bucket",
+   "categories": [
+    "upper_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "armRaise"
+   ],
+   "weightOverrides": {
+    "armRaise": 1.8
+   },
+   "coverageMin": 0.45,
+   "notes": "Хоёр гараа толгой дээрээ өргөөд мөрөө тэнийлгэнэ. Ус шаардлагагүй; гол дохио нь өргөсөн гар."
+  },
+  {
+   "templateId": "planking",
+   "file": "File:Planking-building Site.JPG",
+   "name": "Planking",
+   "aliases": [
+    "Lying Down Game"
+   ],
+   "family": "planking",
+   "categories": [
+    "full_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "torsoAngle",
+    "fullBody"
+   ],
+   "weightOverrides": {
+    "torsoAngle": 2.0
+   },
+   "coverageMin": 0.5,
+   "notes": "Биеэ хатуу хэвтээ байрлалд бариад, хөлөө өргөнө. Камераас ухарч бүтэн биеэ харуулна."
+  },
+  {
+   "templateId": "tebowing",
+   "file": "File:Tim Tebow Tebowing.jpg",
+   "name": "Tebowing",
+   "aliases": [
+    "Tebow Pose"
+   ],
+   "family": "tebowing",
+   "categories": [
+    "full_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "kneeBend",
+    "fullBody"
+   ],
+   "weightOverrides": {
+    "kneeBend": 1.8
+   },
+   "coverageMin": 0.5,
+   "notes": "Нэг өвдгөөрөө сөхрөөд, тохойгоо өвдөг дээрээ тавина. Гар духан дээр байх нь мемийн гол поза; камерт бүтэн биеэ харуулна."
+  },
+  {
+   "templateId": "owling",
+   "file": "File:Owling man RH.jpg",
+   "name": "Owling",
+   "aliases": [
+    "Owling Meme"
+   ],
+   "family": "owling",
+   "categories": [
+    "full_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "kneeBend",
+    "fullBody"
+   ],
+   "weightOverrides": {
+    "kneeBend": 1.7
+   },
+   "coverageMin": 0.5,
+   "notes": "Гүнзгий бөхийж, хоёр гараа өвдөг/хөлийн ойролцоо тавиад дээшээ харна."
+  },
+  {
+   "templateId": "dab",
+   "file": "File:Awesome Con DC 2018 (41261069231).jpg",
+   "name": "Dab",
+   "aliases": [
+    "Dabbing"
+   ],
+   "family": "dab",
+   "categories": [
+    "upper_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "armRaise",
+    "handAcrossChest"
+   ],
+   "weightOverrides": {
+    "armRaise": 1.5,
+    "handAcrossChest": 1.6
+   },
+   "coverageMin": 0.45,
+   "notes": "Нэг гараа хажуу тийш сунган, нөгөө гараа нүүр/цээжийнхээ урдуур нугалав."
+  },
+  {
+   "templateId": "gangnam-style",
+   "file": "File:Nasa gangnam style.jpg",
+   "name": "Gangnam Style",
+   "aliases": [
+    "Horse Dance",
+    "Oppa Gangnam Style"
+   ],
+   "family": "gangnam-style",
+   "categories": [
+    "upper_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "armRaise",
+    "handAcrossChest"
+   ],
+   "weightOverrides": {
+    "armRaise": 1.4,
+    "handAcrossChest": 1.5
+   },
+   "coverageMin": 0.45,
+   "notes": "Хөлөө өргөн тавин бөхийж, нэг гараа дээш өргөх «морь унах» байрлал."
+  }
+ ]
+}

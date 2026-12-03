@@ -1,0 +1,63 @@
+import http from "node:http";
+import { createReadStream, existsSync, statSync } from "node:fs";
+import { extname, join, normalize, resolve } from "node:path";
+
+const MIME = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".webp": "image/webp",
+  ".png": "image/png",
+  ".wasm": "application/wasm",
+  ".task": "application/octet-stream",
+  ".svg": "image/svg+xml",
+  ".ico": "image/x-icon",
+};
+
+/**
+ * Serve dist/ under the same /<repo>/ prefix GitHub Pages uses. This is the
+ * production-subpath test; Vite preview alone serves at the domain root.
+ */
+export async function startPagesServer({ dist = resolve("dist"), base = "/meme-mirror-live/", port = 4173 } = {}) {
+  if (!existsSync(join(dist, "index.html"))) throw new Error(`No production build at ${dist}. Run npm run build.`);
+  const prefix = base.endsWith("/") ? base : `${base}/`;
+  const server = http.createServer((req, res) => {
+    try {
+      const url = new URL(req.url || "/", "http://localhost");
+      let pathname = decodeURIComponent(url.pathname);
+      if (!pathname.startsWith(prefix)) {
+        res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
+        res.end(`Not found. This build is served under ${prefix}`);
+        return;
+      }
+      let rel = pathname.slice(prefix.length);
+      if (!rel || rel.endsWith("/")) rel += "index.html";
+      const safe = normalize(rel).replace(/^(\.\.[/\\])+/, "");
+      let file = join(dist, safe);
+      if (!file.startsWith(resolve(dist))) {
+        res.writeHead(403).end("Forbidden");
+        return;
+      }
+      if (!existsSync(file) || !statSync(file).isFile()) {
+        // Single-page fallback, like GitHub Pages for unknown routes.
+        file = join(dist, "index.html");
+      }
+      const type = MIME[extname(file).toLowerCase()] || "application/octet-stream";
+      res.writeHead(200, { "content-type": type, "cache-control": "no-cache" });
+      createReadStream(file).pipe(res);
+    } catch (e) {
+      res.writeHead(500, { "content-type": "text/plain; charset=utf-8" });
+      res.end(String(e));
+    }
+  });
+  await new Promise((resolveListen, reject) => {
+    server.once("error", reject);
+    server.listen(port, "127.0.0.1", resolveListen);
+  });
+  return {
+    url: `http://127.0.0.1:${port}${prefix}`,
+    close: () => new Promise((resolveClose) => server.close(resolveClose)),
+  };
+}

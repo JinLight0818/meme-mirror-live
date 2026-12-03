@@ -1,0 +1,52 @@
+{
+ "shots": [
+  {
+   "id": "merkel-demo",
+   "label": "Merkel-Raute: өөр кадр",
+   "image": "samples/merkel-demo.webp",
+   "width": 478,
+   "height": 720,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:N3S_7413.JPG",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "author": "Ralf Roletschek",
+   "note": "Ижил дохионы өөр хүн, өөр гэрэл. Камерын оронд ижил хайлтын кодыг туршина."
+  },
+  {
+   "id": "dab-demo",
+   "label": "Dab: өөр кадр",
+   "image": "samples/dab-demo.webp",
+   "width": 540,
+   "height": 720,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Darby_%22Dabby%22_DeCola.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "author": "Alexander Ratner",
+   "note": "Dab хийж буй өөр хүний зөвшөөрөлтэй зураг."
+  },
+  {
+   "id": "owling-demo",
+   "label": "Owling: өөр кадр",
+   "image": "samples/owling-demo.webp",
+   "width": 720,
+   "height": 540,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Owling_at_California_State_Fair.jpg",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "author": "ablackonamac",
+   "note": "Owling байрлалын өөр кадр."
+  },
+  {
+   "id": "gangnam-demo",
+   "label": "Gangnam Style: өөр кадр",
+   "image": "samples/gangnam-demo.webp",
+   "width": 720,
+   "height": 530,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gangnam_Style_South_Korea.jpg",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "author": "Pacific Air Forces",
+   "note": "Морь унах байрлалын өөр кадр."
+  }
+ ]
+}

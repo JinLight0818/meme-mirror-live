@@ -1,0 +1,259 @@
+{
+ "generatedAt": "2026-12-03T14:21:21+00:00",
+ "samePairs": [
+  {
+   "template": "dab",
+   "transform": "resized_jpeg",
+   "distance": 0,
+   "matchedVariants": "full:full"
+  },
+  {
+   "template": "dab",
+   "transform": "mirrored",
+   "distance": 0,
+   "matchedVariants": "full:mirror"
+  },
+  {
+   "template": "dab",
+   "transform": "bordered",
+   "distance": 6,
+   "matchedVariants": "full:crop90"
+  },
+  {
+   "template": "dab",
+   "transform": "cropped",
+   "distance": 16,
+   "matchedVariants": "crop55:crop75"
+  },
+  {
+   "template": "gangnam-style",
+   "transform": "resized_jpeg",
+   "distance": 0,
+   "matchedVariants": "full:full"
+  },
+  {
+   "template": "gangnam-style",
+   "transform": "mirrored",
+   "distance": 0,
+   "matchedVariants": "full:mirror"
+  },
+  {
+   "template": "gangnam-style",
+   "transform": "bordered",
+   "distance": 6,
+   "matchedVariants": "full:crop90"
+  },
+  {
+   "template": "gangnam-style",
+   "transform": "cropped",
+   "distance": 16,
+   "matchedVariants": "crop90:full"
+  },
+  {
+   "template": "ice-bucket-challenge",
+   "transform": "resized_jpeg",
+   "distance": 0,
+   "matchedVariants": "full:full"
+  },
+  {
+   "template": "ice-bucket-challenge",
+   "transform": "mirrored",
+   "distance": 0,
+   "matchedVariants": "full:mirror"
+  },
+  {
+   "template": "ice-bucket-challenge",
+   "transform": "bordered",
+   "distance": 6,
+   "matchedVariants": "full:crop90"
+  },
+  {
+   "template": "ice-bucket-challenge",
+   "transform": "cropped",
+   "distance": 14,
+   "matchedVariants": "crop75:crop90"
+  },
+  {
+   "template": "merkel-raute",
+   "transform": "resized_jpeg",
+   "distance": 0,
+   "matchedVariants": "mirror:mirror"
+  },
+  {
+   "template": "merkel-raute",
+   "transform": "mirrored",
+   "distance": 0,
+   "matchedVariants": "full:mirror"
+  },
+  {
+   "template": "merkel-raute",
+   "transform": "bordered",
+   "distance": 2,
+   "matchedVariants": "full:crop90"
+  },
+  {
+   "template": "merkel-raute",
+   "transform": "cropped",
+   "distance": 14,
+   "matchedVariants": "crop90:full"
+  },
+  {
+   "template": "owling",
+   "transform": "resized_jpeg",
+   "distance": 0,
+   "matchedVariants": "full:full"
+  },
+  {
+   "template": "owling",
+   "transform": "mirrored",
+   "distance": 0,
+   "matchedVariants": "full:mirror"
+  },
+  {
+   "template": "owling",
+   "transform": "bordered",
+   "distance": 4,
+   "matchedVariants": "full:crop90"
+  },
+  {
+   "template": "owling",
+   "transform": "cropped",
+   "distance": 10,
+   "matchedVariants": "crop90:full"
+  },
+  {
+   "template": "tebowing",
+   "transform": "resized_jpeg",
+   "distance": 0,
+   "matchedVariants": "full:full"
+  },
+  {
+   "template": "tebowing",
+   "transform": "mirrored",
+   "distance": 0,
+   "matchedVariants": "full:mirror"
+  },
+  {
+   "template": "tebowing",
+   "transform": "bordered",
+   "distance": 4,
+   "matchedVariants": "full:crop90"
+  },
+  {
+   "template": "tebowing",
+   "transform": "cropped",
+   "distance": 18,
+   "matchedVariants": "crop90:full"
+  }
+ ],
+ "differentPairs": [
+  {
+   "a": "dab",
+   "b": "gangnam-style",
+   "distance": 24,
+   "matchedVariants": "full:crop90"
+  },
+  {
+   "a": "dab",
+   "b": "ice-bucket-challenge",
+   "distance": 22,
+   "matchedVariants": "mirror:crop75"
+  },
+  {
+   "a": "dab",
+   "b": "merkel-raute",
+   "distance": 22,
+   "matchedVariants": "full:crop75"
+  },
+  {
+   "a": "dab",
+   "b": "owling",
+   "distance": 24,
+   "matchedVariants": "full:crop75"
+  },
+  {
+   "a": "dab",
+   "b": "tebowing",
+   "distance": 26,
+   "matchedVariants": "full:crop90"
+  },
+  {
+   "a": "gangnam-style",
+   "b": "ice-bucket-challenge",
+   "distance": 24,
+   "matchedVariants": "mirror:crop90"
+  },
+  {
+   "a": "gangnam-style",
+   "b": "merkel-raute",
+   "distance": 22,
+   "matchedVariants": "mirror:full"
+  },
+  {
+   "a": "gangnam-style",
+   "b": "owling",
+   "distance": 22,
+   "matchedVariants": "full:crop90"
+  },
+  {
+   "a": "gangnam-style",
+   "b": "tebowing",
+   "distance": 24,
+   "matchedVariants": "mirror:mirror"
+  },
+  {
+   "a": "ice-bucket-challenge",
+   "b": "merkel-raute",
+   "distance": 26,
+   "matchedVariants": "crop55:crop90"
+  },
+  {
+   "a": "ice-bucket-challenge",
+   "b": "owling",
+   "distance": 24,
+   "matchedVariants": "crop90:mirror"
+  },
+  {
+   "a": "ice-bucket-challenge",
+   "b": "tebowing",
+   "distance": 26,
+   "matchedVariants": "crop55:crop75"
+  },
+  {
+   "a": "merkel-raute",
+   "b": "owling",
+   "distance": 20,
+   "matchedVariants": "mirror:full"
+  },
+  {
+   "a": "merkel-raute",
+   "b": "tebowing",
+   "distance": 26,
+   "matchedVariants": "crop55:crop90"
+  },
+  {
+   "a": "owling",
+   "b": "tebowing",
+   "distance": 26,
+   "matchedVariants": "crop55:crop55"
+  }
+ ],
+ "sameMax": 18,
+ "differentMin": 20,
+ "thresholds": {
+  "sameMax": 4,
+  "reviewMax": 18,
+  "cropSameMax": 2,
+  "cropReviewMax": 18,
+  "notes": "Thresholds are applied to an 8x8 DCT pHash, mirrored and three centre crops. Exact SHA-256 always merges. Borderline pairs require data/dedupe_decisions.json; unresolved pairs never enter the index.",
+  "calibration": {
+   "identicalResizedAndCompressed": 0,
+   "mirrored": 0,
+   "textOverlay": "review",
+   "differentMeme": ">10",
+   "calibratedOn": "data/dedupe_calibration.json",
+   "note": "Auto-merge only near-identical hashes (0-4). Cropped/text/border variants at 5-18 go to manual review; they are never auto-deleted. Closest distinct pair was 20 bits on the 6-template calibration set."
+  }
+ },
+ "statement": "Calibration: worst same-source distance 18, closest different-meme distance 20. Values 0-4 merge automatically, 5-18 go to manual review; >= 19 stay separate."
+}

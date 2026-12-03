@@ -1,0 +1,29 @@
+{
+  "notes": "Alternative photos of the same public action, used only as camera-less demo inputs. They are not additional catalog templates and not human recordings.",
+  "shots": [
+    {
+      "id": "merkel-demo",
+      "file": "File:N3S 7413.JPG",
+      "label": "Merkel-Raute: өөр кадр",
+      "note": "Ижил дохионы өөр хүн, өөр гэрэл. Камерын оронд ижил хайлтын кодыг туршина."
+    },
+    {
+      "id": "dab-demo",
+      "file": "File:Darby \"Dabby\" DeCola.jpg",
+      "label": "Dab: өөр кадр",
+      "note": "Dab хийж буй өөр хүний зөвшөөрөлтэй зураг."
+    },
+    {
+      "id": "owling-demo",
+      "file": "File:Owling at California State Fair.jpg",
+      "label": "Owling: өөр кадр",
+      "note": "Owling байрлалын өөр кадр."
+    },
+    {
+      "id": "gangnam-demo",
+      "file": "File:Gangnam Style South Korea.jpg",
+      "label": "Gangnam Style: өөр кадр",
+      "note": "Морь унах байрлалын өөр кадр."
+    }
+  ]
+}

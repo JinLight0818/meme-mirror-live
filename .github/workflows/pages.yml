@@ -1,0 +1,78 @@
+name: Deploy Meme Mirror to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  BASE_PATH: /meme-mirror-live/
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache MediaPipe assets
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/models
+            public/wasm
+          key: mediapipe-${{ hashFiles('scripts/prepare-assets.mjs', 'package-lock.json') }}
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install catalog dependencies
+        run: pip install -r requirements.txt
+
+      - name: Unit tests (TypeScript)
+        run: npm test
+
+      - name: Unit tests (Python catalog)
+        run: npm run test:python
+
+      - name: Production build
+        run: npm run build
+
+      - name: Verify catalog, previews, rights and Pages subpath
+        run: python3 python/verify_catalog.py --dist-base /meme-mirror-live/
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
