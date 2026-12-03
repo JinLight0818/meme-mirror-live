@@ -79,6 +79,7 @@ export class MemeMirrorApp {
   private recentMimic: string[] = [];
   private mimicFraming: MimicFraming = "upper";
   private lastRenderedResultKey = "";
+  private lastNoMatchKey = "";
   private lastStatusText = "";
   private debug = new URLSearchParams(location.search).has("debug");
   private demoImage: HTMLCanvasElement | null = null;
@@ -606,7 +607,7 @@ export class MemeMirrorApp {
       const person = observation.facePresent || observation.bodyVisible;
       const out = this.stabilizer.update(candidates, now, person);
       if (out.result) {
-        const key = `${out.result.template.id}:${out.result.panelIndex}:${out.result.score}`;
+        const key = `${out.result.template.id}:${out.result.panelIndex}`;
         if (out.changed || key !== this.lastRenderedResultKey) {
           this.showResult(out.result, this.stableReason(out.result, observation));
           this.lastRenderedResultKey = key;
@@ -958,6 +959,7 @@ export class MemeMirrorApp {
 
   private showResult(result: SearchResult, statusReason: string): void {
     document.body.classList.add("has-result");
+    this.lastNoMatchKey = "";
     const t = result.template;
     const visual = $("#resultVisual", this.root);
     const content = $("#resultContent", this.root);
@@ -1032,6 +1034,9 @@ export class MemeMirrorApp {
     const face = observation?.facePresent;
     const hands = observation?.handsInFrame ?? 0;
     const pending = candidates.length > 0;
+    const noMatchKey = `${face ? "face" : "no-face"}:${hands > 0 ? "hands" : "no-hands"}:${pending ? "pending" : "none"}`;
+    if (this.lastNoMatchKey === noMatchKey && this.lastRenderedResultKey === "") return;
+    this.lastNoMatchKey = noMatchKey;
     visual.innerHTML = `<div class="placeholder"><span class="glyph" aria-hidden="true">${face ? "◎" : "◌"}</span><strong>${face ? "Одоохондоо тохирол олдсонгүй" : "Нүүрээ камерт харуулна уу"}</strong><span>${face ? (hands ? "Байрлалаа арай удаан бариад үзээрэй." : "Гараа бүтнээр харуулаарай.") : "Камерын голд, гэрэлтэй газар зогсоорой."}</span></div>`;
     content.innerHTML = `
       <div class="empty-result">
@@ -1047,6 +1052,7 @@ export class MemeMirrorApp {
   private renderInitialPanel(): void {
     if (this.mode !== "find") return;
     document.body.classList.remove("has-result");
+    this.lastNoMatchKey = "";
     const visual = $("#resultVisual", this.root);
     const content = $("#resultContent", this.root);
     if (!visual || !content) return;
