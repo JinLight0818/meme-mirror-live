@@ -34,7 +34,8 @@ function chromePath() {
 }
 
 const base = process.env.TEST_BASE || "/meme-mirror-live/";
-const server = await startPagesServer({ dist: resolve(root, "dist"), base, port: 4181 });
+const port = Number(process.env.E2E_PORT || process.env.FAKE_E2E_PORT || 4181);
+const server = await startPagesServer({ dist: resolve(root, "dist"), base, port });
 const url = server.url;
 const failures = [];
 const warnings = [];
@@ -79,6 +80,25 @@ try {
   const examples = await page.$$eval("#exampleStrip img", (els) => els.length);
   check(Number(hero) >= 1, `catalog did not load (hero count ${hero})`);
   check(examples >= 3, `expected 3 example images, got ${examples}`);
+
+  // Verify every published index reference and the Pages-critical binary paths.
+  const assets = await page.evaluate(async () => {
+    const index = await fetch("data/index.json").then((r) => r.json());
+    const urls = ["attribution.html", "models/face_landmarker.task", "models/hand_landmarker.task", "wasm/vision_wasm_internal.wasm"];
+    for (const t of index.templates) urls.push(t.image.preview, t.image.thumb);
+    const rows = await Promise.all(
+      urls.map(async (u) => {
+        const r = await fetch(u, { method: "HEAD" });
+        return { u, status: r.status, type: r.headers.get("content-type") || "" };
+      }),
+    );
+    return { counts: index.counts, featureModel: index.featureModel, rows };
+  });
+  const badAssets = assets.rows.filter((r) => r.status !== 200);
+  check(badAssets.length === 0, `catalog assets missing: ${badAssets.slice(0, 5).map((x) => x.u).join(", ")}`);
+  check(assets.rows.some((r) => r.u.endsWith(".wasm") && /application\/wasm/.test(r.type)), "WASM is not served as application/wasm");
+  check(assets.counts.templates === Number(hero), `index count ${assets.counts.templates} != hero ${hero}`);
+  console.log("Assets:", { templates: assets.counts.templates, featureModel: assets.featureModel, checked: assets.rows.length, bad: badAssets.length });
 
   // Camera-less real search.
   await page.click("#demoBtn");

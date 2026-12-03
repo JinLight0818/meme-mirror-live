@@ -3,11 +3,9 @@ import {
   FilesetResolver,
   HandLandmarker,
   PoseLandmarker,
-  type FaceLandmarkerResult,
-  type HandLandmarkerResult,
-  type PoseLandmarkerResult,
 } from "@mediapipe/tasks-vision";
-import type { Point3, RawFace, RawHand, RawObservation, RawPose } from "../types";
+import type { RawHand, RawObservation } from "../types";
+import { faceResult, handResult, hardwareWebglAvailable, poseResult } from "./landmarks";
 
 export class VisionError extends Error {
   constructor(
@@ -26,57 +24,45 @@ export interface LoadProgress {
   done?: boolean;
 }
 
+export interface DetectorOptions {
+  /** One-person mode: ask MediaPipe for one face/hand/pose only. */
+  maxPeople?: number;
+  /** "auto" probes WebGL; false forces CPU. */
+  useGpu?: boolean;
+  /** Reuse the last hand landmarks for at most this long when hands are skipped. */
+  handMaxAgeMs?: number;
+  /** The URL search string, used for the existing ?cpu=1 switch. */
+  search?: string;
+}
+
+export interface DetectOptions {
+  /** Set false on frames where hand refinement is skipped. */
+  runHands?: boolean;
+}
+
+export interface DetailedObservation {
+  raw: RawObservation;
+  inferenceMs: number;
+  handsRan: boolean;
+  handsAgeMs: number;
+}
+
 type Source = HTMLVideoElement | HTMLCanvasElement | HTMLImageElement | ImageBitmap;
-
-const toPoint = (p: { x: number; y: number; z: number; visibility?: number }): Point3 => ({
-  x: p.x,
-  y: p.y,
-  z: p.z,
-  visibility: p.visibility,
-});
-
-function faceResult(result: FaceLandmarkerResult): RawFace[] {
-  return result.faceLandmarks.map((points, i) => {
-    const blendshapes: Record<string, number> = {};
-    for (const c of result.faceBlendshapes?.[i]?.categories ?? []) {
-      if (c.categoryName) blendshapes[c.categoryName] = c.score;
-    }
-    return { points: points.map(toPoint), blendshapes };
-  });
-}
-
-function handResult(result: HandLandmarkerResult): RawHand[] {
-  return result.landmarks.map((points, i) => ({
-    points: points.map(toPoint),
-    score: result.handedness?.[i]?.[0]?.score ?? 0.8,
-  }));
-}
-
-function poseResult(result: PoseLandmarkerResult): RawPose[] {
-  return result.landmarks.map((points) => ({ points: points.map(toPoint) }));
-}
-
-function hardwareWebglAvailable(): boolean {
-  try {
-    const canvas = document.createElement("canvas");
-    const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
-    if (!gl) return false;
-    const ext = gl.getExtension("WEBGL_debug_renderer_info");
-    const renderer = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) ?? "") : "";
-    // SwiftShader/llvmpipe are software rasterizers. MediaPipe's GPU delegate
-    // is dramatically slower there than the CPU delegate, so choose CPU.
-    return !/swiftshader|llvmpipe|software|softpipe/i.test(renderer);
-  } catch {
-    return false;
-  }
-}
 
 export class VisionDetector {
   private face: FaceLandmarker | null = null;
   private hand: HandLandmarker | null = null;
   private pose: PoseLandmarker | null = null;
   private lastTimestamp = 0;
+  private lastHands: RawHand[] = [];
+  private lastHandsAt = 0;
   private delegate: "GPU" | "CPU" = "CPU";
+  private options: Required<DetectorOptions> = {
+    maxPeople: 1,
+    useGpu: true,
+    handMaxAgeMs: 1200,
+    search: "",
+  };
   warnings: string[] = [];
 
   get ready(): boolean {
@@ -91,7 +77,12 @@ export class VisionDetector {
     return this.delegate;
   }
 
-  async load(base = import.meta.env.BASE_URL, report: (p: LoadProgress) => void = () => {}): Promise<void> {
+  async load(
+    base = import.meta.env.BASE_URL,
+    report: (p: LoadProgress) => void = () => {},
+    options: DetectorOptions = {},
+  ): Promise<void> {
+    this.options = { ...this.options, ...options };
     const root = base.replace(/\/?$/, "/");
     const wasmPath = `${root}wasm`;
     const models = `${root}models`;
@@ -107,11 +98,10 @@ export class VisionDetector {
       );
     }
 
-    const useGpu = window.location.search.includes("cpu=1") ? false : hardwareWebglAvailable();
-    const create = async <T>(
-      label: string,
-      factory: (delegate: "GPU" | "CPU") => Promise<T>,
-    ): Promise<T> => {
+    const useGpu = this.options.useGpu && !this.options.search.includes("cpu=1")
+      ? hardwareWebglAvailable(() => document.createElement("canvas"))
+      : false;
+    const create = async <T>(label: string, factory: (delegate: "GPU" | "CPU") => Promise<T>): Promise<T> => {
       if (useGpu) {
         try {
           const instance = await factory("GPU");
@@ -123,7 +113,6 @@ export class VisionDetector {
         }
       }
       const instance = await factory("CPU");
-      if (!this.delegate) this.delegate = "CPU";
       return instance;
     };
 
@@ -133,7 +122,7 @@ export class VisionDetector {
         FaceLandmarker.createFromOptions(fileset, {
           baseOptions: { modelAssetPath: `${models}/face_landmarker.task`, delegate },
           runningMode: "VIDEO",
-          numFaces: 2,
+          numFaces: this.options.maxPeople,
           outputFaceBlendshapes: true,
         }),
       );
@@ -151,7 +140,7 @@ export class VisionDetector {
         PoseLandmarker.createFromOptions(fileset, {
           baseOptions: { modelAssetPath: `${models}/pose_landmarker_lite.task`, delegate },
           runningMode: "VIDEO",
-          numPoses: 2,
+          numPoses: this.options.maxPeople,
         }),
       );
     } catch (e) {
@@ -168,7 +157,7 @@ export class VisionDetector {
         HandLandmarker.createFromOptions(fileset, {
           baseOptions: { modelAssetPath: `${models}/hand_landmarker.task`, delegate },
           runningMode: "VIDEO",
-          numHands: 2,
+          numHands: this.options.maxPeople,
         }),
       );
     } catch (e) {
@@ -178,14 +167,43 @@ export class VisionDetector {
     report({ stage: "ready", done: true, detail: "Загварууд бэлэн." });
   }
 
-  detect(source: Source, timestamp = performance.now()): RawObservation {
-    if (!this.face || !this.pose) throw new VisionError("Загвар бэлэн биш байна.", "detect", "VisionDetector.load() дуудагдаагүй.");
+  detectDetailed(
+    source: Source,
+    timestamp = performance.now(),
+    options: DetectOptions = {},
+  ): DetailedObservation {
+    if (!this.face || !this.pose) {
+      throw new VisionError("Загвар бэлэн биш байна.", "detect", "VisionDetector.load() дуудагдаагүй.");
+    }
+    const started = performance.now();
     const ts = Math.max(this.lastTimestamp + 1, Math.round(timestamp));
     this.lastTimestamp = ts;
-    const faces = faceResult(this.face.detectForVideo(source, ts));
-    const poses = poseResult(this.pose.detectForVideo(source, ts));
-    const hands = this.hand ? handResult(this.hand.detectForVideo(source, ts)) : [];
-    return { faces, hands, poses };
+    const runHands = options.runHands !== false && !!this.hand;
+    let hands = this.lastHands;
+    if (runHands) {
+      hands = handResult(this.hand!.detectForVideo(source, ts));
+      this.lastHands = hands;
+      this.lastHandsAt = timestamp;
+    } else if (this.lastHands.length && timestamp - this.lastHandsAt > this.options.handMaxAgeMs) {
+      hands = [];
+      this.lastHands = [];
+    }
+    const raw: RawObservation = {
+      faces: faceResult(this.face.detectForVideo(source, ts)),
+      hands,
+      poses: poseResult(this.pose.detectForVideo(source, ts)),
+    };
+    return {
+      raw,
+      inferenceMs: performance.now() - started,
+      handsRan: runHands,
+      handsAgeMs: runHands ? 0 : Math.max(0, timestamp - this.lastHandsAt),
+    };
+  }
+
+  /** Compatibility wrapper for the catalog extractor and older callers. */
+  detect(source: Source, timestamp = performance.now()): RawObservation {
+    return this.detectDetailed(source, timestamp).raw;
   }
 
   close(): void {
@@ -195,5 +213,7 @@ export class VisionDetector {
     this.face = null;
     this.pose = null;
     this.hand = null;
+    this.lastHands = [];
+    this.lastHandsAt = 0;
   }
 }
