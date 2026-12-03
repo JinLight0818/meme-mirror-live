@@ -102,8 +102,8 @@ strong; unresolved pairs never enter the index.
 
 ```text
 npm test
-  Test Files  4 passed | 1 skipped (5)
-  Tests       23 passed | 1 skipped (24)
+  Test Files  5 passed | 1 skipped (6)
+  Tests       31 passed | 1 skipped (32)
 
 python3 -m unittest discover -s python/tests -v
   Ran 35 tests ... OK
