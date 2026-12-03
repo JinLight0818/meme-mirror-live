@@ -268,3 +268,28 @@ No new shared field is required for the pure machine. If the UI wants to persist
 ```
 
 Units: `holdProgress` is `[0,1]`; times are milliseconds from the same monotonic clock passed to `update()`. Legacy value: absent → no sequence support (existing six templates are single-panel, `sequenceMode: "none"`).
+
+## Follow-up integration (final A3 state)
+
+The first commit (`30c0cff`) landed the recognition modules. A follow-up commit adds the catalog/model alignment and the last integration checks:
+
+| Check | Result |
+|---|---|
+| `npm test` | **98/98 passed**, 11 test files |
+| `npx tsc --noEmit` | **passed** |
+| `npm run catalog:verify` | **OK**, 6 camera-ready templates, 6 panels |
+| `npm run test:python` | **14/14 passed** |
+| `npm run build` | **passed** |
+| Synthetic final split | **5/5** close-negative cases ranked correctly |
+| Real two-panel/two-person recording | **not run** (no permitted real material) |
+
+What changed in the follow-up:
+
+- `FEATURE_MODEL` is now `mediapipe-tasks-1.2.3/features-4`. Hand zones are mutually exclusive, and hands/poses are assigned to the correct face before signals are merged. `data/features.json` and `public/data/index.json` were regenerated with the same extractor; the six existing catalogue rows remain.
+- `src/signals.json` gives the hand-zone tolerances a little more room (0.4; nose 0.38) so a real fingertip slightly away from the reference is not treated as a different zone. This is a matching tolerance change, not a probability.
+- `detector.ts` passes MediaPipe's `handedness` label through to `RawHand` for anatomical-side advice. It remains optional; old fixtures keep working.
+- `SequenceRecognizer` now handles two-actor ordered steps through the per-person split (`actorIds`), while same-actor steps still require the previous pose to release. A missing second actor cannot be replaced by the remaining body.
+- `searchCatalog()` and `pickMimicTarget()` skip ordered and multi-person templates, so the public game does **not** offer a sequence mode while the catalogue has no real two-panel row.
+- `tests/evaluation.test.ts` keeps tuning/group metadata separate from the held-out synthetic final set and classifies errors as detector-missed-point, reference-missing, ranking-wrong or switch-timing-wrong.
+
+The real-app limitation is unchanged: the UI still uses the single-person primary observation unless A4 wires `searchPeopleCatalog` / `SceneTracker` / `SequenceRecognizer` into the game layer. No human accuracy number is claimed.

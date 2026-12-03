@@ -6,30 +6,30 @@
    "panelIndex": 0,
    "sourcePath": "data/raw/sources/merkel-raute.jpg",
    "sourceSha256": "0d56671ae28568d0be1b6ea2532c7540577aced32e188c99b103bd766d66defc",
-   "featureModel": "mediapipe-tasks-1.2.3/features-3",
-   "extractedAt": "2026-12-03T13:44:38.299Z",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "extractedAt": "2026-12-03T15:45:15.112Z",
    "extraction": {
     "signals": {
-     "smile": 0.1792413212757726,
+     "smile": 0.26161119862320736,
      "frown": 0.00003796040982706472,
      "mouthOpen": 0.0033750017173588276,
      "pucker": 0.0011614358518272638,
      "browRaise": 0.007008543773554265,
      "eyeOpen": 0.925037095323205,
      "headTilt": -0.15553080292768695,
-     "handCheek": 0.31136689933990713,
-     "handMouth": 0.6885049248265618,
-     "handChin": 0.9827714386161323,
-     "handNose": 0.49024648239322954,
+     "handCheek": 0,
+     "handMouth": 0,
+     "handChin": 0.9353928948104959,
+     "handEar": 0,
+     "handForehead": 0,
+     "handNose": 0,
      "pointing": 0,
      "palmOpen": 1,
-     "armRaise": 0.25711216671439513,
+     "armRaise": 0.09228698412577307,
      "handsBothRaised": 0,
      "handRaised": 0,
-     "handAcrossChest": 0.23610190186871238,
-     "handToHead": 0.182858748720245,
-     "lean": -0.006818811660354075,
-     "torsoAngle": 0.006511599030624246,
+     "lean": 0,
+     "torsoAngle": 0,
      "shoulderTilt": 1,
      "handsOnHips": 0,
      "handsTogether": 0.9845320385820985
@@ -42,17 +42,17 @@
      "browRaise": 0.8013945460319519,
      "eyeOpen": 0.8013945460319519,
      "headTilt": 0.8013945460319519,
-     "handCheek": 0.9895827531814576,
-     "handMouth": 0.9895827531814576,
+     "handCheek": 0.9993569046258928,
+     "handMouth": 0.9993569046258928,
      "handChin": 0.9895827531814576,
-     "handNose": 0.9895827531814576,
+     "handEar": 0.9993569046258928,
+     "handForehead": 0.9993569046258928,
+     "handNose": 0.9993569046258928,
      "pointing": 0.9993569046258928,
      "palmOpen": 0.9993569046258928,
      "armRaise": 0.75,
      "handsBothRaised": 0.75,
      "handRaised": 0.75,
-     "handAcrossChest": 0.75,
-     "handToHead": 0.75,
      "lean": 0.75,
      "torsoAngle": 0.75,
      "shoulderTilt": 0.75,
@@ -75,7 +75,7 @@
      "2 гар илэрсэн",
      "мөр илэрсэн"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-3",
+    "featureModel": "mediapipe-tasks-1.2.3/features-4",
     "imageWidth": 960,
     "imageHeight": 640
    }
@@ -86,8 +86,8 @@
    "panelIndex": 0,
    "sourcePath": "data/raw/sources/ice-bucket-challenge.jpg",
    "sourceSha256": "d9fe788c318d84972d2ee2e5ebbc2d8c4995c4c894aa7de4a87d49bbffc1d4b7",
-   "featureModel": "mediapipe-tasks-1.2.3/features-3",
-   "extractedAt": "2026-12-03T13:44:38.558Z",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "extractedAt": "2026-12-03T15:45:15.365Z",
    "extraction": {
     "signals": {
      "armRaise": 0.6490461382776477,
@@ -123,7 +123,7 @@
      "мөр илэрсэн",
      "хөл хэсэгчлэн харагдаж байна"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-3",
+    "featureModel": "mediapipe-tasks-1.2.3/features-4",
     "imageWidth": 640,
     "imageHeight": 960
    }
@@ -134,8 +134,8 @@
    "panelIndex": 0,
    "sourcePath": "data/raw/sources/planking.jpg",
    "sourceSha256": "33ff8c4a929ab141eba316e389c34e8dcf41dda910180a44a3849fc36b34f73f",
-   "featureModel": "mediapipe-tasks-1.2.3/features-3",
-   "extractedAt": "2026-12-03T13:44:38.810Z",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "extractedAt": "2026-12-03T15:45:15.506Z",
    "extraction": {
     "signals": {},
     "quality": {},
@@ -144,11 +144,9 @@
     "faceQuality": 0,
     "faceBox": null,
     "bodyVisible": false,
-    "handsInFrame": 1,
-    "notes": [
-     "1 гар илэрсэн"
-    ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-3",
+    "handsInFrame": 0,
+    "notes": [],
+    "featureModel": "mediapipe-tasks-1.2.3/features-4",
     "imageWidth": 960,
     "imageHeight": 720
    }
@@ -159,8 +157,8 @@
    "panelIndex": 0,
    "sourcePath": "data/raw/sources/tebowing.jpg",
    "sourceSha256": "d7558f72393eacc0fa6fb99844396fd96bc5e5a31c3a00d1456c780d68fa27c3",
-   "featureModel": "mediapipe-tasks-1.2.3/features-3",
-   "extractedAt": "2026-12-03T13:44:39.041Z",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "extractedAt": "2026-12-03T15:45:15.833Z",
    "extraction": {
     "signals": {
      "armRaise": 0,
@@ -193,13 +191,12 @@
     "faceQuality": 0,
     "faceBox": null,
     "bodyVisible": true,
-    "handsInFrame": 1,
+    "handsInFrame": 0,
     "notes": [
-     "1 гар илэрсэн",
      "мөр илэрсэн",
      "бүтэн бие"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-3",
+    "featureModel": "mediapipe-tasks-1.2.3/features-4",
     "imageWidth": 638,
     "imageHeight": 960
    }
@@ -210,8 +207,8 @@
    "panelIndex": 0,
    "sourcePath": "data/raw/sources/owling.jpg",
    "sourceSha256": "3c33c411b2e0d050eff9c6d47f5cbb8396deb50d37a6b2f08ab22d71cd6fc890",
-   "featureModel": "mediapipe-tasks-1.2.3/features-3",
-   "extractedAt": "2026-12-03T13:44:39.263Z",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "extractedAt": "2026-12-03T15:45:16.039Z",
    "extraction": {
     "signals": {
      "armRaise": 0,
@@ -244,13 +241,12 @@
     "faceQuality": 0,
     "faceBox": null,
     "bodyVisible": true,
-    "handsInFrame": 1,
+    "handsInFrame": 0,
     "notes": [
-     "1 гар илэрсэн",
      "мөр илэрсэн",
      "бүтэн бие"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-3",
+    "featureModel": "mediapipe-tasks-1.2.3/features-4",
     "imageWidth": 640,
     "imageHeight": 960
    }
@@ -261,8 +257,8 @@
    "panelIndex": 0,
    "sourcePath": "data/raw/sources/dab.jpg",
    "sourceSha256": "469742750ba27d2facf0326db44f4dabb008b3419741249b44d9fbdd749ace53",
-   "featureModel": "mediapipe-tasks-1.2.3/features-3",
-   "extractedAt": "2026-12-03T13:44:39.536Z",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "extractedAt": "2026-12-03T15:45:16.274Z",
    "extraction": {
     "signals": {
      "armRaise": 1,
@@ -302,7 +298,7 @@
      "мөр илэрсэн",
      "бүтэн бие"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-3",
+    "featureModel": "mediapipe-tasks-1.2.3/features-4",
     "imageWidth": 641,
     "imageHeight": 960
    }
@@ -313,11 +309,11 @@
    "panelIndex": 0,
    "sourcePath": "data/raw/sources/gangnam-style.jpg",
    "sourceSha256": "b2db75d790f44aeb66b75f526aec87f296b5a435c270de779a03f2ced42fa72d",
-   "featureModel": "mediapipe-tasks-1.2.3/features-3",
-   "extractedAt": "2026-12-03T13:44:39.636Z",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "extractedAt": "2026-12-03T15:45:16.383Z",
    "extraction": {
     "signals": {
-     "armRaise": 0.5912832767840951,
+     "armRaise": 0.31989907364958786,
      "handsBothRaised": 0,
      "handRaised": 0,
      "handAcrossChest": 0.7525094998025313,
@@ -350,12 +346,12 @@
      "мөр илэрсэн",
      "хөл хэсэгчлэн харагдаж байна"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-3",
+    "featureModel": "mediapipe-tasks-1.2.3/features-4",
     "imageWidth": 568,
     "imageHeight": 580
    }
   }
  ],
- "featureModel": "mediapipe-tasks-1.2.3/features-3",
- "generatedAt": "2026-12-03T13:45:47.294Z"
+ "featureModel": "mediapipe-tasks-1.2.3/features-4",
+ "generatedAt": "2026-12-03T15:45:16.383Z"
 }
