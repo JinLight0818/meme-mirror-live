@@ -12,11 +12,11 @@
 
 ## Юу ажиллаж байна
 
-- **Мемээ ол** — камерын урсгалаас нүүр, гар, биеийн байрлалыг тасралтгүй гаргаж, каталогийн лавлах шинжтэй харьцуулна. Идэвхтэй мем нь ойролцоо өрсөлдөгчтэйгээ сэгсрэхгүйн тулд тодорхой хугацаанд тогтворжсоны дараа солигдоно. Хажууд нь зураг, нэр, «Яагаад таарсан» гэсэн нэг мөр, «төстэй байдлын оноо 60/100» хэлбэрийн оноо гарна. Дараагийн хоёр тохирлыг нээж харна.
+- **Мемээ ол** — камерын урсгалаас нүүр, гар, биеийн байрлалыг тасралтгүй гаргаж, каталогийн лавлах шинжтэй харьцуулна. Inference нь Web Worker дотор; worker ачаалагдахгүй үед л main-thread fallback ажиллана. Зөвхөн нэг кадр боловсруулж, хоцорсон кадрыг хаяна. Идэвхтэй мем нь ойролцоо өрсөлдөгчтэйгээ сэгсрэхгүйн тулд тодорхой хугацаанд тогтворжсоны дараа солигдоно. Хажууд нь зураг, нэр, «Яагаад таарсан» гэсэн нэг мөр, «төстэй байдлын оноо 60/100» хэлбэрийн оноо гарна. Дараагийн хоёр тохирлыг нээж харна.
 - **Мемийг дуурай** — нэг мем үзүүлж, «Бэлэн» товчны дараа 3 секундын бэлтгэл, 5 секундын дуурайлт авна. Хамгийн сайн агшин, нэг сайжруулах зөвлөмж, зорилтот мемтэй зэрэгцсэн кадрыг үзүүлнэ. Ойрхон үед нэг мемийг дахин дахин сонгохгүй.
 - **Камергүй турших** — зөвшөөрөлтэй жишээ зургаар эсвэл өөрийн зургаар ижил хайлтын кодыг ажиллуулна. Зураг сервер рүү илгээгдэхгүй.
 - **PNG экспорт** — зөвхөн хэрэглэгч товч дарсны дараа таны агшин ба зорилтот мемийг нэг PNG болгож татна. GIF/WebM экспорт одоогоор байхгүй.
-- Камер зөвхөн товчны дараа асна. Микрофон хэзээ ч хүсэхгүй. Таб нуугдах, камер солих, горим солих, «Камер унтраах» үед track, timer, overlay, түр зураг цэвэрлэгдэнэ. Камер автоматаар дахин асахгүй.
+- Камер зөвхөн товчны дараа асна. Микрофон хэзээ ч хүсэхгүй. Таб нуугдах, камер солих, горим солих, «Камер унтраах» үед track, timer, overlay, ImageBitmap, worker pending, түр URL цэвэрлэгдэнэ. Камер автоматаар дахин асахгүй.
 
 ## Тоонууд (2026-12-03)
 
@@ -136,9 +136,9 @@ npm run catalog:features   # browser extraction only
 npm run catalog:build -- --skip-fetch   # cached sources/features
 npm run catalog:review     # unresolved dedupe pairs + review page
 npm run catalog:verify     # index, license, preview, attribution, count
-npm test                   # TypeScript unit tests (23)
+npm test                   # TypeScript unit tests (32)
 npm run test:python        # Python pipeline tests (14)
-npm run test:e2e           # production build + fake camera browser smoke
+npm run test:e2e           # production build + fake camera + worker/runtime/privacy E2E
 ```
 
 Таталт тасарвал `catalog:fetch` кэшээс үргэлжлүүлнэ. Шинэ эх нэмэхдээ `curated_sources.json`-д `templateId`, `file`, `name`, `categories`, `required` зэргийг бөглөнө; `required` нь зөвхөн тухайн мемд үнэхээр харагдах ёстой шинж байх ёстой.
@@ -162,16 +162,17 @@ npm run test:e2e           # production build + fake camera browser smoke
 
 | Шалгалт | Үр дүн |
 |---|---|
-| `npm test` | 23/23 OK |
+| `npm test` | 32/32 OK |
 | `npm run test:python` | 14/14 OK |
 | `npm run catalog:verify` | 6/6 индекс, preview, license, attribution OK; 994 зөрүүг warning-оор мэдээлсэн |
-| `npm run test:e2e` | Demo хайлт 60/100 (өөр Merkel зураг); mimic demo 62/100; fake camera live 60/100; 390×844 дээр horizontal overflow 0, camera + meme panel харагдана; stop хийсний дараа `video.srcObject=null`, автоматаар дахин асахгүй |
-| Fake camera live | Chrome 157 + 640×480 Y4M fixture; эхний тохирол камер асааснаас **0.8 сек**, бүхэл хуудас ачаалснаас **2.5 сек** (модель + индекс) |
+| `npm run test:e2e` | `browser-smoke` OK; `fake-camera-e2e` OK; `runtime-e2e` OK (94 GET, 0 POST, 0 WebSocket). Worker inference, main-thread fallback, stop/hidden cleanup, camera denied/not-found, model fetch failure, lazy PNG export, mobile 390×844/landscape 844×390 emulation, production subpath asset/content шалгалт. |
+| Fake camera live | Chrome 157 + 640×480 Y4M fixture; Merkel-Raute 60/100; camera-ready **0.9 сек**, first match **1.7 сек** (ачаалсан орчин, cold) |
+| Worker vs main | preview 15 FPS vs 9–11; inference p50 79–83ms vs 92–157ms; p95 141–149ms vs 115–281ms; rAF 60 vs 20–23; 12 сек дэх long task 0–117ms vs 9.9–11.0 сек. Дэлгэрэнгүй: `docs/browser-runtime.md` |
 | Live HTTPS | `https://jinlight0818.github.io/meme-mirror-live/` дээр fake camera-аар **Merkel-Raute 60/100**, console error 0; model, WASM, WebP бүгд 200 |
 | PNG экспорт | `meme-mirror-merkel-raute.png`, 752,102 байт, `89 50 4E 47` PNG гарын үсэг; зөвхөн товчны дараа browser дотор үүссэн |
-| Performance (headless) | preview 10 FPS, inference 6–11 FPS, input 640px; эдгээр нь headless CPU/SwiftShader орчны хэмжилт, утасны бодит FPS биш |
+| Performance (headless) | Суурь: preview 9–11 FPS, inference 4–11 FPS, p50 92–157ms, p95 115–281ms. A5 Worker: preview 15 FPS, inference 9 FPS, p50 79–83ms, p95 141–149ms, rAF 60 FPS, long tasks ~0. Input 640px; headless SwiftShader, утасны бодит FPS биш. |
 
-**Хүний дуурайлтын 100 сорил хийгдээгүй.** Хүний зөвшөөрөлтэй бичлэг энэ орчинд байхгүй тул Top-1/Top-3, ангилал тус бүрийн үр дүнг зохиогоогүй. Оронд нь:
+**Хүний дуурайлтын 100 сорил хийгдээгүй.** Хүний зөвшөөрөлтэй бичлэг энэ орчинд байхгүй тул Top-1/Top-3, ангилал тус бүрийн үр дүнг зохиогоогүй. Локал материал ирвэл `npm run eval:mimic -- --manifest <manifest.json> --consent-confirmed` ажиллуулна (`data/eval/README.md`, нэг клип = нэг trial). Оронд нь:
 - синтетик landmark/feature unit тест;
 - каталогийн зургийг өөрөө хайлгасан demo;
 - өөр хүний ижил позтой зургийг fake camera-аар оруулсан live pipeline тест;
@@ -187,7 +188,7 @@ npm run test:e2e           # production build + fake camera browser smoke
 
 - Видео, кадр, хүний нүүр сервер рүү явахгүй. Серверт зөвхөн статик HTML/JS/WASM/model/WebP/JSON байна.
 - API key, нэвтрэлт, төлбөртэй AI, analytics, microphone байхгүй.
-- MediaPipe model/WASM нь өөрийн домэйнээс ачаалагдана; эхний удаа 45 MB орчим (WASM 29 MB + model 17 MB), дараа нь browser cache.
+- MediaPipe model/WASM нь өөрийн домэйнээс ачаалагдана; нэг cold ачаалалтад браузер нэг WASM хувилбар (14.7 MB) + 3 model (17.4 MB) + JS/CSS/index (~1.5 MB) татна, нийт ~33 MB. Ижил WASM-ийг task бүрд дахин татахгүйгээр fetch cache нэгтгэнэ; дараа нь browser cache.
 - Хүний хэн болох, нас, хүйс, үндэс угсаа, зан чанар, дотоод сэтгэл хөдлөлийг танихгүй. Зөвхөн геометр шинж.
 - Хуудас нээхэд 1000 зураг татахгүй: эхлээд 3 жишээ, дараа нь идэвхтэй үр дүн + дараагийн жижиг thumb-ууд л ачаалагдана. Индекс нь бүх preview-ийг агуулахгүй, зөвхөн замыг агуулна.
 
@@ -215,15 +216,19 @@ npm run test:e2e           # production build + fake camera browser smoke
 
 Лицензийн шалгалт: CC0/Public Domain/CC BY/CC BY-SA-г л автоматаар нээлттэй гэж үзнэ. NC, ND, GFDL-only, эсвэл лиценз ба тайлбар зөрчилтэй мөрийг **blocked/review-needed** болгож, каталогт оруулахгүй. Attribution шаардлагатай бүх эх дээр зохиогч, лиценз, эх хуудас, өөрчилсөн эсэхийг бичнэ.
 
+## Browser runtime-ийн дэлгэрэнгүй
+
+Worker архитектур, interface, хэмжилтийн хүснэгт, E2E ба хүний үнэлгээний заавар: [`docs/browser-runtime.md`](docs/browser-runtime.md).
+
 ## Хязгаарлалт
 
 1. **Каталог 6** — 1000 биш. Дэлгэрэнгүй шалтгаан, яг 994 зөрүүг дээрх ба `data/report.json`-оос харна.
 2. **Нэг хүн** — хоёр хүн, хоёр дүр, харилцан заах/харах горим байхгүй. Илрүүлэлт нь хамгийн том нүүр/биеийг сонгоно.
 3. **Статик нэг агшин** — байрлал өөрчлөгдөж байгаа эсэхийг таахгүй. Drake шиг заавал дараалсан хоёр алхамт мем, хөдөлгөөний чиглэл одоогоор дэмжигдэхгүй.
 4. **PNG only** — GIF/WebM экспорт байхгүй. PNG нь зөвхөн товчны дараа, browser дотор үүснэ.
-5. **Main thread inference** — MediaPipe синхрон; frame хуримтлуулахгүй, 640px input, adaptive 90–280ms interval. Worker руу зөөгөөгүй.
+5. **Worker inference** — MediaPipe нь `OffscreenCanvas` бүхий classic worker дотор; нэг кадр л in-flight, хоцорсон кадр хаягдана. Worker ачаалагдахгүй эсвэл дэмжигдэхгүй үед main-thread fallback. Input 360–640px, adaptive 90–280ms interval, hand cadence 2–4.
 6. **Бодит төхөөрөмж** — энэ орчинд зөвхөн Chrome 157 headless + fake camera. iPhone/Safari, Android-ийн бодит камер, өөр өнцөг/гэрэлд хийсэн хүний сорил байхгүй.
-7. **Model load** — эхний удаа 45 MB; удаан холболтод хэдэн секунд. Модель ачаалагдахгүй бол demo fallback, гэхдээ камер ажиллахгүй.
+7. **Model load** — cold ~33 MB; удаан холболтод хэдэн секунд. Модель/WASM татагдахгүй бол ойлгомжтой error, spinner үлдэхгүй, камерын track цэвэрлэгдэнэ; demo мөн модель шаарддаг.
 8. **Planking** — pose загвар хэвтээ биеийг бүрэн илрүүлж чадаагүй тул каталогт ороогүй. Үүнийг гараар «бэлэн» гэж тэмдэглээгүй.
 
 ## Судалгааны эх сурвалж

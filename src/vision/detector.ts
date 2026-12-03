@@ -5,6 +5,7 @@ import {
   PoseLandmarker,
 } from "@mediapipe/tasks-vision";
 import type { RawHand, RawObservation } from "../types";
+import { installWasmFetchCache } from "./fetch-cache";
 import { faceResult, handResult, hardwareWebglAvailable, poseResult } from "./landmarks";
 
 export class VisionError extends Error {
@@ -82,6 +83,7 @@ export class VisionDetector {
     report: (p: LoadProgress) => void = () => {},
     options: DetectorOptions = {},
   ): Promise<void> {
+    installWasmFetchCache(window);
     this.options = { ...this.options, ...options };
     const root = base.replace(/\/?$/, "/");
     const wasmPath = `${root}wasm`;
@@ -109,10 +111,12 @@ export class VisionDetector {
           return instance;
         } catch (e) {
           this.warnings.push(`${label}: GPU ажилласангүй, CPU руу шилжлээ.`);
+          this.delegate = "CPU";
           console.warn(label, e);
         }
       }
       const instance = await factory("CPU");
+      if (!useGpu) this.delegate = "CPU";
       return instance;
     };
 
@@ -157,7 +161,8 @@ export class VisionDetector {
         HandLandmarker.createFromOptions(fileset, {
           baseOptions: { modelAssetPath: `${models}/hand_landmarker.task`, delegate },
           runningMode: "VIDEO",
-          numHands: this.options.maxPeople,
+          // One person can still use both hands (Merkel-Raute, dab, …).
+          numHands: Math.max(2, this.options.maxPeople),
         }),
       );
     } catch (e) {

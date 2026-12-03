@@ -7,12 +7,15 @@ import {
   loadDemoShots,
   type DemoShot,
 } from "../catalog";
-import { CATEGORY_LABELS, DETECTION, MIMIC, SIGNALS } from "../config";
+import { CATEGORY_LABELS, DETECTION, MIMIC, SIGNALS, STABILITY } from "../config";
 import type { MemeTemplate, Observation, SearchIndex, SearchResult } from "../types";
 import { extractObservation, FEATURE_MODEL } from "../vision/features";
 import { bestFrame, mimicAdvice, pickMimicTarget, scoreTemplate, searchCatalog, debugCandidates, type MimicFraming } from "../vision/matcher";
 import { MatchStabilizer } from "../vision/stabilizer";
-import { VisionDetector, VisionError, type LoadProgress } from "../vision/detector";
+import { VisionError, type LoadProgress } from "../vision/detector";
+import { selectDetectionProfile } from "../vision/performance";
+import { VisionCancelledError, VisionRuntime } from "../vision/runtime";
+import type { FrameTracking } from "../types";
 
 type Mode = "find" | "mimic";
 type CameraState = "idle" | "starting" | "loading-models" | "live" | "error";
@@ -40,6 +43,22 @@ const $ = <T extends HTMLElement>(sel: string, root: ParentNode = document) => r
 const esc = (v: string) =>
   v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
 const fmt = (n: number) => Math.round(n).toLocaleString("mn-MN");
+const percentile = (values: number[], p: number): number | null => {
+  if (!values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const index = Math.min(sorted.length - 1, Math.max(0, Math.ceil((p / 100) * sorted.length) - 1));
+  return sorted[index];
+};
+const summarize = (values: number[]) =>
+  values.length
+    ? {
+        n: values.length,
+        mean: values.reduce((a, b) => a + b, 0) / values.length,
+        p50: percentile(values, 50),
+        p95: percentile(values, 95),
+        max: Math.max(...values),
+      }
+    : { n: 0, mean: null, p50: null, p95: null, max: null };
 
 const LOCK_ICON = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.8"/></svg>`;
 
@@ -53,16 +72,42 @@ export class MemeMirrorApp {
   private stream: MediaStream | null = null;
   private video: HTMLVideoElement | null = null;
   private canvas: HTMLCanvasElement | null = null;
-  private detector: VisionDetector | null = null;
-  private detectorPromise: Promise<VisionDetector | null> | null = null;
+  private runtime: VisionRuntime | null = null;
+  private runtimePromise: Promise<VisionRuntime | null> | null = null;
   private detectionCanvas: HTMLCanvasElement | null = null;
   private firstMatchLatency = 0;
+  private firstReliableMatchAt = 0;
   private visionError: string | null = null;
   private stabilizer = new MatchStabilizer();
   private raf = 0;
   private lastInfer = 0;
   private inferInterval: number = DETECTION.intervalMs;
-  private busy = false;
+  private inferencePending = false;
+  private sessionId = 0;
+  private frameSeq = 0;
+  private demoSeq = 0;
+  private inputWidth: number = DETECTION.inputMaxWidth;
+  private inputCeiling: number = DETECTION.inputMaxWidth;
+  private handEveryNth: number = DETECTION.handEveryNthFrame;
+  private slowStreak = 0;
+  private fastStreak = 0;
+  private lastBackoffAt = 0;
+  private inferenceTimes: number[] = [];
+  private rafFrames = 0;
+  private rafFps = 0;
+  private rafWindowStartedAt = 0;
+  private lastRafAt = 0;
+  private rafGaps: number[] = [];
+  private longTasks: number[] = [];
+  private cameraRequestedAt = 0;
+  private cameraReadyAt = 0;
+  private modelsReadyAt = 0;
+  private loadStartedAt = 0;
+  private loadStages: { stage: string; atMs: number; detail?: string }[] = [];
+  private personTrackSeq = 0;
+  private personTrackId: string | null = null;
+  private lastPersonSeenAt = 0;
+  private frameLog: FrameTracking[] = [];
   private lastObservation: Observation | null = null;
   private activeResult: SearchResult | null = null;
   private latestCandidates: SearchResult[] = [];
@@ -87,10 +132,27 @@ export class MemeMirrorApp {
   private modelProgress: LoadProgress | null = null;
   private rvfcHandle: number | null = null;
   private toastTimer: number | null = null;
+  private exportUrl: string | null = null;
   private destroyed = false;
 
   constructor(root: HTMLElement) {
     this.root = root;
+    const profile = selectDetectionProfile({
+      viewportWidth: window.innerWidth,
+      devicePixelRatio: window.devicePixelRatio,
+    });
+    this.inputWidth = profile.inputMaxWidth;
+    this.inputCeiling = profile.inputMaxWidth;
+    try {
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          this.longTasks.push(entry.duration);
+          if (this.longTasks.length > 200) this.longTasks.shift();
+        }
+      }).observe({ entryTypes: ["longtask"] });
+    } catch {
+      // Long-task observation is optional (Safari).
+    }
   }
 
   async init(): Promise<void> {
@@ -327,8 +389,8 @@ export class MemeMirrorApp {
     this.demoBusy = true;
     this.setStatus(`«${label}» зургийг боловсруулж байна…`, "loading");
     try {
-      const detector = await this.ensureDetector();
-      if (!detector) return;
+      const runtime = await this.ensureDetector();
+      if (!runtime) return;
       const img = await this.loadImage(url);
       const canvas = document.createElement("canvas");
       const max = 960;
@@ -338,8 +400,19 @@ export class MemeMirrorApp {
       const ctx = canvas.getContext("2d");
       if (!ctx) throw new Error("Canvas 2D context үүсгэж чадсангүй.");
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      const raw = detector.detect(canvas, performance.now());
-      const observation = extractObservation(raw, canvas.width / canvas.height, performance.now());
+      const capturedAt = performance.now();
+      const result = await runtime.detect(canvas, capturedAt, {
+        runHands: true,
+        frameSeq: ++this.demoSeq,
+      });
+      const observation = extractObservation(result.raw, canvas.width / canvas.height, result.capturedAt);
+      observation.tracking = {
+        sessionId: this.sessionId,
+        frameSeq: result.frameSeq,
+        source: "demo",
+        personTrackId: `demo-${this.sessionId}-${result.frameSeq}`,
+        capturedAt: result.capturedAt,
+      };
       this.lastObservation = observation;
       if (this.mode === "mimic" && this.mimic) {
         const scored = scoreTemplate(this.mimic.target, observation);
@@ -390,36 +463,44 @@ export class MemeMirrorApp {
     });
   }
 
-  private ensureDetector(): Promise<VisionDetector | null> {
-    if (this.detector?.ready) return Promise.resolve(this.detector);
-    if (this.detectorPromise) return this.detectorPromise;
-    this.detectorPromise = this.loadDetector().finally(() => {
-      this.detectorPromise = null;
+  private ensureDetector(): Promise<VisionRuntime | null> {
+    if (this.runtime?.isReady) return Promise.resolve(this.runtime);
+    if (this.runtimePromise) return this.runtimePromise;
+    this.runtimePromise = this.loadDetector().finally(() => {
+      this.runtimePromise = null;
     });
-    return this.detectorPromise;
+    return this.runtimePromise;
   }
 
-  private async loadDetector(): Promise<VisionDetector | null> {
+  private async loadDetector(): Promise<VisionRuntime | null> {
     this.cameraState = "loading-models";
     this.modelProgress = null;
+    this.loadStages = [];
+    this.loadStartedAt = performance.now();
     this.setStatus("Харааны загварууд ачаалж байна…", "loading", true);
     this.updateCameraControls();
-    const detector = new VisionDetector();
+    const runtime = new VisionRuntime({
+      maxPeople: DETECTION.maxPeople,
+      handMaxAgeMs: DETECTION.handMaxAgeMs,
+      search: location.search,
+    });
     try {
-      await detector.load(import.meta.env.BASE_URL, (p) => {
+      await runtime.load(import.meta.env.BASE_URL, (p) => {
         this.modelProgress = p;
+        this.loadStages.push({ stage: p.stage, atMs: performance.now() - this.loadStartedAt, detail: p.detail });
         if (p.stage !== "ready") this.setStatus(p.detail ?? "Загвар ачаалж байна…", "loading", true);
       });
-      this.detector = detector;
+      this.modelsReadyAt = performance.now();
+      this.runtime = runtime;
       this.cameraState = "idle";
       this.updateCameraControls();
       this.setStatus("Харааны загварууд бэлэн.", "ok");
-      if (detector.warnings.length) this.toast(detector.warnings[0]);
-      return detector;
+      if (runtime.warnings.length) this.toast(runtime.warnings[0]);
+      return runtime;
     } catch (e) {
       this.cameraState = "error";
       this.updateCameraControls();
-      detector.close();
+      runtime.close();
       const err = e as VisionError;
       console.error(err);
       this.visionError = `${err.message ?? "Загвар ачаалагдсангүй."} ${err.detail ?? ""} Камергүй турших эсвэл хуудсыг дахин ачаална уу.`;
@@ -438,8 +519,32 @@ export class MemeMirrorApp {
       this.setStatus("Энэ браузер камерын API дэмжихгүй байна. Камергүй туршихыг ашиглана уу.", "error");
       return;
     }
+    const sessionId = ++this.sessionId;
+    const profile = selectDetectionProfile({
+      viewportWidth: window.innerWidth,
+      devicePixelRatio: window.devicePixelRatio,
+    });
     this.cameraState = "starting";
+    this.cameraRequestedAt = performance.now();
+    this.cameraReadyAt = 0;
     this.firstMatchLatency = 0;
+    this.firstReliableMatchAt = 0;
+    this.frameSeq = 0;
+    this.frameLog = [];
+    this.inferencePending = false;
+    this.inferenceTimes = [];
+    this.rafGaps = [];
+    this.slowStreak = 0;
+    this.fastStreak = 0;
+    this.lastBackoffAt = 0;
+    this.inputCeiling = profile.inputMaxWidth;
+    this.inputWidth = profile.inputMaxWidth;
+    this.inferInterval = DETECTION.intervalMs;
+    this.handEveryNth = DETECTION.handEveryNthFrame;
+    this.personTrackSeq = 0;
+    this.personTrackId = null;
+    this.lastPersonSeenAt = 0;
+    this.frameLog = [];
     this.stabilizer.reset();
     this.activeResult = null;
     this.latestCandidates = [];
@@ -456,16 +561,19 @@ export class MemeMirrorApp {
           : { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } },
       });
     } catch (e) {
+      if (sessionId !== this.sessionId) return;
       this.cameraState = "error";
       this.updateCameraControls();
       this.setStatus(this.cameraErrorMessage(e), "error");
       return;
     }
-    if (document.visibilityState === "hidden") {
+    if (document.visibilityState === "hidden" || sessionId !== this.sessionId) {
       for (const track of stream.getTracks()) track.stop();
       this.cameraState = "idle";
       this.updateCameraControls();
-      this.setStatus("Таб идэвхгүй үед камер асахгүй. Дахин товчлоорой.", "default");
+      if (sessionId === this.sessionId) {
+        this.setStatus("Таб идэвхгүй үед камер асахгүй. Дахин товчлоорой.", "default");
+      }
       return;
     }
     this.stream = stream;
@@ -476,26 +584,38 @@ export class MemeMirrorApp {
     try {
       await video.play();
     } catch {
-      this.setStatus("Камерын дүрсийг эхлүүлж чадсангүй. Дахин товчлоод үзээрэй.", "error");
-      this.stopCamera("Камерын дүрсийг эхлүүлж чадсангүй.");
+      if (sessionId === this.sessionId) {
+        this.setStatus("Камерын дүрсийг эхлүүлж чадсангүй. Дахин товчлоод үзээрэй.", "error");
+        this.stopCamera("Камерын дүрсийг эхлүүлж чадсангүй.");
+      }
       return;
     }
-    $("#cameraBadgeText", this.root)!.textContent = "Камер асаалттай";
-    document.body.classList.add("is-live");
     await this.populateCameras();
-    const detector = await this.ensureDetector();
-    if (!detector) {
+    const runtime = await this.ensureDetector();
+    if (!runtime) {
       const detail = this.visionError ?? "Загвар ачаалагдаагүй тул камер унтарлаа.";
       this.stopCamera("", false);
       this.setStatus(detail, "error");
       return;
     }
+    if (sessionId !== this.sessionId || this.stream !== stream) {
+      for (const track of stream.getTracks()) track.stop();
+      if (this.stream === stream) this.stream = null;
+      return;
+    }
+    runtime.setSession(sessionId);
+    $("#cameraBadgeText", this.root)!.textContent = "Камер асаалттай";
+    document.body.classList.add("is-live");
     this.cameraState = "live";
-    this.cameraStartedAt = performance.now();
+    this.cameraReadyAt = performance.now();
+    this.cameraStartedAt = this.cameraReadyAt;
     this.setStatus("Камер бэлэн. Нүүрээ харуулаад хөдөлж эхэл.", "ok");
     this.updateCameraControls();
     this.startPreviewFps();
     this.lastInfer = 0;
+    this.lastRafAt = 0;
+    this.rafWindowStartedAt = 0;
+    this.rafFrames = 0;
     this.raf = requestAnimationFrame(this.loop);
     this.renderInitialPanel();
   }
@@ -560,44 +680,290 @@ export class MemeMirrorApp {
   private loop = (): void => {
     if (!this.stream || this.destroyed) return;
     const now = performance.now();
+    if (this.lastRafAt) {
+      this.rafGaps.push(now - this.lastRafAt);
+      if (this.rafGaps.length > 600) this.rafGaps.shift();
+    }
+    this.lastRafAt = now;
+    if (!this.rafWindowStartedAt) this.rafWindowStartedAt = now;
+    this.rafFrames++;
+    if (now - this.rafWindowStartedAt >= 1000) {
+      this.rafFps = Math.round((this.rafFrames * 1000) / (now - this.rafWindowStartedAt));
+      this.rafFrames = 0;
+      this.rafWindowStartedAt = now;
+      this.inferFps = this.inferFrames;
+      this.inferFrames = 0;
+      if (this.debug) this.renderDebug();
+    }
+
     const video = this.video;
-    if (video && video.readyState >= 2 && !this.busy && now - this.lastInfer >= this.inferInterval) {
-      this.busy = true;
-      const started = performance.now();
-      try {
-        const frame = this.detectionFrame(video);
-        if (!frame) throw new Error("video frame not ready");
-        const raw = this.detector!.detect(frame, now);
-        const observation = extractObservation(raw, frame.width / Math.max(1, frame.height), now);
-        this.lastObservation = observation;
-        this.inferFrames++;
-        this.handleObservation(observation, now);
-        if (!this.firstMatchLatency && this.activeResult) {
-          this.firstMatchLatency = now - this.cameraStartedAt;
-        }
-      } catch (e) {
-        console.error("inference", e);
-        if (this.cameraState === "live") {
-          this.setStatus("Кадр боловсруулахад алдаа гарлаа. Камерыг унтрааж дахин асаана уу.", "error");
-        }
-      } finally {
-        const dt = performance.now() - started;
-        if (dt > 210) this.inferInterval = Math.min(DETECTION.maxIntervalMs, this.inferInterval + 20);
-        else if (dt < 90) this.inferInterval = Math.max(DETECTION.minIntervalMs, this.inferInterval - 10);
-        this.busy = false;
-      }
+    if (video && video.readyState >= 2 && !this.inferencePending && now - this.lastInfer >= this.inferInterval) {
+      const sessionId = this.sessionId;
+      const frameSeq = ++this.frameSeq;
+      const runHands =
+        !!this.runtime?.hasHands &&
+        (frameSeq === 1 || frameSeq % Math.max(1, this.handEveryNth) === 0);
+      this.inferencePending = true;
       this.lastInfer = now;
-      if (now - this.lastStatsAt > 1000) {
-        this.inferFps = this.inferFrames;
-        this.inferFrames = 0;
-        this.lastStatsAt = now;
-        if (this.debug) this.renderDebug();
-      }
+      void this.inferFrame(video, sessionId, frameSeq, now, runHands);
     }
     this.drawOverlay();
     if (this.mimic && this.mimic.phase !== "ready" && this.mimic.phase !== "done") this.updateCountdownUi(now);
     this.raf = requestAnimationFrame(this.loop);
   };
+
+  private async inferFrame(
+    video: HTMLVideoElement,
+    sessionId: number,
+    frameSeq: number,
+    capturedAt: number,
+    runHands: boolean,
+  ): Promise<void> {
+    let source: ImageBitmap | HTMLCanvasElement | null = null;
+    let width = 0;
+    let height = 0;
+    try {
+      const runtime = this.runtime;
+      if (!runtime || sessionId !== this.sessionId) return;
+      const prepared = await this.prepareFrame(video, runtime.activeMode === "worker");
+      if (!prepared) return;
+      source = prepared.source;
+      width = prepared.width;
+      height = prepared.height;
+      if (sessionId !== this.sessionId) {
+        if (source instanceof ImageBitmap) source.close();
+        return;
+      }
+      const result = await runtime.detect(source, capturedAt, { runHands, frameSeq });
+      if (sessionId !== this.sessionId) return;
+      const observation = extractObservation(result.raw, width / Math.max(1, height), result.capturedAt);
+      observation.tracking = {
+        sessionId,
+        frameSeq,
+        source: "camera",
+        personTrackId: this.trackPerson(observation, result.capturedAt),
+        capturedAt: result.capturedAt,
+      };
+      this.frameLog.push(observation.tracking);
+      if (this.frameLog.length > 30) this.frameLog.shift();
+      this.lastObservation = observation;
+      this.inferFrames++;
+      this.recordInference(result.inferenceMs, width, height, runHands);
+      this.handleObservation(observation, result.capturedAt);
+      if (!this.firstMatchLatency && this.activeResult) {
+        this.firstMatchLatency = performance.now() - this.cameraRequestedAt;
+        this.firstReliableMatchAt = performance.now();
+      }
+    } catch (e) {
+      if (e instanceof VisionCancelledError) return;
+      console.error("inference", e);
+      if (this.cameraState === "live" && sessionId === this.sessionId) {
+        this.setStatus("Кадр боловсруулахад алдаа гарлаа. Камерыг унтрааж дахин асаана уу.", "error");
+      }
+    } finally {
+      if (source instanceof ImageBitmap) {
+        try {
+          source.close();
+        } catch {
+          // The worker owns a transferred bitmap and closes it after inference.
+        }
+      }
+      if (sessionId === this.sessionId) this.inferencePending = false;
+    }
+  }
+
+  private async prepareFrame(
+    video: HTMLVideoElement,
+    forWorker: boolean,
+  ): Promise<{ source: ImageBitmap | HTMLCanvasElement; width: number; height: number } | null> {
+    if (!video.videoWidth || !video.videoHeight) return null;
+    const scale = Math.min(1, this.inputWidth / video.videoWidth);
+    const width = Math.max(2, Math.round(video.videoWidth * scale));
+    const height = Math.max(2, Math.round(video.videoHeight * scale));
+    if (forWorker) {
+      try {
+        const bitmap = await createImageBitmap(video, {
+          resizeWidth: width,
+          resizeHeight: height,
+          resizeQuality: "low",
+        });
+        return { source: bitmap, width: bitmap.width, height: bitmap.height };
+      } catch {
+        // Fall through to the canvas path; runtime will transfer a bitmap copy.
+      }
+    }
+    const canvas = this.detectionFrame(video);
+    return canvas ? { source: canvas, width: canvas.width, height: canvas.height } : null;
+  }
+
+  private recordInference(ms: number, width: number, height: number, handsRan: boolean): void {
+    this.inferenceTimes.push(ms);
+    if (this.inferenceTimes.length > 600) this.inferenceTimes.shift();
+    if (this.debug) {
+      const panel = $("#debugPanel", this.root);
+      if (panel) panel.dataset.lastInference = `${ms.toFixed(1)}ms ${width}x${height} hands=${handsRan ? "on" : "cached"}`;
+    }
+    // Judge headroom from a rolling window, not one warm-up frame. A single
+    // 300 ms frame must not shrink the input for the rest of the session.
+    const recent = this.inferenceTimes.slice(-24);
+    const p50 = percentile(recent, 50) ?? ms;
+    const p95 = percentile(recent, 95) ?? ms;
+    if (recent.length >= 16 && p95 > 200 && p50 > 120) {
+      this.slowStreak++;
+      this.fastStreak = 0;
+    } else if (recent.length >= 24 && p50 < DETECTION.fastInferenceMs && p95 < 140) {
+      this.fastStreak++;
+      this.slowStreak = 0;
+    } else {
+      this.slowStreak = 0;
+      this.fastStreak = 0;
+    }
+    if (
+      this.slowStreak >= DETECTION.slowFramesBeforeBackoff &&
+      performance.now() - this.lastBackoffAt > DETECTION.backoffCooldownMs
+    ) {
+      this.slowStreak = 0;
+      this.lastBackoffAt = performance.now();
+      this.backOffLoad();
+    } else if (this.fastStreak >= DETECTION.fastFramesBeforeRecovery) {
+      this.fastStreak = 0;
+      this.recoverLoad();
+    }
+  }
+
+  private backOffLoad(): void {
+    const profile = selectDetectionProfile({
+      viewportWidth: window.innerWidth,
+      devicePixelRatio: window.devicePixelRatio,
+      lastInferenceMs: DETECTION.slowInferenceMs + 1,
+      currentWidth: this.inputWidth,
+      currentInterval: this.inferInterval,
+    });
+    const lower = [...DETECTION.inputWidthSteps].reverse().find((w) => w < this.inputWidth);
+    this.inputWidth = Math.max(DETECTION.minInputMaxWidth, lower ?? DETECTION.minInputMaxWidth);
+    this.inferInterval = Math.min(
+      DETECTION.maxIntervalMs,
+      Math.max(this.inferInterval + 20, profile.intervalMs),
+    );
+    if (this.handEveryNth < DETECTION.maxHandEveryNthFrame) this.handEveryNth++;
+    if (this.debug) {
+      console.info("[adaptive] backoff", {
+        inputWidth: this.inputWidth,
+        intervalMs: this.inferInterval,
+        handEveryNth: this.handEveryNth,
+        p50: percentile(this.inferenceTimes.slice(-24), 50),
+        p95: percentile(this.inferenceTimes.slice(-24), 95),
+      });
+      this.renderDebug();
+    }
+  }
+
+  private recoverLoad(): void {
+    this.inferInterval = Math.max(DETECTION.minIntervalMs, this.inferInterval - 10);
+    if (this.handEveryNth > DETECTION.handEveryNthFrame) {
+      this.handEveryNth--;
+      return;
+    }
+    const steps = DETECTION.inputWidthSteps;
+    const next = steps.find((w) => w > this.inputWidth) ?? steps[steps.length - 1];
+    this.inputWidth = Math.min(this.inputCeiling, next);
+    if (this.debug) {
+      console.info("[adaptive] recover", {
+        inputWidth: this.inputWidth,
+        intervalMs: this.inferInterval,
+        handEveryNth: this.handEveryNth,
+      });
+    }
+  }
+
+  private trackPerson(observation: Observation, now: number): string | null {
+    const present = observation.facePresent || observation.bodyVisible;
+    if (!present) {
+      if (now - this.lastPersonSeenAt > STABILITY.clearAfterMs) this.personTrackId = null;
+      return this.personTrackId;
+    }
+    if (!this.personTrackId || now - this.lastPersonSeenAt > STABILITY.clearAfterMs) {
+      this.personTrackId = `P${++this.personTrackSeq}`;
+    }
+    this.lastPersonSeenAt = now;
+    return this.personTrackId;
+  }
+
+  public getMetrics(): Record<string, unknown> {
+    const runtime = this.runtime;
+    const resources = runtime?.getResourceEntries() ?? [];
+    const bytes = resources.reduce((sum, r) => sum + (r.transferSize || 0), 0);
+    const encodedBytes = resources.reduce((sum, r) => sum + (r.encodedBodySize || 0), 0);
+    const byType: Record<string, number> = {};
+    for (const r of resources) {
+      const ext = r.name.split("?")[0].split(".").pop()?.toLowerCase() || "other";
+      byType[ext] = (byType[ext] ?? 0) + (r.transferSize || 0);
+    }
+    return {
+      schema: 1,
+      featureModel: FEATURE_MODEL,
+      sessionId: this.sessionId,
+      lastFrameSeq: this.frameSeq,
+      cameraState: this.cameraState,
+      runtime: {
+        mode: runtime?.activeMode ?? null,
+        workerSupported: runtime?.supported ?? null,
+        delegate: runtime?.activeDelegate ?? null,
+        hasHands: runtime?.hasHands ?? null,
+        loadMs: runtime?.loadMs ?? null,
+        stages: runtime?.getLoadStages() ?? this.loadStages,
+        warnings: runtime?.warnings ?? [],
+      },
+      camera: {
+        requestedAt: this.cameraRequestedAt || null,
+        modelsReadyAt: this.modelsReadyAt || null,
+        readyAt: this.cameraReadyAt || null,
+        cameraReadyMs: this.cameraReadyAt ? this.cameraReadyAt - this.cameraRequestedAt : null,
+        firstMatchMs: this.firstMatchLatency || null,
+        firstReliableMatchAt: this.firstReliableMatchAt || null,
+        firstReliableMatchMs: this.firstReliableMatchAt
+          ? this.firstReliableMatchAt - this.cameraRequestedAt
+          : null,
+        firstMatchAfterReadyMs:
+          this.firstReliableMatchAt && this.cameraReadyAt
+            ? this.firstReliableMatchAt - this.cameraReadyAt
+            : null,
+      },
+      perf: {
+        previewFps: this.previewFps,
+        inferFps: this.inferFps,
+        rafFps: this.rafFps,
+        intervalMs: this.inferInterval,
+        inputWidth: this.inputWidth,
+        handEveryNth: this.handEveryNth,
+        inference: summarize(this.inferenceTimes),
+        rafGap: summarize(this.rafGaps),
+        longTasks: {
+          n: this.longTasks.length,
+          totalMs: this.longTasks.reduce((a, b) => a + b, 0),
+          maxMs: this.longTasks.length ? Math.max(...this.longTasks) : 0,
+        },
+      },
+      network: {
+        resources: resources.length,
+        bytes,
+        encodedBytes,
+        byType,
+        entries: resources.map((r) => ({
+          path: r.name.replace(location.origin, ""),
+          bytes: r.transferSize || 0,
+          encodedBytes: r.encodedBodySize || 0,
+          initiator: r.initiatorType,
+        })),
+      },
+      tracking: {
+        sessionId: this.sessionId,
+        lastFrameSeq: this.frameSeq,
+        personTrackId: this.personTrackId,
+        recentFrames: this.frameLog.slice(),
+      },
+    };
+  }
 
   private handleObservation(observation: Observation, now: number): void {
     if (!this.index) return;
@@ -1134,6 +1500,8 @@ export class MemeMirrorApp {
   }
 
   private stopCamera(message = "Камер унтарлаа.", render = true): void {
+    const closedSession = ++this.sessionId;
+    this.runtime?.setSession(closedSession);
     this.clearMimicTimer();
     if (this.mimic) this.mimic.phase = "ready";
     if (this.stream) {
@@ -1151,7 +1519,16 @@ export class MemeMirrorApp {
     }
     if (this.raf) cancelAnimationFrame(this.raf);
     this.raf = 0;
-    this.busy = false;
+    this.inferencePending = false;
+    this.cameraRequestedAt = 0;
+    this.cameraReadyAt = 0;
+    this.firstMatchLatency = 0;
+    this.firstReliableMatchAt = 0;
+    this.personTrackId = null;
+    this.lastPersonSeenAt = 0;
+    this.rafFps = 0;
+    this.lastRafAt = 0;
+    this.rafWindowStartedAt = 0;
     this.lastObservation = null;
     this.activeResult = null;
     this.latestCandidates = [];
@@ -1190,7 +1567,7 @@ export class MemeMirrorApp {
 
   private detectionFrame(video: HTMLVideoElement): HTMLCanvasElement | null {
     if (!video.videoWidth || !video.videoHeight) return null;
-    const max = DETECTION.inputMaxWidth;
+    const max = this.inputWidth;
     const scale = Math.min(1, max / video.videoWidth);
     const w = Math.max(2, Math.round(video.videoWidth * scale));
     const h = Math.max(2, Math.round(video.videoHeight * scale));
@@ -1335,56 +1712,95 @@ export class MemeMirrorApp {
       return;
     }
     const t = this.mimic.target;
+    const snapshot = this.mimic.bestSnapshot;
+    const score = this.mimic.best?.score ?? 0;
     try {
-      const [targetImg, shotImg] = await Promise.all([
-        this.loadImage(assetUrl(t.image.preview)),
-        this.loadImage(this.mimic.bestSnapshot),
-      ]);
-      const canvas = document.createElement("canvas");
-      const W = 1400;
-      const H = 900;
-      canvas.width = W;
-      canvas.height = H;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("Canvas context алга.");
-      ctx.fillStyle = "#101014";
-      ctx.fillRect(0, 0, W, H);
-      const drawFit = (img: HTMLImageElement, x: number, y: number, w: number, h: number) => {
-        const r = Math.min(w / img.naturalWidth, h / img.naturalHeight);
-        const iw = img.naturalWidth * r;
-        const ih = img.naturalHeight * r;
-        ctx.drawImage(img, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
-      };
-      drawFit(shotImg, 40, 90, 640, 560);
-      drawFit(targetImg, 720, 90, 640, 560);
-      ctx.fillStyle = "#f5f2e9";
-      ctx.font = "700 34px ui-sans-serif, system-ui, sans-serif";
-      ctx.fillText("Meme Mirror", 40, 54);
-      ctx.font = "600 18px ui-sans-serif, system-ui, sans-serif";
-      ctx.fillStyle = "#a8a6b0";
-      ctx.fillText(t.name, 720, 690);
-      ctx.fillStyle = "#f4c542";
-      ctx.font = "800 44px ui-sans-serif, system-ui, sans-serif";
-      ctx.fillText(`${Math.round(this.mimic.best?.score ?? 0)}/100`, 40, 710);
-      ctx.fillStyle = "#a8a6b0";
-      ctx.font = "400 14px ui-sans-serif, system-ui, sans-serif";
-      ctx.fillText("төстэй байдлын оноо · төхөөрөмж дээр боловсруулсан · " + new Date().toLocaleDateString("mn-MN"), 40, 740);
-      ctx.fillText(`Эх сурвалж: ${t.attribution.sourceUrl}`, 40, 764);
-      ctx.fillText(`${t.attribution.license} · ${t.attribution.author}`, 40, 786);
-      ctx.fillStyle = "#7d7b87";
-      ctx.fillText("PNG нь зөвхөн таны төхөөрөмж дээр үүссэн. Сервер рүү илгээгээгүй.", 40, 830);
-      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
-      if (!blob) throw new Error("PNG үүсгэж чадсангүй.");
+      // Lazy chunk: the PNG encoder is not downloaded until this button click.
+      const { createMimicPng } = await import("./png-export");
+      const blob = await createMimicPng({ snapshot, template: t, score });
+      if (this.exportUrl) URL.revokeObjectURL(this.exportUrl);
       const url = URL.createObjectURL(blob);
+      this.exportUrl = url;
       const a = document.createElement("a");
       a.href = url;
       a.download = `meme-mirror-${t.id}.png`;
       a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      setTimeout(() => {
+        URL.revokeObjectURL(url);
+        if (this.exportUrl === url) this.exportUrl = null;
+      }, 4000);
       this.toast("PNG татагдлаа. Сервер рүү илгээгээгүй.");
     } catch (e) {
       console.error(e);
       this.toast(`PNG үүсгэхэд алдаа гарлаа: ${(e as Error).message}`);
+    }
+  }
+
+  /**
+   * Local-only evaluation hook (?eval=1). It runs the same detector + ranking
+   * as the demo flow, but returns all candidates instead of changing the UI.
+   * No image or observation is sent to a server.
+   */
+  public async evaluateImage(dataUrl: string): Promise<{
+    observation: {
+      capturedAt: number;
+      aspect: number;
+      facePresent: boolean;
+      bodyVisible: boolean;
+      handsInFrame: number;
+      signals: Observation["signals"];
+      tracking: FrameTracking;
+    };
+    candidates: { id: string; name: string; score: number; eligible: boolean }[];
+  }> {
+    if (!this.index) throw new Error("Каталог ачаалагдаагүй.");
+    if (this.demoBusy) throw new Error("Өөр зураг боловсруулж байна.");
+    this.demoBusy = true;
+    try {
+      const runtime = await this.ensureDetector();
+      if (!runtime) throw new Error(this.visionError || "Загвар ачаалагдсангүй.");
+      const img = await this.loadImage(dataUrl);
+      const canvas = document.createElement("canvas");
+      const max = 960;
+      const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Canvas 2D context үүсгэж чадсангүй.");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const result = await runtime.detect(canvas, performance.now(), {
+        runHands: true,
+        frameSeq: ++this.demoSeq,
+      });
+      const observation = extractObservation(result.raw, canvas.width / canvas.height, result.capturedAt);
+      const tracking: FrameTracking = {
+        sessionId: this.sessionId,
+        frameSeq: result.frameSeq,
+        source: "demo",
+        personTrackId: `eval-${this.sessionId}-${result.frameSeq}`,
+        capturedAt: result.capturedAt,
+      };
+      observation.tracking = tracking;
+      const candidates = debugCandidates(this.index, observation, 10).map((c) => ({
+        id: c.id,
+        name: c.name,
+        score: c.score,
+        eligible: c.eligible,
+      }));
+      return {
+        observation: {
+          capturedAt: observation.capturedAt,
+          aspect: observation.aspect,
+          facePresent: observation.facePresent,
+          bodyVisible: observation.bodyVisible,
+          handsInFrame: observation.handsInFrame,
+          signals: observation.signals,
+          tracking,
+        },
+        candidates,
+      };
+    } finally {
+      this.demoBusy = false;
     }
   }
 
@@ -1415,8 +1831,8 @@ export class MemeMirrorApp {
     const cands = this.index && obs ? debugCandidates(this.index, obs, 6) : [];
     panel.textContent = [
       `model=${FEATURE_MODEL}`,
-      `backend=${this.detector?.activeDelegate ?? "-"} hand=${this.detector?.hasHands ? "on" : "off"}`,
-      `previewFPS=${this.previewFps} inferFPS=${this.inferFps} interval=${this.inferInterval | 0}ms firstMatch=${this.firstMatchLatency ? `${(this.firstMatchLatency / 1000).toFixed(1)}s` : "—"}`,
+      `backend=${this.runtime?.activeMode ?? "-"}/${this.runtime?.activeDelegate ?? "-"} hand=${this.runtime?.hasHands ? "on" : "off"} workerSupported=${this.runtime?.supported ?? "-"}`,
+      `previewFPS=${this.previewFps} inferFPS=${this.inferFps} rafFPS=${this.rafFps} interval=${this.inferInterval | 0}ms input=${this.inputWidth} handEvery=${this.handEveryNth} firstMatch=${this.firstMatchLatency ? `${(this.firstMatchLatency / 1000).toFixed(1)}s` : "—"}`,
       `faces=${obs?.faceCount ?? 0} hands=${obs?.handsInFrame ?? 0} body=${obs?.bodyVisible ? "yes" : "no"}`,
       `signals=${obs ? Object.entries(obs.signals).map(([k, v]) => `${k}=${(v as number).toFixed(2)}`).join(" ") : "-"}`,
       `index=${this.index?.counts.templates ?? 0} cameraReady=${this.index?.counts.cameraReady ?? 0}`,
@@ -1441,7 +1857,18 @@ export class MemeMirrorApp {
     this.stream = null;
     if (this.raf) cancelAnimationFrame(this.raf);
     this.clearMimicTimer();
-    this.detector?.close();
-    this.detector = null;
+    if (this.toastTimer) window.clearTimeout(this.toastTimer);
+    if (this.exportUrl) {
+      URL.revokeObjectURL(this.exportUrl);
+      this.exportUrl = null;
+    }
+    const video = this.video;
+    if (video) {
+      video.pause();
+      video.srcObject = null;
+    }
+    this.runtime?.close();
+    this.runtime = null;
+    this.destroyed = true;
   }
 }

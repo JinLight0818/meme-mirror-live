@@ -62,7 +62,19 @@ export const DETECTION = {
   minIntervalMs: 90,
   maxIntervalMs: 280,
   handEveryNthFrame: 2,
+  maxHandEveryNthFrame: 4,
+  handMaxAgeMs: 1200,
   inputMaxWidth: 640,
+  minInputMaxWidth: 360,
+  /** Conservative input ladder used when inference is slower than wall time. */
+  inputWidthSteps: [640, 512, 448, 384] as const,
+  /** One-person runtime: never ask MediaPipe for a second person. */
+  maxPeople: 1,
+  slowInferenceMs: 180,
+  fastInferenceMs: 85,
+  slowFramesBeforeBackoff: 6,
+  fastFramesBeforeRecovery: 16,
+  backoffCooldownMs: 2500,
 } as const;
 
 export function signalLabel(key: SignalKey): string {

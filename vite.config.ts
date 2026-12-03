@@ -8,6 +8,7 @@ export default defineConfig(({ command }) => ({
   base: command === "build" ? base : "/",
   server: { port: 5173, strictPort: false },
   preview: { port: 4173, strictPort: false },
+  worker: { format: "iife" },
   build: {
     target: "es2022",
     assetsInlineLimit: 4096,
