@@ -49,6 +49,7 @@ export interface DetailedObservation {
 
 type Source = HTMLVideoElement | HTMLCanvasElement | HTMLImageElement | ImageBitmap;
 
+
 export class VisionDetector {
   private face: FaceLandmarker | null = null;
   private hand: HandLandmarker | null = null;

@@ -15,6 +15,11 @@ export interface RawFace {
 export interface RawHand {
   points: Point3[];
   score: number;
+  /**
+   * MediaPipe's handedness label for the source frame. It is a detector label,
+   * not identity. Optional so old detector/test fixtures keep working.
+   */
+  handedness?: "Left" | "Right" | string;
 }
 
 export interface RawPose {
@@ -99,6 +104,29 @@ export interface Observation {
   raw: RawObservation;
   /** Convenience for the demo line; never used for identity. */
   notes: string[];
+  /**
+   * One entry per face in the frame, with only the hands/pose assigned to that
+   * face. Absent in old fixtures and means "one person, primary signals".
+   */
+  people?: PersonObservation[];
+  /** Detector handedness labels for hands in this observation, if supplied. */
+  handLabels?: string[];
+}
+
+/**
+ * Session-local person split. `id` is assigned by PersonTracker, never by face
+ * shape and never persisted outside the camera session.
+ */
+export interface PersonObservation {
+  id: string;
+  faceIndex: number | null;
+  handIndices: number[];
+  poseIndex: number | null;
+  faceBox: FaceBox | null;
+  bodyBox: FaceBox | null;
+  /** Frame-normalized [0, 1] center used only for short-term tracking. */
+  center: { x: number; y: number };
+  observation: Observation;
 }
 
 export interface TemplateSignalSet {
@@ -122,6 +150,12 @@ export interface TemplatePanel {
   sourceSha256?: string;
   jobFingerprint?: string;
   featureSha256?: string;
+  /** Stable panel ID. Old indices fall back to `<templateId>:<panelIndex>`. */
+  id?: string;
+  /** Stable character/role ID within the template. Old indices mean "a". */
+  actor?: string;
+  /** 0-based step order for ordered sequences. Old indices use panelIndex. */
+  step?: number;
 }
 
 export interface TemplateReference {
@@ -196,6 +230,8 @@ export interface MemeTemplate {
   reviewNotes: string;
   manualAdjustments: { signals: string[]; reason: string }[];
   sequenceMode: "none" | "ordered-panels";
+  /** Number of visible characters. Old index rows mean one person. */
+  personCount?: number;
 }
 
 export interface SearchIndex {
@@ -216,6 +252,21 @@ export interface SearchIndex {
   templates: MemeTemplate[];
 }
 
+export interface SignalEvidence {
+  key: SignalKey;
+  /** Reference value extracted from the template panel, 0..1. */
+  reference: number;
+  /** Live value after optional mirroring, 0..1. */
+  observed: number;
+  /** 0..1 closeness, `1 - |observed-reference| / tolerance`. */
+  similarity: number;
+  /** Absolute difference in signal units. */
+  difference: number;
+  /** True when the live signal was visible and above the quality floor. */
+  reliable: boolean;
+  status: "match" | "different" | "missing";
+}
+
 export interface ScoredPanel {
   panelIndex: number;
   score: number;
@@ -225,6 +276,8 @@ export interface ScoredPanel {
   missingRequired: SignalKey[];
   topSignals: { key: SignalKey; contribution: number; similarity: number }[];
   mirrored: boolean;
+  /** Actual reference/live values behind the score, for "why" and advice. */
+  evidence: SignalEvidence[];
 }
 
 export interface ScoredTemplate {
@@ -246,6 +299,86 @@ export interface SearchResult {
   topSignals: { key: SignalKey; contribution: number; similarity: number }[];
   mirrored: boolean;
   reason: string;
+  evidence?: SignalEvidence[];
+}
+
+/** Short-lived, frame-visible evidence between two people. */
+export interface PersonRelation {
+  from: string;
+  to: string;
+  /** Center distance divided by the average visible shoulder width. */
+  distance: number;
+  /** 0..1, closer than ~3 shoulder widths. */
+  proximity: number;
+  /** 0..1, head/face turned toward the other person. */
+  facing: number;
+  /** 0..1, an extended index finger points toward the other person. */
+  pointing: number;
+  /** 0..1, a hand is near the other person's face/body. */
+  handToOther: number;
+  /** Human-readable facts that are actually visible in this frame. */
+  facts: string[];
+}
+
+export interface PersonMatch {
+  actor: string;
+  personId: string;
+  panelIndex: number;
+  score: number;
+  similarity: number;
+  coverage: number;
+  quality: number;
+  eligible: boolean;
+  missingRequired: SignalKey[];
+  reason: string;
+  mirrored: boolean;
+}
+
+export interface PeopleMatch {
+  template: MemeTemplate;
+  /** Mean role score, 0..100. */
+  score: number;
+  eligible: boolean;
+  roles: PersonMatch[];
+  relations: PersonRelation[];
+  /** True when the best assignment reverses the people array order. */
+  swapped: boolean;
+  reason: string;
+  advice: string;
+}
+
+export type SequencePhase = "idle" | "collecting" | "step" | "complete" | "expired" | "reset";
+
+export interface SequenceStep {
+  index: number;
+  panelIndex: number;
+  panelId: string;
+  actor: string;
+  label: string;
+  score: number;
+  passed: boolean;
+}
+
+export interface SequenceState {
+  templateId: string;
+  phase: SequencePhase;
+  /** Number of fully accepted steps before this update. */
+  completedSteps: number;
+  totalSteps: number;
+  /** 0-based expected panel, or the last panel once complete. */
+  stepIndex: number;
+  currentPanelId: string | null;
+  currentActor: string;
+  score: number;
+  completed: boolean;
+  reason: string;
+  advice: string | null;
+  startedAt: number;
+  updatedAt: number;
+  completedAt: number | null;
+  /** Session-local person IDs mapped to stable template actors. */
+  actorIds: Record<string, string>;
+  steps: SequenceStep[];
 }
 
 export interface CandidateDebug {

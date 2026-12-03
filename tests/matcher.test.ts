@@ -172,4 +172,48 @@ describe("evidence-aware matching", () => {
     expect(searchCatalog(idx, observation({ smile: 0.8 }), 3)).toHaveLength(1);
     expect(scoreTemplate(drake, observation({ handCheek: 0.9 })).best.panelIndex).toBe(1);
   });
+
+  it("ranks four close hand zones by the actual zone, not by a shared smile", () => {
+    const zones: SignalKey[] = ["handCheek", "handMouth", "handChin", "handEar"];
+    const templates = zones.map((zone) => template(zone, { smile: 0.8, [zone]: 0.9 }, { required: [zone] }));
+    const results = searchCatalog(index(templates), observation({ smile: 0.8, handCheek: 0.9 }), 4);
+    expect(results.map((r) => r.template.name)).toEqual(["handCheek"]);
+  });
+
+  it("keeps a face-only template normal when only the face is visible", () => {
+    const face = template("Face only", { smile: 0.8, eyeOpen: 0.9 }, { required: ["smile"] });
+    const obs = observation({ smile: 0.8, eyeOpen: 0.9 });
+    obs.handsInFrame = 0;
+    const scored = scoreTemplate(face, obs);
+    expect(scored.eligible).toBe(true);
+    expect(scored.best.missingRequired).toEqual([]);
+    expect(scored.best.score).toBeGreaterThan(60);
+  });
+
+  it("only names a hand direction when that hand is reliable and visibly wrong", () => {
+    const chin = template("Chin", { smile: 0.4, handChin: 0.9 }, { required: ["handChin"] });
+    const visibleWrong = observation({ smile: 0.4, handCheek: 0.95, handChin: 0.3 });
+    visibleWrong.handLabels = ["Right"];
+    const advice = mimicAdvice(chin, visibleWrong);
+    expect(advice).toContain("Баруун гараа");
+    expect(advice).toContain("эрүү");
+
+    const unreliable = observation({ smile: 0.4, handCheek: 0.95 });
+    unreliable.quality.handCheek = 0.1;
+    const fallback = mimicAdvice(chin, unreliable);
+    expect(fallback).not.toContain("Баруун гараа");
+    expect(fallback.toLowerCase()).toContain("гараа");
+  });
+
+  it("builds the why line and advice from real missing/different evidence", () => {
+    const t = template("Open mouth", { smile: 0.8, mouthOpen: 0.8 }, { required: ["smile"] });
+    const scored = scoreTemplate(t, observation({ smile: 0.8, mouthOpen: 0.2 }));
+    const why = explainMatch(scored.best);
+    expect(why).toContain("Яагаад таарсан: инээмсэглэл");
+    expect(why).toContain("Зөрүү");
+    expect(why).toContain("ам нээлттэй");
+    const advice = mimicAdvice(t, observation({ smile: 0.8, mouthOpen: 0.2 }));
+    expect(advice).toContain("Амаа");
+    expect(advice.match(/[.!?]/g)?.length ?? 0).toBeGreaterThan(0);
+  });
 });

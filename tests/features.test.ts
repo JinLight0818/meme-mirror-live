@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { extractObservation, mirrorSignalMap, FEATURE_MODEL } from "../src/vision/features";
-import type { Point3, RawFace, RawHand, RawObservation } from "../src/types";
+import {
+  extractObservation,
+  fromPanelPoint,
+  handAnatomicalSide,
+  mirrorSignalMap,
+  toPanelPoint,
+  FEATURE_MODEL,
+} from "../src/vision/features";
+import type { Point3, RawFace, RawHand, RawObservation, SignalKey } from "../src/types";
 
 function facePoints(overrides: Record<number, Point3> = {}): Point3[] {
   const points: Point3[] = [];
@@ -143,5 +150,47 @@ describe("shared feature language", () => {
 
   it("has a single feature-model identifier for catalog and runtime", () => {
     expect(FEATURE_MODEL).toMatch(/^mediapipe/);
+  });
+
+  it("separates a fingertip at cheek, lips, chin and ear", () => {
+    const zones: SignalKey[] = ["handCheek", "handMouth", "handChin", "handEar", "handForehead", "handNose"];
+    const top = (signals: ReturnType<typeof extractObservation>["signals"]) =>
+      zones
+        .map((key) => ({ key, value: signals[key] ?? 0 }))
+        .sort((a, b) => b.value - a.value)[0];
+
+    const cheek = extractObservation(rawObservation(handAt(0.32, 0.5)), 1, 0);
+    expect(top(cheek.signals).key).toBe("handCheek");
+    expect(cheek.signals.handMouth ?? 0).toBeLessThan(0.25);
+
+    const mouth = extractObservation(rawObservation(handAt(0.5, 0.58)), 1, 0);
+    expect(top(mouth.signals).key).toBe("handMouth");
+    expect(mouth.signals.handCheek ?? 0).toBeLessThan(mouth.signals.handMouth! * 0.55);
+
+    const chin = extractObservation(rawObservation(handAt(0.45, 0.63)), 1, 0);
+    expect(top(chin.signals).key).toBe("handChin");
+    expect(chin.signals.handChin!).toBeGreaterThan(chin.signals.handMouth ?? 0);
+
+    const ear = extractObservation(rawObservation(handAt(0.3, 0.45)), 1, 0);
+    expect(top(ear.signals).key).toBe("handEar");
+    expect(ear.signals.handEar!).toBeGreaterThan(ear.signals.handCheek ?? 0);
+  });
+
+  it("keeps panel crop coordinates and mirror flags explicit", () => {
+    const box: [number, number, number, number] = [0.2, 0.1, 0.4, 0.8];
+    const panel = toPanelPoint({ x: 0.3, y: 0.5 }, box);
+    expect(panel.x).toBeCloseTo(0.25, 6);
+    expect(panel.y).toBeCloseTo(0.5, 6);
+    expect(fromPanelPoint(panel, box)).toEqual({ x: 0.3, y: 0.5 });
+
+    const right = handAt(0.5, 0.5);
+    right.handedness = "Right";
+    expect(handAnatomicalSide(right, false)).toBe("right");
+    expect(handAnatomicalSide(right, true)).toBe("left");
+    expect(handAnatomicalSide({ ...right, handedness: undefined })).toBe("unknown");
+
+    const mirrored = mirrorSignalMap({ handCheek: 0.8, smile: 0.4, headTilt: 0.5 });
+    expect(mirrored.handCheek).toBeCloseTo(0.8);
+    expect(mirrored.headTilt).toBeCloseTo(-0.5);
   });
 });
