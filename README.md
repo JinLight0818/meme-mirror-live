@@ -1,7 +1,8 @@
 # Meme Mirror — камерын өмнөх мем
 
 **Веб:** https://jinlight0818.github.io/meme-mirror-live/  
-**Репо:** https://github.com/JinLight0818/meme-mirror-live
+**Репо:** https://github.com/JinLight0818/meme-mirror-live  
+**Deploy:** ![Pages](https://github.com/JinLight0818/meme-mirror-live/actions/workflows/pages.yml/badge.svg)
 
 Камерын өмнө хөдлөхөд таны нүүр, гар, биеийн байрлалтай хамгийн ойр мемийг хажууд нь харуулах, бүх боловсруулалтыг браузер дотор хийх статик веб.
 
@@ -50,7 +51,7 @@
 
 ## Эхлүүлэх
 
-Шалгасан орчин: **Node 24.23.0, npm 11.21.3, Python 3.12.16, Google Chrome 157.0.8103.38, Linux**. Windows дээр мөн адил Node 24 + Chrome; Python 3.12.
+Шалгасан орчин: **Node 24.23.0, npm 11.21.3, Python 3.12.16, Google Chrome 157.0.8103.38, Linux**. Windows командуудыг энэ Linux орчинд гүйцэтгэж шалгах боломжгүй; стандарт PowerShell/Node 24 + Chrome 157-д зориулсан.
 
 ### Зөвхөн веб (каталог бэлэн, дахин зураг татахгүй)
 

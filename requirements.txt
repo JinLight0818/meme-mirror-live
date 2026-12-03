@@ -1,4 +1,3 @@
-# Catalog preparation (Python 3.12+)
-Pillow==12.0.0
-numpy==2.4.0
-pytest==9.0.0
+# Catalog preparation (Python 3.12+). MediaPipe runs in Chrome via Node.
+Pillow>=11,<14
+numpy>=2,<3
