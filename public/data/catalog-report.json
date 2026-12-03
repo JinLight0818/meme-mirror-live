@@ -1,39 +1,39 @@
 {
  "reportSchemaVersion": 1,
- "generatedAt": "2026-12-03T15:44:59+00:00",
+ "generatedAt": "2026-12-03T16:09:09+00:00",
  "featureModel": "mediapipe-tasks-1.2.3/features-4",
  "schemaVersion": 2,
  "indexSchemaVersion": 2,
- "buildFingerprint": "f5d2be84e4fdc40966d9e3a10f59f2588905e936fb05a9617979bfe4ab93da31",
- "contentSha256": "053275233b6d7ceb670cddc30dbcd2051245246d05ed06e3678fd7f57f41faae",
+ "buildFingerprint": "6554a275d9af4decc636a833e4be70587afa656a7c784859580ed0098745b98f",
+ "contentSha256": "788f0f2d51a2bd2ae509a8948e3ad0e2b91c7792b3bc860edc9a6b3f6ed3a4bd",
  "target": 1000,
  "counts": {
-  "curatedSources": 13,
-  "preparedTemplates": 13,
-  "preparedRows": 13,
-  "preparedReferences": 13,
-  "downloadedFiles": 13,
-  "dedupedRows": 13,
+  "curatedSources": 25,
+  "preparedTemplates": 25,
+  "preparedRows": 25,
+  "preparedReferences": 25,
+  "downloadedFiles": 25,
+  "dedupedRows": 25,
   "duplicateRowsMerged": 0,
   "reviewBlockedRows": 0,
-  "references": 12,
-  "templates": 12,
-  "verifiedMemeCount": 12,
-  "conceptGroups": 13,
-  "concepts": 12,
-  "poseOnlyReady": 6,
-  "cameraReady": 12,
-  "preparedPanels": 13,
-  "panels": 12,
+  "references": 24,
+  "templates": 24,
+  "verifiedMemeCount": 24,
+  "conceptGroups": 25,
+  "concepts": 24,
+  "poseOnlyReady": 10,
+  "cameraReady": 24,
+  "preparedPanels": 25,
+  "panels": 24,
   "templatesWithMultipleRefs": 0,
   "candidateRegistry": 100,
   "unresolvedDedupePairs": 0,
   "excluded": 1,
-  "newlyAdded": 6,
+  "newlyAdded": 18,
   "removed": 0,
-  "gapToTarget": 988,
+  "gapToTarget": 976,
   "historicalGap": 994,
-  "gapDelta": -6,
+  "gapDelta": -18,
   "target": 1000
  },
  "definitions": {
@@ -63,20 +63,32 @@
    "owling",
    "tebowing"
   ],
-  "verifiedMemeCount": 12,
+  "verifiedMemeCount": 24,
   "added": [
+   "air-quotes",
+   "batmanning",
+   "cheek-heart",
+   "duck-face",
    "einstein-tongue",
    "facepalm",
+   "finger-heart",
+   "heart-hands",
    "hide-the-pain-harold",
+   "jazz-hands",
+   "jojo-pose",
+   "kamehameha",
    "mic-drop",
+   "nae-nae",
    "planking",
-   "slav-squat"
+   "shrug",
+   "slav-squat",
+   "voguing"
   ],
   "removed": [],
-  "gap": 988,
+  "gap": 976,
   "historicalGap": 994,
-  "gapDelta": -6,
-  "explanation": "Зөрүү -6: нэмэгдсэн 6, хасагдсан 0."
+  "gapDelta": -18,
+  "explanation": "Зөрүү -18: нэмэгдсэн 18, хасагдсан 0."
  },
  "cameraReadyExclusions": [],
  "dedupe": {
@@ -101,7 +113,7 @@
     "textOverlay": "auto-merge (pHash or local geometry)",
     "differentMeme": "16-28 bits; 16-bit dab/facepalm is review + explicit different decision",
     "calibratedOn": "data/dedupe_calibration.json",
-    "note": "Auto-merge only near-identical hashes (0-4) or a strong local-geometry match. Cropped/text/border/aspect/screenshot variants at 5-22 merge when ORB+RANSAC is strong; weak close pairs stay in review and are never auto-deleted. On the 12-template calibration set the worst same-source distance was 22 and the closest different-meme distance was 16 (dab/facepalm, settled as different in data/dedupe_decisions.json)."
+    "note": "Auto-merge only near-identical hashes (0-4) or a strong local-geometry match. Cropped/text/border/aspect/screenshot variants at 5-22 merge when ORB+RANSAC is strong; weak close pairs stay in review and are never auto-deleted. On the 24-template calibration set the worst same-source distance was 22 and the closest different-meme distance was 16. Three different-meme pairs (dab/facepalm, batmanning/facepalm, nae-nae/voguing) land in the review band and are settled as different in data/dedupe_decisions.json."
    }
   },
   "calibration": "data/dedupe_calibration.json",
@@ -114,15 +126,151 @@
     "reason": "Dab is a full-body dance pose with one arm extended sideways; Facepalm is a hand-to-face frustration gesture. The 16-bit pHash match is a mirrored whole-frame coincidence, not the same source or meme.",
     "by": "agent",
     "reviewedAt": ""
+   },
+   {
+    "a": "facepalm",
+    "b": "batmanning",
+    "decision": "different",
+    "reason": "Facepalm is an upright hand-to-face portrait; Batmanning is an inverted full-body planking variant. The 16-bit centre-crop match is a low-information crop collision, not a shared source.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "voguing",
+    "b": "nae-nae",
+    "decision": "different",
+    "reason": "Voguing is a solo stylised pose with one hand framing the head; Nae Nae is a group stage dance with one arm raised. The 16-bit crop match is not a shared source or concept.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "duck-face",
+    "b": "jazz-hands",
+    "decision": "different",
+    "reason": "Duck Face is a head-and-lips selfie pose; Jazz Hands is a two-palm performance gesture. The 18-bit mirrored/crop match is a low-information collision.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "t-pose",
+    "b": "jojo-pose",
+    "decision": "different",
+    "reason": "T-pose is a horizontal-arm fursuit group; JoJo pose is a fashion pose with one hand near the face. The 18-bit crop/mirror match has only 6 ORB inliers and is a low-information collision.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "hide-the-pain-harold",
+    "b": "heart-hands",
+    "decision": "different",
+    "reason": "Hide the Pain Harold is a head-and-shoulders portrait; heart-hands is a two-hand gesture. The shared light background/crop is not a shared source.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "cheek-heart",
+    "b": "voguing",
+    "decision": "different",
+    "reason": "Cheek heart is a hand-on-cheek close-up; voguing is a full-body stylised dance pose. The 16-bit panel-crop match has only 6 ORB inliers.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "voguing",
+    "b": "kamehameha",
+    "decision": "different",
+    "reason": "Voguing is a solo hand-to-head pose; Kamehameha is a full-body cosplay energy-blast pose. Different concepts and sources.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "voguing",
+    "b": "jazz-hands",
+    "decision": "different",
+    "reason": "Voguing is a hand-to-head pose; jazz hands is a two-palm performance gesture. The 18-bit crop match has only 6 ORB inliers.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "finger-heart",
+    "b": "nae-nae",
+    "decision": "different",
+    "reason": "Finger heart is a close-up hand gesture; Nae Nae is a full-body group dance. Different concepts and sources.",
+    "by": "agent",
+    "reviewedAt": ""
    }
   ],
   "groups": [
+   {
+    "groupId": "air-quotes",
+    "conceptId": "air-quotes",
+    "canonicalId": "air-quotes",
+    "memberIds": [
+     "air-quotes"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "batmanning",
+    "conceptId": "batmanning",
+    "canonicalId": "batmanning",
+    "memberIds": [
+     "batmanning"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "cheek-heart",
+    "conceptId": "cheek-heart",
+    "canonicalId": "cheek-heart",
+    "memberIds": [
+     "cheek-heart"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
    {
     "groupId": "dab",
     "conceptId": "dab",
     "canonicalId": "dab",
     "memberIds": [
      "dab"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "duck-face",
+    "conceptId": "duck-face",
+    "canonicalId": "duck-face",
+    "memberIds": [
+     "duck-face"
     ],
     "status": "single",
     "publishable": true,
@@ -166,11 +314,43 @@
     "variants": []
    },
    {
+    "groupId": "finger-heart",
+    "conceptId": "finger-heart",
+    "canonicalId": "finger-heart",
+    "memberIds": [
+     "finger-heart"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
     "groupId": "gangnam-style",
     "conceptId": "gangnam-style",
     "canonicalId": "gangnam-style",
     "memberIds": [
      "gangnam-style"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "heart-hands",
+    "conceptId": "heart-hands",
+    "canonicalId": "heart-hands",
+    "memberIds": [
+     "heart-hands"
     ],
     "status": "single",
     "publishable": true,
@@ -214,6 +394,54 @@
     "variants": []
    },
    {
+    "groupId": "jazz-hands",
+    "conceptId": "jazz-hands",
+    "canonicalId": "jazz-hands",
+    "memberIds": [
+     "jazz-hands"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "jojo-pose",
+    "conceptId": "jojo-pose",
+    "canonicalId": "jojo-pose",
+    "memberIds": [
+     "jojo-pose"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "kamehameha",
+    "conceptId": "kamehameha",
+    "canonicalId": "kamehameha",
+    "memberIds": [
+     "kamehameha"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
     "groupId": "merkel-raute",
     "conceptId": "merkel-raute",
     "canonicalId": "merkel-raute",
@@ -246,6 +474,22 @@
     "variants": []
    },
    {
+    "groupId": "nae-nae",
+    "conceptId": "nae-nae",
+    "canonicalId": "nae-nae",
+    "memberIds": [
+     "nae-nae"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
     "groupId": "owling",
     "conceptId": "owling",
     "canonicalId": "owling",
@@ -267,6 +511,22 @@
     "canonicalId": "planking",
     "memberIds": [
      "planking"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "shrug",
+    "conceptId": "shrug",
+    "canonicalId": "shrug",
+    "memberIds": [
+     "shrug"
     ],
     "status": "single",
     "publishable": true,
@@ -324,11 +584,47 @@
      "conceptConflict": false
     },
     "variants": []
+   },
+   {
+    "groupId": "voguing",
+    "conceptId": "voguing",
+    "canonicalId": "voguing",
+    "memberIds": [
+     "voguing"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
    }
   ],
   "duplicates": [],
   "reviewPairs": [],
   "decisionsApplied": [
+   {
+    "a": "facepalm",
+    "b": "batmanning",
+    "decision": "different",
+    "reason": "Facepalm is an upright hand-to-face portrait; Batmanning is an inverted full-body planking variant. The 16-bit centre-crop match is a low-information crop collision, not a shared source.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "cheek-heart",
+    "b": "voguing",
+    "decision": "different",
+    "reason": "Cheek heart is a hand-on-cheek close-up; voguing is a full-body stylised dance pose. The 16-bit panel-crop match has only 6 ORB inliers.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
    {
     "a": "dab",
     "b": "facepalm",
@@ -338,14 +634,84 @@
     "reviewedAt": "",
     "outcome": "different",
     "effective": "manual"
+   },
+   {
+    "a": "duck-face",
+    "b": "jazz-hands",
+    "decision": "different",
+    "reason": "Duck Face is a head-and-lips selfie pose; Jazz Hands is a two-palm performance gesture. The 18-bit mirrored/crop match is a low-information collision.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "finger-heart",
+    "b": "nae-nae",
+    "decision": "different",
+    "reason": "Finger heart is a close-up hand gesture; Nae Nae is a full-body group dance. Different concepts and sources.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "hide-the-pain-harold",
+    "b": "heart-hands",
+    "decision": "different",
+    "reason": "Hide the Pain Harold is a head-and-shoulders portrait; heart-hands is a two-hand gesture. The shared light background/crop is not a shared source.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "voguing",
+    "b": "jazz-hands",
+    "decision": "different",
+    "reason": "Voguing is a hand-to-head pose; jazz hands is a two-palm performance gesture. The 18-bit crop match has only 6 ORB inliers.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "t-pose",
+    "b": "jojo-pose",
+    "decision": "different",
+    "reason": "T-pose is a horizontal-arm fursuit group; JoJo pose is a fashion pose with one hand near the face. The 18-bit crop/mirror match has only 6 ORB inliers and is a low-information collision.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "voguing",
+    "b": "kamehameha",
+    "decision": "different",
+    "reason": "Voguing is a solo hand-to-head pose; Kamehameha is a full-body cosplay energy-blast pose. Different concepts and sources.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "voguing",
+    "b": "nae-nae",
+    "decision": "different",
+    "reason": "Voguing is a solo stylised pose with one hand framing the head; Nae Nae is a group stage dance with one arm raised. The 16-bit crop match is not a shared source or concept.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
    }
   ],
   "conflicts": [],
   "counts": {
-   "groups": 13,
+   "groups": 25,
    "duplicates": 0,
    "reviewPairs": 0,
-   "decisionsApplied": 1,
+   "decisionsApplied": 10,
    "conflicts": 0,
    "reviewBlockedRows": 0
   }
@@ -370,27 +736,41 @@
  "duplicates": [],
  "reviewPairs": [],
  "categories": {
-  "full_body": 4,
-  "hand_face": 2,
-  "head": 4,
-  "upper_body": 4
+  "full_body": 7,
+  "hand_face": 6,
+  "head": 8,
+  "upper_body": 9
  },
  "licenses": {
-  "CC BY 2.0": 2,
-  "CC BY 3.0": 1,
-  "CC BY-SA 2.0": 1,
-  "CC BY-SA 3.0": 1,
-  "CC BY-SA 4.0": 3,
+  "CC BY 2.0": 4,
+  "CC BY 3.0": 4,
+  "CC BY 4.0": 1,
+  "CC BY-SA 2.0": 2,
+  "CC BY-SA 3.0": 4,
+  "CC BY-SA 4.0": 5,
   "Public domain": 4
  },
- "statement": "12 өвөрмөц, нийтлэх эрх нь шалгагдсан, камерт бэлэн мем индексжсэн; үүний 6 нь зөвхөн позын лавлахтай. 1000-ийн зорилтоос 988 зөрүүтэй. Үлдсэн мөрүүдэд эх сурвалжийн зөвшөөрөл, лиценз, давхардлын шийдвэр эсвэл камерт харагдах шинж дутуу байна.",
+ "statement": "24 өвөрмөц, нийтлэх эрх нь шалгагдсан, камерт бэлэн мем индексжсэн; үүний 10 нь зөвхөн позын лавлахтай. 1000-ийн зорилтоос 976 зөрүүтэй. Үлдсэн мөрүүдэд эх сурвалжийн зөвшөөрөл, лиценз, давхардлын шийдвэр эсвэл камерт харагдах шинж дутуу байна.",
  "samples": 4,
- "sampleExcluded": [],
- "sampleExcludedByReason": {},
+ "sampleExcluded": [
+  {
+   "id": "shrug-demo",
+   "reason": "sample-missing",
+   "detail": "File:Felicia Day (52112742811).jpg"
+  },
+  {
+   "id": "cheek-heart-demo",
+   "reason": "sample-missing",
+   "detail": "File:20240809 Sana Minatozaki 湊﨑 紗夏 for PRADA 2024 03.jpg"
+  }
+ ],
+ "sampleExcludedByReason": {
+  "sample-missing": 2
+ },
  "attribution": {
   "page": "public/attribution.html",
-  "cameraReadyRows": 12,
-  "referenceRows": 12,
+  "cameraReadyRows": 24,
+  "referenceRows": 24,
   "sampleRows": 4
  }
 }

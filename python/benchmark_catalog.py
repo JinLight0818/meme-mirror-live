@@ -174,7 +174,7 @@ def main() -> int:
         "parseSeconds": round(t_parse, 4),
         "previewEncode": preview,
         "featureCache": feature_cache_benchmark(args.rows),
-        "note": "Synthetic rows clone six real templates. Index bytes/load are representative; preview encoding uses real WebP bytes. Never publish this index.",
+        "note": "Synthetic rows clone the current published templates. Index bytes/load are representative; preview encoding uses real WebP bytes. Never publish this index.",
     }
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -22,20 +22,20 @@
 
 | Хэмжигдэхүүн | Утга |
 |---|---:|
-| Камерт бэлэн, нийтэлсэн өөр template ID | **12** |
-| Үүнээс зөвхөн позын лавлахтай | 6 |
-| Бэлтгэсэн, эрх нь шалгагдсан мөр | 13 |
-| Нийтэлсэн panel | 12 |
-| Татсан, шалгасан эх файл | 13 |
-| Өмнөх 6-аас шинээр нэмэгдсэн | 6 |
+| Камерт бэлэн, нийтэлсэн өөр template ID | **24** |
+| Үүнээс зөвхөн позын лавлахтай | 10 |
+| Бэлтгэсэн, эрх нь шалгагдсан мөр | 25 |
+| Нийтэлсэн panel | 24 |
+| Татсан, шалгасан эх файл | 25 |
+| Өмнөх 6-аас шинээр нэмэгдсэн | 18 |
 | Давхардал нэгтгэсэн мөр | 0 |
 | Шийдэгдээгүй давхардлын хос | 0 |
 | Imgflip-ийн эрх нь тодорхойгүй нэр дэвшигч (нийтлээгүй) | 100 |
-| 1000-ийн зорилтоос зөрүү | **988** |
+| 1000-ийн зорилтоос зөрүү | **976** |
 
-Энэ бол **туршилтын хувилбар**. «1000 файл татсан» гэж ажлыг хаа агүй; программ өөрөө `public/data/index.json`, `data/report.json`-оос дээрх тоог гаргадаг. Яг одоогийн 12 ID:
+Энэ бол **туршилтын хувилбар**. «1000 файл татсан» гэж ажлыг хаа агүй; программ өөрөө `public/data/index.json`, `data/report.json`-оос дээрх тоог гаргадаг. Яг одоогийн 24 ID:
 
-`merkel-raute`, `ice-bucket-challenge`, `planking`, `tebowing`, `owling`, `dab`, `gangnam-style`, `einstein-tongue`, `facepalm`, `mic-drop`, `slav-squat`, `hide-the-pain-harold`.
+`air-quotes`, `batmanning`, `cheek-heart`, `dab`, `duck-face`, `einstein-tongue`, `facepalm`, `finger-heart`, `gangnam-style`, `heart-hands`, `hide-the-pain-harold`, `ice-bucket-challenge`, `jazz-hands`, `jojo-pose`, `kamehameha`, `merkel-raute`, `mic-drop`, `nae-nae`, `owling`, `planking`, `shrug`, `slav-squat`, `tebowing`, `voguing`.
 
 `planking`-ийг өмнө нь хэвтээ биеийн pose landmark дутуу гэж хассан. 2026-12-03-нд эх зургийг `File:Planking in a bookstore.jpg` болгож сольж, Chrome-ийн IMAGE-mode extractor-оор дахин шалгахад 0/90/180/270° дээр `fullBody=1`, `torsoAngle=1.0` тогтвортой гарч, 9 босоо эсрэг жишээ бүгд босоо хэвээр үлдсэн. Туршилт `data/planking_experiment.json`, шийдвэр `data/camera_ready_exclusions.json`-д байна. Энэ нь агентын автомат шалгалт; хүний бие даасан туршилт хийгдээгүй.
 
@@ -45,10 +45,10 @@
 
 1000 гэдэг нь «1000 файл» биш: ялгаатай ID, батлагдсан эх, ашиглах боломжтой зураг, шийдэгдсэн давхардал, бодит лавлах шинж, нийтлэх үндэслэл бүгд таарсан мем байх ёстой. Одоогийн эх сурвалжийн бодит хязгаар:
 
-- Wikimedia Commons-ийн мем-категориуд, 400 орчим метадата мөр, 13 сонгосон эх. Ихэнх алдартай мемийн эх зураг нь зохиогчийн эрхтэй, эсвэл зөвхөн fair-use screenshot.
+- Wikimedia Commons-ийн мем-категориуд, 400 орчим метадата мөр, 25 сонгосон эх. Ихэнх алдартай мемийн эх зураг нь зохиогчийн эрхтэй, эсвэл зөвхөн fair-use screenshot.
 - Imgflip-ийн албан ёсны API зөвхөн 100 загвар буцаадаг; API нь зургийг дахин нийтлэх эрх өгдөггүй. Тэдгээрийг зөвхөн `data/candidates/imgflip_top100.json`-д «эрх тодорхойгүй нэр дэвшигч» болгон хадгалсан, вебт оруулаагүй.
 - MetaMeme судалгаанд 2,059 Imgflip загвар дурдагддаг ч репо/өгөгдөлд нь бүх зургийн нийтлэх эрх байхгүй.
-- Нэг зургийн 30 орчуулга, augmentation, placeholder, зөвхөн линк, эвдэрсэн холбоосыг тооцохгүй гэж шийдсэн. Тиймээс 1000 хүрэхэд шаардлагатай ~988 эхийн **эрх, давхардлын шийдвэр, эсвэл камерт харагдах лавлах шинж** дутуу байна.
+- Нэг зургийн 30 орчуулга, augmentation, placeholder, зөвхөн линк, эвдэрсэн холбоосыг тооцохгүй гэж шийдсэн. Тиймээс 1000 хүрэхэд шаардлагатай ~976 эхийн **эрх, давхардлын шийдвэр, эсвэл камерт харагдах лавлах шинж** дутуу байна.
 - Хуулийн хувьд эргэлзээтэй «public domain» шошгыг автоматаар хүлээж авахгүй. Жишээ нь Commons дээрх Drake Hotline Bling файл «Public domain» гэсэн ч тайлбар нь эрхийг гуравдагч этгээдэд хамааруулж байсан тул **review-needed** болж, каталогт ороогүй.
 
 Илүү их эх сурвалж нэмэхэд `data/curated_sources.json`-д эх нэмээд `npm run catalog:build` ажиллуулна. 1000 болгохын тулд зөвшөөрөлтэй эх сурвалж эсвэл эрх эзэмшигчийн зөвшөөрөл шаардлагатай; код нь тэр өгөгдлийг шууд боловсруулах бэлэн.
@@ -168,11 +168,11 @@ npm run test:e2e           # production build + fake camera browser smoke
 |---|---|
 | `npm test` | 106/106 OK, 12 файл (1000-row benchmark тест `BENCH=1` үед л ажиллана) |
 | `npm run test:python` | 35/35 OK |
-| `npm run catalog:verify` | 12/12 индекс, preview, license, attribution, alias, checksum OK; 988 зөрүүг warning-оор мэдээлсэн |
-| `npm run test:load-budget` | Эхний нээлтэд 28 нийтлэгдсэн зургийн **3**-ыг л татсан (10.7%), индекс 59,422 байт, локал 5.3ms |
-| `npm run test:e2e` | Demo хайлт 60/100 (өөр Merkel зураг); mimic demo 62/100; fake camera live 60/100; 390×844 дээр horizontal overflow 0, camera + meme panel харагдана; stop хийсний дараа `video.srcObject=null`, автоматаар дахин асахгүй |
+| `npm run catalog:verify` | 24/24 индекс, preview, license, attribution, alias, checksum OK; 976 зөрүүг warning-оор мэдээлсэн |
+| `npm run test:load-budget` | Эхний нээлтэд 52 нийтлэгдсэн зургийн **3**-ыг л татсан (5.8%), индекс 120,958 байт, локал 6.2ms |
+| `npm run test:e2e` | Demo хайлт **Merkel-Raute 78/100**; mimic demo **81/100**; hero 24; 390×844 дээр horizontal overflow 0, camera + meme panel харагдана; stop хийсний дараа `video.srcObject=null`, автоматаар дахин асахгүй |
 | Fake camera live | Chrome 157 + 640×480 Y4M fixture; эхний тохирол камер асааснаас **0.8 сек**, бүхэл хуудас ачаалснаас **2.5 сек** (модель + индекс) |
-| Live HTTPS | `https://jinlight0818.github.io/meme-mirror-live/` дээр fake camera-аар **Merkel-Raute 60/100**, console error 0; model, WASM, WebP бүгд 200 |
+| Live HTTPS (өмнөх deploy) | `https://jinlight0818.github.io/meme-mirror-live/` дээр fake camera-аар **Merkel-Raute 60/100**, console error 0; model, WASM, WebP бүгд 200. Энэ 24-template хувилбарыг дахин deploy хийгээгүй. |
 | PNG экспорт | `meme-mirror-merkel-raute.png`, 752,102 байт, `89 50 4E 47` PNG гарын үсэг; зөвхөн товчны дараа browser дотор үүссэн |
 | Performance (headless) | preview 10 FPS, inference 6–11 FPS, input 640px; эдгээр нь headless CPU/SwiftShader орчны хэмжилт, утасны бодит FPS биш |
 
@@ -182,16 +182,16 @@ npm run test:e2e           # production build + fake camera browser smoke
 
 | Хэмжигдэхүүн | Утга |
 |---|---:|
-| Browser index (Node) | 3,655,599 байт · 3.49 MiB |
-| Gzip / Brotli | 544,164 байт (531.4 KiB) / 18,612 байт (18.2 KiB) |
-| Python serializer | 4,823,288 байт · 576.4 KiB gzip |
-| HTTP fetch + parse + validate | **97.6 ms** (локал Pages server, gzip) |
-| JSON parse / validate / search | 6.83 ms / 1.08 ms / 17.2 ms |
-| 1000 WebP preview encode | **28.3 сек** (28.3 ms/мөр) |
-| 1000 feature-cache lookup | 3.57 µs/мөр |
-| 1000-row assemble + serialize | 0.118 сек + 0.028 сек |
+| Browser index (Node) | 3,706,991 байт · 3.53 MiB |
+| Gzip / Brotli | 556,325 байт (543.3 KiB) / 24,092 байт (23.5 KiB) |
+| Python serializer | 4,887,146 байт · 585.8 KiB gzip |
+| HTTP fetch + parse + validate | **92.2 ms** (локал Pages server, gzip) |
+| JSON parse / validate / search | 7.34 ms / 1.22 ms / 12.54 ms |
+| 1000 WebP preview encode | **25.3 сек** (25.3 ms/мөр) |
+| 1000 feature-cache lookup | 3.6 µs/мөр |
+| 1000-row assemble + serialize | 0.095 сек + 0.039 сек |
 
-Бодит 13 мөрийн build кэштэйгээр **6.63 сек**, 13 шинэ features-4 extraction-тайгаар **12.41 сек** болсон. 1000 мөрөнд feature extraction-ийг дахин хийхгүй (checksum + box + `FEATURE_MODEL` + extractor хувилбар), зөвхөн шинэ мөрүүд л extract хийгдэнэ. Дэлгэрэнгүй: `docs/benchmark-1000.md`.
+Бодит 24 мөрийн build кэштэйгээр **13.31 сек**, 8 шинэ features-4 extraction-тайгаар **21.42 сек** болсон. 1000 мөрөнд feature extraction-ийг дахин хийхгүй (checksum + box + `FEATURE_MODEL` + extractor хувилбар), зөвхөн шинэ мөрүүд л extract хийгдэнэ. Preview нь эх checksum + transform параметрээр кэшлэгддэг тул дахин encode хийхгүй. Дэлгэрэнгүй: `docs/benchmark-1000.md`.
 
 **Хүний дуурайлтын 100 сорил хийгдээгүй.** Хүний зөвшөөрөлтэй бичлэг энэ орчинд байхгүй тул Top-1/Top-3, ангилал тус бүрийн үр дүнг зохиогоогүй. Оронд нь:
 - синтетик landmark/feature unit тест;
@@ -239,7 +239,7 @@ npm run test:e2e           # production build + fake camera browser smoke
 
 ## Хязгаарлалт
 
-1. **Каталог 12** — 1000 биш. Дэлгэрэнгүй шалтгаан, яг 988 зөрүүг дээрх ба `data/report.json`-оос харна.
+1. **Каталог 24** — 1000 биш. Дэлгэрэнгүй шалтгаан, яг 976 зөрүүг дээрх ба `data/report.json`-оос харна.
 2. **Нэг хүн** — хоёр хүн, хоёр дүр, харилцан заах/харах горим байхгүй. Илрүүлэлт нь хамгийн том нүүр/биеийг сонгоно.
 3. **Статик нэг агшин** — байрлал өөрчлөгдөж байгаа эсэхийг таахгүй. Drake шиг заавал дараалсан хоёр алхамт мем, хөдөлгөөний чиглэл одоогоор дэмжигдэхгүй.
 4. **PNG only** — GIF/WebM экспорт байхгүй. PNG нь зөвхөн товчны дараа, browser дотор үүснэ.

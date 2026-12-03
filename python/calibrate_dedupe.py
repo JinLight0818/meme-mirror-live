@@ -141,6 +141,7 @@ def main() -> int:
     merged_different = [x for x in different if x["outcome"].startswith("merge")]
     separated_same = [x for x in same if x["outcome"] == "separate"]
     review_different = [x for x in different if x["outcome"] == "review"]
+    review_desc = ", ".join(f"{x['a']}/{x['b']}" for x in review_different)
     report = {
         "generatedAt": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(timespec="seconds"),
         "samePairs": same,
@@ -168,7 +169,7 @@ def main() -> int:
             f"{merged_same}/{len(same)} same-source variants merge (pHash or local ORB+RANSAC); "
             f"{reviewed_same} same-source variants stay in review; "
             f"{len(review_different)} different-meme pairs fall in the review band and need an explicit decision "
-            f"(dab/facepalm is settled as different in data/dedupe_decisions.json); "
+            f"({review_desc} are settled as different in data/dedupe_decisions.json); "
             f"{len(merged_different)} different-meme pairs merged incorrectly. "
             f"Text, border, aspect-ratio, screenshot and 65% crop variants are real pixels from the {len(templates)} catalog previews."
         ),

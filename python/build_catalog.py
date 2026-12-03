@@ -78,6 +78,9 @@ INDEX_OUT = PUBLIC / "data" / "index.json"
 REPORT_OUT = DATA / "report.json"
 PUBLIC_REPORT = PUBLIC / "data" / "catalog-report.json"
 SNAPSHOT = DATA / "catalog_snapshot.json"
+# Bump when WebP encoding settings change so cached previews are not reused
+# across incompatible encoders.
+PREVIEW_VERSION = "webp-v2"
 
 FACE_SIGNALS = ["smile", "mouthOpen", "browRaise", "eyeOpen", "pucker", "frown", "headTilt"]
 HAND_ZONES = ["handCheek", "handMouth", "handChin", "handEar", "handForehead", "handNose"]
@@ -1173,20 +1176,38 @@ def write_review_html(pairs: list[dict], rows_by_id: dict[str, dict]) -> None:
     out.write_text(page, encoding="utf-8")
 
 
-def content_addressed_media(source: Path, base: str, max_side: int, quality: int) -> tuple[str, int, int, int, str]:
-    """Encode to a temporary file, then atomically install a content-named file."""
+def content_addressed_media(
+    source: Path,
+    base: str,
+    max_side: int,
+    quality: int,
+    source_sha: str | None = None,
+) -> tuple[str, int, int, int, str]:
+    """Reuse a preview keyed by source bytes + transform, or encode it once.
+
+    The old implementation re-encoded every preview on every build. The key now
+    includes the source SHA-256 and transform parameters, so adding one meme
+    only encodes that meme's references. The final filename is fixed before
+    encoding, which lets a cached build skip the encoder entirely.
+    """
     MEDIA.mkdir(parents=True, exist_ok=True)
+    source_sha = source_sha or sha256_file(source)
+    final = MEDIA / f"{base}-{source_sha[:12]}-{max_side}-q{quality}-{PREVIEW_VERSION}.webp"
+    if final.exists() and final.stat().st_size > 0:
+        try:
+            with Image.open(final) as im:
+                w, h = im.size
+            sha = sha256_file(final)
+            return final.name, w, h, final.stat().st_size, sha
+        except Exception:
+            final.unlink(missing_ok=True)
     fd, tmp_name = tempfile.mkstemp(prefix=".tmp-", suffix=".webp", dir=MEDIA)
     os.close(fd)
     tmp = Path(tmp_name)
     try:
         w, h, size = make_preview(source, tmp, max_side, quality)
         sha = sha256_file(tmp)
-        final = MEDIA / f"{base}-{sha[:12]}.webp"
-        if final.exists() and sha256_file(final) == sha:
-            tmp.unlink()
-        else:
-            os.replace(tmp, final)
+        os.replace(tmp, final)
         return final.name, w, h, size, sha
     finally:
         if tmp.exists():
@@ -1221,8 +1242,9 @@ def build_input_fingerprint(
 
 def build_reference_image(ref: dict, tid: str, refs: list[dict]) -> dict:
     base = reference_slug(tid, ref, refs)
-    preview, w, h, size, sha = content_addressed_media(ref["path"], base, 720, 84)
-    thumb, tw, th, tsize, _ = content_addressed_media(ref["path"], f"{base}-thumb", 320, 78)
+    source_sha = ref.get("sourceSha256") or sha256_file(ref["path"])
+    preview, w, h, size, sha = content_addressed_media(ref["path"], base, 720, 84, source_sha)
+    thumb, tw, th, tsize, _ = content_addressed_media(ref["path"], f"{base}-thumb", 320, 78, source_sha)
     return {
         "preview": f"media/{preview}",
         "thumb": f"media/{thumb}",

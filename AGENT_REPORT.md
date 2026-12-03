@@ -9,28 +9,30 @@ Previous A2 commit: `19df1b9` (dedupe, deterministic index, panel metadata)
 
 | Metric | Value |
 |---|---:|
-| Curated source entries | 13 |
-| Prepared / rights-cleared rows | 13 |
-| Downloaded source files | 13 |
-| Deduped template groups | 13 |
+| Curated source entries | 25 |
+| Prepared / rights-cleared rows | 25 |
+| Downloaded source files | 25 |
+| Deduped template groups | 25 |
 | Duplicate rows merged | 0 |
 | Review-blocked rows | 0 |
-| Verified camera-ready template IDs | **12** |
-| Pose-only-ready templates | 6 |
-| Published references | 12 |
-| Published panels | 12 |
-| Prepared panels | 13 |
+| Verified camera-ready template IDs | **24** |
+| Pose-only-ready templates | 10 |
+| Published references | 24 |
+| Published panels | 24 |
+| Prepared panels | 25 |
 | Imgflip candidate registry (unpublished) | 100 |
 | Previously published IDs | 6 |
-| Newly added IDs | 6 |
+| Newly added IDs | 18 |
 | Removed IDs | 0 |
-| Gap to 1000 (`max(0, 1000 - verifiedMemeCount)`) | **988** |
+| Gap to 1000 (`max(0, 1000 - verifiedMemeCount)`) | **976** |
 | Historical gap before this wave | 994 |
-| Gap delta | **-6** |
+| Gap delta | **-18** |
 
-Published IDs: `dab`, `einstein-tongue`, `facepalm`, `gangnam-style`,
-`hide-the-pain-harold`, `ice-bucket-challenge`, `merkel-raute`, `mic-drop`,
-`owling`, `planking`, `slav-squat`, `tebowing`.
+Published IDs: `air-quotes`, `batmanning`, `cheek-heart`, `dab`, `duck-face`,
+`einstein-tongue`, `facepalm`, `finger-heart`, `gangnam-style`, `heart-hands`,
+`hide-the-pain-harold`, `ice-bucket-challenge`, `jazz-hands`, `jojo-pose`,
+`kamehameha`, `merkel-raute`, `mic-drop`, `nae-nae`, `owling`, `planking`,
+`shrug`, `slav-squat`, `tebowing`, `voguing`.
 
 Rejected: `t-pose` — `too-few-visible-signals`.
 
@@ -38,33 +40,42 @@ Rejected: `t-pose` — `too-few-visible-signals`.
 `data/report.json` and `public/data/catalog-report.json` are byte-identical and
 derive every count above; no number is hand-written in the README.
 
-## A1 package processing (13 curated entries)
+## A1 package processing (25 curated entries)
 
-A1 supplied 13 rights-cleared entries: the previous 6, a replacement
-`planking` source (`File:Planking in a bookstore.jpg`), and 6 new concepts
+A1 supplied 25 rights-cleared entries: the previous 6, a replacement
+`planking` source (`File:Planking in a bookstore.jpg`), and 18 new concepts
 (`einstein-tongue`, `facepalm`, `mic-drop`, `t-pose`, `slav-squat`,
-`hide-the-pain-harold`). A2 ran them through fetch metadata, license gate,
+`hide-the-pain-harold`, `batmanning`, `shrug`, `cheek-heart`, `heart-hands`,
+`voguing`, `duck-face`, `finger-heart`, `nae-nae`, `kamehameha`, `jojo-pose`,
+`air-quotes`, `jazz-hands`). A2 ran them through fetch metadata, license gate,
 dedupe, feature extraction and camera readiness.
 
-Accepted (12): the 6 previous IDs plus `einstein-tongue`, `facepalm`,
-`mic-drop`, `slav-squat`, `hide-the-pain-harold`, and the rechecked `planking`.
+Accepted (24): all of the above except `t-pose`.
 
 Rejected (1): `t-pose`. The full frame produces zero pose landmarks (the
 fursuit costumes confuse the pose model). Crops of the front fursuiter produce
-a body but not the required `fullBody` + `armExtendedSide`; no manual/fake
-signal was injected. A1 should replace it with a clear human full-body T-pose
-photo before rebuilding.
+a body but not the required `fullBody` + `armExtendedSide`; a face/arm crop
+also produced zero landmarks. No manual/fake signal was injected. A1 should
+replace it with a clear human full-body T-pose photo before rebuilding.
 
-One A1 row needed a source-level correction: under features-4 the `facepalm`
-image maps the palm to `handCheek` (0.858), while `handForehead` is 0. The
-required list was changed from `["handCheek","handForehead"]` to
-`["handCheek"]` with `requiredReason` recorded in `data/curated_sources.json`.
-This uses the signal that is actually visible, not a fabricated value.
+Source-level corrections after checking features-4 (all recorded in
+`data/curated_sources.json` with `requiredReason`/`panelReason`):
 
-Dedupe interaction: A1's only decision (`dab` vs `facepalm` = different,
-16-bit mirrored pHash) is required and is preserved. Without it the pair would
-block both rows in review; with it both publish. There are no unresolved pairs
-and no merged duplicates in the final index.
+- `facepalm`: required `handCheek` (0.858); `handForehead` is 0.
+- `air-quotes`: required `armRaise` + `handsBothRaised` (0.976 / 1.0); no
+  `handCheek` is emitted for this gesture.
+- `cheek-heart`: required `handCheek` (0.759); `handMouth` is 0.255, below the
+  0.28 visibility floor.
+- `jazz-hands`: required `palmOpen` (1.0); `handCheek` is not emitted.
+- `jojo-pose`: added a real panel crop `[0.35, 0, 0.55, 0.65]` containing the
+  actual face and hand; it yields `handCheek=0.656`, `headTilt=0.705` where the
+  full frame had no hand at all.
+
+Dedupe interaction: A1's 10 decisions (including `dab`/`facepalm`,
+`batmanning`/`facepalm`, `voguing`/`nae-nae`, `duck-face`/`jazz-hands`) are
+required and preserved. The 6 review pairs from the 25-entry build were all
+low-ORB (5–6 inliers) collisions and were settled as `different` with reasons.
+There are no unresolved pairs and no merged duplicates in the final index.
 
 ## Planking recheck (task 3)
 
@@ -110,21 +121,21 @@ ready, but the live pipeline is a separate gate.
 - `data/report.json` contains the full dedupe audit (`groups`, `duplicates`,
   `reviewPairs`, `decisionsApplied`, `conflicts`, counts, thresholds).
 
-Calibration on 12 real previews with 8 realistic transforms each:
+Calibration on 24 real previews with 8 realistic transforms each:
 
 | Metric | Value |
 |---|---:|
-| Same-source pairs (resized/mirror/text/border/aspect/screenshot/crop) | 120 |
-| Merged (pHash or ORB+RANSAC) | 120/120 |
+| Same-source pairs (resized/mirror/text/border/aspect/screenshot/crop) | 240 |
+| Merged (pHash or ORB+RANSAC) | 240/240 |
 | Wrongly separated same-source | 0 |
-| Different-meme pairs | 66 |
+| Different-meme pairs | 276 |
 | Wrongly merged different memes | 0 |
-| Different pairs in review band | 1 (`dab`/`facepalm`, 16 bits) |
+| Different pairs in review band | 3 (`dab`/`facepalm`, `batmanning`/`facepalm`, `nae-nae`/`voguing`, 16–18 bits) |
 | Strong local matches among different memes | 0 |
 
 Worst same-source pHash distance was 22; closest different-meme distance was
 16. A 16-bit different pair is exactly why the review band exists; A1's
-reasoned `different` decision is what allows both to publish.
+reasoned `different` decisions are what allow both rows to publish.
 
 ## Determinism and atomic publish
 
@@ -148,10 +159,10 @@ reasoned `different` decision is what allows both to publish.
 Actual stable hashes after the final build:
 
 ```text
-contentSha256  = 053275233b6d7ceb…  (see public/data/index.json)
-index bytes    = 59,122
-templates      = 12
-verifiedMemeCount = 12
+contentSha256  = 788f0f2d51a2bd2a…  (see public/data/index.json)
+index bytes    = 120,658
+templates      = 24
+verifiedMemeCount = 24
 featureModel   = mediapipe-tasks-1.2.3/features-4
 ```
 
@@ -162,24 +173,24 @@ benchmark fixture, never published.
 
 | Metric | Value |
 |---|---:|
-| Browser index (Node) | 3,655,599 bytes / 3.49 MiB |
-| Gzip / Brotli | 544,164 bytes (531.4 KiB) / 18,612 bytes (18.2 KiB) |
-| Python serializer | 4,823,288 bytes / 576.4 KiB gzip |
-| HTTP fetch + parse + validate | 97.6 ms (local Pages server, gzip) |
-| JSON parse / validate / search | 6.83 / 1.08 / 17.2 ms |
-| 1000 WebP previews | 28.3 s (28.3 ms/row) |
-| 1000 feature-cache lookups | 3.57 µs/row |
-| Assemble + serialize | 0.118 s + 0.028 s |
+| Browser index (Node) | 3,706,991 bytes / 3.53 MiB |
+| Gzip / Brotli | 556,325 bytes (543.3 KiB) / 24,092 bytes (23.5 KiB) |
+| Python serializer | 4,887,146 bytes / 585.8 KiB gzip |
+| HTTP fetch + parse + validate | 92.2 ms (local Pages server, gzip) |
+| JSON parse / validate / search | 7.34 / 1.22 / 12.54 ms |
+| 1000 WebP previews | 25.3 s (25.3 ms/row) |
+| 1000 feature-cache lookups | 3.6 µs/row |
+| Assemble + serialize | 0.095 s + 0.039 s |
 
-Real 13-row build: **6.63 s** fully cached, **12.41 s** when all 13 rows needed
-new features-4 extraction. Adding one meme reuses every unchanged row via
-`sourceSha256 + normalized box + FEATURE_MODEL + extractor version`; the A1
-wave extracted 7 new/changed rows and reused 6, and the A3 model bump correctly
-invalidated all 13.
+Real 24-row build: **13.31 s** fully cached, **21.42 s** with 8 new features-4
+extractions. Adding one meme reuses every unchanged row via
+`sourceSha256 + normalized box + FEATURE_MODEL + extractor version`; previews
+are also cached by source checksum + transform, so unchanged WebP files are not
+re-encoded. The A3 model bump correctly invalidated all 13 old rows.
 
-Initial page load: **3 of 28** published images requested (10.7%), index
-transfer 59,422 bytes, local index duration 5.3 ms. The page never preloads the
-whole catalog.
+Initial page load: **3 of 52** published images requested (5.8%), index
+transfer 120,958 bytes, local index duration 6.2 ms. The page never preloads
+the whole catalog.
 
 ## Feature extraction / schema alignment for A3
 
@@ -210,16 +221,16 @@ npm run test:python
   Ran 35 tests ... OK
 
 npm run catalog:verify
-  Catalog: 12 verified memes, 12 references, 12 panels
+  Catalog: 24 verified memes, 24 references, 24 panels
   OK: index, previews, attribution, rights, aliases and checksums are consistent.
-  warning: target not met: 12 camera-ready, 988 short (reported, not hidden)
+  warning: target not met: 24 camera-ready, 976 short (reported, not hidden)
 
 npm run test:load-budget
-  publishedImages=28 initialImageRequests=3 (10.7%)
-  indexTransferBytes=60474 indexDurationMs=2.1
+  publishedImages=52 initialImageRequests=3 (5.8%)
+  indexTransferBytes=120958 indexDurationMs=6.2
 
 BENCH=1 npx vitest run tests/benchmark.test.ts
-  1000 rows, load 97.6 ms, search 17.2 ms
+  1000 rows, load 92.2 ms, search 12.5 ms
 ```
 
 `npm run build` (tsc + Vite production build) passes.
@@ -228,7 +239,7 @@ BENCH=1 npx vitest run tests/benchmark.test.ts
 
 - `t-pose` still needs a better source; it is the only rejected A1 row.
 - `planking` passed the automated recheck but has not had a human camera trial.
-- The 988 gap is real: 13 curated rows, 12 published, no translations,
+- The 976 gap is real: 25 curated rows, 24 published, no translations,
   placeholders, panels, or unlicensed Imgflip images counted as memes.
 - ORB/RANSAC is optional. Without OpenCV the pipeline degrades to pHash-only
   review, never to a silent merge. `requirements.txt` lists

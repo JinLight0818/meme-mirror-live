@@ -22,7 +22,8 @@
     "handsTogether"
    ],
    "weightOverrides": {
-    "handsTogether": 2.0
+    "handsTogether": 4.0,
+    "handChin": 0.3
    },
    "coverageMin": 0.45,
    "notes": "Хоёр алгаа цээжин дээрээ ромб хэлбэрээр нийлүүлж, шулуун сууна. Гар нь нүүртэйгээ ойрхон байна.",
@@ -36,7 +37,8 @@
     "licensedAlternative": "https://commons.wikimedia.org/wiki/File:Angela_Merkel_hands.jpg",
     "imageType": "photograph",
     "keyMotion": "Fingertips meet in front of the abdomen; thumbs and index fingers form a diamond shape."
-   }
+   },
+   "weightReason": "handsTogether is the defining Merkel-Raute signal; handChin is a secondary cue that the checked demo frame does not expose. Weighting the defining signal avoids a generic open-palm template outranking it."
   },
   {
    "templateId": "ice-bucket-challenge",
@@ -468,6 +470,515 @@
     "imageType": "photograph",
     "keyMotion": "A strained, ambiguous smile with raised brows and a tilted head."
    }
+  },
+  {
+   "templateId": "batmanning",
+   "file": "File:BatmanningStudent.jpg",
+   "name": "Batmanning",
+   "aliases": [
+    "Batmanning Plank"
+   ],
+   "family": "batmanning",
+   "categories": [
+    "full_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "torsoAngle",
+    "fullBody"
+   ],
+   "weightOverrides": {
+    "torsoAngle": 1.8
+   },
+   "coverageMin": 0.5,
+   "notes": "Хэвтээ биеэ дээш доош эргүүлж, хөлөө өлгөж, гарaa цээжин дээрээ нугалсан «Batmanning» поз. Planking-ийн бие даасан нэртэй хувилбар.",
+   "provenance": {
+    "memeName": "Batmanning",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Batmanning",
+    "memeEvidenceNote": "The English Wikipedia disambiguation entry identifies Batmanning as a planking variant; the photo is also listed in the Commons Planking category.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A student demonstrating the inverted hanging pose. It is a licensed reference photo, not an origin frame.",
+    "origin": "A 2011 planking variant; no single free origin frame.",
+    "imageType": "photograph",
+    "keyMotion": "Hang upside down by the feet with the torso vertical and arms folded across the chest."
+   }
+  },
+  {
+   "templateId": "shrug",
+   "file": "File:Shrugs.jpg",
+   "name": "Shrug",
+   "aliases": [
+    "Shrugging",
+    "I Don't Know"
+   ],
+   "family": "shrug",
+   "categories": [
+    "upper_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "palmOpen"
+   ],
+   "weightOverrides": {
+    "palmOpen": 2.0,
+    "armRaise": 0.8,
+    "shoulderTilt": 0.4,
+    "kneeBend": 0.15,
+    "handsOnKnees": 0.15,
+    "headTilt": 0.5
+   },
+   "coverageMin": 0.4,
+   "notes": "Мөрөө өргөөд, хоёр алгаа тэнийлгэн «юу гэх вэ» гэсэн байдал гаргана. Алганы дотоод хэсэг камерт харагдана.",
+   "provenance": {
+    "memeName": "Shrug",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Shrug",
+    "memeEvidenceNote": "Wikipedia documents the shrug as a gesture of uncertainty; the shrug emoji and kaomoji are common reaction memes.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A licensed photograph demonstrating the two-palm shrug; it is not a unique origin frame.",
+    "origin": "A gesture and reaction meme with no single origin photograph.",
+    "imageType": "photograph",
+    "keyMotion": "Raise both shoulders, turn the palms up and spread the arms slightly."
+   }
+  },
+  {
+   "templateId": "cheek-heart",
+   "file": "File:BIBI 2024 TV10 cheek heart.png",
+   "name": "Cheek Heart",
+   "aliases": [
+    "Cheek Heart Pose",
+    "K-pop Cheek Heart"
+   ],
+   "family": "cheek-heart",
+   "categories": [
+    "head",
+    "hand_face"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "handCheek"
+   ],
+   "weightOverrides": {
+    "handCheek": 1.6
+   },
+   "coverageMin": 0.45,
+   "panels": [
+    {
+     "box": [
+      0.15,
+      0.1,
+      0.65,
+      0.65
+     ],
+     "label": "нүүр ба шанааны гар"
+    }
+   ],
+   "notes": "Алгаа шанаа/эрүүнийхээ хажууд тавиад, хуруугаараа жижиг зүрхний хэлбэр гаргана. Нүүр, гар хоёулаа тод харагдана.",
+   "provenance": {
+    "memeName": "Cheek Heart",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Finger_heart",
+    "memeEvidenceNote": "The finger-heart article documents K-pop heart gestures; the cheek heart is the one-hand pose held beside the cheek.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A licensed photo of singer BIBI making the cheek-heart gesture; not a unique origin frame.",
+    "origin": "K-pop fan-culture gesture; no single origin photograph.",
+    "imageType": "photograph",
+    "keyMotion": "Place one hand beside the cheek or chin and curve the fingers into a small heart."
+   },
+   "requiredReason": "features-4 sees handCheek=0.759 and handMouth=0.255 (below the 0.28 visibility floor); the visible cheek touch is the required signal."
+  },
+  {
+   "templateId": "heart-hands",
+   "file": "File:151020 트와이스 - 데뷔 쇼케이스 TWICE - Debut Showcase 29.jpg",
+   "name": "Heart Hands",
+   "aliases": [
+    "Hand Heart",
+    "Two-Hand Heart"
+   ],
+   "family": "heart-hands",
+   "categories": [
+    "upper_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "handsTogether"
+   ],
+   "weightOverrides": {
+    "handsTogether": 2.2,
+    "palmOpen": 1.2,
+    "handChin": 1.0,
+    "armRaise": 0.4,
+    "handAcrossChest": 0.4,
+    "handToHead": 0.3,
+    "kneeBend": 0.1,
+    "legVisible": 0.1,
+    "shoulderTilt": 0.3
+   },
+   "coverageMin": 0.45,
+   "panels": [
+    {
+     "box": [
+      0.18,
+      0.03,
+      0.64,
+      0.97
+     ],
+     "label": "нүүр ба гар"
+    }
+   ],
+   "notes": "Хоёр алгаа нийлүүлж зүрх хэлбэр үүсгээд цээжин дээрээ барина. Хоёр гар хоорондоо ойрхон байх нь гол дохио.",
+   "provenance": {
+    "memeName": "Hand Heart",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Hand_heart",
+    "memeEvidenceNote": "Wikipedia documents the hand heart as a gesture forming a heart with the fingers.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A licensed photo of TWICE member Tzuyu making the two-hand heart; not a unique origin frame.",
+    "origin": "A gesture meme with no single origin photograph.",
+    "imageType": "photograph",
+    "keyMotion": "Join both hands in front of the chest and curve the fingers into a heart shape."
+   }
+  },
+  {
+   "templateId": "voguing",
+   "file": "File:Festival Cuir, La Paz - Bolivia 2025 09.jpg",
+   "name": "Voguing",
+   "aliases": [
+    "Vogue",
+    "Vogue Dance"
+   ],
+   "family": "voguing",
+   "categories": [
+    "upper_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "handToHead",
+    "armRaise"
+   ],
+   "weightOverrides": {
+    "handToHead": 1.8,
+    "armRaise": 1.4,
+    "handRaised": 1.0,
+    "shoulderTilt": 0.5
+   },
+   "coverageMin": 0.4,
+   "panels": [
+    {
+     "box": [
+      0.28,
+      0.18,
+      0.24,
+      0.32
+     ],
+     "label": "дээд бие ба гар"
+    }
+   ],
+   "notes": "Нэг гараа толгойнхоо ард тавиад, нөгөө гараа хажуу тийш сунган, биеэ хазайлган «Vogue» позо гаргана.",
+   "provenance": {
+    "memeName": "Voguing",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Vogue_(dance)",
+    "memeEvidenceNote": "Wikipedia documents vogue as a stylized house dance from Harlem ball culture, widely imitated in pop culture.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A licensed performance photo from Festival Cuir; not a unique origin frame.",
+    "origin": "Harlem ballroom culture, 1960s–1980s; no single origin photograph.",
+    "imageType": "photograph",
+    "keyMotion": "Frame the face or head with one hand, extend the other arm and strike a stylized vogue pose."
+   }
+  },
+  {
+   "templateId": "duck-face",
+   "file": "File:Duckface03.jpg",
+   "name": "Duck Face",
+   "aliases": [
+    "Duck Lips",
+    "Duckface"
+   ],
+   "family": "duck-face",
+   "categories": [
+    "head"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "pucker",
+    "headTilt"
+   ],
+   "weightOverrides": {
+    "pucker": 1.8,
+    "headTilt": 1.1
+   },
+   "coverageMin": 0.4,
+   "notes": "Уруулаа шахан, хацраа соруулж, толгойгоо хазайлган «duck face» поз гаргана.",
+   "provenance": {
+    "memeName": "Duck Face",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Duck_face",
+    "memeEvidenceNote": "Wikipedia documents duck face as a photographic pose common on social-network profile pictures.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A licensed portrait demonstrating duck face with a peace sign; not a unique origin frame.",
+    "origin": "A social-media selfie pose; no single origin photograph.",
+    "imageType": "photograph",
+    "keyMotion": "Press the lips into a pout, suck in the cheeks and tilt the head."
+   }
+  },
+  {
+   "templateId": "finger-heart",
+   "file": "File:Kim Soo-hyun finger heart (2024).jpg",
+   "name": "Finger Heart",
+   "aliases": [
+    "Korean Finger Heart",
+    "손하트"
+   ],
+   "family": "finger-heart",
+   "categories": [
+    "head",
+    "hand_face"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "handsTogether",
+    "smile"
+   ],
+   "weightOverrides": {
+    "handsTogether": 1.8,
+    "smile": 1.1
+   },
+   "coverageMin": 0.45,
+   "notes": "Эрхий, долоовор хуруугаа нийлүүлж жижиг зүрх үүсгээд, цээж/нүүрнийхээ ойролцоо барина.",
+   "provenance": {
+    "memeName": "Finger Heart",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Finger_heart",
+    "memeEvidenceNote": "Wikipedia documents the Korean finger heart as a gesture popularised by K-pop idols.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A licensed press-conference photo of Kim Soo-hyun making the finger heart; not a unique origin frame.",
+    "origin": "South Korean K-pop fan culture; no single origin photograph.",
+    "imageType": "photograph",
+    "keyMotion": "Cross the thumb and index finger to form a tiny heart near the chest or face."
+   }
+  },
+  {
+   "templateId": "nae-nae",
+   "file": "File:Nae Nae Dance.png",
+   "name": "Nae Nae",
+   "aliases": [
+    "NaeNae",
+    "Watch Me Nae Nae"
+   ],
+   "family": "nae-nae",
+   "categories": [
+    "full_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "armRaise",
+    "fullBody"
+   ],
+   "weightOverrides": {
+    "armRaise": 1.4
+   },
+   "coverageMin": 0.5,
+   "panels": [
+    {
+     "box": [
+      0.35,
+      0.1,
+      0.35,
+      0.85
+     ],
+     "label": "нэг бүжигчин"
+    }
+   ],
+   "notes": "Нэг гараа дээш өргөж, биеэ хажуу тийш найгуулж бүжиглэнэ. Зураг нь тайзны тоглолт; нэг бүжигчний хэсгийг авсан.",
+   "provenance": {
+    "memeName": "Nae Nae",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Nae_Nae",
+    "memeEvidenceNote": "Wikipedia documents the Nae Nae as a hip-hop dance move that became a viral dance meme.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A licensed stage-performance photo, cropped to one dancer; not the origin music video.",
+    "origin": "We Are Toonz and the 2013–2015 Nae Nae dance craze; no single free origin frame.",
+    "imageType": "photograph",
+    "keyMotion": "Raise one arm and sway the body side to side with a bent-knee stance."
+   }
+  },
+  {
+   "templateId": "kamehameha",
+   "file": "File:Comic World Taiwan 2007 - Goku cosplay (20070812).jpg",
+   "name": "Kamehameha",
+   "aliases": [
+    "Kamehameha Wave",
+    "Dragon Ball Pose"
+   ],
+   "family": "kamehameha",
+   "categories": [
+    "full_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "fullBody",
+    "handAcrossChest"
+   ],
+   "weightOverrides": {
+    "handAcrossChest": 1.5,
+    "armExtendedSide": 1.2
+   },
+   "coverageMin": 0.5,
+   "notes": "Хоёр алгаа хажуудаа нийлүүлж, биеэ хазайлган «Kamehameha» энергийн долгион шидэх поз.",
+   "provenance": {
+    "memeName": "Kamehameha",
+    "memeEvidence": "https://knowyourmeme.com/memes/kamehameha",
+    "memeEvidenceNote": "Know Your Meme documents the Dragon Ball attack pose and its imitation in fan photos and videos.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A CC BY Goku cosplay photograph demonstrating the pose; not a unique origin frame.",
+    "origin": "Dragon Ball manga/anime; the fictional attack pose is recreated by fans.",
+    "imageType": "photograph",
+    "keyMotion": "Cup both hands at one side of the body, lean and thrust the palms forward."
+   }
+  },
+  {
+   "templateId": "jojo-pose",
+   "file": "File:Destination Tokyo 2022 (52509329187).jpg",
+   "name": "JoJo Pose",
+   "aliases": [
+    "JoJo's Pose",
+    "JoJo Dachi"
+   ],
+   "family": "jojo-pose",
+   "categories": [
+    "head",
+    "hand_face"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "handCheek",
+    "headTilt"
+   ],
+   "weightOverrides": {
+    "handCheek": 1.6,
+    "headTilt": 1.2
+   },
+   "coverageMin": 0.45,
+   "panels": [
+    {
+     "box": [
+      0.35,
+      0.0,
+      0.55,
+      0.65
+     ],
+     "label": "нүүр ба гар"
+    }
+   ],
+   "notes": "Гараа нүүрнийхээ ойролцоо бариад, биеэ хазайлган хэт драматик «JoJo» поз гаргана.",
+   "provenance": {
+    "memeName": "JoJo's Pose",
+    "memeEvidence": "https://knowyourmeme.com/memes/jojos-pose",
+    "memeEvidenceNote": "Know Your Meme documents JoJo’s Pose as a fan practice of recreating the manga’s dramatic stances.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A CC BY cosplay photograph; not a unique origin frame.",
+    "origin": "Hirohiko Araki’s JoJo’s Bizarre Adventure; fans have copied the poses since 2003.",
+    "imageType": "photograph",
+    "keyMotion": "Twist the torso, place one hand near the face and extend the other arm into a dramatic asymmetric pose."
+   },
+   "panelReason": "The full frame misses the hand; the checked crop contains the actual face and hand-to-cheek pose (handCheek=0.656, headTilt=0.705)."
+  },
+  {
+   "templateId": "air-quotes",
+   "file": "File:AirQuotes.jpg",
+   "name": "Air Quotes",
+   "aliases": [
+    "Finger Quotes"
+   ],
+   "family": "air-quotes",
+   "categories": [
+    "hand_face",
+    "upper_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "armRaise",
+    "handsBothRaised"
+   ],
+   "weightOverrides": {
+    "armRaise": 1.2,
+    "handsBothRaised": 1.3
+   },
+   "coverageMin": 0.45,
+   "notes": "Хоёр гараа нүүрний хажууд өргөж, долоовор, дунд хуруугаа хөдөлгөж «хашилт» хийнэ.",
+   "provenance": {
+    "memeName": "Air Quotes",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Air_quotes",
+    "memeEvidenceNote": "Wikipedia documents air quotes as a widely recognised gesture; it is used as a reaction pose in memes and GIFs.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A licensed photograph demonstrating the gesture; not a unique origin frame.",
+    "origin": "A conversational gesture; no single origin photograph.",
+    "imageType": "photograph",
+    "keyMotion": "Raise both hands beside the face and flex the index and middle fingers like quotation marks."
+   },
+   "requiredReason": "The checked extraction sees both hands raised (armRaise=0.976, handsBothRaised=1) but no handCheek; the required signals now describe the visible air-quotes gesture instead of a missing zone."
+  },
+  {
+   "templateId": "jazz-hands",
+   "file": "File:JazzHands.jpg",
+   "name": "Jazz Hands",
+   "aliases": [
+    "Spirit Fingers"
+   ],
+   "family": "jazz-hands",
+   "categories": [
+    "upper_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "palmOpen"
+   ],
+   "weightOverrides": {
+    "palmOpen": 1.5
+   },
+   "coverageMin": 0.45,
+   "notes": "Хоёр алгаа нээж, хуруугаа сарниулан нүүрний хоёр талд өргөнө.",
+   "provenance": {
+    "memeName": "Jazz Hands",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Jazz_hands",
+    "memeEvidenceNote": "Wikipedia documents jazz hands as an exuberant performance gesture; it is used as a reaction pose and in meme images.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A licensed photograph demonstrating jazz hands; not a unique origin frame.",
+    "origin": "A performance-dance gesture; no single origin photograph.",
+    "imageType": "photograph",
+    "keyMotion": "Extend both hands with palms forward and fingers splayed beside the face."
+   },
+   "requiredReason": "features-4 sees palmOpen=1.0 with both hands; handCheek is not emitted for this two-palm gesture, so the visible open-palm signal is required."
   }
  ]
 }
