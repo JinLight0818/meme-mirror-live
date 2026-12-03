@@ -71,7 +71,7 @@ export function validateIndex(data: unknown, url: string): SearchIndex {
       if (!panel.features?.signals || !Object.keys(panel.features.signals).length) {
         fail("Лавлах шинж хоосон байна.", `ID: ${t.id}, хэсэг: ${panel.label}`);
       }
-      if (panel.referenceId && refs.length && !refIds.has(panel.referenceId)) {
+      if (panel.referenceId && (!refs.length || !refIds.has(panel.referenceId))) {
         fail("Хэсэг нь байхгүй лавлахыг зааж байна.", `ID: ${t.id}, ref: ${panel.referenceId}`);
       }
     }

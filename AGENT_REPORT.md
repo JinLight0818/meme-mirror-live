@@ -93,9 +93,10 @@ Camera-ready IDs: `dab`, `gangnam-style`, `ice-bucket-challenge`,
 Excluded: `planking` — `too-few-visible-signals`. No artificial row was added.
 
 Calibration: worst same-source pHash distance 18, closest different-meme
-distance 20 on 42 same / 15 different transformed pairs. Auto-merge is pHash
-0–4 or strong local geometry; 5–18 goes to review; unresolved pairs never enter
-the index.
+distance 20; 70/70 same-source transformed variants merged (pHash or local
+ORB+RANSAC), 0 stayed in review, and 0/21 different-meme pairs were wrongly
+merged. pHash 0–4 auto-merges; 5–18 goes to review unless local geometry is
+strong; unresolved pairs never enter the index.
 
 ## Tests run
 
