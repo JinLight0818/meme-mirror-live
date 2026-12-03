@@ -20,13 +20,16 @@ from common import (
     BuildError,
     classify_license,
     commons_api,
-    http_bytes,
+    download_resumable,
     http_json,
     imageinfo_for_titles,
     now_iso,
     read_json,
+    reference_meta_key,
+    reference_slug,
     sha256_bytes,
     sha256_file,
+    source_references,
     strip_html,
     write_json,
 )
@@ -42,14 +45,14 @@ def ext_for(meta: dict) -> str:
     return ".jpg" if ext == ".jpe" else ext
 
 
-def download_source(template_id: str, meta: dict) -> dict:
+def download_source(slot_id: str, meta: dict, template_id: str, reference_id: str) -> dict:
     DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
     ext = ext_for(meta)
-    target = DOWNLOAD_DIR / f"{template_id}{ext}"
+    target = DOWNLOAD_DIR / f"{slot_id}{ext}"
     sidecar = target.with_suffix(target.suffix + ".json")
     remote = meta.get("thumburl") or meta.get("url")
     if not remote:
-        raise BuildError(f"{template_id}: no download URL")
+        raise BuildError(f"{slot_id}: no download URL")
     if target.exists() and sidecar.exists():
         old = read_json(sidecar, {})
         if old.get("remote") == remote and old.get("sourceSha1") == meta.get("sha1"):
@@ -60,29 +63,29 @@ def download_source(template_id: str, meta: dict) -> dict:
                 "remote": remote,
                 "cached": True,
             }
-    print(f"  ↓ {template_id}: {remote}")
-    data = http_bytes(remote)
-    if len(data) < 2000:
-        raise BuildError(f"{template_id}: downloaded file is suspiciously small")
-    target.write_bytes(data)
-    sha = sha256_bytes(data)
+    print(f"  ↓ {slot_id}: {remote}")
+    size, resumed = download_resumable(remote, target)
+    sha = sha256_file(target)
     write_json(
         sidecar,
         {
             "templateId": template_id,
+            "referenceId": reference_id,
             "remote": remote,
             "sourceSha1": meta.get("sha1"),
             "sha256": sha,
-            "bytes": len(data),
+            "bytes": size,
+            "resumed": resumed,
             "downloadedAt": now_iso(),
         },
     )
     return {
         "path": str(target.relative_to(ROOT)),
         "sha256": sha,
-        "bytes": len(data),
+        "bytes": size,
         "remote": remote,
         "cached": False,
+        "resumed": resumed,
     }
 
 
@@ -131,25 +134,52 @@ def main() -> int:
     ids = [r["templateId"] for r in rows]
     if len(ids) != len(set(ids)):
         raise BuildError("Duplicate templateId in curated_sources.json")
-    titles = [r["file"] for r in rows]
+    slots: list[tuple[dict, list[dict], dict]] = []
+    titles: list[str] = []
+    seen_titles: set[str] = set()
+    for source in rows:
+        refs = source_references(source)
+        ref_ids = [r["id"] for r in refs]
+        if len(ref_ids) != len(set(ref_ids)):
+            raise BuildError(f"Duplicate reference id in {source['templateId']}")
+        for ref in refs:
+            slots.append((source, refs, ref))
+            if ref["file"] not in seen_titles:
+                titles.append(ref["file"])
+                seen_titles.add(ref["file"])
     print(f"Fetching metadata for {len(titles)} curated Commons files…")
     meta = imageinfo_for_titles(titles)
     missing = [t for t in titles if t not in meta or not meta[t].get("url")]
     if missing:
         raise BuildError(f"Commons files missing: {missing[:5]}")
     cache = read_json(META_CACHE, {}) or {}
-    for source in rows:
+    cleared = available = cached_count = resumed_count = 0
+
+    def download_identity(value: dict | None) -> tuple:
+        value = value or {}
+        return tuple(value.get(k) for k in ("path", "sha256", "bytes", "remote"))
+
+    for source, refs, ref in slots:
         tid = source["templateId"]
-        m = meta[source["file"]]
+        key = reference_meta_key(tid, ref, refs)
+        m = meta[ref["file"]]
         lic = classify_license(m)
-        cached = cache.get(tid, {})
+        cached = cache.get(key, {})
+        old_download = download_identity(cached.get("download"))
+        unchanged = (
+            cached.get("meta") == m
+            and cached.get("licenseCheck") == lic.__dict__
+            and bool(cached.get("checkedAt"))
+        )
         cached.update(
             {
                 "templateId": tid,
-                "file": source["file"],
+                "referenceId": ref["id"],
+                "file": ref["file"],
+                "role": ref.get("role") or "reference",
                 "meta": m,
                 "licenseCheck": lic.__dict__,
-                "checkedAt": now_iso(),
+                "checkedAt": cached.get("checkedAt") if unchanged else now_iso(),
             }
         )
         if args.refresh:
@@ -159,15 +189,28 @@ def main() -> int:
             side = p.with_suffix(p.suffix + ".json")
             if side.is_file():
                 side.unlink()
+            cached.pop("download", None)
         if lic.status == "cleared":
             try:
-                cached["download"] = download_source(tid, m)
+                cached["download"] = download_source(reference_slug(tid, ref, refs), m, tid, ref["id"])
+                cached.pop("downloadError", None)
             except Exception as exc:
                 cached["downloadError"] = str(exc)
-                print(f"  ! {tid}: download failed: {exc}", file=sys.stderr)
+                print(f"  ! {key}: download failed: {exc}", file=sys.stderr)
         else:
             cached["downloadError"] = f"rights {lic.status}: {lic.reason}"
-        cache[tid] = cached
+        download = cached.get("download") or {}
+        if download_identity(download) != old_download:
+            cached["checkedAt"] = now_iso()
+        if download.get("path"):
+            available += 1
+            if download.get("cached"):
+                cached_count += 1
+            if download.get("resumed"):
+                resumed_count += 1
+        if cached.get("licenseCheck", {}).get("status") == "cleared":
+            cleared += 1
+        cache[key] = cached
         write_json(META_CACHE, cache)
         time.sleep(0.15)
     fetch_imgflip_registry()
@@ -175,17 +218,19 @@ def main() -> int:
         RAW / "fetch_report.json",
         {
             "generatedAt": now_iso(),
-            "curated": len(rows),
-            "cleared": sum(1 for r in cache.values() if r.get("licenseCheck", {}).get("status") == "cleared"),
-            "downloaded": sum(1 for r in cache.values() if r.get("download")),
+            "curatedTemplates": len(rows),
+            "curatedReferences": len(slots),
+            "clearedReferences": cleared,
+            "availableDownloads": available,
+            "cachedDownloads": cached_count,
+            "resumedDownloads": resumed_count,
             "missing": missing,
             "imgflipCandidates": read_json(DATA / "candidates" / "imgflip_top100.json", {}).get("count", 0),
         },
     )
     print(
-        f"Metadata: {len(cache)} rows, "
-        f"{sum(1 for r in cache.values() if r.get('download'))} downloaded, "
-        f"{sum(1 for r in cache.values() if r.get('licenseCheck', {}).get('status') == 'cleared')} cleared."
+        f"Metadata: {len(slots)} references from {len(rows)} templates, "
+        f"{available} available ({cached_count} cached, {resumed_count} resumed), {cleared} cleared."
     )
     return 0
 

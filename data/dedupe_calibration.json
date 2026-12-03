@@ -1,149 +1,1405 @@
 {
- "generatedAt": "2026-12-03T14:21:21+00:00",
+ "generatedAt": "2026-12-03T15:44:39+00:00",
  "samePairs": [
   {
    "template": "dab",
    "transform": "resized_jpeg",
    "distance": 0,
-   "matchedVariants": "full:full"
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1675
+    ],
+    "good": 759,
+    "inliers": 731,
+    "inlierRatio": 0.9631,
+    "det": 0.3148,
+    "inlierArea": 0.3591,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
   },
   {
    "template": "dab",
    "transform": "mirrored",
    "distance": 0,
-   "matchedVariants": "full:mirror"
+   "matchedVariants": "full:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 59,
+    "inliers": 9,
+    "inlierRatio": 0.1525,
+    "det": 8.0937,
+    "inlierArea": 0.0192,
+    "strong": false
+   },
+   "outcome": "merge-phash"
   },
   {
    "template": "dab",
    "transform": "bordered",
    "distance": 6,
-   "matchedVariants": "full:crop90"
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1058,
+    "inliers": 986,
+    "inlierRatio": 0.9319,
+    "det": 0.8569,
+    "inlierArea": 0.4491,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
   },
   {
    "template": "dab",
    "transform": "cropped",
    "distance": 16,
-   "matchedVariants": "crop55:crop75"
+   "matchedVariants": "crop55:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 955,
+    "inliers": 896,
+    "inlierRatio": 0.9382,
+    "det": 1.1697,
+    "inlierArea": 0.3903,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "dab",
+   "transform": "crop65",
+   "distance": 4,
+   "matchedVariants": "crop55:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1940
+    ],
+    "good": 737,
+    "inliers": 627,
+    "inlierRatio": 0.8507,
+    "det": 1.2582,
+    "inlierArea": 0.2272,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "dab",
+   "transform": "text",
+   "distance": 0,
+   "matchedVariants": "crop55:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1820,
+    "inliers": 1796,
+    "inlierRatio": 0.9868,
+    "det": 1.0002,
+    "inlierArea": 0.4021,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "dab",
+   "transform": "bordertext",
+   "distance": 6,
+   "matchedVariants": "crop55:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1054,
+    "inliers": 983,
+    "inlierRatio": 0.9326,
+    "det": 0.8491,
+    "inlierArea": 0.4416,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "dab",
+   "transform": "aspect_square",
+   "distance": 12,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1409,
+    "inliers": 1343,
+    "inlierRatio": 0.9532,
+    "det": 0.9967,
+    "inlierArea": 0.4499,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "dab",
+   "transform": "screenshot",
+   "distance": 8,
+   "matchedVariants": "crop90:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1245,
+    "inliers": 1201,
+    "inlierRatio": 0.9647,
+    "det": 0.7648,
+    "inlierArea": 0.4343,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "dab",
+   "transform": "frame_text_aspect",
+   "distance": 12,
+   "matchedVariants": "crop75:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 995,
+    "inliers": 921,
+    "inlierRatio": 0.9256,
+    "det": 0.8565,
+    "inlierArea": 0.4381,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
   },
   {
    "template": "gangnam-style",
    "transform": "resized_jpeg",
    "distance": 0,
-   "matchedVariants": "full:full"
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1665
+    ],
+    "good": 654,
+    "inliers": 629,
+    "inlierRatio": 0.9618,
+    "det": 0.2475,
+    "inlierArea": 0.4598,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
   },
   {
    "template": "gangnam-style",
    "transform": "mirrored",
    "distance": 0,
-   "matchedVariants": "full:mirror"
+   "matchedVariants": "full:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 47,
+    "inliers": 11,
+    "inlierRatio": 0.234,
+    "det": 36.8356,
+    "inlierArea": 0.1005,
+    "strong": false
+   },
+   "outcome": "merge-phash"
   },
   {
    "template": "gangnam-style",
    "transform": "bordered",
    "distance": 6,
-   "matchedVariants": "full:crop90"
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1247,
+    "inliers": 1203,
+    "inlierRatio": 0.9647,
+    "det": 0.9744,
+    "inlierArea": 0.5746,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
   },
   {
    "template": "gangnam-style",
    "transform": "cropped",
    "distance": 16,
-   "matchedVariants": "crop90:full"
+   "matchedVariants": "crop90:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1252,
+    "inliers": 1221,
+    "inlierRatio": 0.9752,
+    "det": 1.0005,
+    "inlierArea": 0.4529,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "gangnam-style",
+   "transform": "crop65",
+   "distance": 6,
+   "matchedVariants": "crop55:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1733
+    ],
+    "good": 597,
+    "inliers": 563,
+    "inlierRatio": 0.943,
+    "det": 0.997,
+    "inlierArea": 0.2516,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "gangnam-style",
+   "transform": "text",
+   "distance": 0,
+   "matchedVariants": "crop55:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1443,
+    "inliers": 1434,
+    "inlierRatio": 0.9938,
+    "det": 0.9992,
+    "inlierArea": 0.4417,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "gangnam-style",
+   "transform": "bordertext",
+   "distance": 8,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1243,
+    "inliers": 1205,
+    "inlierRatio": 0.9694,
+    "det": 0.9671,
+    "inlierArea": 0.5343,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "gangnam-style",
+   "transform": "aspect_square",
+   "distance": 0,
+   "matchedVariants": "crop90:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1624,
+    "inliers": 1598,
+    "inlierRatio": 0.984,
+    "det": 1.0035,
+    "inlierArea": 0.5753,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "gangnam-style",
+   "transform": "screenshot",
+   "distance": 10,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1439,
+    "inliers": 1399,
+    "inlierRatio": 0.9722,
+    "det": 0.9424,
+    "inlierArea": 0.5734,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "gangnam-style",
+   "transform": "frame_text_aspect",
+   "distance": 6,
+   "matchedVariants": "crop90:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1233,
+    "inliers": 1194,
+    "inlierRatio": 0.9684,
+    "det": 0.9741,
+    "inlierArea": 0.5257,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
   },
   {
    "template": "ice-bucket-challenge",
    "transform": "resized_jpeg",
    "distance": 0,
-   "matchedVariants": "full:full"
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1756
+    ],
+    "good": 749,
+    "inliers": 740,
+    "inlierRatio": 0.988,
+    "det": 0.3147,
+    "inlierArea": 0.5134,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
   },
   {
    "template": "ice-bucket-challenge",
    "transform": "mirrored",
    "distance": 0,
-   "matchedVariants": "full:mirror"
+   "matchedVariants": "full:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 14,
+    "inliers": 5,
+    "inlierRatio": 0.3571,
+    "det": 1.6147,
+    "inlierArea": 0.0712,
+    "strong": false
+   },
+   "outcome": "merge-phash"
   },
   {
    "template": "ice-bucket-challenge",
    "transform": "bordered",
    "distance": 6,
-   "matchedVariants": "full:crop90"
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1058,
+    "inliers": 1029,
+    "inlierRatio": 0.9726,
+    "det": 0.8466,
+    "inlierArea": 0.6506,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
   },
   {
    "template": "ice-bucket-challenge",
    "transform": "cropped",
    "distance": 14,
-   "matchedVariants": "crop75:crop90"
+   "matchedVariants": "crop75:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 949,
+    "inliers": 918,
+    "inlierRatio": 0.9673,
+    "det": 1.1784,
+    "inlierArea": 0.5197,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "ice-bucket-challenge",
+   "transform": "crop65",
+   "distance": 8,
+   "matchedVariants": "crop55:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1952
+    ],
+    "good": 567,
+    "inliers": 545,
+    "inlierRatio": 0.9612,
+    "det": 1.2681,
+    "inlierArea": 0.2668,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "ice-bucket-challenge",
+   "transform": "text",
+   "distance": 0,
+   "matchedVariants": "crop55:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1663,
+    "inliers": 1659,
+    "inlierRatio": 0.9976,
+    "det": 1.0004,
+    "inlierArea": 0.5305,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "ice-bucket-challenge",
+   "transform": "bordertext",
+   "distance": 10,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1030,
+    "inliers": 1006,
+    "inlierRatio": 0.9767,
+    "det": 0.8485,
+    "inlierArea": 0.6232,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "ice-bucket-challenge",
+   "transform": "aspect_square",
+   "distance": 14,
+   "matchedVariants": "crop75:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1326,
+    "inliers": 1301,
+    "inlierRatio": 0.9811,
+    "det": 0.9998,
+    "inlierArea": 0.6545,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "ice-bucket-challenge",
+   "transform": "screenshot",
+   "distance": 10,
+   "matchedVariants": "mirror:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1253,
+    "inliers": 1235,
+    "inlierRatio": 0.9856,
+    "det": 0.7694,
+    "inlierArea": 0.643,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "ice-bucket-challenge",
+   "transform": "frame_text_aspect",
+   "distance": 12,
+   "matchedVariants": "crop75:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 966,
+    "inliers": 932,
+    "inlierRatio": 0.9648,
+    "det": 0.8525,
+    "inlierArea": 0.6151,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
   },
   {
    "template": "merkel-raute",
    "transform": "resized_jpeg",
    "distance": 0,
-   "matchedVariants": "mirror:mirror"
+   "matchedVariants": "mirror:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1611
+    ],
+    "good": 706,
+    "inliers": 695,
+    "inlierRatio": 0.9844,
+    "det": 0.3119,
+    "inlierArea": 0.3353,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
   },
   {
    "template": "merkel-raute",
    "transform": "mirrored",
    "distance": 0,
-   "matchedVariants": "full:mirror"
+   "matchedVariants": "full:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 46,
+    "inliers": 9,
+    "inlierRatio": 0.1957,
+    "det": 1.2278,
+    "inlierArea": 0.0465,
+    "strong": false
+   },
+   "outcome": "merge-phash"
   },
   {
    "template": "merkel-raute",
    "transform": "bordered",
    "distance": 2,
-   "matchedVariants": "full:crop90"
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 991,
+    "inliers": 958,
+    "inlierRatio": 0.9667,
+    "det": 0.7978,
+    "inlierArea": 0.3942,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
   },
   {
    "template": "merkel-raute",
    "transform": "cropped",
    "distance": 14,
-   "matchedVariants": "crop90:full"
+   "matchedVariants": "crop90:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 953,
+    "inliers": 908,
+    "inlierRatio": 0.9528,
+    "det": 1.2438,
+    "inlierArea": 0.3244,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "merkel-raute",
+   "transform": "crop65",
+   "distance": 4,
+   "matchedVariants": "crop55:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1892
+    ],
+    "good": 415,
+    "inliers": 384,
+    "inlierRatio": 0.9253,
+    "det": 1.3523,
+    "inlierArea": 0.1709,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "merkel-raute",
+   "transform": "text",
+   "distance": 0,
+   "matchedVariants": "crop55:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1829,
+    "inliers": 1821,
+    "inlierRatio": 0.9956,
+    "det": 1.0008,
+    "inlierArea": 0.4041,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "merkel-raute",
+   "transform": "bordertext",
+   "distance": 4,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 989,
+    "inliers": 957,
+    "inlierRatio": 0.9676,
+    "det": 0.8067,
+    "inlierArea": 0.3942,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "merkel-raute",
+   "transform": "aspect_square",
+   "distance": 16,
+   "matchedVariants": "crop75:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1332,
+    "inliers": 1297,
+    "inlierRatio": 0.9737,
+    "det": 1.0016,
+    "inlierArea": 0.404,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "merkel-raute",
+   "transform": "screenshot",
+   "distance": 4,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1466,
+    "inliers": 1445,
+    "inlierRatio": 0.9857,
+    "det": 1.0119,
+    "inlierArea": 0.4042,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "merkel-raute",
+   "transform": "frame_text_aspect",
+   "distance": 18,
+   "matchedVariants": "crop75:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 964,
+    "inliers": 930,
+    "inlierRatio": 0.9647,
+    "det": 0.8208,
+    "inlierArea": 0.3948,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
   },
   {
    "template": "owling",
    "transform": "resized_jpeg",
    "distance": 0,
-   "matchedVariants": "full:full"
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1662
+    ],
+    "good": 774,
+    "inliers": 755,
+    "inlierRatio": 0.9755,
+    "det": 0.3241,
+    "inlierArea": 0.4016,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
   },
   {
    "template": "owling",
    "transform": "mirrored",
    "distance": 0,
-   "matchedVariants": "full:mirror"
+   "matchedVariants": "full:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 54,
+    "inliers": 15,
+    "inlierRatio": 0.2778,
+    "det": 15.932,
+    "inlierArea": 0.1087,
+    "strong": false
+   },
+   "outcome": "merge-phash"
   },
   {
    "template": "owling",
    "transform": "bordered",
    "distance": 4,
-   "matchedVariants": "full:crop90"
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1083,
+    "inliers": 1061,
+    "inlierRatio": 0.9797,
+    "det": 0.8336,
+    "inlierArea": 0.4166,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
   },
   {
    "template": "owling",
    "transform": "cropped",
    "distance": 10,
-   "matchedVariants": "crop90:full"
+   "matchedVariants": "crop90:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 967,
+    "inliers": 928,
+    "inlierRatio": 0.9597,
+    "det": 1.1707,
+    "inlierArea": 0.3991,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "owling",
+   "transform": "crop65",
+   "distance": 6,
+   "matchedVariants": "crop55:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1838
+    ],
+    "good": 486,
+    "inliers": 467,
+    "inlierRatio": 0.9609,
+    "det": 1.2858,
+    "inlierArea": 0.2021,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "owling",
+   "transform": "text",
+   "distance": 0,
+   "matchedVariants": "crop55:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1693,
+    "inliers": 1690,
+    "inlierRatio": 0.9982,
+    "det": 0.9982,
+    "inlierArea": 0.3942,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "owling",
+   "transform": "bordertext",
+   "distance": 6,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1077,
+    "inliers": 1055,
+    "inlierRatio": 0.9796,
+    "det": 0.8438,
+    "inlierArea": 0.4152,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "owling",
+   "transform": "aspect_square",
+   "distance": 14,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1418,
+    "inliers": 1403,
+    "inlierRatio": 0.9894,
+    "det": 0.9966,
+    "inlierArea": 0.4396,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "owling",
+   "transform": "screenshot",
+   "distance": 6,
+   "matchedVariants": "crop90:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1236,
+    "inliers": 1205,
+    "inlierRatio": 0.9749,
+    "det": 0.7814,
+    "inlierArea": 0.4002,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "owling",
+   "transform": "frame_text_aspect",
+   "distance": 14,
+   "matchedVariants": "full:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1033,
+    "inliers": 1011,
+    "inlierRatio": 0.9787,
+    "det": 0.8485,
+    "inlierArea": 0.4405,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "planking",
+   "transform": "resized_jpeg",
+   "distance": 0,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1595
+    ],
+    "good": 736,
+    "inliers": 714,
+    "inlierRatio": 0.9701,
+    "det": 0.316,
+    "inlierArea": 0.416,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "planking",
+   "transform": "mirrored",
+   "distance": 0,
+   "matchedVariants": "full:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 71,
+    "inliers": 17,
+    "inlierRatio": 0.2394,
+    "det": 2.2543,
+    "inlierArea": 0.0189,
+    "strong": false
+   },
+   "outcome": "merge-phash"
+  },
+  {
+   "template": "planking",
+   "transform": "bordered",
+   "distance": 0,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1076,
+    "inliers": 1054,
+    "inlierRatio": 0.9796,
+    "det": 0.812,
+    "inlierArea": 0.5567,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "planking",
+   "transform": "cropped",
+   "distance": 8,
+   "matchedVariants": "crop90:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 987,
+    "inliers": 956,
+    "inlierRatio": 0.9686,
+    "det": 1.237,
+    "inlierArea": 0.4977,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "planking",
+   "transform": "crop65",
+   "distance": 2,
+   "matchedVariants": "crop55:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1861
+    ],
+    "good": 610,
+    "inliers": 570,
+    "inlierRatio": 0.9344,
+    "det": 1.2673,
+    "inlierArea": 0.2279,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "planking",
+   "transform": "text",
+   "distance": 0,
+   "matchedVariants": "crop55:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1642,
+    "inliers": 1637,
+    "inlierRatio": 0.997,
+    "det": 0.9996,
+    "inlierArea": 0.5027,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "planking",
+   "transform": "bordertext",
+   "distance": 6,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1040,
+    "inliers": 1014,
+    "inlierRatio": 0.975,
+    "det": 0.82,
+    "inlierArea": 0.5491,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "planking",
+   "transform": "aspect_square",
+   "distance": 8,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1495,
+    "inliers": 1464,
+    "inlierRatio": 0.9793,
+    "det": 0.9958,
+    "inlierArea": 0.5674,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "planking",
+   "transform": "screenshot",
+   "distance": 0,
+   "matchedVariants": "crop75:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1607,
+    "inliers": 1582,
+    "inlierRatio": 0.9844,
+    "det": 1.0001,
+    "inlierArea": 0.5665,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "planking",
+   "transform": "frame_text_aspect",
+   "distance": 8,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 985,
+    "inliers": 957,
+    "inlierRatio": 0.9716,
+    "det": 0.8116,
+    "inlierArea": 0.5521,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
   },
   {
    "template": "tebowing",
    "transform": "resized_jpeg",
    "distance": 0,
-   "matchedVariants": "full:full"
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1727
+    ],
+    "good": 699,
+    "inliers": 684,
+    "inlierRatio": 0.9785,
+    "det": 0.3259,
+    "inlierArea": 0.4896,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
   },
   {
    "template": "tebowing",
    "transform": "mirrored",
    "distance": 0,
-   "matchedVariants": "full:mirror"
+   "matchedVariants": "full:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 26,
+    "inliers": 8,
+    "inlierRatio": 0.3077,
+    "det": 1.4356,
+    "inlierArea": 0.2388,
+    "strong": false
+   },
+   "outcome": "merge-phash"
   },
   {
    "template": "tebowing",
    "transform": "bordered",
    "distance": 4,
-   "matchedVariants": "full:crop90"
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 975,
+    "inliers": 948,
+    "inlierRatio": 0.9723,
+    "det": 0.8527,
+    "inlierArea": 0.5618,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
   },
   {
    "template": "tebowing",
    "transform": "cropped",
    "distance": 18,
-   "matchedVariants": "crop90:full"
+   "matchedVariants": "crop90:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 631,
+    "inliers": 610,
+    "inlierRatio": 0.9667,
+    "det": 1.187,
+    "inlierArea": 0.4584,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "tebowing",
+   "transform": "crop65",
+   "distance": 6,
+   "matchedVariants": "crop55:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     1809
+    ],
+    "good": 220,
+    "inliers": 210,
+    "inlierRatio": 0.9545,
+    "det": 1.2469,
+    "inlierArea": 0.2058,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "tebowing",
+   "transform": "text",
+   "distance": 0,
+   "matchedVariants": "crop55:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1072,
+    "inliers": 1066,
+    "inlierRatio": 0.9944,
+    "det": 1.0006,
+    "inlierArea": 0.4595,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "tebowing",
+   "transform": "bordertext",
+   "distance": 6,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 873,
+    "inliers": 846,
+    "inlierRatio": 0.9691,
+    "det": 0.8486,
+    "inlierArea": 0.5095,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "tebowing",
+   "transform": "aspect_square",
+   "distance": 10,
+   "matchedVariants": "mirror:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1369,
+    "inliers": 1344,
+    "inlierRatio": 0.9817,
+    "det": 0.9988,
+    "inlierArea": 0.5695,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "tebowing",
+   "transform": "screenshot",
+   "distance": 6,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 1132,
+    "inliers": 1109,
+    "inlierRatio": 0.9797,
+    "det": 0.7726,
+    "inlierArea": 0.5461,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
+  },
+  {
+   "template": "tebowing",
+   "transform": "frame_text_aspect",
+   "distance": 14,
+   "matchedVariants": "mirror:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 788,
+    "inliers": 768,
+    "inlierRatio": 0.9746,
+    "det": 0.8435,
+    "inlierArea": 0.51,
+    "strong": true
+   },
+   "outcome": "merge-local-geometry"
   }
  ],
  "differentPairs": [
@@ -151,109 +1407,458 @@
    "a": "dab",
    "b": "gangnam-style",
    "distance": 24,
-   "matchedVariants": "full:crop90"
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 19,
+    "inliers": 5,
+    "inlierRatio": 0.2632,
+    "det": 0.0124,
+    "inlierArea": 0.1104,
+    "strong": false
+   },
+   "outcome": "separate"
   },
   {
    "a": "dab",
    "b": "ice-bucket-challenge",
    "distance": 22,
-   "matchedVariants": "mirror:crop75"
+   "matchedVariants": "mirror:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 18,
+    "inliers": 6,
+    "inlierRatio": 0.3333,
+    "det": 28.33,
+    "inlierArea": 0.0826,
+    "strong": false
+   },
+   "outcome": "separate"
   },
   {
    "a": "dab",
    "b": "merkel-raute",
    "distance": 22,
-   "matchedVariants": "full:crop75"
+   "matchedVariants": "full:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 12,
+    "inliers": 4,
+    "inlierRatio": 0.3333,
+    "det": 0.102,
+    "inlierArea": 0.0627,
+    "strong": false
+   },
+   "outcome": "separate"
   },
   {
    "a": "dab",
    "b": "owling",
    "distance": 24,
-   "matchedVariants": "full:crop75"
+   "matchedVariants": "full:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 26,
+    "inliers": 8,
+    "inlierRatio": 0.3077,
+    "det": 0.0332,
+    "inlierArea": 0.1417,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "dab",
+   "b": "planking",
+   "distance": 24,
+   "matchedVariants": "crop75:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 29,
+    "inliers": 6,
+    "inlierRatio": 0.2069,
+    "det": 0.0031,
+    "inlierArea": 0.1025,
+    "strong": false
+   },
+   "outcome": "separate"
   },
   {
    "a": "dab",
    "b": "tebowing",
    "distance": 26,
-   "matchedVariants": "full:crop90"
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 25,
+    "inliers": 6,
+    "inlierRatio": 0.24,
+    "det": 0.4127,
+    "inlierArea": 0.0282,
+    "strong": false
+   },
+   "outcome": "separate"
   },
   {
    "a": "gangnam-style",
    "b": "ice-bucket-challenge",
    "distance": 24,
-   "matchedVariants": "mirror:crop90"
+   "matchedVariants": "mirror:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 22,
+    "inliers": 6,
+    "inlierRatio": 0.2727,
+    "det": 0.3124,
+    "inlierArea": 0.1205,
+    "strong": false
+   },
+   "outcome": "separate"
   },
   {
    "a": "gangnam-style",
    "b": "merkel-raute",
    "distance": 22,
-   "matchedVariants": "mirror:full"
+   "matchedVariants": "mirror:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 37,
+    "inliers": 10,
+    "inlierRatio": 0.2703,
+    "det": 52.3427,
+    "inlierArea": 0.0497,
+    "strong": false
+   },
+   "outcome": "separate"
   },
   {
    "a": "gangnam-style",
    "b": "owling",
    "distance": 22,
-   "matchedVariants": "full:crop90"
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 25,
+    "inliers": 4,
+    "inlierRatio": 0.16,
+    "det": 0.009,
+    "inlierArea": 0.0682,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "gangnam-style",
+   "b": "planking",
+   "distance": 26,
+   "matchedVariants": "crop90:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 23,
+    "inliers": 6,
+    "inlierRatio": 0.2609,
+    "det": 0.7278,
+    "inlierArea": 0.1113,
+    "strong": false
+   },
+   "outcome": "separate"
   },
   {
    "a": "gangnam-style",
    "b": "tebowing",
    "distance": 24,
-   "matchedVariants": "mirror:mirror"
+   "matchedVariants": "mirror:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 36,
+    "inliers": 8,
+    "inlierRatio": 0.2222,
+    "det": 0.0744,
+    "inlierArea": 0.1894,
+    "strong": false
+   },
+   "outcome": "separate"
   },
   {
    "a": "ice-bucket-challenge",
    "b": "merkel-raute",
    "distance": 26,
-   "matchedVariants": "crop55:crop90"
+   "matchedVariants": "crop55:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 17,
+    "inliers": 5,
+    "inlierRatio": 0.2941,
+    "det": 0.0425,
+    "inlierArea": 0.0321,
+    "strong": false
+   },
+   "outcome": "separate"
   },
   {
    "a": "ice-bucket-challenge",
    "b": "owling",
    "distance": 24,
-   "matchedVariants": "crop90:mirror"
+   "matchedVariants": "crop90:mirror",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 16,
+    "inliers": 5,
+    "inlierRatio": 0.3125,
+    "det": 0.3096,
+    "inlierArea": 0.0426,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "ice-bucket-challenge",
+   "b": "planking",
+   "distance": 26,
+   "matchedVariants": "full:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 15,
+    "inliers": 6,
+    "inlierRatio": 0.4,
+    "det": 3.3111,
+    "inlierArea": 0.2013,
+    "strong": false
+   },
+   "outcome": "separate"
   },
   {
    "a": "ice-bucket-challenge",
    "b": "tebowing",
    "distance": 26,
-   "matchedVariants": "crop55:crop75"
+   "matchedVariants": "crop55:crop75",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 18,
+    "inliers": 6,
+    "inlierRatio": 0.3333,
+    "det": 0.2132,
+    "inlierArea": 0.0154,
+    "strong": false
+   },
+   "outcome": "separate"
   },
   {
    "a": "merkel-raute",
    "b": "owling",
    "distance": 20,
-   "matchedVariants": "mirror:full"
+   "matchedVariants": "mirror:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 23,
+    "inliers": 7,
+    "inlierRatio": 0.3043,
+    "det": 0.1061,
+    "inlierArea": 0.0446,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "merkel-raute",
+   "b": "planking",
+   "distance": 26,
+   "matchedVariants": "crop55:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 16,
+    "inliers": 5,
+    "inlierRatio": 0.3125,
+    "det": 0.0203,
+    "inlierArea": 0.0938,
+    "strong": false
+   },
+   "outcome": "separate"
   },
   {
    "a": "merkel-raute",
    "b": "tebowing",
    "distance": 26,
-   "matchedVariants": "crop55:crop90"
+   "matchedVariants": "crop55:crop90",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 26,
+    "inliers": 8,
+    "inlierRatio": 0.3077,
+    "det": 0.0073,
+    "inlierArea": 0.0206,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "owling",
+   "b": "planking",
+   "distance": 24,
+   "matchedVariants": "crop55:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 23,
+    "inliers": 7,
+    "inlierRatio": 0.3043,
+    "det": 0.5639,
+    "inlierArea": 0.1441,
+    "strong": false
+   },
+   "outcome": "separate"
   },
   {
    "a": "owling",
    "b": "tebowing",
    "distance": 26,
-   "matchedVariants": "crop55:crop55"
+   "matchedVariants": "crop55:crop55",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 27,
+    "inliers": 6,
+    "inlierRatio": 0.2222,
+    "det": 0.0029,
+    "inlierArea": 0.0613,
+    "strong": false
+   },
+   "outcome": "separate"
+  },
+  {
+   "a": "planking",
+   "b": "tebowing",
+   "distance": 24,
+   "matchedVariants": "full:full",
+   "local": {
+    "available": true,
+    "keypoints": [
+     2000,
+     2000
+    ],
+    "good": 30,
+    "inliers": 7,
+    "inlierRatio": 0.2333,
+    "det": 0.0791,
+    "inlierArea": 0.0923,
+    "strong": false
+   },
+   "outcome": "separate"
   }
  ],
  "sameMax": 18,
  "differentMin": 20,
  "thresholds": {
+  "schemaVersion": 2,
   "sameMax": 4,
   "reviewMax": 18,
   "cropSameMax": 2,
   "cropReviewMax": 18,
-  "notes": "Thresholds are applied to an 8x8 DCT pHash, mirrored and three centre crops. Exact SHA-256 always merges. Borderline pairs require data/dedupe_decisions.json; unresolved pairs never enter the index.",
+  "localVerifyMax": 22,
+  "canonicalRules": [
+   "explicit canonical=true in curated_sources.json",
+   "canonical hint in data/dedupe_decisions.json",
+   "row whose templateId equals the conceptId",
+   "largest source image",
+   "lexicographic templateId"
+  ],
+  "notes": "Thresholds are applied to an 8x8 DCT pHash, mirrored and three centre crops. Exact SHA-256 always merges. Close pairs get ORB/RANSAC local evidence; weak evidence stays in review. Borderline pairs require data/dedupe_decisions.json; unresolved pairs never enter the index.",
   "calibration": {
    "identicalResizedAndCompressed": 0,
    "mirrored": 0,
    "textOverlay": "review",
    "differentMeme": ">10",
    "calibratedOn": "data/dedupe_calibration.json",
-   "note": "Auto-merge only near-identical hashes (0-4). Cropped/text/border variants at 5-18 go to manual review; they are never auto-deleted. Closest distinct pair was 20 bits on the 6-template calibration set."
+   "note": "Auto-merge only near-identical hashes (0-4) or a strong local-geometry match. Cropped/text/border variants at 5-18 go to manual review; they are never auto-deleted. Closest distinct pair was 20 bits on the 6-template calibration set."
   }
  },
- "statement": "Calibration: worst same-source distance 18, closest different-meme distance 20. Values 0-4 merge automatically, 5-18 go to manual review; >= 19 stay separate."
+ "summary": {
+  "samePairs": 70,
+  "autoMergedSame": 70,
+  "reviewSame": 0,
+  "wronglySeparatedSame": 0,
+  "differentPairs": 21,
+  "wronglyMergedDifferent": 0,
+  "strongLocalSame": 63,
+  "strongLocalDifferent": 0
+ },
+ "statement": "Calibration: worst same-source pHash distance 18, closest different-meme distance 20. 70/70 same-source variants merge (pHash or local ORB+RANSAC); 0 stay in review; 0 different-meme pairs merged incorrectly. Text, border, aspect-ratio, screenshot and 65% crop variants are real pixels from the six catalog previews."
 }

@@ -71,7 +71,7 @@ function template(name: string, signals: SignalMap, opts: { required?: SignalKey
 
 function index(templates: MemeTemplate[]): SearchIndex {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     featureModel: "test",
     generatedAt: new Date(0).toISOString(),
     weightsVersion: "test",
@@ -157,5 +157,19 @@ describe("evidence-aware matching", () => {
     const t = template("Hand on cheek", { smile: 0.6, handCheek: 0.8 }, { required: ["handCheek"] });
     const advice = mimicAdvice(t, observation({ smile: 0.6 }));
     expect(advice.toLowerCase()).toContain("гараа");
+  });
+
+  it("searches both panels of one template but returns/counts it once", () => {
+    const drake = template("Drake", { smile: 0.4 }, { family: "drake" });
+    drake.panels = [
+      { box: [0, 0, 1, 0.5], label: "left", referenceId: "left", features: features({ smile: 0.8 }, ["smile"]) },
+      { box: [0, 0.5, 1, 0.5], label: "right", referenceId: "right", features: features({ handCheek: 0.9 }, ["handCheek"]) },
+    ];
+    const idx = index([drake]);
+    idx.counts.panels = 2;
+    expect(idx.counts.templates).toBe(1);
+    expect(searchCatalog(idx, observation({ handCheek: 0.9 }), 3)).toHaveLength(1);
+    expect(searchCatalog(idx, observation({ smile: 0.8 }), 3)).toHaveLength(1);
+    expect(scoreTemplate(drake, observation({ handCheek: 0.9 })).best.panelIndex).toBe(1);
   });
 });

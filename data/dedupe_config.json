@@ -1,15 +1,24 @@
 {
- "sameMax": 4,
- "reviewMax": 18,
- "cropSameMax": 2,
- "cropReviewMax": 18,
- "notes": "Thresholds are applied to an 8x8 DCT pHash, mirrored and three centre crops. Exact SHA-256 always merges. Borderline pairs require data/dedupe_decisions.json; unresolved pairs never enter the index.",
- "calibration": {
-  "identicalResizedAndCompressed": 0,
-  "mirrored": 0,
-  "textOverlay": "review",
-  "differentMeme": ">10",
-  "calibratedOn": "data/dedupe_calibration.json",
-  "note": "Auto-merge only near-identical hashes (0-4). Cropped/text/border variants at 5-18 go to manual review; they are never auto-deleted. Closest distinct pair was 20 bits on the 6-template calibration set."
- }
+  "schemaVersion": 2,
+  "sameMax": 4,
+  "reviewMax": 18,
+  "cropSameMax": 2,
+  "cropReviewMax": 18,
+  "localVerifyMax": 22,
+  "canonicalRules": [
+    "explicit canonical=true in curated_sources.json",
+    "canonical hint in data/dedupe_decisions.json",
+    "row whose templateId equals the conceptId",
+    "largest source image",
+    "lexicographic templateId"
+  ],
+  "notes": "Thresholds are applied to an 8x8 DCT pHash, mirrored and three centre crops. Exact SHA-256 always merges. Close pairs get ORB/RANSAC local evidence; weak evidence stays in review. Borderline pairs require data/dedupe_decisions.json; unresolved pairs never enter the index.",
+  "calibration": {
+    "identicalResizedAndCompressed": 0,
+    "mirrored": 0,
+    "textOverlay": "review",
+    "differentMeme": ">10",
+    "calibratedOn": "data/dedupe_calibration.json",
+    "note": "Auto-merge only near-identical hashes (0-4) or a strong local-geometry match. Cropped/text/border variants at 5-18 go to manual review; they are never auto-deleted. Closest distinct pair was 20 bits on the 6-template calibration set."
+  }
 }

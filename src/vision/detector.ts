@@ -25,9 +25,9 @@ export interface LoadProgress {
 }
 
 export interface DetectorOptions {
-  /** One-person mode: ask MediaPipe for one face/hand/pose only. */
+  /** Live one-person mode: ask MediaPipe for one face/hand/pose only. */
   maxPeople?: number;
-  /** "auto" probes WebGL; false forces CPU. */
+  /** "auto" probes WebGL; false forces the CPU delegate. */
   useGpu?: boolean;
   /** Reuse the last hand landmarks for at most this long when hands are skipped. */
   handMaxAgeMs?: number;
@@ -65,6 +65,13 @@ export class VisionDetector {
   };
   warnings: string[] = [];
 
+  /**
+   * The live camera uses VIDEO mode. Catalog extraction passes unrelated still
+   * images through one detector and must use IMAGE mode so tracking state does
+   * not leak between memes.
+   */
+  constructor(private readonly runningMode: "VIDEO" | "IMAGE" = "VIDEO") {}
+
   get ready(): boolean {
     return !!this.face && !!this.pose;
   }
@@ -86,6 +93,7 @@ export class VisionDetector {
     const root = base.replace(/\/?$/, "/");
     const wasmPath = `${root}wasm`;
     const models = `${root}models`;
+    const maxPeople = this.runningMode === "IMAGE" ? 2 : this.options.maxPeople;
     report({ stage: "wasm", detail: "MediaPipe WASM ачаалж байна…" });
     let fileset;
     try {
@@ -121,8 +129,8 @@ export class VisionDetector {
       this.face = await create("face", (delegate) =>
         FaceLandmarker.createFromOptions(fileset, {
           baseOptions: { modelAssetPath: `${models}/face_landmarker.task`, delegate },
-          runningMode: "VIDEO",
-          numFaces: this.options.maxPeople,
+          runningMode: this.runningMode,
+          numFaces: maxPeople,
           outputFaceBlendshapes: true,
         }),
       );
@@ -139,8 +147,8 @@ export class VisionDetector {
       this.pose = await create("pose", (delegate) =>
         PoseLandmarker.createFromOptions(fileset, {
           baseOptions: { modelAssetPath: `${models}/pose_landmarker_lite.task`, delegate },
-          runningMode: "VIDEO",
-          numPoses: this.options.maxPeople,
+          runningMode: this.runningMode,
+          numPoses: maxPeople,
         }),
       );
     } catch (e) {
@@ -156,8 +164,8 @@ export class VisionDetector {
       this.hand = await create("hand", (delegate) =>
         HandLandmarker.createFromOptions(fileset, {
           baseOptions: { modelAssetPath: `${models}/hand_landmarker.task`, delegate },
-          runningMode: "VIDEO",
-          numHands: this.options.maxPeople,
+          runningMode: this.runningMode,
+          numHands: maxPeople,
         }),
       );
     } catch (e) {
@@ -176,6 +184,20 @@ export class VisionDetector {
       throw new VisionError("Загвар бэлэн биш байна.", "detect", "VisionDetector.load() дуудагдаагүй.");
     }
     const started = performance.now();
+    if (this.runningMode === "IMAGE") {
+      const still = source as HTMLCanvasElement | HTMLImageElement | ImageBitmap;
+      const raw: RawObservation = {
+        faces: faceResult(this.face.detect(still)),
+        hands: this.hand ? handResult(this.hand.detect(still)) : [],
+        poses: poseResult(this.pose.detect(still)),
+      };
+      return {
+        raw,
+        inferenceMs: performance.now() - started,
+        handsRan: !!this.hand,
+        handsAgeMs: 0,
+      };
+    }
     const ts = Math.max(this.lastTimestamp + 1, Math.round(timestamp));
     this.lastTimestamp = ts;
     const runHands = options.runHands !== false && !!this.hand;

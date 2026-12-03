@@ -1,7 +1,7 @@
 import { FEATURE_MODEL } from "./vision/features";
 import type { MemeTemplate, SearchIndex } from "./types";
 
-export const INDEX_SCHEMA_VERSION = 1;
+export const INDEX_SCHEMA_VERSION = 2;
 
 export class CatalogError extends Error {
   constructor(
@@ -39,6 +39,7 @@ export function validateIndex(data: unknown, url: string): SearchIndex {
   }
   if (!Array.isArray(index.templates)) fail("Каталогийн индекс гэмтсэн.", "templates массив байхгүй.");
   const ids = new Set<string>();
+  const formerIds = new Map<string, string>();
   const paths = new Set<string>();
   for (const t of index.templates) {
     if (!t.id || ids.has(t.id)) fail("Каталогт давхардсан ID байна.", `ID: ${t.id || "(хоосон)"}`);
@@ -51,11 +52,32 @@ export function validateIndex(data: unknown, url: string): SearchIndex {
     }
     if (!t.panels?.length) fail("Лавлах шинжгүй мөр байна.", `ID: ${t.id}`);
     if (!t.modes?.length) fail("Ашиглах горимгүй мөр байна.", `ID: ${t.id}`);
+    for (const fid of t.formerIds ?? []) {
+      if (ids.has(fid) || formerIds.has(fid)) fail("Хуучин ID давхардаж байна.", `ID: ${t.id}, former: ${fid}`);
+      formerIds.set(fid, t.id);
+    }
+    const refs = t.references ?? [];
+    const refIds = new Set<string>();
+    for (const ref of refs) {
+      if (!ref.id || refIds.has(ref.id)) fail("Лавлах ID давхардсан байна.", `ID: ${t.id}, ref: ${ref.id || "(хоосон)"}`);
+      refIds.add(ref.id);
+      if (!ref.image?.preview) fail("Лавлах preview байхгүй байна.", `ID: ${t.id}, ref: ${ref.id}`);
+      if (paths.has(ref.image.preview) && ref.image.preview !== t.image.preview) {
+        fail("Лавлах preview давхардсан байна.", `ID: ${t.id}, ref: ${ref.id}`);
+      }
+      paths.add(ref.image.preview);
+    }
     for (const panel of t.panels) {
       if (!panel.features?.signals || !Object.keys(panel.features.signals).length) {
         fail("Лавлах шинж хоосон байна.", `ID: ${t.id}, хэсэг: ${panel.label}`);
       }
+      if (panel.referenceId && (!refs.length || !refIds.has(panel.referenceId))) {
+        fail("Хэсэг нь байхгүй лавлахыг зааж байна.", `ID: ${t.id}, ref: ${panel.referenceId}`);
+      }
     }
+  }
+  for (const fid of formerIds.keys()) {
+    if (ids.has(fid)) fail("Хуучин ID одоогийн ID-тай давхардаж байна.", `former: ${fid}`);
   }
   if (!index.counts || index.counts.templates !== index.templates.length) {
     fail(
@@ -94,8 +116,17 @@ export async function loadCatalog(base = import.meta.env.BASE_URL): Promise<Sear
   return validateIndex(data, url);
 }
 
+export function resolveTemplateId(index: SearchIndex, id: string): string | undefined {
+  const direct = index.templates.find((t) => t.id === id);
+  if (direct) return direct.id;
+  const historical = index.templates.find((t) => (t.formerIds ?? []).includes(id));
+  if (historical) return historical.id;
+  return undefined;
+}
+
 export function templateById(index: SearchIndex, id: string): MemeTemplate | undefined {
-  return index.templates.find((t) => t.id === id);
+  const resolved = resolveTemplateId(index, id);
+  return resolved ? index.templates.find((t) => t.id === resolved) : undefined;
 }
 
 export function featuredTemplates(index: SearchIndex, count = 3): MemeTemplate[] {

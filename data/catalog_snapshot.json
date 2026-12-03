@@ -1,0 +1,30 @@
+{
+ "generatedAt": "2026-12-03T13:43:02+00:00",
+ "schemaVersion": 2,
+ "featureModel": "mediapipe-tasks-1.2.3/features-3",
+ "contentSha256": "693361eb3e63182672657bf993a227fe070e667164dec2cc33221a4d8a6f682a",
+ "verifiedMemeCount": 6,
+ "poseOnlyReady": 5,
+ "ids": [
+  "dab",
+  "gangnam-style",
+  "ice-bucket-challenge",
+  "merkel-raute",
+  "owling",
+  "tebowing"
+ ],
+ "media": [
+  "dab-83317e8ec1e8.webp",
+  "dab-thumb-fb06ec9ad30b.webp",
+  "gangnam-style-b5bc14e703f4.webp",
+  "gangnam-style-thumb-b26640fd4288.webp",
+  "ice-bucket-challenge-1ad3665a67c3.webp",
+  "ice-bucket-challenge-thumb-44aa2898430d.webp",
+  "merkel-raute-fb3a51f830e3.webp",
+  "merkel-raute-thumb-2f187a956c8f.webp",
+  "owling-5bd23f03fb57.webp",
+  "owling-thumb-b20ee33b4ae1.webp",
+  "tebowing-d2d15a84cc59.webp",
+  "tebowing-thumb-6548bbd1635f.webp"
+ ]
+}

@@ -1,0 +1,4 @@
+{
+ "notes": "Historical template IDs -> current template IDs. Aliases are stable deep-link targets, not display names. Example: {\"merkel\": \"merkel-raute\"}. A target must exist in curated_sources.json and an alias may not collide with a live ID.",
+ "aliases": {}
+}
