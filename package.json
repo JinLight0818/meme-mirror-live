@@ -14,13 +14,16 @@
     "test:python": "python3 -m unittest discover -s python/tests -v",
     "test:e2e": "node tests/browser-smoke.mjs",
     "catalog:fetch": "python3 python/fetch_catalog.py",
-    "catalog:features": "python3 python/extract_features.py",
+    "catalog:features": "node scripts/extract-features.mjs --manifest data/raw/feature_jobs.json --out data/features.json",
     "catalog:build": "python3 python/build_catalog.py",
     "catalog:review": "python3 python/make_review.py",
     "catalog:verify": "python3 python/verify_catalog.py",
     "catalog:diagnose:planking": "node scripts/planking-diagnose.mjs",
     "catalog:benchmark": "python3 python/benchmark_catalog.py",
-    "assets": "node scripts/prepare-assets.mjs"
+    "assets": "node scripts/prepare-assets.mjs",
+    "test:e2e:camera": "node tests/fake-camera-e2e.mjs",
+    "test:e2e:two-person": "node tests/two-person-e2e.mjs",
+    "test:pages": "node tests/live-pages-check.mjs"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^1.2.3"

@@ -1,0 +1,1199 @@
+{
+ "generatedAt": "2026-12-03",
+ "notes": "Name discovery is separate from image publication rights. Imgflip names are useful search keys; the API response does not grant permission to republish the images. MetaMeme names come from the public all_templates.csv (2,330 rows, duplicates collapsed here to a pose-relevant subset).",
+ "imgflip": {
+  "source": "https://api.imgflip.com/get_memes",
+  "count": 100,
+  "rows": [
+   {
+    "externalId": "181913649",
+    "name": "Drake Hotline Bling",
+    "aliases": [
+     "Drake Yes/No"
+    ],
+    "keyMotion": "Two panels: approve with a point, reject with a hand wave.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "87743020",
+    "name": "Two Buttons",
+    "aliases": [
+     "Daily Struggle"
+    ],
+    "keyMotion": "A hand hovers between two buttons.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "112126428",
+    "name": "Distracted Boyfriend",
+    "aliases": [],
+    "keyMotion": "A man turns to look at another woman while his girlfriend glares.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "222403160",
+    "name": "Bernie I Am Once Again Asking For Your Support",
+    "aliases": [
+     "Bernie Mittens"
+    ],
+    "keyMotion": "Sit with arms crossed, mittens and a deadpan face.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "217743513",
+    "name": "UNO Draw 25 Cards",
+    "aliases": [
+     "Draw 25"
+    ],
+    "keyMotion": "Hold a card and choose the absurd option.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "252600902",
+    "name": "Always Has Been",
+    "aliases": [
+     "Wait Always Has Been"
+    ],
+    "keyMotion": "Two astronauts; one points a gun at the other.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "322841258",
+    "name": "Anakin Padme 4 Panel",
+    "aliases": [
+     "Anakin Padme"
+    ],
+    "keyMotion": "Sit together and react in four panels.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "124822590",
+    "name": "Left Exit 12 Off Ramp",
+    "aliases": [
+     "Left Exit"
+    ],
+    "keyMotion": "Point at an exit while driving.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "131940431",
+    "name": "Gru's Plan",
+    "aliases": [],
+    "keyMotion": "Present a four-step plan.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "135256802",
+    "name": "Epic Handshake",
+    "aliases": [
+     "Predator Handshake"
+    ],
+    "keyMotion": "Two muscular arms clasp in a handshake.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "97984",
+    "name": "Disaster Girl",
+    "aliases": [
+     "Disaster Girl Smirk"
+    ],
+    "keyMotion": "Smirk at the camera while a house burns behind.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "131087935",
+    "name": "Running Away Balloon",
+    "aliases": [
+     "Balloon Running"
+    ],
+    "keyMotion": "Run away while holding a balloon.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "161865971",
+    "name": "Marked Safe From",
+    "aliases": [
+     "Marked Safe"
+    ],
+    "keyMotion": "Hold a phone with a relieved face.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "80707627",
+    "name": "Sad Pablo Escobar",
+    "aliases": [
+     "Waiting Pablo"
+    ],
+    "keyMotion": "Sit alone and dejected.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "4087833",
+    "name": "Waiting Skeleton",
+    "aliases": [],
+    "keyMotion": "Sit and wait.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "91538330",
+    "name": "X, X Everywhere",
+    "aliases": [
+     "X Everywhere"
+    ],
+    "keyMotion": "Point at everything around.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "224015000",
+    "name": "Bernie Sanders Once Again Asking",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "309868304",
+    "name": "Trade Offer",
+    "aliases": [],
+    "keyMotion": "Present a trade offer.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "188390779",
+    "name": "Woman Yelling At Cat",
+    "aliases": [
+     "Woman Yelling at Cat"
+    ],
+    "keyMotion": "A woman points and yells at a smug cat.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "129242436",
+    "name": "Change My Mind",
+    "aliases": [
+     "Steven Crowder Table"
+    ],
+    "keyMotion": "Sit at a table with a sign.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "124055727",
+    "name": "Y'all Got Any More Of That",
+    "aliases": [
+     "Y'all Got Any More"
+    ],
+    "keyMotion": "Lean in and ask for more.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "438680",
+    "name": "Batman Slapping Robin",
+    "aliases": [],
+    "keyMotion": "Slap a sidekick.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "67452763",
+    "name": "Squidward window",
+    "aliases": [
+     "Squidward Window"
+    ],
+    "keyMotion": "Look through a window.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "61579",
+    "name": "One Does Not Simply",
+    "aliases": [],
+    "keyMotion": "Hold up a palm.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "102156234",
+    "name": "Mocking Spongebob",
+    "aliases": [],
+    "keyMotion": "Hunch and repeat in a mocking posture.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "100777631",
+    "name": "Is This A Pigeon",
+    "aliases": [
+     "Is This a Pigeon"
+    ],
+    "keyMotion": "Point at a butterfly.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "427308417",
+    "name": "0 days without (Lenny, Simpsons)",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "101470",
+    "name": "Ancient Aliens",
+    "aliases": [
+     "Ancient Aliens Guy"
+    ],
+    "keyMotion": "Point at the sky with wild hair.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "208915813",
+    "name": "George Bush 9/11",
+    "aliases": [],
+    "keyMotion": "Read a book upside down.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "79132341",
+    "name": "Bike Fall",
+    "aliases": [],
+    "keyMotion": "Stick a pole into a bicycle wheel.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "252758727",
+    "name": "Mother Ignoring Kid Drowning In A Pool",
+    "aliases": [
+     "Mother Ignoring Kid"
+    ],
+    "keyMotion": "Ignore a drowning child.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "28251713",
+    "name": "Oprah You Get A",
+    "aliases": [
+     "Oprah You Get a Car"
+    ],
+    "keyMotion": "Point at the audience.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "93895088",
+    "name": "Expanding Brain",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "505705955",
+    "name": "Absolute Cinema",
+    "aliases": [],
+    "keyMotion": "Raise both hands in appreciation.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "177682295",
+    "name": "You Guys are Getting Paid",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "247375501",
+    "name": "Buff Doge vs. Cheems",
+    "aliases": [
+     "Buff Doge"
+    ],
+    "keyMotion": "Flex versus cower in two panels.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "3218037",
+    "name": "This Is Where I'd Put My Trophy If I Had One",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "180190441",
+    "name": "They're The Same Picture",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "178591752",
+    "name": "Tuxedo Winnie The Pooh",
+    "aliases": [
+     "Tuxedo Pooh"
+    ],
+    "keyMotion": "Sit in a formal vs casual outfit.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "55311130",
+    "name": "This Is Fine",
+    "aliases": [
+     "Gun Dog"
+    ],
+    "keyMotion": "Sit in a burning room with a deadpan face.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "370867422",
+    "name": "Megamind peeking",
+    "aliases": [
+     "Megamind Peek"
+    ],
+    "keyMotion": "Peek around a corner.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "27813981",
+    "name": "Hide the Pain Harold",
+    "aliases": [
+     "Harold"
+    ],
+    "keyMotion": "Strained smile, raised brows, head tilted.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": "hide-the-pain-harold"
+   },
+   {
+    "externalId": "284929871",
+    "name": "They don't know",
+    "aliases": [
+     "They Don't Know"
+    ],
+    "keyMotion": "Party alone in a corner.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "77045868",
+    "name": "Pawn Stars Best I Can Do",
+    "aliases": [
+     "Best I Can Do"
+    ],
+    "keyMotion": "Negotiate over a counter.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "89370399",
+    "name": "Roll Safe Think About It",
+    "aliases": [
+     "Roll Safe"
+    ],
+    "keyMotion": "Finger to the temple with a smug expression.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "533936279",
+    "name": "Bell Curve",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "110163934",
+    "name": "I Bet He's Thinking About Other Women",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "148909805",
+    "name": "Monkey Puppet",
+    "aliases": [],
+    "keyMotion": "Look sideways in surprise.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "171305372",
+    "name": "Soldier protecting sleeping child",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "195515965",
+    "name": "Clown Applying Makeup",
+    "aliases": [
+     "Clown Makeup"
+    ],
+    "keyMotion": "Apply clown makeup step by step.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "206151308",
+    "name": "Spider Man Triple",
+    "aliases": [
+     "Spider-Man Pointing"
+    ],
+    "keyMotion": "Three Spider-Men point at each other.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "354700819",
+    "name": "Two guys on a bus",
+    "aliases": [
+     "Two Guys on a Bus"
+    ],
+    "keyMotion": "Two men sit on a bus; one looks at the other.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "163573",
+    "name": "Imagination Spongebob",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "162372564",
+    "name": "Domino Effect",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "84341851",
+    "name": "Evil Kermit",
+    "aliases": [],
+    "keyMotion": "A hooded figure whispers to the main character.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "1035805",
+    "name": "Boardroom Meeting Suggestion",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "187102311",
+    "name": "Three-headed Dragon",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "137501417",
+    "name": "Friendship ended",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "166969924",
+    "name": "Flex Tape",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "61585",
+    "name": "Bad Luck Brian",
+    "aliases": [],
+    "keyMotion": "Awkward school portrait.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "114585149",
+    "name": "Inhaling Seagull",
+    "aliases": [],
+    "keyMotion": "Inhale deeply.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "99683372",
+    "name": "Sleeping Shaq",
+    "aliases": [],
+    "keyMotion": "Sleep with mouth open.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "119215120",
+    "name": "Types of Headaches meme",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "129315248",
+    "name": "No - Yes",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "247113703",
+    "name": "A train hitting a school bus",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "316466202",
+    "name": "where monkey",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "226297822",
+    "name": "Panik Kalm Panik",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "145139900",
+    "name": "Scooby doo mask reveal",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "224514655",
+    "name": "Anime Girl Hiding from Terminator",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "259237855",
+    "name": "Laughing Leo",
+    "aliases": [],
+    "keyMotion": "Laugh with a glass in hand.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "216523697",
+    "name": "All My Homies Hate",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "221578498",
+    "name": "Grant Gustin over grave",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "110133729",
+    "name": "spiderman pointing at spiderman",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "101956210",
+    "name": "Whisper and Goosebumps",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "234202281",
+    "name": "AJ Styles & Undertaker",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "155067746",
+    "name": "Surprised Pikachu",
+    "aliases": [],
+    "keyMotion": "Shocked face.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "104893621",
+    "name": "Grim Reaper Knocking Door",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "61556",
+    "name": "Grandma Finds The Internet",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "61520",
+    "name": "Futurama Fry",
+    "aliases": [
+     "Not Sure If"
+    ],
+    "keyMotion": "Squint suspiciously.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "133946291",
+    "name": "You know, I'm something of a scientist myself",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "92084495",
+    "name": "Charlie Conspiracy (Always Sunny in Philidelphia)",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "135678846",
+    "name": "Who Killed Hannibal",
+    "aliases": [],
+    "keyMotion": "Point a gun and ask.",
+    "poseRelevant": true,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "371619279",
+    "name": "Megamind no bitches",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "119139145",
+    "name": "Blank Nut Button",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "72525473",
+    "name": "say the line bart! simpsons",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "441974336",
+    "name": "A second plane has just hit",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "142009471",
+    "name": "is this butterfly",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "91998305",
+    "name": "Drake Blank",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "342785297",
+    "name": "Gus Fring we are not the same",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "20007896",
+    "name": "c'mon do something",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "5496396",
+    "name": "Leonardo Dicaprio Cheers",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "309668311",
+    "name": "Two Paths",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "123999232",
+    "name": "The Scroll Of Truth",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "29617627",
+    "name": "Look At Me",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "14371066",
+    "name": "Star Wars Yoda",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "249257686",
+    "name": "Bugs bunny communist",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "29562797",
+    "name": "I'm The Captain Now",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "21735",
+    "name": "The Rock Driving",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "16464531",
+    "name": "But That's None Of My Business",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   },
+   {
+    "externalId": "360597639",
+    "name": "whe i'm in a competition and my opponent is",
+    "aliases": [],
+    "keyMotion": "Text/scene template; no single reproducible body motion.",
+    "poseRelevant": false,
+    "imageRights": "not-cleared (Imgflip API does not grant redistribution)",
+    "publishable": false,
+    "catalogId": null
+   }
+  ]
+ },
+ "metameme": {
+  "source": "https://github.com/BenLambright/Meme-template-classification/blob/main/scraper/dataset/all_templates.csv",
+  "templateRows": 2330,
+  "rows": [
+   {
+    "name": "Dabbing Dude Meme",
+    "aliases": [
+     "Dab"
+    ],
+    "keyMotion": "One arm straight out, the other bent across the face.",
+    "catalogId": "dab",
+    "publishable": true
+   },
+   {
+    "name": "Captain Picard Facepalm Meme",
+    "aliases": [
+     "Facepalm"
+    ],
+    "keyMotion": "Palm covers the face.",
+    "catalogId": "facepalm",
+    "publishable": true
+   },
+   {
+    "name": "Computer Guy Facepalm Meme",
+    "aliases": [
+     "Facepalm"
+    ],
+    "keyMotion": "Palm covers the face.",
+    "catalogId": "facepalm",
+    "publishable": true
+   },
+   {
+    "name": "Facepalm Bear Meme",
+    "aliases": [
+     "Facepalm"
+    ],
+    "keyMotion": "Paw covers the face.",
+    "catalogId": "facepalm",
+    "publishable": true
+   },
+   {
+    "name": "Hide the Pain Harold Meme",
+    "aliases": [
+     "Hide the Pain Harold"
+    ],
+    "keyMotion": "Strained smile, raised brows.",
+    "catalogId": "hide-the-pain-harold",
+    "publishable": true
+   },
+   {
+    "name": "Hide the pain harold Meme",
+    "aliases": [
+     "Hide the Pain Harold"
+    ],
+    "keyMotion": "Strained smile, raised brows.",
+    "catalogId": "hide-the-pain-harold",
+    "publishable": true
+   },
+   {
+    "name": "Gangnam Style Meme",
+    "aliases": [
+     "Gangnam Style"
+    ],
+    "keyMotion": "Horse-riding dance with crossed wrists.",
+    "catalogId": "gangnam-style",
+    "publishable": true
+   },
+   {
+    "name": "Gangnam Style2 Meme",
+    "aliases": [
+     "Gangnam Style"
+    ],
+    "keyMotion": "Horse-riding dance with crossed wrists.",
+    "catalogId": "gangnam-style",
+    "publishable": true
+   },
+   {
+    "name": "Albert Einstein 1 Meme",
+    "aliases": [
+     "Einstein Tongue"
+    ],
+    "keyMotion": "Tongue out, broad smile.",
+    "catalogId": "einstein-tongue",
+    "publishable": true
+   },
+   {
+    "name": "Shrug",
+    "aliases": [
+     "Shrugging"
+    ],
+    "keyMotion": "Raise both shoulders and turn the palms up.",
+    "catalogId": "shrug",
+    "publishable": true
+   },
+   {
+    "name": "Hand Heart",
+    "aliases": [
+     "Hand Heart Gesture"
+    ],
+    "keyMotion": "Join both hands and curve the fingers into a heart.",
+    "catalogId": "heart-hands",
+    "publishable": true
+   },
+   {
+    "name": "Cheek Heart",
+    "aliases": [
+     "Cheek Heart Pose"
+    ],
+    "keyMotion": "Place one hand beside the cheek and curve the fingers.",
+    "catalogId": "cheek-heart",
+    "publishable": true
+   },
+   {
+    "name": "Voguing",
+    "aliases": [
+     "Vogue"
+    ],
+    "keyMotion": "Frame the face with one hand and strike a stylized pose.",
+    "catalogId": "voguing",
+    "publishable": true
+   }
+  ]
+ }
+}

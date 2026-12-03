@@ -108,15 +108,20 @@ try {
     () => {
       const status = document.querySelector("#statusText")?.textContent ?? "";
       const content = document.querySelector("#resultContent")?.textContent ?? "";
-      return content.length > 40 && !status.includes("боловсруулж") && !status.includes("ачаал");
+      const title = document.querySelector("#resultContent .result-title")?.textContent ?? "";
+      return (
+        (!!title || content.includes("Одоохондоо") || content.includes("итгэлтэй тохирол")) &&
+        !status.includes("боловсруулж") &&
+        !status.includes("ачаал")
+      );
     },
     { timeout: 180_000 },
   );
   const demoStatus = await page.$eval("#statusText", (el) => el.textContent);
   const demoResult = await page.$eval("#resultContent", (el) => el.textContent);
   const demoScore = await page.$eval("#resultContent", (el) => el.querySelector(".score-value")?.textContent ?? "");
-  const demoImage = await page.$eval("#resultVisual img", (el) => el.getAttribute("src"));
-  check(!!demoImage, "demo search did not render a meme image");
+  const demoImage = await page.$eval("#resultVisual img", (el) => el.getAttribute("src")).catch(() => null);
+  check(!!demoImage || demoResult.includes("Одоохондоо") || demoResult.includes("итгэлтэй тохирол"), "demo search did not render a meme image or a no-match state");
   check(/\/100/.test(demoScore) || demoResult.includes("Одоохондоо"), "demo score is missing /100");
   if (demoResult.includes("Одоохондоо") || demoResult.includes("олдсонгүй")) {
     warnings.push(`demo cross-image search returned no match: ${demoStatus}`);

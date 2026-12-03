@@ -1,12 +1,57 @@
 {
- "generatedAt": "2026-12-03T13:43:02+00:00",
- "featureModel": "mediapipe-tasks-1.2.3/features-3",
+ "generatedAt": "2026-12-03T16:23:49+00:00",
+ "featureModel": "mediapipe-tasks-1.2.3/features-4",
  "schemaVersion": 2,
- "buildFingerprint": "f44a5da54713fd27bdafa2d7128ad51b334bde5cc2988dd93f1b684b2c73d69c",
+ "buildFingerprint": "99b71328ba6c8dc804900f2d8241c0877e89c034dfec62e1fc319421f1692295",
  "accepted": [
+  {
+   "id": "american-gothic",
+   "name": "American Gothic",
+   "status": "ready",
+   "references": 1,
+   "panels": 2,
+   "rightsBasis": "public-domain",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "batmanning",
+   "name": "Batmanning",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by-sa",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "cheek-heart",
+   "name": "Cheek Heart",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
   {
    "id": "dab",
    "name": "Dab",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "einstein-tongue",
+   "name": "Einstein Tongue",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "public-domain",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "facepalm",
+   "name": "Facepalm",
    "status": "ready",
    "references": 1,
    "panels": 1,
@@ -20,6 +65,24 @@
    "references": 1,
    "panels": 1,
    "rightsBasis": "public-domain",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "heart-hands",
+   "name": "Heart Hands",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "hide-the-pain-harold",
+   "name": "Hide the Pain Harold",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by-sa",
    "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
   },
   {
@@ -41,12 +104,48 @@
    "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
   },
   {
+   "id": "mic-drop",
+   "name": "Mic Drop",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "public-domain",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
    "id": "owling",
    "name": "Owling",
    "status": "ready",
    "references": 1,
    "panels": 1,
    "rightsBasis": "cc-by",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "planking",
+   "name": "Planking",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by-sa",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "shrug",
+   "name": "Shrug",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by-sa",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "slav-squat",
+   "name": "Slav Squat",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by-sa",
    "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
   },
   {
@@ -57,21 +156,30 @@
    "panels": 1,
    "rightsBasis": "cc-by-sa",
    "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "voguing",
+   "name": "Voguing",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by-sa",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
   }
  ],
  "rejected": [
   {
-   "id": "planking",
+   "id": "t-pose",
    "reason": "too-few-visible-signals",
-   "detail": "Хэвтээ биеийн pose landmark бүрэн тогтвортой гарсангүй; автомат fullBody/torsoAngle оноог хүний баталгаа гэж үзэхгүй. Дахин шалгах хүртэл нийтлэхгүй.",
+   "detail": "камерт бэлэн болгох шалгалт",
    "referenceId": null,
    "action": "Эх сурвалж, лиценз эсвэл лавлах шинжийг зассаны дараа дахин build хийнэ."
   }
  ],
  "counts": {
-  "accepted": 6,
+  "accepted": 18,
   "rejected": 1,
-  "verifiedMemeCount": 6,
-  "poseOnlyReady": 5
+  "verifiedMemeCount": 18,
+  "poseOnlyReady": 8
  }
 }

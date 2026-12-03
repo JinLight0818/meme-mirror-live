@@ -1,39 +1,39 @@
 {
  "reportSchemaVersion": 1,
- "generatedAt": "2026-12-03T13:43:02+00:00",
- "featureModel": "mediapipe-tasks-1.2.3/features-3",
+ "generatedAt": "2026-12-03T16:23:49+00:00",
+ "featureModel": "mediapipe-tasks-1.2.3/features-4",
  "schemaVersion": 2,
  "indexSchemaVersion": 2,
- "buildFingerprint": "f44a5da54713fd27bdafa2d7128ad51b334bde5cc2988dd93f1b684b2c73d69c",
- "contentSha256": "693361eb3e63182672657bf993a227fe070e667164dec2cc33221a4d8a6f682a",
+ "buildFingerprint": "99b71328ba6c8dc804900f2d8241c0877e89c034dfec62e1fc319421f1692295",
+ "contentSha256": "0094a6958e35d5cde0192055ecbeb523f44c498fe8a1fe5925254740911cfbc5",
  "target": 1000,
  "counts": {
-  "curatedSources": 7,
-  "preparedTemplates": 7,
-  "preparedRows": 7,
-  "preparedReferences": 7,
-  "downloadedFiles": 7,
-  "dedupedRows": 7,
+  "curatedSources": 19,
+  "preparedTemplates": 19,
+  "preparedRows": 19,
+  "preparedReferences": 19,
+  "downloadedFiles": 19,
+  "dedupedRows": 19,
   "duplicateRowsMerged": 0,
   "reviewBlockedRows": 0,
-  "references": 6,
-  "templates": 6,
-  "verifiedMemeCount": 6,
-  "conceptGroups": 7,
-  "concepts": 6,
-  "poseOnlyReady": 5,
-  "cameraReady": 6,
-  "preparedPanels": 7,
-  "panels": 6,
+  "references": 18,
+  "templates": 18,
+  "verifiedMemeCount": 18,
+  "conceptGroups": 19,
+  "concepts": 18,
+  "poseOnlyReady": 8,
+  "cameraReady": 18,
+  "preparedPanels": 20,
+  "panels": 19,
   "templatesWithMultipleRefs": 0,
   "candidateRegistry": 100,
   "unresolvedDedupePairs": 0,
   "excluded": 1,
-  "newlyAdded": 0,
+  "newlyAdded": 12,
   "removed": 0,
-  "gapToTarget": 994,
+  "gapToTarget": 982,
   "historicalGap": 994,
-  "gapDelta": 0,
+  "gapDelta": -12,
   "target": 1000
  },
  "definitions": {
@@ -63,21 +63,28 @@
    "owling",
    "tebowing"
   ],
-  "verifiedMemeCount": 6,
-  "added": [],
+  "verifiedMemeCount": 18,
+  "added": [
+   "american-gothic",
+   "batmanning",
+   "cheek-heart",
+   "einstein-tongue",
+   "facepalm",
+   "heart-hands",
+   "hide-the-pain-harold",
+   "mic-drop",
+   "planking",
+   "shrug",
+   "slav-squat",
+   "voguing"
+  ],
   "removed": [],
-  "gap": 994,
+  "gap": 982,
   "historicalGap": 994,
-  "gapDelta": 0,
-  "explanation": "Түүхэн 994-өөс зөрүү гараагүй."
+  "gapDelta": -12,
+  "explanation": "Зөрүү -12: нэмэгдсэн 12, хасагдсан 0."
  },
- "cameraReadyExclusions": [
-  {
-   "id": "planking",
-   "reason": "too-few-visible-signals",
-   "detail": "Хэвтээ биеийн pose landmark бүрэн тогтвортой гарсангүй; автомат fullBody/torsoAngle оноог хүний баталгаа гэж үзэхгүй. Дахин шалгах хүртэл нийтлэхгүй."
-  }
- ],
+ "cameraReadyExclusions": [],
  "dedupe": {
   "config": {
    "schemaVersion": 2,
@@ -105,8 +112,105 @@
   },
   "calibration": "data/dedupe_calibration.json",
   "decisionsFile": "data/dedupe_decisions.json",
-  "decisions": [],
+  "decisions": [
+   {
+    "a": "dab",
+    "b": "facepalm",
+    "decision": "different",
+    "reason": "Dab is a full-body dance pose with one arm extended sideways; Facepalm is a hand-to-face frustration gesture. The 16-bit pHash match is a mirrored whole-frame coincidence, not the same source or meme.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "facepalm",
+    "b": "batmanning",
+    "decision": "different",
+    "reason": "Facepalm is an upright hand-to-face portrait; Batmanning is an inverted full-body planking variant. The 16-bit centre-crop match is a low-information crop collision, not a shared source.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "hide-the-pain-harold",
+    "b": "heart-hands",
+    "decision": "different",
+    "reason": "Портрет Андраш Арато ба K-pop хоёр гарны зүрхний поз; pHash 18, ORB/RANSAC inlier 5 (сул). Нэг эх биш.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "cheek-heart",
+    "b": "voguing",
+    "decision": "different",
+    "reason": "Хацар дээрх нэг гарны зүрх ба voguing-ийн толгой/гар поз; pHash 16, inlier 6 (сул). Нэг эх биш.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "t-pose",
+    "b": "american-gothic",
+    "decision": "different",
+    "reason": "T-pose fursuit group vs Grant Wood American Gothic painting; pHash 18, ORB inliers 5, distinct sources.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "voguing",
+    "b": "american-gothic",
+    "decision": "different",
+    "reason": "Voguing performance vs American Gothic painting; pHash 18, ORB inliers 6, distinct sources.",
+    "by": "agent",
+    "reviewedAt": ""
+   }
+  ],
   "groups": [
+   {
+    "groupId": "american-gothic",
+    "conceptId": "american-gothic",
+    "canonicalId": "american-gothic",
+    "memberIds": [
+     "american-gothic"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "batmanning",
+    "conceptId": "batmanning",
+    "canonicalId": "batmanning",
+    "memberIds": [
+     "batmanning"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "cheek-heart",
+    "conceptId": "cheek-heart",
+    "canonicalId": "cheek-heart",
+    "memberIds": [
+     "cheek-heart"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
    {
     "groupId": "dab",
     "conceptId": "dab",
@@ -124,11 +228,75 @@
     "variants": []
    },
    {
+    "groupId": "einstein-tongue",
+    "conceptId": "einstein-tongue",
+    "canonicalId": "einstein-tongue",
+    "memberIds": [
+     "einstein-tongue"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "facepalm",
+    "conceptId": "facepalm",
+    "canonicalId": "facepalm",
+    "memberIds": [
+     "facepalm"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
     "groupId": "gangnam-style",
     "conceptId": "gangnam-style",
     "canonicalId": "gangnam-style",
     "memberIds": [
      "gangnam-style"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "heart-hands",
+    "conceptId": "heart-hands",
+    "canonicalId": "heart-hands",
+    "memberIds": [
+     "heart-hands"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "hide-the-pain-harold",
+    "conceptId": "hide-the-pain-harold",
+    "canonicalId": "hide-the-pain-harold",
+    "memberIds": [
+     "hide-the-pain-harold"
     ],
     "status": "single",
     "publishable": true,
@@ -172,6 +340,22 @@
     "variants": []
    },
    {
+    "groupId": "mic-drop",
+    "conceptId": "mic-drop",
+    "canonicalId": "mic-drop",
+    "memberIds": [
+     "mic-drop"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
     "groupId": "owling",
     "conceptId": "owling",
     "canonicalId": "owling",
@@ -204,6 +388,54 @@
     "variants": []
    },
    {
+    "groupId": "shrug",
+    "conceptId": "shrug",
+    "canonicalId": "shrug",
+    "memberIds": [
+     "shrug"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "slav-squat",
+    "conceptId": "slav-squat",
+    "canonicalId": "slav-squat",
+    "memberIds": [
+     "slav-squat"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "t-pose",
+    "conceptId": "t-pose",
+    "canonicalId": "t-pose",
+    "memberIds": [
+     "t-pose"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
     "groupId": "tebowing",
     "conceptId": "tebowing",
     "canonicalId": "tebowing",
@@ -218,17 +450,94 @@
      "conceptConflict": false
     },
     "variants": []
+   },
+   {
+    "groupId": "voguing",
+    "conceptId": "voguing",
+    "canonicalId": "voguing",
+    "memberIds": [
+     "voguing"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
    }
   ],
   "duplicates": [],
   "reviewPairs": [],
-  "decisionsApplied": [],
+  "decisionsApplied": [
+   {
+    "a": "t-pose",
+    "b": "american-gothic",
+    "decision": "different",
+    "reason": "T-pose fursuit group vs Grant Wood American Gothic painting; pHash 18, ORB inliers 5, distinct sources.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "voguing",
+    "b": "american-gothic",
+    "decision": "different",
+    "reason": "Voguing performance vs American Gothic painting; pHash 18, ORB inliers 6, distinct sources.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "facepalm",
+    "b": "batmanning",
+    "decision": "different",
+    "reason": "Facepalm is an upright hand-to-face portrait; Batmanning is an inverted full-body planking variant. The 16-bit centre-crop match is a low-information crop collision, not a shared source.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "cheek-heart",
+    "b": "voguing",
+    "decision": "different",
+    "reason": "Хацар дээрх нэг гарны зүрх ба voguing-ийн толгой/гар поз; pHash 16, inlier 6 (сул). Нэг эх биш.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "dab",
+    "b": "facepalm",
+    "decision": "different",
+    "reason": "Dab is a full-body dance pose with one arm extended sideways; Facepalm is a hand-to-face frustration gesture. The 16-bit pHash match is a mirrored whole-frame coincidence, not the same source or meme.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "hide-the-pain-harold",
+    "b": "heart-hands",
+    "decision": "different",
+    "reason": "Портрет Андраш Арато ба K-pop хоёр гарны зүрхний поз; pHash 18, ORB/RANSAC inlier 5 (сул). Нэг эх биш.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   }
+  ],
   "conflicts": [],
   "counts": {
-   "groups": 7,
+   "groups": 19,
    "duplicates": 0,
    "reviewPairs": 0,
-   "decisionsApplied": 0,
+   "decisionsApplied": 6,
    "conflicts": 0,
    "reviewBlockedRows": 0
   }
@@ -238,35 +547,43 @@
  },
  "excluded": [
   {
-   "id": "planking",
+   "id": "t-pose",
    "reason": "too-few-visible-signals",
-   "detail": "Хэвтээ биеийн pose landmark бүрэн тогтвортой гарсангүй; автомат fullBody/torsoAngle оноог хүний баталгаа гэж үзэхгүй. Дахин шалгах хүртэл нийтлэхгүй.",
-   "name": "Planking",
-   "source": "camera_ready_exclusions.json"
+   "detail": "камерт бэлэн болгох шалгалт",
+   "name": "T-pose",
+   "references": [
+    {
+     "referenceId": "primary",
+     "reason": "too-few-visible-signals"
+    }
+   ]
   }
  ],
  "duplicates": [],
  "reviewPairs": [],
  "categories": {
-  "full_body": 2,
-  "hand_face": 1,
-  "head": 1,
-  "upper_body": 3
+  "full_body": 5,
+  "hand_face": 3,
+  "head": 6,
+  "upper_body": 7
  },
  "licenses": {
   "CC BY 2.0": 2,
-  "CC BY-SA 3.0": 1,
-  "CC BY-SA 4.0": 1,
-  "Public domain": 2
+  "CC BY 3.0": 2,
+  "CC BY 4.0": 1,
+  "CC BY-SA 2.0": 1,
+  "CC BY-SA 3.0": 2,
+  "CC BY-SA 4.0": 5,
+  "Public domain": 5
  },
- "statement": "6 өвөрмөц, нийтлэх эрх нь шалгагдсан, камерт бэлэн мем индексжсэн; үүний 5 нь зөвхөн позын лавлахтай. 1000-ийн зорилтоос 994 зөрүүтэй. Үлдсэн мөрүүдэд эх сурвалжийн зөвшөөрөл, лиценз, давхардлын шийдвэр эсвэл камерт харагдах шинж дутуу байна.",
- "samples": 4,
+ "statement": "18 өвөрмөц, нийтлэх эрх нь шалгагдсан, камерт бэлэн мем индексжсэн; үүний 8 нь зөвхөн позын лавлахтай. 1000-ийн зорилтоос 982 зөрүүтэй. Үлдсэн мөрүүдэд эх сурвалжийн зөвшөөрөл, лиценз, давхардлын шийдвэр эсвэл камерт харагдах шинж дутуу байна.",
+ "samples": 6,
  "sampleExcluded": [],
  "sampleExcludedByReason": {},
  "attribution": {
   "page": "public/attribution.html",
-  "cameraReadyRows": 6,
-  "referenceRows": 6,
-  "sampleRows": 4
+  "cameraReadyRows": 18,
+  "referenceRows": 18,
+  "sampleRows": 6
  }
 }

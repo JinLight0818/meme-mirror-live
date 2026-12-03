@@ -289,9 +289,10 @@ def check_index() -> tuple[dict, list[dict]]:
             if panel.get("featureSha256") != sha256_json(features):
                 err(f"{tid}/{pi}: featureSha256 does not match features")
             if panel.get("featureKey") not in {None, ""}:
-                expected_key = f"{tid}:{rid}:{panel.get('referenceIndex', 0)}"
-                if panel.get("featureKey") != expected_key:
-                    warn(f"{tid}/{pi}: featureKey {panel.get('featureKey')} differs from convention {expected_key}")
+                # The key is per reference and per panel position, not per
+                # referenceIndex; accept any stable key under this reference.
+                if not str(panel.get("featureKey")).startswith(f"{tid}:{rid}:"):
+                    warn(f"{tid}/{pi}: featureKey {panel.get('featureKey')} does not belong to reference {rid}")
     for fid in former_ids:
         if fid in ids:
             err(f"former id {fid!r} is also a live template id")

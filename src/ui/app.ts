@@ -11,7 +11,8 @@ import { CATEGORY_LABELS, DETECTION, MIMIC, SIGNALS } from "../config";
 import type { FrameTracking, MemeTemplate, Observation, SearchIndex, SearchResult } from "../types";
 import { extractObservation, FEATURE_MODEL } from "../vision/features";
 import { bestFrame, mimicAdvice, scoreTemplate, searchCatalog, debugCandidates, type MimicFraming } from "../vision/matcher";
-import { MatchStabilizer } from "../vision/stabilizer";
+import { MatchStabilizer, SequenceRecognizer } from "../vision/stabilizer";
+import { SceneTracker, sceneTemplateFromMeme, searchScene } from "../vision/scene";
 import { VisionError, type LoadProgress } from "../vision/detector";
 import { VisionCancelledError, VisionRuntime } from "../vision/runtime";
 import { selectDetectionProfile } from "../vision/performance";
@@ -83,6 +84,8 @@ export class MemeMirrorApp {
   private firstMatchLatency = 0;
   private visionError: string | null = null;
   private stabilizer = new MatchStabilizer();
+  private sequenceRecognizer = new SequenceRecognizer();
+  private sceneTracker = new SceneTracker();
   private raf = 0;
   private lastInfer = 0;
   private inferInterval: number = DETECTION.intervalMs;
@@ -446,16 +449,18 @@ export class MemeMirrorApp {
       if (!ctx) throw new Error("Canvas 2D context үүсгэж чадсангүй.");
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       const capturedAt = performance.now();
+      const demoSession = ++this.sessionId;
+      runtime.setSession(demoSession);
       const result = await runtime.detect(canvas, capturedAt, {
         runHands: true,
         frameSeq: ++this.demoSeq,
       });
       const observation = extractObservation(result.raw, canvas.width / canvas.height, result.capturedAt);
       observation.tracking = {
-        sessionId: this.sessionId,
+        sessionId: demoSession,
         frameSeq: result.frameSeq,
         source: "demo",
-        personTrackId: `demo-${this.sessionId}-${result.frameSeq}`,
+        personTrackId: `demo-${demoSession}-${result.frameSeq}`,
       };
       this.lastObservation = observation;
       if (this.mode === "mimic" && this.mimic) {
@@ -477,7 +482,9 @@ export class MemeMirrorApp {
         this.setStatus("Жишээ зураг дээр зорилтот мемтэй харьцууллаа. Энэ нь хүний бичлэг биш.", "ok");
         return;
       }
-      const results = searchCatalog(this.index, observation, 3);
+      const single = searchCatalog(this.index, observation, 3);
+      const scene = this.sceneCandidate(observation, result.capturedAt);
+      const results = scene ? [scene, ...single].sort((a, b) => b.score - a.score) : single;
       this.latestCandidates = results;
       if (results.length) {
         this.showResult(results[0], `${results[0].reason} «${label}» зургаар туршсан; амьд камер биш.`);
@@ -578,6 +585,7 @@ export class MemeMirrorApp {
     this.frameSeq = 0;
     this.demoSeq = 0;
     this.personTrackId = `person-${sessionId}-primary`;
+    this.sceneTracker.reset();
     this.cameraState = "requesting";
     this.cameraErrorText = null;
     this.cameraErrorContext = null;
@@ -816,7 +824,9 @@ export class MemeMirrorApp {
   private handleObservation(observation: Observation, now: number): void {
     if (!this.index) return;
     if (this.mode === "find") {
-      const candidates = searchCatalog(this.index, observation, 3);
+      const single = searchCatalog(this.index, observation, 3);
+      const scene = this.sceneCandidate(observation, now);
+      const candidates = scene ? [scene, ...single].sort((a, b) => b.score - a.score) : single;
       this.latestCandidates = candidates;
       const person = observation.facePresent || observation.bodyVisible;
       const out = this.stabilizer.update(candidates, now, person);
@@ -847,6 +857,40 @@ export class MemeMirrorApp {
     } else if (this.mimic) {
       this.updateMimic(observation, now);
     }
+  }
+
+  private sceneCandidate(observation: Observation, now: number): SearchResult | null {
+    if (!this.index || (observation.people?.length ?? 0) < 2) return null;
+    const templates = this.index.templates
+      .filter((t) => (t.personCount ?? 1) > 1)
+      .map(sceneTemplateFromMeme)
+      .filter((t): t is NonNullable<typeof t> => !!t);
+    if (!templates.length) return null;
+    const scene = this.sceneTracker.update(observation, now);
+    const match = searchScene(scene, templates, 1)[0];
+    if (!match) return null;
+    const first = match.assignments[0];
+    const meme = this.index.templates.find((t) => t.id === match.template.id);
+    if (!meme) return null;
+    return {
+      template: meme,
+      panelIndex: first.panelIndex,
+      score: match.score,
+      similarity: match.similarity,
+      coverage: match.coverage,
+      quality: match.quality,
+      missingRequired: [],
+      topSignals: [],
+      mirrored: match.mirrored,
+      reason: `Хоёр хүний дүр: ${match.assignments.map((a) => `${a.roleId} ${Math.round(a.score)}/100`).join(", ")}.`,
+      evidence: [],
+      sceneAssignments: match.assignments.map((a) => ({
+        roleId: a.roleId,
+        personId: a.personId,
+        panelIndex: a.panelIndex,
+        score: a.score,
+      })),
+    };
   }
 
   private stableReason(result: SearchResult, observation: Observation): string {
@@ -960,6 +1004,7 @@ export class MemeMirrorApp {
     };
     this.applyFramingClass(target);
     this.renderMimicReady();
+    this.resetSequenceProgress();
     this.clearOverlay();
   }
 
@@ -984,6 +1029,7 @@ export class MemeMirrorApp {
     }
     this.discardRecording();
     this.lastCountdownAnnouncement = "";
+    this.resetSequenceProgress();
     m.phase = "countdown";
     m.samples = [];
     m.best = null;
@@ -1023,6 +1069,28 @@ export class MemeMirrorApp {
     const scored = scoreTemplate(m.target, observation);
     const sample: MimicSample = { observation, score: scored.best.score, at: now };
     m.samples.push(sample);
+    if (m.target.sequenceMode === "ordered-panels") {
+      const state = this.sequenceRecognizer.update(m.target, observation, now, {
+        sessionKey: String(this.sessionId),
+        personId: observation.tracking?.personTrackId ?? "primary",
+        personPresent: observation.facePresent || observation.bodyVisible,
+      });
+      this.setOrderedStepProgress({
+        totalSteps: state.totalSteps,
+        completedSteps: state.completedSteps,
+        expectedPanelIndex: state.stepIndex,
+        holdProgress: state.holdProgress ?? 0,
+        completed: state.completed,
+        phase:
+          state.phase === "collecting"
+            ? "holding"
+            : state.phase === "step"
+              ? "awaiting-next"
+              : state.phase === "complete"
+                ? "completed"
+                : "idle",
+      });
+    }
     const snapshot = this.captureSnapshot();
     if ((!m.best || sample.score > m.best.score) && snapshot) {
       m.best = sample;
@@ -1120,6 +1188,22 @@ export class MemeMirrorApp {
     if (this.cameraState === "requesting" || this.cameraState === "loading-models") return "Камер бэлэн болж байна…";
     if (this.cameraState === "error") return "Камерыг дахин асаах";
     return "Камер асааж эхлэх";
+  }
+
+  private resetSequenceProgress(): void {
+    this.sequenceRecognizer.reset();
+    this.setOrderedStepProgress(null);
+    const target = this.mimic?.target;
+    if (target?.sequenceMode === "ordered-panels" && target.panels.length > 1) {
+      this.setOrderedStepProgress({
+        totalSteps: target.panels.length,
+        completedSteps: 0,
+        expectedPanelIndex: 0,
+        holdProgress: 0,
+        completed: false,
+        phase: "idle",
+      });
+    }
   }
 
   private renderMimicReady(): void {
@@ -1439,13 +1523,20 @@ export class MemeMirrorApp {
     const content = $("#resultContent", this.root);
     if (!visual || !content) return;
     const panel = t.panels[result.panelIndex] ?? t.panels[0];
+    const highlightBoxes = result.sceneAssignments?.length
+      ? result.sceneAssignments
+          .map((a) => t.panels[a.panelIndex]?.box)
+          .filter((box): box is [number, number, number, number] => !!box)
+      : [panel.box];
     visual.innerHTML = `
       <img src="${esc(assetUrl(t.image.preview))}" alt="${esc(t.name)} мем" />
-      ${
-        panel.box[2] < 0.99 || panel.box[3] < 0.99
-          ? `<span class="panel-highlight" style="left:${panel.box[0] * 100}%;top:${panel.box[1] * 100}%;width:${panel.box[2] * 100}%;height:${panel.box[3] * 100}%"></span>`
-          : ""
-      }
+      ${highlightBoxes
+        .filter((box) => box[2] < 0.99 || box[3] < 0.99)
+        .map(
+          (box) =>
+            `<span class="panel-highlight" style="left:${box[0] * 100}%;top:${box[1] * 100}%;width:${box[2] * 100}%;height:${box[3] * 100}%"></span>`,
+        )
+        .join("")}
     `;
     const others = this.latestCandidates.filter((r) => r.template.id !== t.id);
     content.innerHTML = `
@@ -1464,6 +1555,7 @@ export class MemeMirrorApp {
         ${t.categories.map((c) => `<span class="chip accent">${esc(CATEGORY_LABELS[c])}</span>`).join("")}
         <span class="chip">${esc(t.attribution.license)}</span>
         <span class="chip">${t.panels.length > 1 ? `${t.panels.length} хэсэг` : "нэг лавлах"}</span>
+        ${result.sceneAssignments?.length ? `<span class="chip accent">${result.sceneAssignments.length} хүн</span>` : ""}
       </div>
       ${others.length ? `<details class="next-matches"><summary><span>Дараагийн ${others.length} тохирол</span><span>нээх ▾</span></summary><div class="next-list">${others
         .map(
@@ -1517,6 +1609,7 @@ export class MemeMirrorApp {
     };
     this.applyFramingClass(target);
     this.renderMimicReady();
+    this.resetSequenceProgress();
     this.updateHeroStat();
   }
 
@@ -1727,6 +1820,9 @@ export class MemeMirrorApp {
       this.detectionCanvas.getContext("2d")?.clearRect(0, 0, this.detectionCanvas.width, this.detectionCanvas.height);
       this.detectionCanvas = null;
     }
+    this.sequenceRecognizer.reset();
+    this.sceneTracker.reset();
+    this.orderedStepProgress = null;
     if (this.mimic) {
       this.mimic.samples = [];
       this.mimic.best = null;
@@ -2020,7 +2116,7 @@ export class MemeMirrorApp {
       `model=${FEATURE_MODEL}`,
       `vision=${this.runtime?.activeMode ?? "-"} backend=${this.runtime?.activeDelegate ?? "-"} hand=${this.runtime?.hasHands ? "on" : "off"}`,
       `previewFPS=${this.previewFps} inferFPS=${this.inferFps} interval=${this.inferInterval | 0}ms input=${this.inputWidth}px firstMatch=${this.firstMatchLatency ? `${(this.firstMatchLatency / 1000).toFixed(1)}s` : "—"}`,
-      `faces=${obs?.faceCount ?? 0} hands=${obs?.handsInFrame ?? 0} body=${obs?.bodyVisible ? "yes" : "no"}`,
+      `faces=${obs?.faceCount ?? 0} hands=${obs?.handsInFrame ?? 0} people=${obs?.people?.length ?? 0} body=${obs?.bodyVisible ? "yes" : "no"}`,
       `signals=${obs ? Object.entries(obs.signals).map(([k, v]) => `${k}=${(v as number).toFixed(2)}`).join(" ") : "-"}`,
       `index=${this.index?.counts.templates ?? 0} cameraReady=${this.index?.counts.cameraReady ?? 0}`,
       ...cands.map((c) => `${c.eligible ? "✓" : " "} ${c.score} ${c.name} cov=${c.coverage.toFixed(2)} sim=${c.similarity.toFixed(2)}`),

@@ -1,0 +1,342 @@
+{
+  "checkedAt": "2026-12-03",
+  "method": "Each Commons file title was resolved through the Commons imageinfo API; the license short name and license URL were read from the file page metadata, the author from Artist, and the MediaPipe reference values from the same browser extractor used by the app. All new rows were built, published and then checked with python3 python/verify_catalog.py.",
+  "selected": [
+    {
+      "templateId": "facepalm",
+      "file": "File:Facepalm.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Facepalm.jpg",
+      "author": "Vesa Linja-aho",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "rightsBasis": "cc-by",
+      "categories": [
+        "head",
+        "hand_face"
+      ],
+      "required": [
+        "handCheek",
+        "handForehead"
+      ],
+      "cameraEvidence": {
+        "handCheek": 0.9034,
+        "handForehead": 0.5767,
+        "handMouth": 0.646,
+        "facePresent": true
+      },
+      "notes": "Added by the concurrent pipeline work in this worktree; re-verified here. Face and hand are both visible enough for the reference feature row."
+    },
+    {
+      "templateId": "shrug",
+      "file": "File:Shrugs.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Shrugs.jpg",
+      "author": "Peterlocicero",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "rightsBasis": "cc-by-sa",
+      "categories": [
+        "upper_body"
+      ],
+      "required": [
+        "palmOpen"
+      ],
+      "cameraEvidence": {
+        "palmOpen": 1.0,
+        "armRaise": 0.0,
+        "shoulderTilt": 1.0,
+        "facePresent": true,
+        "handsInFrame": 1
+      },
+      "notes": "Both palms are turned up and the arms are spread; palmOpen is the key camera signal. Spurious leg/knee signals from the full frame are down-weighted."
+    },
+    {
+      "templateId": "cheek-heart",
+      "file": "File:BIBI 2024 TV10 cheek heart.png",
+      "page": "https://commons.wikimedia.org/wiki/File:BIBI_2024_TV10_cheek_heart.png",
+      "author": "티비텐 TV10",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "rightsBasis": "cc-by",
+      "categories": [
+        "head",
+        "hand_face"
+      ],
+      "required": [
+        "handCheek",
+        "handMouth"
+      ],
+      "cameraEvidence": {
+        "handCheek": 0.8272,
+        "handMouth": 0.9208,
+        "handChin": 0.5798,
+        "facePresent": true,
+        "handsInFrame": 1
+      },
+      "notes": "One hand is held beside the cheek/chin in the K-pop cheek-heart pose. A face-and-hand panel crop is used because the 1080px PNG loses the hand at full frame."
+    },
+    {
+      "templateId": "heart-hands",
+      "file": "File:151020 트와이스 - 데뷔 쇼케이스 TWICE - Debut Showcase 29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:151020_%ED%8A%B8%EC%99%80%EC%9D%B4%EC%8A%A4_-_%EB%8D%B0%EB%B7%94_%EC%87%BC%EC%BC%80%EC%9D%B4%EC%8A%A4_TWICE_-_Debut_Showcase_29.jpg",
+      "author": "den_oppa",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "rightsBasis": "cc-by",
+      "categories": [
+        "upper_body"
+      ],
+      "required": [
+        "handsTogether"
+      ],
+      "cameraEvidence": {
+        "handsTogether": 0.9893,
+        "handChin": 0.5447,
+        "palmOpen": 1.0,
+        "facePresent": true
+      },
+      "notes": "Both hands meet in front of the chest. The handsTogether signal is the strongest two-hand relation available; a panel crop keeps both hands in the extracted reference."
+    },
+    {
+      "templateId": "voguing",
+      "file": "File:Festival Cuir, La Paz - Bolivia 2025 09.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Festival_Cuir,_La_Paz_-_Bolivia_2025_09.jpg",
+      "author": "Ebloom otsuka",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "rightsBasis": "cc-by-sa",
+      "categories": [
+        "upper_body"
+      ],
+      "required": [
+        "handToHead",
+        "armRaise"
+      ],
+      "cameraEvidence": {
+        "handToHead": 0.6024,
+        "armRaise": 0.7366,
+        "handRaised": 1.0,
+        "facePresent": false,
+        "bodyVisible": true
+      },
+      "notes": "A licensed Festival Cuir voguing performance. The face is too small for the face landmarker, but the shoulder/arm/head pose landmarks are present. The row is matched from the body pose only."
+    }
+  ],
+  "samples": [
+    {
+      "id": "shrug-demo",
+      "file": "File:Felicia Day (52112742811).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Felicia_Day_(52112742811).jpg",
+      "author": "Gage Skidmore",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "probe": "Cross-image probe: Shrug 70/100, self template top-1."
+    },
+    {
+      "id": "cheek-heart-demo",
+      "file": "File:20240809 Sana Minatozaki 湊﨑 紗夏 for PRADA 2024 03.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:20240809_Sana_Minatozaki_%E6%B9%8A%EF%A8%91_%E7%B4%97%E5%A4%8F_for_PRADA_2024_03.jpg",
+      "author": "K-POPIT 케이팝잇",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "probe": "Cross-image probe: Cheek Heart 58/100, top-1 (Hide the Pain Harold 56)."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Success Kid",
+      "reason": "copyright-not-free",
+      "detail": "The original photo by Laney Griner is not under a free license; no Commons free original exists."
+    },
+    {
+      "candidate": "Disaster Girl",
+      "reason": "copyright-not-free",
+      "detail": "Dave Roth's original photograph is copyrighted; no free-licensed original."
+    },
+    {
+      "candidate": "Distracted Boyfriend",
+      "reason": "copyright-not-free",
+      "detail": "Antonio Guillem stock photograph; stock license does not permit free redistribution."
+    },
+    {
+      "candidate": "Woman Yelling at a Cat",
+      "reason": "copyright-not-free",
+      "detail": "Both source photographs are copyrighted; no free-licensed originals."
+    },
+    {
+      "candidate": "Drake Hotline Bling",
+      "reason": "copyright-not-free",
+      "detail": "Music-video still; copyrighted. The Commons file was previously review-needed because its public-domain tag contradicted the credit."
+    },
+    {
+      "candidate": "Bernie Mittens",
+      "reason": "copyright-not-free",
+      "detail": "AFP / Brendan Smialowski photograph; not free-licensed."
+    },
+    {
+      "candidate": "This Is Fine",
+      "reason": "copyright-not-free",
+      "detail": "KC Green illustration; copyrighted."
+    },
+    {
+      "candidate": "Roll Safe",
+      "reason": "copyright-not-free",
+      "detail": "BBC / Chris Lang image; copyrighted."
+    },
+    {
+      "candidate": "Confused Nick Young",
+      "reason": "copyright-not-free",
+      "detail": "NBA / Golden State Warriors broadcast frame; copyrighted."
+    },
+    {
+      "candidate": "Gigachad",
+      "reason": "copyright-not-free",
+      "detail": "The original stock/portrait photograph is not free-licensed."
+    },
+    {
+      "candidate": "Two Soyjaks Pointing",
+      "reason": "copyright-not-free",
+      "detail": "Drawing meme; copyrighted."
+    },
+    {
+      "candidate": "Spiderman pointing",
+      "reason": "copyright-not-free",
+      "detail": "Marvel comic art; copyrighted."
+    },
+    {
+      "candidate": "Hide the Pain Harold original stock frame",
+      "reason": "copyright-not-free",
+      "detail": "The original stock-photo series is not free-licensed. A different CC BY-SA portrait of the subject is used by the concurrent work; it is explicitly labelled as a portrait, not the origin frame."
+    },
+    {
+      "candidate": "Power Pose (Amy Cuddy at PopTech)",
+      "reason": "third-party-copyright-in-frame",
+      "detail": "The photo is CC BY 2.0, but the large projected Wonder Woman image in the background is a third-party copyrighted work and is not de minimis. A generic hands-on-hips photo would not be a specific meme source, so it was dropped."
+    },
+    {
+      "candidate": "Finger Guns (Bill Bailey)",
+      "reason": "schema-cannot-represent",
+      "detail": "The app detects pointing on one hand, but has no signal for both index fingers extended forward. Using only pointing would make it a generic pointing template. See schemaRequests."
+    },
+    {
+      "candidate": "Vulcan Salute (George Takei)",
+      "reason": "unstable-hand-detection",
+      "detail": "MediaPipe returned one hand with palmOpen in one run and zero hands in another. There is also no finger-spread signal to distinguish the Vulcan split from an ordinary open palm."
+    },
+    {
+      "candidate": "Finger Heart (TWICE Debut Showcase 8)",
+      "reason": "borderline-hand-target",
+      "detail": "The index-thumb crossing has no dedicated signal. handCheek ranged 0.272–0.332 across runs, below or barely above the 0.28 retention threshold. Replaced with the more reliable cheek heart."
+    },
+    {
+      "candidate": "Macarena (Dancing lesson, Iraq)",
+      "reason": "too-few-visible-signals",
+      "detail": "Two-person dance-lesson photo; the hand landmarker found no hands in the selected crop and the pose was too generic."
+    },
+    {
+      "candidate": "YMCA (Ymca dance.jpg)",
+      "reason": "too-few-visible-signals",
+      "detail": "Group grounds-crew photo; faces/hands too small, pose not a single-person action."
+    },
+    {
+      "candidate": "Air Guitar (Air guitar World Champion 2011)",
+      "reason": "wrong-action-in-frame",
+      "detail": "The champion is holding a trophy/raising an arm, not in a clear air-guitar pose; not a usable reference."
+    },
+    {
+      "candidate": "Loser (L for Loser Sign.JPG)",
+      "reason": "hand-not-detected",
+      "detail": "The hand landmarker found no hand and the pose handToHead was near zero; the L shape was not captured."
+    },
+    {
+      "candidate": "Talk to the Hand (Talk to the hand.jpg)",
+      "reason": "face-not-detected",
+      "detail": "The face is intentionally blurred; only coarse pose signals remain, so the hand-to-face action cannot be verified."
+    },
+    {
+      "candidate": "Harlem Shake",
+      "reason": "group-action",
+      "detail": "The meme is a group flail, not a single-person static pose; no stable required signal."
+    },
+    {
+      "candidate": "Mannequin Challenge",
+      "reason": "freeze-not-a-pose",
+      "detail": "The meme is a frozen group tableau; it does not define a camera-imitiable single-person pose."
+    },
+    {
+      "candidate": "Nae Nae",
+      "reason": "no-clear-single-person-source",
+      "detail": "Commons files are videos/screenshots or too small; no clear licensed single-person still."
+    },
+    {
+      "candidate": "Water Bottle Flipping",
+      "reason": "motion-sequence",
+      "detail": "The action depends on a throw and landing sequence; the current single-frame index cannot represent it."
+    }
+  ],
+  "schemaRequests": [
+    {
+      "field": "handsBothPointing",
+      "unit": "0..1 confidence",
+      "oldDataDefault": 0,
+      "why": "Finger Guns needs both index fingers extended forward at chest height, not one-hand pointing.",
+      "example": {
+        "signals": {
+          "pointing": 1,
+          "handsBothPointing": 0.93
+        },
+        "weights": {
+          "pointing": 1,
+          "handsBothPointing": 1.8
+        },
+        "required": [
+          "handsBothPointing"
+        ],
+        "coverageMin": 0.45,
+        "similarityMin": 0.56
+      }
+    },
+    {
+      "field": "fingerHeart",
+      "unit": "0..1 confidence",
+      "oldDataDefault": 0,
+      "why": "The index tip and thumb tip cross to form a tiny heart; handCheek alone cannot distinguish it from a cheek touch.",
+      "example": {
+        "signals": {
+          "handCheek": 0.72,
+          "fingerHeart": 0.88
+        },
+        "weights": {
+          "handCheek": 1.2,
+          "fingerHeart": 1.8
+        },
+        "required": [
+          "fingerHeart"
+        ],
+        "coverageMin": 0.45,
+        "similarityMin": 0.56
+      }
+    },
+    {
+      "field": "vulcanSalute",
+      "unit": "0..1 confidence",
+      "oldDataDefault": 0,
+      "why": "The Vulcan salute needs the index+middle pair separated from the ring+pinky pair; palmOpen cannot see the split.",
+      "example": {
+        "signals": {
+          "handRaised": 1,
+          "vulcanSalute": 0.91
+        },
+        "weights": {
+          "handRaised": 1,
+          "vulcanSalute": 1.8
+        },
+        "required": [
+          "vulcanSalute"
+        ],
+        "coverageMin": 0.45,
+        "similarityMin": 0.56
+      }
+    }
+  ],
+  "notes": "No new multi-panel, two-person, or temporal-sequence field was needed for the four A1 additions. Heart Hands and Voguing use the existing panels[] crop field. Rejected samples: Axel Honneth facepalm (cross-image probe ranked Hide the Pain Harold first), Han Seungyeon heart hands (heart-hands not eligible because only one hand was detected at the 720px sample size), and Drag on Ball voguing (cross-image probe ranked T-pose first). Those samples were not kept."
+}

@@ -154,7 +154,6 @@ export class VisionRuntime {
 
   private async loadWorker(base: string, report: (p: LoadProgress) => void): Promise<void> {
     const worker = new Worker(new URL("./vision-worker.ts", import.meta.url), {
-      type: "module",
       name: "meme-mirror-vision",
     });
     this.worker = worker;

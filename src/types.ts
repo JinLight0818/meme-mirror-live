@@ -222,6 +222,24 @@ export interface MemeTemplate {
   panels: TemplatePanel[];
   /** One template may publish several panels/references but counts once. */
   references?: TemplateReference[];
+  /** Number of panels in the published template (A2 index schema 2). */
+  panelCount?: number;
+  /** Stable role labels emitted by the catalog builder. */
+  roles?: { roleId: string; label: string }[];
+  /** Stable concept key; old rows fall back to family/id. */
+  conceptId?: string;
+  /** True for the canonical source in a merged concept group. */
+  canonicalSource?: boolean;
+  /** Historical/merged source variants; never counted as extra templates. */
+  sourceVariants?: {
+    id: string;
+    duplicateOf?: string;
+    groupId?: string;
+    conceptId?: string;
+    reason?: string;
+    evidence?: Record<string, unknown>;
+    published?: boolean;
+  }[];
   tags: string[];
   notes: string;
   featureModel: string;
@@ -247,6 +265,18 @@ export interface SearchIndex {
     references?: number;
     verifiedMemeCount?: number;
     poseOnlyReady?: number;
+    concepts?: number;
+    preparedRows?: number;
+    preparedReferences?: number;
+    downloadedFiles?: number;
+    dedupedRows?: number;
+    duplicateRowsMerged?: number;
+    reviewBlockedRows?: number;
+    preparedPanels?: number;
+    templatesWithMultipleRefs?: number;
+    candidateRegistry?: number;
+    gapToTarget?: number;
+    target?: number;
     byCategory: Record<string, number>;
   };
   templates: MemeTemplate[];
@@ -300,6 +330,8 @@ export interface SearchResult {
   mirrored: boolean;
   reason: string;
   evidence?: SignalEvidence[];
+  /** Two-person role/panel assignment chosen by the scene matcher. */
+  sceneAssignments?: { roleId: string; personId: string; panelIndex: number; score: number }[];
 }
 
 /** Short-lived, frame-visible evidence between two people. */
@@ -318,6 +350,19 @@ export interface PersonRelation {
   handToOther: number;
   /** Human-readable facts that are actually visible in this frame. */
   facts: string[];
+  /** Image side of the target relative to the source person. */
+  side?: "left" | "right" | "same";
+  /** Image side of the source person relative to the target. */
+  ownSide?: "left" | "right" | "same";
+  /** Aspect-corrected normalized center offset. */
+  dx?: number;
+  dy?: number;
+  /** Apparent size ratio target/source. */
+  relativeSize?: number;
+  /** Whether a hand landmark exists for pointing estimation. */
+  pointingAvailable?: boolean;
+  /** Whether a face exists for facing estimation. */
+  facingAvailable?: boolean;
 }
 
 export interface PersonMatch {
@@ -378,6 +423,8 @@ export interface SequenceState {
   completedAt: number | null;
   /** Session-local person IDs mapped to stable template actors. */
   actorIds: Record<string, string>;
+  /** 0..1 progress of the current continuous hold. */
+  holdProgress: number;
   steps: SequenceStep[];
 }
 

@@ -775,8 +775,11 @@ def build_panels(row: dict, model: str | None = None) -> tuple[list[dict], list[
                     "referenceId": rid,
                     "referenceIndex": ref_index,
                     "panelId": panel_id,
+                    "id": panel_id,
                     "order": order,
+                    "step": order - 1,
                     "roleId": role_id,
+                    "actor": role_id,
                     "roleIds": role_ids,
                     "box": p["box"],
                     "label": p.get("label") or f"хэсэг {i + 1}",
@@ -1490,9 +1493,10 @@ def main() -> int:
                 "categories": categories,
                 "modes": modes,
                 "panelCount": len(ready_panels),
+                "personCount": max(1, len({p.get("roleId") or "primary" for p in ready_panels})),
                 "roles": [
-                    {"roleId": ref["id"], "label": ref.get("label") or ref["id"]}
-                    for ref in ready_refs
+                    {"roleId": role["roleId"], "label": role["label"]}
+                    for role in normalize_roles(row, tid)
                 ],
                 "panels": [
                     {

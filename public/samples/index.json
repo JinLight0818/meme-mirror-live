@@ -51,6 +51,32 @@
    "author": "Pacific Air Forces",
    "checkedAt": "2026-12-03",
    "note": "Морь унах байрлалын өөр кадр."
+  },
+  {
+   "id": "shrug-demo",
+   "label": "Shrug: өөр кадр",
+   "image": "samples/shrug-demo.webp",
+   "width": 720,
+   "height": 480,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Felicia_Day_(52112742811).jpg",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "author": "Gage Skidmore from Surprise, AZ, United States of America",
+   "checkedAt": "2026-12-03",
+   "note": "Алгаа дээш харуулсан өөр хүний shrug дохио."
+  },
+  {
+   "id": "cheek-heart-demo",
+   "label": "Cheek Heart: өөр кадр",
+   "image": "samples/cheek-heart-demo.webp",
+   "width": 585,
+   "height": 684,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20240809_Sana_Minatozaki_%E6%B9%8A%EF%A8%91_%E7%B4%97%E5%A4%8F_for_PRADA_2024_03.jpg",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "author": "K-POPIT 케이팝잇",
+   "checkedAt": "2026-12-03",
+   "note": "Хацар дээрээ гар тавьсан өөр хүний K-pop cheek heart поз."
   }
  ]
 }

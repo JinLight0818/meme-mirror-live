@@ -1,6 +1,6 @@
 {
  "source": "https://api.imgflip.com/get_memes",
- "fetchedAt": "2026-12-03T13:43:03+00:00",
+ "fetchedAt": "2026-12-03T16:23:49+00:00",
  "apiRights": "API provides template metadata and URLs; it does not grant redistribution rights for the images.",
  "status": "candidate-only",
  "count": 100,
@@ -12,7 +12,7 @@
    "width": 1200,
    "height": 1200,
    "box_count": 2,
-   "captions": 1592750,
+   "captions": 1593000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -23,7 +23,7 @@
    "width": 600,
    "height": 908,
    "box_count": 3,
-   "captions": 1235250,
+   "captions": 1235500,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -34,7 +34,7 @@
    "width": 1200,
    "height": 800,
    "box_count": 3,
-   "captions": 1209000,
+   "captions": 1209250,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -45,7 +45,7 @@
    "width": 750,
    "height": 750,
    "box_count": 2,
-   "captions": 361250,
+   "captions": 361500,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -133,7 +133,7 @@
    "width": 761,
    "height": 1024,
    "box_count": 5,
-   "captions": 608250,
+   "captions": 608500,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -155,7 +155,7 @@
    "width": 720,
    "height": 709,
    "box_count": 3,
-   "captions": 263250,
+   "captions": 263500,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -166,7 +166,7 @@
    "width": 298,
    "height": 403,
    "box_count": 2,
-   "captions": 501750,
+   "captions": 502000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -177,7 +177,7 @@
    "width": 2118,
    "height": 1440,
    "box_count": 2,
-   "captions": 416500,
+   "captions": 416750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -199,7 +199,7 @@
    "width": 607,
    "height": 794,
    "box_count": 3,
-   "captions": 135000,
+   "captions": 135250,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -221,7 +221,7 @@
    "width": 482,
    "height": 361,
    "box_count": 2,
-   "captions": 683500,
+   "captions": 683750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -325,17 +325,6 @@
    "publishable": false
   },
   {
-   "externalId": "252758727",
-   "name": "Mother Ignoring Kid Drowning In A Pool",
-   "url": "https://i.imgflip.com/46hhvr.jpg",
-   "width": 782,
-   "height": 1032,
-   "box_count": 4,
-   "captions": 82750,
-   "rightsStatus": "not-cleared",
-   "publishable": false
-  },
-  {
    "externalId": "79132341",
    "name": "Bike Fall",
    "url": "https://i.imgflip.com/1b42wl.jpg",
@@ -343,6 +332,17 @@
    "height": 680,
    "box_count": 3,
    "captions": 149250,
+   "rightsStatus": "not-cleared",
+   "publishable": false
+  },
+  {
+   "externalId": "252758727",
+   "name": "Mother Ignoring Kid Drowning In A Pool",
+   "url": "https://i.imgflip.com/46hhvr.jpg",
+   "width": 782,
+   "height": 1032,
+   "box_count": 4,
+   "captions": 82750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -397,7 +397,7 @@
    "width": 937,
    "height": 720,
    "box_count": 4,
-   "captions": 389000,
+   "captions": 389250,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -710,6 +710,17 @@
    "publishable": false
   },
   {
+   "externalId": "247113703",
+   "name": "A train hitting a school bus",
+   "url": "https://i.imgflip.com/434i5j.png",
+   "width": 920,
+   "height": 1086,
+   "box_count": 2,
+   "captions": 71250,
+   "rightsStatus": "not-cleared",
+   "publishable": false
+  },
+  {
    "externalId": "316466202",
    "name": "where monkey",
    "url": "https://i.imgflip.com/58eyvu.png",
@@ -732,24 +743,13 @@
    "publishable": false
   },
   {
-   "externalId": "247113703",
-   "name": "A train hitting a school bus",
-   "url": "https://i.imgflip.com/434i5j.png",
-   "width": 920,
-   "height": 1086,
-   "box_count": 2,
-   "captions": 71250,
-   "rightsStatus": "not-cleared",
-   "publishable": false
-  },
-  {
    "externalId": "145139900",
    "name": "Scooby doo mask reveal",
    "url": "https://i.imgflip.com/2eeunw.jpg",
    "width": 720,
    "height": 960,
    "box_count": 4,
-   "captions": 35750,
+   "captions": 36000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -787,6 +787,17 @@
    "publishable": false
   },
   {
+   "externalId": "221578498",
+   "name": "Grant Gustin over grave",
+   "url": "https://i.imgflip.com/3nx72a.png",
+   "width": 500,
+   "height": 475,
+   "box_count": 2,
+   "captions": 63000,
+   "rightsStatus": "not-cleared",
+   "publishable": false
+  },
+  {
    "externalId": "110133729",
    "name": "spiderman pointing at spiderman",
    "url": "https://i.imgflip.com/1tkjq9.jpg",
@@ -798,6 +809,17 @@
    "publishable": false
   },
   {
+   "externalId": "101956210",
+   "name": "Whisper and Goosebumps",
+   "url": "https://i.imgflip.com/1op9wy.jpg",
+   "width": 600,
+   "height": 600,
+   "box_count": 2,
+   "captions": 64750,
+   "rightsStatus": "not-cleared",
+   "publishable": false
+  },
+  {
    "externalId": "234202281",
    "name": "AJ Styles & Undertaker",
    "url": "https://i.imgflip.com/3vfrmx.jpg",
@@ -805,28 +827,6 @@
    "height": 525,
    "box_count": 2,
    "captions": 49000,
-   "rightsStatus": "not-cleared",
-   "publishable": false
-  },
-  {
-   "externalId": "101956210",
-   "name": "Whisper and Goosebumps",
-   "url": "https://i.imgflip.com/1op9wy.jpg",
-   "width": 600,
-   "height": 600,
-   "box_count": 2,
-   "captions": 64500,
-   "rightsStatus": "not-cleared",
-   "publishable": false
-  },
-  {
-   "externalId": "221578498",
-   "name": "Grant Gustin over grave",
-   "url": "https://i.imgflip.com/3nx72a.png",
-   "width": 500,
-   "height": 475,
-   "box_count": 2,
-   "captions": 63000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -853,6 +853,17 @@
    "publishable": false
   },
   {
+   "externalId": "61556",
+   "name": "Grandma Finds The Internet",
+   "url": "https://i.imgflip.com/1bhw.jpg",
+   "width": 640,
+   "height": 480,
+   "box_count": 2,
+   "captions": 179500,
+   "rightsStatus": "not-cleared",
+   "publishable": false
+  },
+  {
    "externalId": "61520",
    "name": "Futurama Fry",
    "url": "https://i.imgflip.com/1bgw.jpg",
@@ -860,17 +871,6 @@
    "height": 414,
    "box_count": 2,
    "captions": 324000,
-   "rightsStatus": "not-cleared",
-   "publishable": false
-  },
-  {
-   "externalId": "61556",
-   "name": "Grandma Finds The Internet",
-   "url": "https://i.imgflip.com/1bhw.jpg",
-   "width": 640,
-   "height": 480,
-   "box_count": 2,
-   "captions": 179250,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -930,17 +930,6 @@
    "publishable": false
   },
   {
-   "externalId": "441974336",
-   "name": "A second plane has just hit",
-   "url": "https://i.imgflip.com/7b51kw.png",
-   "width": 665,
-   "height": 649,
-   "box_count": 2,
-   "captions": 9500,
-   "rightsStatus": "not-cleared",
-   "publishable": false
-  },
-  {
    "externalId": "72525473",
    "name": "say the line bart! simpsons",
    "url": "https://i.imgflip.com/176h0h.jpg",
@@ -948,6 +937,17 @@
    "height": 650,
    "box_count": 3,
    "captions": 33000,
+   "rightsStatus": "not-cleared",
+   "publishable": false
+  },
+  {
+   "externalId": "441974336",
+   "name": "A second plane has just hit",
+   "url": "https://i.imgflip.com/7b51kw.png",
+   "width": 665,
+   "height": 649,
+   "box_count": 2,
+   "captions": 9500,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -1057,7 +1057,7 @@
    "width": 460,
    "height": 284,
    "box_count": 2,
-   "captions": 51500,
+   "captions": 51750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -1095,13 +1095,13 @@
    "publishable": false
   },
   {
-   "externalId": "91545132",
-   "name": "Trump Bill Signing",
-   "url": "https://i.imgflip.com/1ii4oc.jpg",
-   "width": 1866,
-   "height": 1529,
+   "externalId": "360597639",
+   "name": "whe i'm in a competition and my opponent is",
+   "url": "https://i.imgflip.com/5youx3.jpg",
+   "width": 916,
+   "height": 900,
    "box_count": 2,
-   "captions": 173000,
+   "captions": 29250,
    "rightsStatus": "not-cleared",
    "publishable": false
   }

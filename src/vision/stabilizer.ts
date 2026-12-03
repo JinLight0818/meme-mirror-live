@@ -654,6 +654,12 @@ export class SequenceRecognizer {
       updatedAt: this.updatedAt,
       completedAt: this.completedAt,
       actorIds: { ...this.actorIds },
+      holdProgress:
+        this.phase === "complete"
+          ? 1
+          : this.candidateSince !== null
+            ? Math.max(0, Math.min(1, (this.updatedAt - this.candidateSince) / this.timing.holdMs))
+            : 0,
       steps,
     };
   }

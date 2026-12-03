@@ -25,7 +25,18 @@
     "handsTogether": 2.0
    },
    "coverageMin": 0.45,
-   "notes": "Хоёр алгаа цээжин дээрээ ромб хэлбэрээр нийлүүлж, шулуун сууна. Гар нь нүүртэйгээ ойрхон байна."
+   "notes": "Хоёр алгаа цээжин дээрээ ромб хэлбэрээр нийлүүлж, шулуун сууна. Гар нь нүүртэйгээ ойрхон байна.",
+   "provenance": {
+    "memeName": "Merkel-Raute",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Merkel-Raute",
+    "memeEvidenceNote": "Wikipedia describes the hand gesture as Angela Merkel’s signature and one of the most recognisable hand gestures in the world.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "Christine Lagarde is not the origin subject. The photo is used because it shows the same hand position under a clear CC BY-SA licence.",
+    "origin": "Angela Merkel. Iconic news photographs of Merkel are not used because their rights are not cleared for this catalog.",
+    "licensedAlternative": "https://commons.wikimedia.org/wiki/File:Angela_Merkel_hands.jpg",
+    "imageType": "photograph",
+    "keyMotion": "Fingertips meet in front of the abdomen; thumbs and index fingers form a diamond shape."
+   }
   },
   {
    "templateId": "ice-bucket-challenge",
@@ -49,11 +60,21 @@
     "armRaise": 1.8
    },
    "coverageMin": 0.45,
-   "notes": "Хоёр гараа толгой дээрээ өргөөд мөрөө тэнийлгэнэ. Ус шаардлагагүй; гол дохио нь өргөсөн гар."
+   "notes": "Хоёр гараа толгой дээрээ өргөөд мөрөө тэнийлгэнэ. Ус шаардлагагүй; гол дохио нь өргөсөн гар.",
+   "provenance": {
+    "memeName": "Ice Bucket Challenge",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Ice_Bucket_Challenge",
+    "memeEvidenceNote": "Wikipedia documents the 2014 ALS awareness challenge and its viral spread.",
+    "imageRole": "participant-reference",
+    "imageRoleNote": "A soldier taking the challenge. This is not the co-founders’ original video or the most reproduced celebrity frame.",
+    "origin": "Pat Quinn and Pete Frates popularised the challenge in 2014. The original social videos are not free-licensed.",
+    "imageType": "photograph",
+    "keyMotion": "Lift a bucket or container above the head and tip ice water over the body."
+   }
   },
   {
    "templateId": "planking",
-   "file": "File:Planking-building Site.JPG",
+   "file": "File:Planking in a bookstore.jpg",
    "name": "Planking",
    "aliases": [
     "Lying Down Game"
@@ -74,7 +95,17 @@
     "torsoAngle": 2.0
    },
    "coverageMin": 0.5,
-   "notes": "Биеэ хатуу хэвтээ байрлалд бариад, хөлөө өргөнө. Камераас ухарч бүтэн биеэ харуулна."
+   "notes": "Нүүр доош хатуу хэвтэж, хөлөө шулуун бариад, гарaa биеийн хажууд байрлуулна. Камераас бүтэн биеэ харуулна.",
+   "provenance": {
+    "memeName": "Planking",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Planking_(fad)",
+    "memeEvidenceNote": "Wikipedia documents planking as a global photo fad and internet meme peaking in 2011.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A person planking in a bookstore. The fad has no single origin frame; this is a clear, licensed example of the pose.",
+    "origin": "2011 planking fad. No single free origin photograph exists.",
+    "imageType": "photograph",
+    "keyMotion": "Lie face-down with the body rigid, legs straight and arms close to the sides."
+   }
   },
   {
    "templateId": "tebowing",
@@ -99,7 +130,17 @@
     "kneeBend": 1.8
    },
    "coverageMin": 0.5,
-   "notes": "Нэг өвдгөөрөө сөхрөөд, тохойгоо өвдөг дээрээ тавина. Гар духан дээр байх нь мемийн гол поза; камерт бүтэн биеэ харуулна."
+   "notes": "Нэг өвдгөөрөө сөхрөөд, тохойгоо өвдөг дээрээ тавина. Гар духан дээр байх нь мемийн гол поза; камерт бүтэн биеэ харуулна.",
+   "provenance": {
+    "memeName": "Tebowing",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Tim_Tebow",
+    "memeEvidenceNote": "The Tim Tebow article documents the kneeling celebration that became the Tebowing meme.",
+    "imageRole": "same-subject-reference",
+    "imageRoleNote": "Tim Tebow himself kneeling, but a different frame from the 2011 viral press photograph.",
+    "origin": "Tim Tebow, Denver Broncos, 2011. The viral press frame is not free-licensed.",
+    "imageType": "photograph",
+    "keyMotion": "Kneel on one knee, rest an elbow on the knee and bring the hand or fist to the forehead."
+   }
   },
   {
    "templateId": "owling",
@@ -124,7 +165,17 @@
     "kneeBend": 1.7
    },
    "coverageMin": 0.5,
-   "notes": "Гүнзгий бөхийж, хоёр гараа өвдөг/хөлийн ойролцоо тавиад дээшээ харна."
+   "notes": "Гүнзгий бөхийж, хоёр гараа өвдөг/хөлийн ойролцоо тавиад дээшээ харна.",
+   "provenance": {
+    "memeName": "Owling",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Planking_(fad)#Derivative_posing_fads_and_variations",
+    "memeEvidenceNote": "The planking article’s derivative-fads section documents owling alongside planking and horsemaning.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A participant demonstrating owling on a red stool; not the origin photograph.",
+    "origin": "2011 photo fad; no single free origin frame.",
+    "imageType": "photograph",
+    "keyMotion": "Squat deeply on a ledge or object, place the hands between the knees and look up like an owl."
+   }
   },
   {
    "templateId": "dab",
@@ -150,7 +201,17 @@
     "handAcrossChest": 1.6
    },
    "coverageMin": 0.45,
-   "notes": "Нэг гараа хажуу тийш сунган, нөгөө гараа нүүр/цээжийнхээ урдуур нугалав."
+   "notes": "Нэг гараа хажуу тийш сунган, нөгөө гараа нүүр/цээжийнхээ урдуур нугалав.",
+   "provenance": {
+    "memeName": "Dab",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Dab_(dance)",
+    "memeEvidenceNote": "Wikipedia documents dab as a dance gesture and internet meme from 2015 onward.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A cosplayer dabbing. The photo shows the pose but is not the origin of the dance.",
+    "origin": "2015 hip-hop dance; no single origin frame.",
+    "imageType": "photograph",
+    "keyMotion": "One arm straight out to the side, the other bent across the face, head tucked into the bent elbow."
+   }
   },
   {
    "templateId": "gangnam-style",
@@ -177,7 +238,540 @@
     "handAcrossChest": 1.5
    },
    "coverageMin": 0.45,
-   "notes": "Хөлөө өргөн тавин бөхийж, нэг гараа дээш өргөх «морь унах» байрлал."
+   "notes": "Хөлөө өргөн тавин бөхийж, нэг гараа дээш өргөх «морь унах» байрлал.",
+   "provenance": {
+    "memeName": "Gangnam Style",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Gangnam_Style",
+    "memeEvidenceNote": "Wikipedia documents Psy’s song and its global viral dance.",
+    "imageRole": "parody-reference",
+    "imageRoleNote": "A still from NASA’s “NASA Johnson Style” parody. It is not Psy’s music video and does not reuse its frames.",
+    "origin": "Psy, “Gangnam Style” music video, 2012. The video is copyrighted and is not redistributed here.",
+    "imageType": "video-still",
+    "keyMotion": "Horse-riding dance: crossed wrists, one leg lifted, exaggerated lunge and bounce."
+   }
+  },
+  {
+   "templateId": "einstein-tongue",
+   "file": "File:Albert Einstein sticks his tongue.jpg",
+   "name": "Einstein Tongue",
+   "aliases": [
+    "Einstein Sticking His Tongue Out",
+    "Einstein Tongue Photo"
+   ],
+   "family": "einstein-tongue",
+   "categories": [
+    "head"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "smile",
+    "browRaise"
+   ],
+   "weightOverrides": {
+    "smile": 1.1,
+    "browRaise": 1.2
+   },
+   "coverageMin": 0.4,
+   "notes": "Альберт Эйнштейн хэлээ гаргасан 1951 оны алдартай зураг. Инээмсэглэл, хөмсөгний өргөлт, нээлттэй нүдээр танина.",
+   "provenance": {
+    "memeName": "Einstein Tongue",
+    "memeEvidence": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_sticks_his_tongue.jpg",
+    "memeEvidenceNote": "The Commons file description calls it one of the most reproduced and parodied pictures of Einstein.",
+    "imageRole": "origin",
+    "imageRoleNote": "This is the famous 1951 Arthur Sasse / International News Service photograph itself, not a re-enactment.",
+    "origin": "Arthur Sasse / International News Service, 14 March 1951. Public domain.",
+    "imageType": "photograph",
+    "keyMotion": "Tongue out, broad smile, raised brows and a slightly tilted head."
+   }
+  },
+  {
+   "templateId": "facepalm",
+   "file": "File:Facepalm.jpg",
+   "name": "Facepalm",
+   "aliases": [
+    "Face Palm"
+   ],
+   "family": "facepalm",
+   "categories": [
+    "hand_face",
+    "head"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "handCheek"
+   ],
+   "weightOverrides": {
+    "handCheek": 2.0,
+    "handForehead": 0.4
+   },
+   "coverageMin": 0.45,
+   "notes": "Гараа нүүр, духан дээрээ тавьж, урам хугарсан байдлаа илэрхийлнэ.",
+   "provenance": {
+    "memeName": "Facepalm",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Facepalm",
+    "memeEvidenceNote": "Wikipedia documents facepalm as a popular internet meme for frustration or disbelief.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A clean licensed photograph of the gesture; it is not a specific origin frame.",
+    "origin": "A gesture meme rather than a single image template.",
+    "imageType": "photograph",
+    "keyMotion": "Palm covers the face or forehead while the head bows."
+   }
+  },
+  {
+   "templateId": "mic-drop",
+   "file": "File:Barack Obama Mic Drop 2016.jpg",
+   "name": "Mic Drop",
+   "aliases": [
+    "Obama Mic Drop"
+   ],
+   "family": "mic-drop",
+   "categories": [
+    "upper_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "armRaise",
+    "handMouth"
+   ],
+   "weightOverrides": {
+    "armRaise": 1.5,
+    "handMouth": 1.2
+   },
+   "coverageMin": 0.45,
+   "notes": "Барак Обама 2016 оны White House Correspondents’ Dinner дээр микрофоноо өргөөд «Obama out» гэж хэлсэн мөч.",
+   "provenance": {
+    "memeName": "Mic Drop",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Mic_drop",
+    "memeEvidenceNote": "The Wikipedia article credits Obama’s 2016 mic drop with popularising the meme.",
+    "imageRole": "origin-subject",
+    "imageRoleNote": "An official White House frame of the actual Obama mic-drop event. It is public domain.",
+    "origin": "Barack Obama, White House Correspondents’ Dinner, 30 April 2016. Official White House photograph, public domain.",
+    "imageType": "video-still",
+    "keyMotion": "Raise the microphone, deliver the final line, then release or drop the microphone."
+   }
+  },
+  {
+   "templateId": "t-pose",
+   "file": "File:Fursuiters in T-Pose (48499221942) (cropped).jpg",
+   "name": "T-pose",
+   "aliases": [
+    "T Pose",
+    "T-pose Meme"
+   ],
+   "family": "t-pose",
+   "categories": [
+    "full_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "fullBody",
+    "armExtendedSide"
+   ],
+   "weightOverrides": {
+    "armExtendedSide": 1.5
+   },
+   "coverageMin": 0.5,
+   "notes": "Хоёр гараа хажуу тийшээ шулуун сунгаж, хөлөө бага зэрэг ангижирсан байрлалд зогсоно. Wikipedia-гийн T-pose мемийн зураг.",
+   "provenance": {
+    "memeName": "T-pose",
+    "memeEvidence": "https://en.wikipedia.org/wiki/T-pose",
+    "memeEvidenceNote": "The English Wikipedia article has a section “As an Internet meme” and uses this exact cropped photograph as its illustration.",
+    "imageRole": "licensed-illustration",
+    "imageRoleNote": "The image is a licensed photograph of fursuiters in a T-pose; the faces are costumes, so the row is matched from body pose only.",
+    "origin": "The T-pose is a 3D-animation default pose that became an internet meme in 2016–2017; there is no single human origin frame.",
+    "imageType": "photograph",
+    "keyMotion": "Stand upright with both arms straight out horizontally, forming a T; legs slightly apart."
+   }
+  },
+  {
+   "templateId": "slav-squat",
+   "file": "File:Gopnik Fré.jpg",
+   "name": "Slav Squat",
+   "aliases": [
+    "Slav Squatting",
+    "Gopnik Squat"
+   ],
+   "family": "slav-squat",
+   "categories": [
+    "full_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "handsOnKnees",
+    "kneeBend",
+    "legVisible"
+   ],
+   "weightOverrides": {
+    "handsOnKnees": 1.6,
+    "kneeBend": 1.2
+   },
+   "coverageMin": 0.5,
+   "notes": "Өсгий дээрээ гүнзгий бөхийж, өвдгөө ангижирч, гарaa өвдөг дээрээ тавьсан «Slav squat» поз.",
+   "provenance": {
+    "memeName": "Slav Squat",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Gopnik",
+    "memeEvidenceNote": "The Gopnik article states that the “squatting Slav” became an international meme and cites The Economist’s 2019 article on the phenomenon.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A licensed photograph of a person squatting in the gopnik style; it is a pose reference, not a unique origin frame.",
+    "origin": "Gopnik subculture and the “Slav squat” internet meme, peaking around 2017.",
+    "imageType": "photograph",
+    "keyMotion": "Deep squat on the heels, knees apart, hands resting on the knees."
+   }
+  },
+  {
+   "templateId": "hide-the-pain-harold",
+   "file": "File:Arató András.jpg",
+   "name": "Hide the Pain Harold",
+   "aliases": [
+    "Harold",
+    "Hide The Pain Harold"
+   ],
+   "family": "hide-the-pain-harold",
+   "categories": [
+    "head"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "eyeOpen",
+    "headTilt"
+   ],
+   "weightOverrides": {
+    "headTilt": 1.2
+   },
+   "coverageMin": 0.4,
+   "notes": "Алдартай сток зургийн баатар Андраш Арато. Энэ нь түүний зөвшөөрөлтэй хөрөг; анхны сток кадр биш.",
+   "provenance": {
+    "memeName": "Hide the Pain Harold",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Hide_the_Pain_Harold",
+    "memeEvidenceNote": "Wikipedia documents András Arató as the subject of the stock-photo meme.",
+    "imageRole": "licensed-subject-portrait",
+    "imageRoleNote": "A CC BY-SA portrait of the meme’s subject, not the iconic stock frame. The role is recorded so the portrait is not mistaken for the origin image.",
+    "origin": "The original stock-photo series of András Arató is not free-licensed; the catalogue uses this licensed portrait instead.",
+    "imageType": "photograph",
+    "keyMotion": "A strained, ambiguous smile with raised brows and a tilted head."
+   }
+  },
+  {
+   "templateId": "batmanning",
+   "file": "File:BatmanningStudent.jpg",
+   "name": "Batmanning",
+   "aliases": [
+    "Batmanning Plank"
+   ],
+   "family": "batmanning",
+   "categories": [
+    "full_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "torsoAngle",
+    "fullBody"
+   ],
+   "weightOverrides": {
+    "torsoAngle": 1.8
+   },
+   "coverageMin": 0.5,
+   "notes": "Хэвтээ биеэ дээш доош эргүүлж, хөлөө өлгөж, гарaa цээжин дээрээ нугалсан «Batmanning» поз. Planking-ийн бие даасан нэртэй хувилбар.",
+   "provenance": {
+    "memeName": "Batmanning",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Batmanning",
+    "memeEvidenceNote": "The English Wikipedia disambiguation entry identifies Batmanning as a planking variant; the photo is also listed in the Commons Planking category.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A student demonstrating the inverted hanging pose. It is a licensed reference photo, not an origin frame.",
+    "origin": "A 2011 planking variant; no single free origin frame.",
+    "imageType": "photograph",
+    "keyMotion": "Hang upside down by the feet with the torso vertical and arms folded across the chest."
+   }
+  },
+  {
+   "templateId": "shrug",
+   "file": "File:Shrugs.jpg",
+   "name": "Shrug",
+   "aliases": [
+    "Shrugging",
+    "I Don't Know"
+   ],
+   "family": "shrug",
+   "categories": [
+    "upper_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "palmOpen"
+   ],
+   "weightOverrides": {
+    "palmOpen": 2.0,
+    "armRaise": 0.8,
+    "shoulderTilt": 0.4,
+    "kneeBend": 0.15,
+    "handsOnKnees": 0.15,
+    "headTilt": 0.5,
+    "handsTogether": 1.5
+   },
+   "coverageMin": 0.4,
+   "notes": "Мөрөө өргөөд, хоёр алгаа тэнийлгэн «юу гэх вэ» гэсэн байдал гаргана. Алганы дотоод хэсэг камерт харагдана.",
+   "provenance": {
+    "memeName": "Shrug",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Shrug",
+    "memeEvidenceNote": "Wikipedia documents the shrug as a gesture of uncertainty; the shrug emoji and kaomoji are common reaction memes.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A licensed photograph demonstrating the two-palm shrug; it is not a unique origin frame.",
+    "origin": "A gesture and reaction meme with no single origin photograph.",
+    "imageType": "photograph",
+    "keyMotion": "Raise both shoulders, turn the palms up and spread the arms slightly."
+   },
+   "manual": {
+    "signals": {
+     "handsTogether": 0.0
+    },
+    "reason": "Shrug-ийн хоёр алга зайтай, нийлээгүй; Merkel-Raute-ийн нийлсэн гартай андуурахаас сэргийлж тэмдэглэв."
+   }
+  },
+  {
+   "templateId": "cheek-heart",
+   "file": "File:BIBI 2024 TV10 cheek heart.png",
+   "name": "Cheek Heart",
+   "aliases": [
+    "Cheek Heart Pose",
+    "K-pop Cheek Heart"
+   ],
+   "family": "cheek-heart",
+   "categories": [
+    "head",
+    "hand_face"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "handCheek"
+   ],
+   "weightOverrides": {
+    "handCheek": 2.0,
+    "handMouth": 0.5,
+    "handChin": 1.2
+   },
+   "coverageMin": 0.45,
+   "panels": [
+    {
+     "box": [
+      0.15,
+      0.1,
+      0.65,
+      0.65
+     ],
+     "label": "нүүр ба шанааны гар"
+    }
+   ],
+   "notes": "Алгаа шанаа/эрүүнийхээ хажууд тавиад, хуруугаараа жижиг зүрхний хэлбэр гаргана. Нүүр, гар хоёулаа тод харагдана.",
+   "provenance": {
+    "memeName": "Cheek Heart",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Finger_heart",
+    "memeEvidenceNote": "The finger-heart article documents K-pop heart gestures; the cheek heart is the one-hand pose held beside the cheek.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A licensed photo of singer BIBI making the cheek-heart gesture; not a unique origin frame.",
+    "origin": "K-pop fan-culture gesture; no single origin photograph.",
+    "imageType": "photograph",
+    "keyMotion": "Place one hand beside the cheek or chin and curve the fingers into a small heart."
+   }
+  },
+  {
+   "templateId": "heart-hands",
+   "file": "File:151020 트와이스 - 데뷔 쇼케이스 TWICE - Debut Showcase 29.jpg",
+   "name": "Heart Hands",
+   "aliases": [
+    "Hand Heart",
+    "Two-Hand Heart"
+   ],
+   "family": "heart-hands",
+   "categories": [
+    "upper_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "handsTogether"
+   ],
+   "weightOverrides": {
+    "handsTogether": 2.2,
+    "palmOpen": 1.2,
+    "handChin": 1.2,
+    "armRaise": 0.4,
+    "handAcrossChest": 0.4,
+    "handToHead": 0.3,
+    "kneeBend": 0.1,
+    "legVisible": 0.1,
+    "shoulderTilt": 0.3
+   },
+   "coverageMin": 0.45,
+   "panels": [
+    {
+     "box": [
+      0.18,
+      0.03,
+      0.64,
+      0.97
+     ],
+     "label": "нүүр ба гар"
+    }
+   ],
+   "notes": "Хоёр алгаа нийлүүлж зүрх хэлбэр үүсгээд цээжин дээрээ барина. Хоёр гар хоорондоо ойрхон байх нь гол дохио.",
+   "provenance": {
+    "memeName": "Hand Heart",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Hand_heart",
+    "memeEvidenceNote": "Wikipedia documents the hand heart as a gesture forming a heart with the fingers.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A licensed photo of TWICE member Tzuyu making the two-hand heart; not a unique origin frame.",
+    "origin": "A gesture meme with no single origin photograph.",
+    "imageType": "photograph",
+    "keyMotion": "Join both hands in front of the chest and curve the fingers into a heart shape."
+   },
+   "manual": {
+    "signals": {
+     "handChin": 0.0
+    },
+    "reason": "Heart Hands нь цээжин дээр хоёр алга нийлүүлдэг; эрүүнд хүрэхгүй. Merkel-Raute-ийн эрүүний ойролцоох гартай ялгах сөрөг шинж."
+   }
+  },
+  {
+   "templateId": "voguing",
+   "file": "File:Festival Cuir, La Paz - Bolivia 2025 09.jpg",
+   "name": "Voguing",
+   "aliases": [
+    "Vogue",
+    "Vogue Dance"
+   ],
+   "family": "voguing",
+   "categories": [
+    "upper_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "required": [
+    "handToHead",
+    "armRaise"
+   ],
+   "weightOverrides": {
+    "handToHead": 1.8,
+    "armRaise": 1.4,
+    "handRaised": 1.0,
+    "shoulderTilt": 0.5
+   },
+   "coverageMin": 0.4,
+   "panels": [
+    {
+     "box": [
+      0.28,
+      0.18,
+      0.24,
+      0.32
+     ],
+     "label": "дээд бие ба гар"
+    }
+   ],
+   "notes": "Нэг гараа толгойнхоо ард тавиад, нөгөө гараа хажуу тийш сунган, биеэ хазайлган «Vogue» позо гаргана.",
+   "provenance": {
+    "memeName": "Voguing",
+    "memeEvidence": "https://en.wikipedia.org/wiki/Vogue_(dance)",
+    "memeEvidenceNote": "Wikipedia documents vogue as a stylized house dance from Harlem ball culture, widely imitated in pop culture.",
+    "imageRole": "pose-reference",
+    "imageRoleNote": "A licensed performance photo from Festival Cuir; not a unique origin frame.",
+    "origin": "Harlem ballroom culture, 1960s–1980s; no single origin photograph.",
+    "imageType": "photograph",
+    "keyMotion": "Frame the face or head with one hand, extend the other arm and strike a stylized vogue pose."
+   }
+  },
+  {
+   "templateId": "american-gothic",
+   "file": "File:Grant Wood - American Gothic - Google Art Project.jpg",
+   "name": "American Gothic",
+   "aliases": [
+    "Grant Wood American Gothic",
+    "Pitchfork Couple"
+   ],
+   "family": "american-gothic",
+   "categories": [
+    "head"
+   ],
+   "modes": [
+    "find"
+   ],
+   "required": [],
+   "coverageMin": 0.4,
+   "notes": "Хоёр хүн зэрэгцэн зогсож, ноцтой царайлна; нэг нь сэрээ барина. Хоёр хүний зэрэгцээ байрлалыг тусдаа дүрээр харьцуулна.",
+   "panels": [
+    {
+     "box": [
+      0.05,
+      0.2,
+      0.4,
+      0.42
+     ],
+     "label": "эрэгтэй",
+     "roleId": "man",
+     "order": 1
+    },
+    {
+     "box": [
+      0.52,
+      0.1,
+      0.4,
+      0.45
+     ],
+     "label": "эмэгтэй",
+     "roleId": "woman",
+     "order": 2
+    }
+   ],
+   "roles": [
+    {
+     "roleId": "man",
+     "label": "эрэгтэй"
+    },
+    {
+     "roleId": "woman",
+     "label": "эмэгтэй"
+    }
+   ],
+   "provenance": {
+    "memeName": "American Gothic",
+    "memeEvidence": "https://en.wikipedia.org/wiki/American_Gothic",
+    "memeEvidenceNote": "Grant Wood-ийн алдартай уран зураг олон пароди, мемд ашиглагдсан; хоёр хүн зэрэгцсэн эх зохиомж.",
+    "imageRole": "origin",
+    "imageRoleNote": "Art Institute of Chicago-ийн нээлттэй public-domain хуулбар.",
+    "origin": "Grant Wood, 1930. Public domain.",
+    "imageType": "painting",
+    "keyMotion": "Two figures side by side; man holds a pitchfork, both face the camera."
+   }
   }
  ]
 }

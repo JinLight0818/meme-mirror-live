@@ -1,7 +1,49 @@
 {
-  "schemaVersion": 1,
-  "updatedAt": "2026-12-03",
-  "reviewedBy": "agent",
-  "notes": "Each decision is by an agent, not a human. Use decision=same|different, reason, by, and optional canonical=<a|b>. Unlisted borderline pairs stay excluded from the published index. Exact SHA-256 cannot be marked different.",
-  "decisions": []
+ "notes": "Each decision is by an agent, not a human. Use decision=same|different. Unlisted borderline pairs stay excluded from the published index.",
+ "decisions": [
+  {
+   "a": "dab",
+   "b": "facepalm",
+   "decision": "different",
+   "reason": "Dab is a full-body dance pose with one arm extended sideways; Facepalm is a hand-to-face frustration gesture. The 16-bit pHash match is a mirrored whole-frame coincidence, not the same source or meme.",
+   "by": "agent",
+   "checkedAt": "2026-12-03"
+  },
+  {
+   "a": "facepalm",
+   "b": "batmanning",
+   "decision": "different",
+   "reason": "Facepalm is an upright hand-to-face portrait; Batmanning is an inverted full-body planking variant. The 16-bit centre-crop match is a low-information crop collision, not a shared source.",
+   "by": "agent",
+   "checkedAt": "2026-12-03"
+  },
+  {
+   "a": "hide-the-pain-harold",
+   "b": "heart-hands",
+   "decision": "different",
+   "reason": "Портрет Андраш Арато ба K-pop хоёр гарны зүрхний поз; pHash 18, ORB/RANSAC inlier 5 (сул). Нэг эх биш.",
+   "by": "agent"
+  },
+  {
+   "a": "cheek-heart",
+   "b": "voguing",
+   "decision": "different",
+   "reason": "Хацар дээрх нэг гарны зүрх ба voguing-ийн толгой/гар поз; pHash 16, inlier 6 (сул). Нэг эх биш.",
+   "by": "agent"
+  },
+  {
+   "a": "t-pose",
+   "b": "american-gothic",
+   "decision": "different",
+   "reason": "T-pose fursuit group vs Grant Wood American Gothic painting; pHash 18, ORB inliers 5, distinct sources.",
+   "by": "agent"
+  },
+  {
+   "a": "voguing",
+   "b": "american-gothic",
+   "decision": "different",
+   "reason": "Voguing performance vs American Gothic painting; pHash 18, ORB inliers 6, distinct sources.",
+   "by": "agent"
+  }
+ ]
 }

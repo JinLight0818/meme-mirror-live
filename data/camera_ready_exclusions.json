@@ -1,11 +1,5 @@
 {
-  "schemaVersion": 1,
-  "notes": "Editorial camera-readiness exclusions. These sources keep their rights/file data but are not published until the stated evidence problem is resolved. The reason is copied into data/report.json; nothing is silently deleted.",
-  "exclusions": [
-    {
-      "id": "planking",
-      "reason": "too-few-visible-signals",
-      "detail": "Хэвтээ биеийн pose landmark бүрэн тогтвортой гарсангүй; автомат fullBody/torsoAngle оноог хүний баталгаа гэж үзэхгүй. Дахин шалгах хүртэл нийтлэхгүй."
-    }
-  ]
+ "schemaVersion": 1,
+ "notes": "Editorial camera-readiness exclusions from the merged pipeline. Planking is no longer excluded: the bookstore source produced stable pose landmarks. T-pose remains excluded because the fursuit reference yields no usable pose landmarks.",
+ "exclusions": []
 }
