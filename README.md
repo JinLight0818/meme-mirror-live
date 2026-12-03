@@ -165,7 +165,7 @@ npm run test:e2e           # production build + fake camera + worker/runtime/pri
 | `npm test` | 32/32 OK |
 | `npm run test:python` | 14/14 OK |
 | `npm run catalog:verify` | 6/6 индекс, preview, license, attribution OK; 994 зөрүүг warning-оор мэдээлсэн |
-| `npm run test:e2e` | `browser-smoke` OK; `fake-camera-e2e` OK; `runtime-e2e` OK (94 GET, 0 POST, 0 WebSocket). Worker inference, main-thread fallback, stop/hidden cleanup, camera denied/not-found, model fetch failure, lazy PNG export, mobile 390×844/landscape 844×390 emulation, production subpath asset/content шалгалт. |
+| `npm run test:e2e` | `browser-smoke` OK; `fake-camera-e2e` OK; `runtime-e2e` OK (94–95 GET, 0 POST, 0 WebSocket). Worker inference, main-thread fallback, stop/hidden cleanup, camera denied/not-found, model fetch failure, lazy PNG export, mobile 390×844/landscape 844×390 emulation, production subpath asset/content шалгалт. |
 | Fake camera live | Chrome 157 + 640×480 Y4M fixture; Merkel-Raute 60/100; camera-ready **0.9 сек**, first match **1.7 сек** (ачаалсан орчин, cold) |
 | Worker vs main | preview 15 FPS vs 9–11; inference p50 79–83ms vs 92–157ms; p95 141–149ms vs 115–281ms; rAF 60 vs 20–23; 12 сек дэх long task 0–117ms vs 9.9–11.0 сек. Дэлгэрэнгүй: `docs/browser-runtime.md` |
 | Live HTTPS | `https://jinlight0818.github.io/meme-mirror-live/` дээр fake camera-аар **Merkel-Raute 60/100**, console error 0; model, WASM, WebP бүгд 200 |
