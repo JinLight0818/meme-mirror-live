@@ -23,7 +23,7 @@ import type {
  * - hands and poses are associated with the correct face before signals are
  *   merged, so a second person's hand cannot modify the largest face.
  */
-export const FEATURE_MODEL = "mediapipe-tasks-1.2.3/features-5";
+export const FEATURE_MODEL = "mediapipe-tasks-1.2.3/features-6";
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 const dist2 = (a: Point3, b: Point3, aspect: number) => {
@@ -346,7 +346,11 @@ function poseSignals(pose: RawPose, aspect: number, signals: SignalMap, qualitie
       const straight = clamp((angleAt(side.shoulder, side.elbow, side.wrist, aspect) - 2.25) / 0.65);
       const lateral = Math.abs((side.wrist.x - side.shoulder.x) * aspect) / torso;
       const level = Math.abs(side.wrist.y - side.shoulder.y) / torso;
-      extended = Math.max(extended, straight * clamp(lateral / 0.65) * clamp(1 - level / 0.65));
+      // Elevation from horizontal: full credit up to 60°, none at 90° (an arm straight
+      // overhead is armRaise, not a side extension). The old `1 - level / 0.65` term
+      // cut every arm above ~25°, so a diagonal dab arm never counted (B4).
+      const sideways = clamp((Math.PI / 2 - Math.atan2(level, lateral)) / (Math.PI / 6));
+      extended = Math.max(extended, straight * clamp(lateral / 0.65) * sideways);
     }
     if (extended > 0.2) {
       signals.armExtendedSide = clamp(extended);

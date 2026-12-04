@@ -1,11 +1,11 @@
 {
  "reportSchemaVersion": 1,
  "generatedAt": "2026-12-04T02:31:05+00:00",
- "featureModel": "mediapipe-tasks-1.2.3/features-5",
+ "featureModel": "mediapipe-tasks-1.2.3/features-6",
  "schemaVersion": 2,
  "indexSchemaVersion": 2,
- "buildFingerprint": "6b40a55c3591663f72bf7ac04f13c831907d717ad6485b3a0183cdcb447b428a",
- "contentSha256": "1d96531509506b556c83578d20e56de50d582e36b1ce86082742dc9001b0512a",
+ "buildFingerprint": "acc86a53ce59ad17699197c641b15ac186e9feebf0b12dfef36587c5b57c7d5c",
+ "contentSha256": "ad12a101ef94454ed8ea447936062b0cfc0b19d8858403fb1ecaacd42185aca3",
  "target": 1000,
  "counts": {
   "curatedSources": 26,
