@@ -53,6 +53,10 @@ export const STABILITY = {
   holdMs: 650,
   minMargin: 5,
   switchCooldownMs: 800,
+  strongMargin: 12,
+  strongConsecutive: 3,
+  strongHoldMs: 240,
+  strongCooldownMs: 400,
   clearAfterMs: 900,
   lowConfidenceClearMs: 1600,
 } as const;

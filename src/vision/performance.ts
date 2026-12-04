@@ -112,3 +112,19 @@ export function selectDetectionProfile(input: DetectionProfileInput): DetectionP
     reason: "default",
   };
 }
+
+/** Apply a bounded cadence from recent inference p95 once enough samples exist. */
+export function adaptDetectionProfile(input: DetectionProfileInput, stats: { n: number; p95: number }): DetectionProfile {
+  if (stats.n < 20) {
+    return {
+      inputMaxWidth: input.currentWidth ?? DETECTION.inputMaxWidth,
+      intervalMs: input.currentInterval ?? DETECTION.intervalMs,
+      reason: "collecting-samples",
+    };
+  }
+  const profile = selectDetectionProfile({ ...input, lastInferenceMs: stats.p95 });
+  return {
+    ...profile,
+    intervalMs: Math.max(DETECTION.minIntervalMs, Math.min(DETECTION.maxIntervalMs, Math.round(stats.p95 * 1.1))),
+  };
+}

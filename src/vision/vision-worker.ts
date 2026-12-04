@@ -6,7 +6,8 @@ import {
   PoseLandmarker,
 } from "@mediapipe/tasks-vision";
 import type { RawHand, RawObservation } from "../types";
-import { installWasmFetchCache } from "./fetch-cache";
+import { installWasmFetchCache, prefetchWasm, startModelFetches } from "./fetch-cache";
+import { summarizeDelegates } from "./delegate";
 import { HandCache } from "./hand-cache";
 import { faceResult, handResult, hardwareWebglAvailable, poseResult } from "./landmarks";
 import type {
@@ -64,7 +65,7 @@ let face: FaceLandmarker | null = null;
 let hand: HandLandmarker | null = null;
 let pose: PoseLandmarker | null = null;
 let options: DetectorOptions = { maxPeople: 1, useGpu: true, handMaxAgeMs: 1200 };
-let delegate: "GPU" | "CPU" = "CPU";
+const delegates = new Set<"GPU" | "CPU">();
 let lastTimestamp = 0;
 const handCache = new HandCache<RawHand>();
 let currentSession = 0;
@@ -103,10 +104,12 @@ async function load(request: InitRequest): Promise<void> {
   const root = request.base.replace(/\/?$/, "/");
   const wasmPath = `${root}wasm`;
   const models = `${root}models`;
+  const modelBytes = startModelFetches(root);
   progress("wasm", "MediaPipe WASM ачаалж байна…");
   let fileset;
   try {
     fileset = await FilesetResolver.forVisionTasks(wasmPath);
+    await prefetchWasm(fileset.wasmBinaryPath);
   } catch (e) {
     throw Object.assign(new Error((e as Error).message || "Worker WASM ачаалагдсангүй."), {
       stage: "wasm",
@@ -119,24 +122,26 @@ async function load(request: InitRequest): Promise<void> {
     if (useGpu) {
       try {
         const instance = await factory("GPU");
-        delegate = "GPU";
+        delegates.add("GPU");
         return instance;
       } catch (e) {
         warnings.push(`${label}: GPU ажилласангүй, CPU руу шилжлээ.`);
-        delegate = "CPU";
         console.warn("worker", label, e);
       }
     }
     const instance = await factory("CPU");
-    if (!useGpu) delegate = "CPU";
+    delegates.add("CPU");
     return instance;
   };
 
+  // Downloads overlap; graph construction stays sequential because MediaPipe
+  // shares ModuleFactory state inside this worker.
   progress("face", "Нүүрний загвар ачаалж байна…");
   try {
+    const bytes = new Uint8Array(await modelBytes.face);
     face = await create("face", (d) =>
       FaceLandmarker.createFromOptions(fileset, {
-        baseOptions: { modelAssetPath: `${models}/face_landmarker.task`, delegate: d },
+        baseOptions: { modelAssetBuffer: bytes, delegate: d },
         runningMode: "VIDEO",
         numFaces: options.maxPeople,
         outputFaceBlendshapes: true,
@@ -151,9 +156,10 @@ async function load(request: InitRequest): Promise<void> {
 
   progress("pose", "Биеийн загвар ачаалж байна…");
   try {
+    const bytes = new Uint8Array(await modelBytes.pose);
     pose = await create("pose", (d) =>
       PoseLandmarker.createFromOptions(fileset, {
-        baseOptions: { modelAssetPath: `${models}/pose_landmarker_lite.task`, delegate: d },
+        baseOptions: { modelAssetBuffer: bytes, delegate: d },
         runningMode: "VIDEO",
         numPoses: options.maxPeople,
       }),
@@ -167,9 +173,10 @@ async function load(request: InitRequest): Promise<void> {
 
   progress("hand", "Гарын загвар ачаалж байна…");
   try {
+    const bytes = new Uint8Array(await modelBytes.hand);
     hand = await create("hand", (d) =>
       HandLandmarker.createFromOptions(fileset, {
-        baseOptions: { modelAssetPath: `${models}/hand_landmarker.task`, delegate: d },
+        baseOptions: { modelAssetBuffer: bytes, delegate: d },
         runningMode: "VIDEO",
         // One person can still use both hands (Merkel-Raute, dab, …).
         numHands: Math.max(2, options.maxPeople),
@@ -183,7 +190,7 @@ async function load(request: InitRequest): Promise<void> {
   const ready: ReadyResponse = {
     type: "ready",
     loadMs: performance.now() - started,
-    delegate,
+    delegate: summarizeDelegates(delegates),
     warnings: warnings.slice(),
     hand: !!hand,
     resources: resources(),

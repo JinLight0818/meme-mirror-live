@@ -8,6 +8,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync, copyFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import versions from "../src/vision/asset-versions.json" with { type: "json" };
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const wasmSrc = join(root, "node_modules", "@mediapipe", "tasks-vision", "wasm");
@@ -18,17 +19,17 @@ const MODELS = [
   {
     name: "face_landmarker.task",
     url: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
-    sha256: "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+    sha256: versions["face_landmarker.task"],
   },
   {
     name: "hand_landmarker.task",
     url: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
-    sha256: "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+    sha256: versions["hand_landmarker.task"],
   },
   {
     name: "pose_landmarker_lite.task",
     url: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
-    sha256: "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+    sha256: versions["pose_landmarker_lite.task"],
   },
 ];
 
@@ -80,7 +81,10 @@ async function main() {
     const src = join(wasmSrc, file);
     const dst = join(wasmDest, file);
     if (!existsSync(src)) throw new Error(`Missing wasm file: ${src}`);
-    if (existsSync(dst) && statSync(dst).size === statSync(src).size) {
+    if (versions[file] && digest(src) !== versions[file]) {
+      throw new Error(`WASM checksum changed for ${file}; update asset-versions.json after verifying the dependency.`);
+    }
+    if (existsSync(dst) && (versions[file] ? digest(dst) === versions[file] : statSync(dst).size === statSync(src).size)) {
       console.log(`  ✓ ${file} (cached)`);
       continue;
     }
