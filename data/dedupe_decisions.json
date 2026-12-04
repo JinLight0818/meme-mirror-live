@@ -18,18 +18,68 @@
    "checkedAt": "2026-12-03"
   },
   {
+   "a": "voguing",
+   "b": "nae-nae",
+   "decision": "different",
+   "reason": "Voguing is a solo stylised pose with one hand framing the head; Nae Nae is a group stage dance with one arm raised. The 16-bit crop match is not a shared source or concept.",
+   "by": "agent",
+   "checkedAt": "2026-12-03"
+  },
+  {
+   "a": "duck-face",
+   "b": "jazz-hands",
+   "decision": "different",
+   "reason": "Duck Face is a head-and-lips selfie pose; Jazz Hands is a two-palm performance gesture. The 18-bit mirrored/crop match is a low-information collision.",
+   "by": "agent",
+   "checkedAt": "2026-12-03"
+  },
+  {
+   "a": "t-pose",
+   "b": "jojo-pose",
+   "decision": "different",
+   "reason": "T-pose is a horizontal-arm fursuit group; JoJo pose is a fashion pose with one hand near the face. The 18-bit crop/mirror match has only 6 ORB inliers and is a low-information collision.",
+   "by": "agent",
+   "checkedAt": "2026-12-04"
+  },
+  {
    "a": "hide-the-pain-harold",
    "b": "heart-hands",
    "decision": "different",
-   "reason": "Портрет Андраш Арато ба K-pop хоёр гарны зүрхний поз; pHash 18, ORB/RANSAC inlier 5 (сул). Нэг эх биш.",
-   "by": "agent"
+   "reason": "Hide the Pain Harold is a head-and-shoulders portrait; heart-hands is a two-hand gesture. The shared light background/crop is not a shared source.",
+   "by": "agent",
+   "checkedAt": "2026-12-04"
   },
   {
    "a": "cheek-heart",
    "b": "voguing",
    "decision": "different",
-   "reason": "Хацар дээрх нэг гарны зүрх ба voguing-ийн толгой/гар поз; pHash 16, inlier 6 (сул). Нэг эх биш.",
-   "by": "agent"
+   "reason": "Cheek heart is a hand-on-cheek close-up; voguing is a full-body stylised dance pose. The 16-bit panel-crop match has only 6 ORB inliers.",
+   "by": "agent",
+   "checkedAt": "2026-12-04"
+  },
+  {
+   "a": "voguing",
+   "b": "kamehameha",
+   "decision": "different",
+   "reason": "Voguing is a solo hand-to-head pose; Kamehameha is a full-body cosplay energy-blast pose. Different concepts and sources.",
+   "by": "agent",
+   "checkedAt": "2026-12-04"
+  },
+  {
+   "a": "voguing",
+   "b": "jazz-hands",
+   "decision": "different",
+   "reason": "Voguing is a hand-to-head pose; jazz hands is a two-palm performance gesture. The 18-bit crop match has only 6 ORB inliers.",
+   "by": "agent",
+   "checkedAt": "2026-12-04"
+  },
+  {
+   "a": "finger-heart",
+   "b": "nae-nae",
+   "decision": "different",
+   "reason": "Finger heart is a close-up hand gesture; Nae Nae is a full-body group dance. Different concepts and sources.",
+   "by": "agent",
+   "checkedAt": "2026-12-04"
   },
   {
    "a": "t-pose",

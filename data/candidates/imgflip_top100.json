@@ -1,6 +1,6 @@
 {
  "source": "https://api.imgflip.com/get_memes",
- "fetchedAt": "2026-12-03T16:23:49+00:00",
+ "fetchedAt": "2026-12-03T16:09:10+00:00",
  "apiRights": "API provides template metadata and URLs; it does not grant redistribution rights for the images.",
  "status": "candidate-only",
  "count": 100,

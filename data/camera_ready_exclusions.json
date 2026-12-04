@@ -1,5 +1,5 @@
 {
- "schemaVersion": 1,
- "notes": "Editorial camera-readiness exclusions from the merged pipeline. Planking is no longer excluded: the bookstore source produced stable pose landmarks. T-pose remains excluded because the fursuit reference yields no usable pose landmarks.",
+ "schemaVersion": 2,
+ "notes": "Editorial camera-readiness exclusions. These sources keep their rights/file data but are not published until the stated evidence problem is resolved. An empty list means every rights-cleared source passed the automated readiness gate. planking was rechecked on 2026-12-03 after replacing the source with File:Planking in a bookstore.jpg: fresh IMAGE-mode extraction found fullBody=1 and torsoAngle=1.0 at 0/90/180/270 degrees, and all nine upright counterexamples stayed upright. The experiment is stored in data/planking_experiment.json. This is still an agent check, not a human trial.",
  "exclusions": []
 }

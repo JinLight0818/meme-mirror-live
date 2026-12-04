@@ -1,0 +1,1471 @@
+{
+ "generatedAt": "2026-12-03T16:09:26.980Z",
+ "featureModel": "mediapipe-tasks-1.2.3/features-4",
+ "method": "Rotate reference, detect raw landmarks, map points back to original coordinates, then call the shared extractObservation().",
+ "experiment": [
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 0,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 960,
+    "height": 721
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 1,
+   "observedTorsoAngle": 1,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.6126401424407959,
+   "signals": {
+    "armRaise": 0.912,
+    "handsBothRaised": 1,
+    "handRaised": 1,
+    "handsOnKnees": 0.3227,
+    "kneeBend": 0.2472,
+    "lean": 0.161,
+    "torsoAngle": 1,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.3669,
+    "legVisible": 0.6126,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 90,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 721,
+    "height": 960
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 1,
+   "observedTorsoAngle": 1,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.4544749200344086,
+   "signals": {
+    "armRaise": 0.8456,
+    "handsBothRaised": 1,
+    "handRaised": 1,
+    "handsOnKnees": 0.4136,
+    "kneeBend": 0.4595,
+    "lean": 0.1642,
+    "torsoAngle": 1,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.4003,
+    "legVisible": 0.4545,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 180,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 960,
+    "height": 721
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": true,
+   "computedTorsoAngle": 1,
+   "observedTorsoAngle": 1,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.5014079570770263,
+   "signals": {
+    "armRaise": 0.9434,
+    "handsBothRaised": 1,
+    "handRaised": 1,
+    "handsOnKnees": 0.2297,
+    "lean": 0.1986,
+    "torsoAngle": 1,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.3171,
+    "legVisible": 0.5014,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 270,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 721,
+    "height": 960
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 1,
+   "observedTorsoAngle": 1,
+   "bodyVisible": true,
+   "fullBody": null,
+   "legVisible": 0.3438529074192047,
+   "signals": {
+    "armRaise": 0.9427,
+    "handsBothRaised": 1,
+    "handRaised": 1,
+    "handsOnKnees": 0.3261,
+    "kneeBend": 0.8586,
+    "lean": 0.1775,
+    "torsoAngle": 1,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.4424,
+    "legVisible": 0.3439
+   }
+  },
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 15,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 960,
+    "height": 814
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": true,
+   "computedTorsoAngle": 1,
+   "observedTorsoAngle": 1,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.6180860638618468,
+   "signals": {
+    "armRaise": 0.6332,
+    "handsBothRaised": 0,
+    "handRaised": 1,
+    "handsOnKnees": 0.5869,
+    "lean": 0.1452,
+    "torsoAngle": 1,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.5586,
+    "legVisible": 0.6181,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 30,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 960,
+    "height": 890
+   },
+   "poseCount": 0,
+   "keypoints": 0,
+   "shouldersVisible": false,
+   "hipsVisible": false,
+   "anklesVisible": false,
+   "computedTorsoAngle": null,
+   "observedTorsoAngle": null,
+   "bodyVisible": false,
+   "fullBody": null,
+   "legVisible": null,
+   "signals": {}
+  },
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 45,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 960,
+    "height": 960
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 1,
+   "observedTorsoAngle": 1,
+   "bodyVisible": true,
+   "fullBody": null,
+   "legVisible": 0.34998565912246704,
+   "signals": {
+    "armRaise": 0.8981,
+    "handsBothRaised": 0,
+    "handRaised": 1,
+    "handsOnKnees": 0.4537,
+    "kneeBend": 0.6842,
+    "lean": 0.2276,
+    "torsoAngle": 1,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.5245,
+    "legVisible": 0.35
+   }
+  },
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 315,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 960,
+    "height": 960
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 1,
+   "observedTorsoAngle": 1,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.44199501872062685,
+   "signals": {
+    "armRaise": 0.7403,
+    "handsBothRaised": 0,
+    "handRaised": 1,
+    "handsOnKnees": 0.2757,
+    "kneeBend": 0.2606,
+    "lean": 0.1284,
+    "torsoAngle": 1,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.2498,
+    "legVisible": 0.442,
+    "fullBody": 1
+   }
+  }
+ ],
+ "resolutions": [
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 0,
+   "maxSide": 640,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 640,
+    "height": 481
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 1,
+   "observedTorsoAngle": 1,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.5833765029907227,
+   "signals": {
+    "armRaise": 0.8983,
+    "handsBothRaised": 1,
+    "handRaised": 1,
+    "handsOnKnees": 0.2847,
+    "kneeBend": 0.2555,
+    "lean": 0.161,
+    "torsoAngle": 1,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.3626,
+    "legVisible": 0.5834,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 90,
+   "maxSide": 640,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 481,
+    "height": 640
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 0.9999,
+   "observedTorsoAngle": 0.9999,
+   "bodyVisible": true,
+   "fullBody": null,
+   "legVisible": 0.450525289773941,
+   "signals": {
+    "armRaise": 0.856,
+    "handsBothRaised": 0,
+    "handRaised": 1,
+    "handsOnKnees": 0.2237,
+    "lean": 0.1461,
+    "torsoAngle": 0.9999,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.5162,
+    "legVisible": 0.4505
+   }
+  },
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 270,
+   "maxSide": 640,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 481,
+    "height": 640
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": true,
+   "computedTorsoAngle": 1,
+   "observedTorsoAngle": 1,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.6116369605064392,
+   "signals": {
+    "armRaise": 0.9008,
+    "handsBothRaised": 1,
+    "handRaised": 1,
+    "handsOnKnees": 0.2759,
+    "lean": 0.1891,
+    "torsoAngle": 1,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.4206,
+    "legVisible": 0.6116,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 0,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 960,
+    "height": 721
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 1,
+   "observedTorsoAngle": 1,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.6126401424407959,
+   "signals": {
+    "armRaise": 0.912,
+    "handsBothRaised": 1,
+    "handRaised": 1,
+    "handsOnKnees": 0.3227,
+    "kneeBend": 0.2472,
+    "lean": 0.161,
+    "torsoAngle": 1,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.3669,
+    "legVisible": 0.6126,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 90,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 721,
+    "height": 960
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 1,
+   "observedTorsoAngle": 1,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.4544749200344086,
+   "signals": {
+    "armRaise": 0.8456,
+    "handsBothRaised": 1,
+    "handRaised": 1,
+    "handsOnKnees": 0.4136,
+    "kneeBend": 0.4595,
+    "lean": 0.1642,
+    "torsoAngle": 1,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.4003,
+    "legVisible": 0.4545,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 270,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 721,
+    "height": 960
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 1,
+   "observedTorsoAngle": 1,
+   "bodyVisible": true,
+   "fullBody": null,
+   "legVisible": 0.3438529074192047,
+   "signals": {
+    "armRaise": 0.9427,
+    "handsBothRaised": 1,
+    "handRaised": 1,
+    "handsOnKnees": 0.3261,
+    "kneeBend": 0.8586,
+    "lean": 0.1775,
+    "torsoAngle": 1,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.4424,
+    "legVisible": 0.3439
+   }
+  },
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 0,
+   "maxSide": 1280,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 1280,
+    "height": 961
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 1,
+   "observedTorsoAngle": 1,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.5089747428894043,
+   "signals": {
+    "armRaise": 0.8954,
+    "handsBothRaised": 1,
+    "handRaised": 1,
+    "handsOnKnees": 0.2061,
+    "kneeBend": 0.7308,
+    "lean": 0.1478,
+    "torsoAngle": 1,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.3059,
+    "legVisible": 0.509,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 90,
+   "maxSide": 1280,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 961,
+    "height": 1280
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 1,
+   "observedTorsoAngle": 1,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.48111444115638735,
+   "signals": {
+    "armRaise": 0.857,
+    "handsBothRaised": 1,
+    "handRaised": 1,
+    "handsOnKnees": 0.3894,
+    "kneeBend": 0.3782,
+    "lean": 0.1359,
+    "torsoAngle": 1,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.3562,
+    "legVisible": 0.4811,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 270,
+   "maxSide": 1280,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 961,
+    "height": 1280
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 1,
+   "observedTorsoAngle": 1,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.6058544516563416,
+   "signals": {
+    "armRaise": 0.9192,
+    "handsBothRaised": 1,
+    "handRaised": 1,
+    "handsOnKnees": 0.2977,
+    "lean": 0.1888,
+    "torsoAngle": 1,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.4301,
+    "legVisible": 0.6059,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 0,
+   "maxSide": 1920,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 1920,
+    "height": 1442
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": true,
+   "computedTorsoAngle": 1,
+   "observedTorsoAngle": 1,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.661099660396576,
+   "signals": {
+    "armRaise": 0.9048,
+    "handsBothRaised": 1,
+    "handRaised": 1,
+    "handsOnKnees": 0.3791,
+    "lean": 0.1403,
+    "torsoAngle": 1,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.4381,
+    "legVisible": 0.6611,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 90,
+   "maxSide": 1920,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 1442,
+    "height": 1920
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 1,
+   "observedTorsoAngle": 1,
+   "bodyVisible": true,
+   "fullBody": null,
+   "legVisible": 0.4316050171852112,
+   "signals": {
+    "armRaise": 0.8607,
+    "handsBothRaised": 1,
+    "handRaised": 1,
+    "handsOnKnees": 0.3246,
+    "kneeBend": 0.3873,
+    "lean": 0.1708,
+    "torsoAngle": 1,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.4269,
+    "legVisible": 0.4316
+   }
+  },
+  {
+   "name": "planking",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/planking.jpg",
+   "angle": 270,
+   "maxSide": 1920,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1442
+   },
+   "rotated": {
+    "width": 1442,
+    "height": 1920
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": true,
+   "computedTorsoAngle": 1,
+   "observedTorsoAngle": 1,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.6324741840362549,
+   "signals": {
+    "armRaise": 0.9113,
+    "handsBothRaised": 1,
+    "handRaised": 1,
+    "handsOnKnees": 0.2892,
+    "lean": 0.1998,
+    "torsoAngle": 1,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.4512,
+    "legVisible": 0.6325,
+    "fullBody": 1
+   }
+  }
+ ],
+ "counterexamples": [
+  {
+   "name": "dab",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/dab.jpg",
+   "angle": 0,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 2877
+   },
+   "rotated": {
+    "width": 641,
+    "height": 960
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": true,
+   "computedTorsoAngle": 0.2435,
+   "observedTorsoAngle": 0.2435,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.9843586325645446,
+   "signals": {
+    "armRaise": 1,
+    "handsBothRaised": 0,
+    "handRaised": 1,
+    "handAcrossChest": 0.5011,
+    "handToHead": 0.4573,
+    "kneeBend": 0.263,
+    "lean": 0.5593,
+    "torsoAngle": 0.2435,
+    "shoulderTilt": -1,
+    "handsOnHips": 0,
+    "legVisible": 0.9844,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "dab",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/dab.jpg",
+   "angle": 90,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 2877
+   },
+   "rotated": {
+    "width": 960,
+    "height": 641
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": true,
+   "computedTorsoAngle": 0.1675,
+   "observedTorsoAngle": 0.1675,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.9892435073852539,
+   "signals": {
+    "armRaise": 1,
+    "handsBothRaised": 0,
+    "handRaised": 1,
+    "handAcrossChest": 0.3582,
+    "kneeBend": 0.2864,
+    "lean": 0.3897,
+    "torsoAngle": 0.1675,
+    "shoulderTilt": -1,
+    "handsOnHips": 0,
+    "legVisible": 0.9892,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "dab",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/dab.jpg",
+   "angle": 270,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 2877
+   },
+   "rotated": {
+    "width": 960,
+    "height": 641
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": true,
+   "computedTorsoAngle": 0.2482,
+   "observedTorsoAngle": 0.2482,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.987986969947815,
+   "signals": {
+    "armRaise": 1,
+    "handsBothRaised": 0,
+    "handRaised": 1,
+    "handAcrossChest": 0.4522,
+    "handToHead": 0.4463,
+    "kneeBend": 0.2972,
+    "lean": 0.5694,
+    "torsoAngle": 0.2482,
+    "shoulderTilt": -1,
+    "handsOnHips": 0,
+    "legVisible": 0.988,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "ice-bucket-challenge",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/ice-bucket-challenge.jpg",
+   "angle": 0,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1000,
+    "height": 1500
+   },
+   "rotated": {
+    "width": 640,
+    "height": 960
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 0.1692,
+   "observedTorsoAngle": 0.1692,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.5026845097541809,
+   "signals": {
+    "armRaise": 0.5244,
+    "handsBothRaised": 0,
+    "handRaised": 0,
+    "armExtendedSide": 0.7668,
+    "lean": 0.3939,
+    "torsoAngle": 0.1692,
+    "shoulderTilt": -1,
+    "handsOnHips": 0.545,
+    "legVisible": 0.5027,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "ice-bucket-challenge",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/ice-bucket-challenge.jpg",
+   "angle": 90,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1000,
+    "height": 1500
+   },
+   "rotated": {
+    "width": 960,
+    "height": 640
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 0.3277,
+   "observedTorsoAngle": 0.3277,
+   "bodyVisible": true,
+   "fullBody": null,
+   "legVisible": null,
+   "signals": {
+    "armRaise": 0.7253,
+    "handsBothRaised": 0,
+    "handRaised": 1,
+    "armExtendedSide": 0.5148,
+    "handsOnKnees": 0.0484,
+    "lean": 0.7384,
+    "torsoAngle": 0.3277,
+    "shoulderTilt": -1,
+    "handsOnHips": 0.2646
+   }
+  },
+  {
+   "name": "ice-bucket-challenge",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/ice-bucket-challenge.jpg",
+   "angle": 270,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1000,
+    "height": 1500
+   },
+   "rotated": {
+    "width": 960,
+    "height": 640
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 0.2015,
+   "observedTorsoAngle": 0.2015,
+   "bodyVisible": true,
+   "fullBody": null,
+   "legVisible": 0.37308520674705503,
+   "signals": {
+    "armRaise": 0.71,
+    "handsBothRaised": 0,
+    "handRaised": 1,
+    "armExtendedSide": 0.4008,
+    "lean": 0.4669,
+    "torsoAngle": 0.2015,
+    "shoulderTilt": -1,
+    "handsOnHips": 0,
+    "legVisible": 0.3731
+   }
+  },
+  {
+   "name": "mic-drop",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/mic-drop.jpg",
+   "angle": 0,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1072
+   },
+   "rotated": {
+    "width": 960,
+    "height": 536
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 0.023,
+   "observedTorsoAngle": 0.023,
+   "bodyVisible": true,
+   "fullBody": null,
+   "legVisible": null,
+   "signals": {
+    "smile": 0.2352,
+    "frown": 0.0001,
+    "mouthOpen": 0.0155,
+    "pucker": 0.5192,
+    "browRaise": 0.0008,
+    "eyeOpen": 0.949,
+    "headTilt": -0.1613,
+    "handCheek": 0,
+    "handMouth": 0.7927,
+    "handChin": 0.0317,
+    "handEar": 0,
+    "handForehead": 0,
+    "handNose": 0.1915,
+    "pointing": 0,
+    "palmOpen": 0,
+    "armRaise": 0.576,
+    "handsBothRaised": 0,
+    "handRaised": 0,
+    "handAcrossChest": 0.5348,
+    "handToHead": 0.3192,
+    "lean": -0.0202,
+    "torsoAngle": 0.023,
+    "shoulderTilt": 1,
+    "handsOnHips": 0
+   }
+  },
+  {
+   "name": "mic-drop",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/mic-drop.jpg",
+   "angle": 90,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1072
+   },
+   "rotated": {
+    "width": 536,
+    "height": 960
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 0.0016,
+   "observedTorsoAngle": 0.0016,
+   "bodyVisible": true,
+   "fullBody": null,
+   "legVisible": null,
+   "signals": {
+    "armRaise": 0.5596,
+    "handsBothRaised": 0,
+    "handRaised": 0,
+    "handAcrossChest": 0.5489,
+    "handToHead": 0.3731,
+    "lean": -0.0014,
+    "torsoAngle": 0.0016,
+    "shoulderTilt": 1,
+    "handsOnHips": 0
+   }
+  },
+  {
+   "name": "mic-drop",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/mic-drop.jpg",
+   "angle": 270,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1072
+   },
+   "rotated": {
+    "width": 536,
+    "height": 960
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": false,
+   "computedTorsoAngle": 0.0079,
+   "observedTorsoAngle": 0.0079,
+   "bodyVisible": true,
+   "fullBody": null,
+   "legVisible": null,
+   "signals": {
+    "armRaise": 0.5766,
+    "handsBothRaised": 0,
+    "handRaised": 0,
+    "handAcrossChest": 0.5179,
+    "handToHead": 0.2913,
+    "lean": -0.0069,
+    "torsoAngle": 0.0079,
+    "shoulderTilt": 1,
+    "handsOnHips": 0
+   }
+  }
+ ],
+ "poseVariants": [
+  {
+   "name": "merkel-raute",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/merkel-raute.jpg",
+   "angle": 0,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1279
+   },
+   "rotated": {
+    "width": 960,
+    "height": 640
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": false,
+   "anklesVisible": false,
+   "computedTorsoAngle": 0.0195,
+   "observedTorsoAngle": 0,
+   "bodyVisible": true,
+   "fullBody": null,
+   "legVisible": null,
+   "signals": {
+    "smile": 0.2792,
+    "frown": 0,
+    "mouthOpen": 0.0044,
+    "pucker": 0.0009,
+    "browRaise": 0.0121,
+    "eyeOpen": 0.9368,
+    "headTilt": -0.1526,
+    "handCheek": 0,
+    "handMouth": 0,
+    "handChin": 0.9229,
+    "handEar": 0,
+    "handForehead": 0,
+    "handNose": 0,
+    "pointing": 0,
+    "palmOpen": 1,
+    "armRaise": 0.209,
+    "handsBothRaised": 0,
+    "handRaised": 0,
+    "lean": 0,
+    "torsoAngle": 0,
+    "shoulderTilt": 1,
+    "handsOnHips": 0,
+    "handsTogether": 0.9826
+   }
+  },
+  {
+   "name": "merkel-raute",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/merkel-raute.jpg",
+   "angle": 90,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1279
+   },
+   "rotated": {
+    "width": 640,
+    "height": 960
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": false,
+   "anklesVisible": false,
+   "computedTorsoAngle": 0.0159,
+   "observedTorsoAngle": 0,
+   "bodyVisible": true,
+   "fullBody": null,
+   "legVisible": null,
+   "signals": {
+    "armRaise": 0.2106,
+    "handsBothRaised": 0,
+    "handRaised": 0,
+    "lean": 0,
+    "torsoAngle": 0,
+    "shoulderTilt": 1,
+    "handsOnHips": 0
+   }
+  },
+  {
+   "name": "merkel-raute",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/merkel-raute.jpg",
+   "angle": 270,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 1279
+   },
+   "rotated": {
+    "width": 640,
+    "height": 960
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": false,
+   "anklesVisible": false,
+   "computedTorsoAngle": 0.0145,
+   "observedTorsoAngle": 0,
+   "bodyVisible": true,
+   "fullBody": null,
+   "legVisible": null,
+   "signals": {
+    "smile": 0.3862,
+    "frown": 0.0204,
+    "mouthOpen": 0.1243,
+    "pucker": 0.0005,
+    "browRaise": 0.1408,
+    "eyeOpen": 0.8769,
+    "headTilt": 0.2422,
+    "pointing": 0,
+    "palmOpen": 1,
+    "armRaise": 0.214,
+    "handsBothRaised": 0,
+    "handRaised": 0,
+    "lean": 0,
+    "torsoAngle": 0,
+    "shoulderTilt": 1,
+    "handsOnHips": 0,
+    "handsTogether": 0.9903
+   }
+  },
+  {
+   "name": "tebowing",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/tebowing.jpg",
+   "angle": 0,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 2891
+   },
+   "rotated": {
+    "width": 638,
+    "height": 960
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": true,
+   "computedTorsoAngle": 0.3228,
+   "observedTorsoAngle": 0.3228,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.9875544667243957,
+   "signals": {
+    "armRaise": 0,
+    "handsBothRaised": 0,
+    "handRaised": 0,
+    "handAcrossChest": 0.1604,
+    "handsOnKnees": 0.0228,
+    "kneeBend": 0.5145,
+    "lean": -0.7311,
+    "torsoAngle": 0.3228,
+    "shoulderTilt": 1,
+    "handsOnHips": 0,
+    "legVisible": 0.9876,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "tebowing",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/tebowing.jpg",
+   "angle": 90,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 2891
+   },
+   "rotated": {
+    "width": 960,
+    "height": 638
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": true,
+   "computedTorsoAngle": 0.2817,
+   "observedTorsoAngle": 0.2817,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.9906340122222901,
+   "signals": {
+    "armRaise": 0,
+    "handsBothRaised": 0,
+    "handRaised": 0,
+    "handAcrossChest": 0.0983,
+    "handsOnKnees": 0.1575,
+    "kneeBend": 0.5119,
+    "lean": -0.6447,
+    "torsoAngle": 0.2817,
+    "shoulderTilt": 1,
+    "handsOnHips": 0,
+    "legVisible": 0.9906,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "tebowing",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/tebowing.jpg",
+   "angle": 270,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 1920,
+    "height": 2891
+   },
+   "rotated": {
+    "width": 960,
+    "height": 638
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": true,
+   "computedTorsoAngle": 0.3184,
+   "observedTorsoAngle": 0.3184,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.9950258612632752,
+   "signals": {
+    "armRaise": 0,
+    "handsBothRaised": 0,
+    "handRaised": 0,
+    "handAcrossChest": 0.1396,
+    "handsOnKnees": 0.1332,
+    "kneeBend": 0.5871,
+    "lean": -0.7221,
+    "torsoAngle": 0.3184,
+    "shoulderTilt": 1,
+    "handsOnHips": 0,
+    "legVisible": 0.995,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "owling",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/owling.jpg",
+   "angle": 0,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 683,
+    "height": 1024
+   },
+   "rotated": {
+    "width": 640,
+    "height": 960
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": true,
+   "computedTorsoAngle": 0.0202,
+   "observedTorsoAngle": 0.0202,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.9699761509895325,
+   "signals": {
+    "armRaise": 0,
+    "handsBothRaised": 0,
+    "handRaised": 0,
+    "handsOnKnees": 0.0581,
+    "kneeBend": 0.9428,
+    "lean": -0.0477,
+    "torsoAngle": 0.0202,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.0834,
+    "legVisible": 0.97,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "owling",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/owling.jpg",
+   "angle": 90,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 683,
+    "height": 1024
+   },
+   "rotated": {
+    "width": 960,
+    "height": 640
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": true,
+   "computedTorsoAngle": 0.0257,
+   "observedTorsoAngle": 0.0257,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.9950892329216003,
+   "signals": {
+    "armRaise": 0,
+    "handsBothRaised": 0,
+    "handRaised": 0,
+    "handsOnKnees": 0.5276,
+    "kneeBend": 0.9269,
+    "lean": -0.0605,
+    "torsoAngle": 0.0257,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.787,
+    "legVisible": 0.9951,
+    "fullBody": 1
+   }
+  },
+  {
+   "name": "owling",
+   "source": "/home/jinlight/meme-mirror-worktrees/A2/data/raw/sources/owling.jpg",
+   "angle": 270,
+   "maxSide": 960,
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "original": {
+    "width": 683,
+    "height": 1024
+   },
+   "rotated": {
+    "width": 960,
+    "height": 640
+   },
+   "poseCount": 1,
+   "keypoints": 33,
+   "shouldersVisible": true,
+   "hipsVisible": true,
+   "anklesVisible": true,
+   "computedTorsoAngle": 0.0428,
+   "observedTorsoAngle": 0.0428,
+   "bodyVisible": true,
+   "fullBody": 1,
+   "legVisible": 0.9853577375411988,
+   "signals": {
+    "armRaise": 0,
+    "handsBothRaised": 0,
+    "handRaised": 0,
+    "handsOnKnees": 0.3156,
+    "kneeBend": 0.9222,
+    "lean": -0.1007,
+    "torsoAngle": 0.0428,
+    "shoulderTilt": 1,
+    "handsOnHips": 0.5141,
+    "legVisible": 0.9854,
+    "fullBody": 1
+   }
+  }
+ ],
+ "conclusion": {
+  "bestRotation": 180,
+  "bestDetectedBody": true,
+  "bestFullBody": true,
+  "bestTorsoAngle": 1,
+  "verticalCounterexamples": 9,
+  "verticalCounterexamplesStillVertical": 9,
+  "verticalWronglyHorizontal": [],
+  "ambiguousHorizontalTorso": false,
+  "referenceIsFullBodyInFrame": true,
+  "exifOrientation": 1,
+  "sourceSize": "1920px Commons thumb; see data/raw/sources/planking.jpg metadata",
+  "finding": "Модель хэвтээ биеийг илрүүлж, цэгүүдийг эх координатад буцаахад torsoAngle хэвтээ хэвээр байна.",
+  "recommendation": "Автомат шалгалт тэнцсэн. Хүний нэг удаагийн spot-check хийсний дараа editorial exclusion-ийг авах боломжтой."
+ }
+}

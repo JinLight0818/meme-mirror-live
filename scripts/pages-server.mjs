@@ -61,8 +61,10 @@ export async function startPagesServer({ dist = resolve("dist"), base = "/meme-m
     server.once("error", reject);
     server.listen(port, "127.0.0.1", resolveListen);
   });
+  const address = server.address();
+  const actualPort = typeof address === "object" && address ? address.port : port;
   return {
-    url: `http://127.0.0.1:${port}${prefix}`,
+    url: `http://127.0.0.1:${actualPort}${prefix}`,
     close: () => new Promise((resolveClose) => server.close(resolveClose)),
   };
 }

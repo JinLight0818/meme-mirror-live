@@ -1,137 +1,136 @@
 {
  "schemaVersion": 2,
  "featureModel": "mediapipe-tasks-1.2.3/features-4",
- "generatedAt": "2026-12-03T16:23:49+00:00",
+ "generatedAt": "2026-12-03T16:09:09+00:00",
  "weightsVersion": "signals-1",
- "buildFingerprint": "99b71328ba6c8dc804900f2d8241c0877e89c034dfec62e1fc319421f1692295",
+ "buildFingerprint": "6554a275d9af4decc636a833e4be70587afa656a7c784859580ed0098745b98f",
  "counts": {
-  "templates": 18,
-  "cameraReady": 18,
-  "verifiedMemeCount": 18,
-  "concepts": 18,
-  "panels": 19,
-  "references": 18,
+  "templates": 24,
+  "cameraReady": 24,
+  "verifiedMemeCount": 24,
+  "concepts": 24,
+  "panels": 24,
+  "references": 24,
   "byCategory": {
-   "full_body": 5,
-   "hand_face": 3,
-   "head": 6,
-   "upper_body": 7
+   "full_body": 7,
+   "hand_face": 6,
+   "head": 8,
+   "upper_body": 9
   }
  },
  "templates": [
   {
-   "id": "american-gothic",
-   "name": "American Gothic",
+   "id": "air-quotes",
+   "name": "Air Quotes",
    "aliases": [
-    "Grant Wood American Gothic",
-    "Pitchfork Couple"
+    "Finger Quotes"
    ],
    "formerIds": [],
-   "conceptId": "american-gothic",
+   "conceptId": "air-quotes",
    "canonicalSource": true,
    "sourceVariants": [],
-   "family": "american-gothic",
+   "family": "air-quotes",
    "source": "wikimedia-commons",
-   "sourcePage": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:AirQuotes.jpg",
    "image": {
-    "preview": "media/american-gothic-cda4752f7f77.webp",
-    "thumb": "media/american-gothic-thumb-28edafcd5d54.webp",
-    "width": 597,
-    "height": 720,
-    "aspect": 0.8292,
-    "sha256": "cda4752f7f7702cddf84a1aafac2b69a84cecce6113e1cf997e9e78d1f5c96e5"
+    "preview": "media/air-quotes-d664a5039c88-720-q84-webp-v2.webp",
+    "thumb": "media/air-quotes-thumb-d664a5039c88-320-q78-webp-v2.webp",
+    "width": 600,
+    "height": 450,
+    "aspect": 1.3333,
+    "sha256": "a573d5147d2cece2f83378652afc724d245f3183e66deeb5282e57db0278ade4"
    },
    "references": [
     {
      "id": "primary",
      "label": "бүтэн кадр",
      "role": "source",
-     "file": "File:Grant Wood - American Gothic - Google Art Project.jpg",
-     "sourceSha256": "fa92d1f0e6d74e2744d1ff237265e27dba99354840c14b3fd1a8d5868b2fb796",
+     "file": "File:AirQuotes.jpg",
+     "sourceSha256": "d664a5039c88db4e18fc32ffe3fe320c32258c5c32b0b22cab01c3c182640aad",
      "image": {
-      "preview": "media/american-gothic-cda4752f7f77.webp",
-      "thumb": "media/american-gothic-thumb-28edafcd5d54.webp",
-      "width": 597,
-      "height": 720,
-      "aspect": 0.8292,
-      "sha256": "cda4752f7f7702cddf84a1aafac2b69a84cecce6113e1cf997e9e78d1f5c96e5",
-      "bytes": 66656,
-      "thumbBytes": 10440,
-      "thumbWidth": 265,
-      "thumbHeight": 320
+      "preview": "media/air-quotes-d664a5039c88-720-q84-webp-v2.webp",
+      "thumb": "media/air-quotes-thumb-d664a5039c88-320-q78-webp-v2.webp",
+      "width": 600,
+      "height": 450,
+      "aspect": 1.3333,
+      "sha256": "a573d5147d2cece2f83378652afc724d245f3183e66deeb5282e57db0278ade4",
+      "bytes": 22040,
+      "thumbBytes": 7362,
+      "thumbWidth": 320,
+      "thumbHeight": 240
      },
      "attribution": {
-      "author": "Grant Wood",
-      "license": "Public domain",
-      "licenseUrl": "",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg",
-      "creditLine": "Grant Wood · Public domain · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+      "author": "The original uploader was Toasterb at English Wikipedia .",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:AirQuotes.jpg",
+      "creditLine": "Toasterb at the English Wikipedia · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
       "checkedAt": "2026-12-03"
      },
      "panels": [
-      0,
-      1
+      0
      ],
-     "mergedFrom": "american-gothic"
+     "mergedFrom": "air-quotes"
     }
    ],
    "attribution": {
-    "author": "Grant Wood",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg",
-    "creditLine": "Grant Wood · Public domain · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+    "author": "The original uploader was Toasterb at English Wikipedia .",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:AirQuotes.jpg",
+    "creditLine": "Toasterb at the English Wikipedia · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
     "checkedAt": "2026-12-03"
    },
-   "rightsBasis": "public-domain",
+   "rightsBasis": "cc-by-sa",
    "rightsStatus": "cleared",
    "categories": [
-    "head"
+    "hand_face",
+    "upper_body"
    ],
    "modes": [
-    "find"
+    "find",
+    "mimic"
    ],
-   "panelCount": 2,
-   "personCount": 2,
+   "panelCount": 1,
    "roles": [
     {
-     "roleId": "man",
-     "label": "эрэгтэй"
-    },
-    {
-     "roleId": "woman",
-     "label": "эмэгтэй"
+     "roleId": "primary",
+     "label": "бүтэн кадр"
     }
    ],
    "panels": [
     {
      "referenceId": "primary",
      "referenceIndex": 0,
-     "panelId": "american-gothic:primary:panel-1",
-     "id": "american-gothic:primary:panel-1",
+     "panelId": "air-quotes:primary:panel-1",
      "order": 1,
-     "step": 0,
-     "roleId": "man",
-     "actor": "man",
+     "roleId": "primary",
      "roleIds": [
-      "man"
+      "primary"
      ],
      "box": [
-      0.05,
-      0.2,
-      0.4,
-      0.42
+      0.0,
+      0.0,
+      1.0,
+      1.0
      ],
-     "label": "эрэгтэй",
+     "label": "бүтэн кадр",
      "features": {
       "signals": {
-       "smile": 0.1858,
-       "mouthOpen": 0.09,
-       "browRaise": 0.0035,
-       "eyeOpen": 0.9569,
-       "pucker": 0.05,
-       "frown": 0.0041,
-       "headTilt": 0.0648
+       "smile": 0.4117,
+       "mouthOpen": 0.2036,
+       "browRaise": 0.0565,
+       "eyeOpen": 0.975,
+       "pucker": 0.0003,
+       "frown": 0.0006,
+       "headTilt": 0.0896,
+       "handRaised": 1.0,
+       "handsBothRaised": 1.0,
+       "armRaise": 0.9761,
+       "lean": 0.0,
+       "shoulderTilt": -1.0,
+       "torsoAngle": 0.0,
+       "handsOnHips": 0.0
       },
       "weights": {
        "smile": 1.2,
@@ -140,112 +139,60 @@
        "eyeOpen": 0.6,
        "pucker": 0.9,
        "frown": 0.8,
-       "headTilt": 0.8
+       "headTilt": 0.8,
+       "handRaised": 1.0,
+       "handsBothRaised": 1.3,
+       "armRaise": 1.2,
+       "lean": 0.7,
+       "shoulderTilt": 0.6,
+       "torsoAngle": 1.1,
+       "handsOnHips": 1.1
       },
       "required": [
-       "eyeOpen"
+       "armRaise",
+       "handsBothRaised"
       ],
-      "coverageMin": 0.4,
+      "coverageMin": 0.45,
       "similarityMin": 0.56,
-      "quality": 1.0
+      "quality": 0.75
      },
-     "featureKey": "american-gothic:primary:0",
-     "sourceSha256": "fa92d1f0e6d74e2744d1ff237265e27dba99354840c14b3fd1a8d5868b2fb796",
-     "jobFingerprint": "b6b512b8bb08f0ab1a25fb0ea7b50e6b3e4911bc2b056f914efb1f387f6a3c56",
-     "featureSha256": "4595d059dcff167ac37614f45fe7ac7953be7f70e9c3491af556d35df0f98cdb",
+     "featureKey": "air-quotes:primary:0",
+     "sourceSha256": "d664a5039c88db4e18fc32ffe3fe320c32258c5c32b0b22cab01c3c182640aad",
+     "jobFingerprint": "c783bec7554872771146a2872dfad772848c116b8efa0c6940b979f9251bc3f3",
+     "featureSha256": "8db226f81908094bbf5589025bb14cb89d534adb6cc7aaa0c89811a64804ce0c",
      "signalQuality": {
-      "smile": 0.9,
-      "mouthOpen": 1.0,
-      "browRaise": 1.0,
-      "eyeOpen": 1.0,
-      "pucker": 1.0,
-      "frown": 1.0,
-      "headTilt": 1.0
+      "smile": 0.6034,
+      "mouthOpen": 0.6704,
+      "browRaise": 0.6704,
+      "eyeOpen": 0.6704,
+      "pucker": 0.6704,
+      "frown": 0.6704,
+      "headTilt": 0.6704,
+      "handRaised": 0.75,
+      "handsBothRaised": 0.75,
+      "armRaise": 0.75,
+      "lean": 0.75,
+      "shoulderTilt": 0.75,
+      "torsoAngle": 0.75,
+      "handsOnHips": 0.75
      },
      "referenceFaceBox": {
-      "x": 0.2912684679031372,
-      "y": 0.1786157488822937,
-      "w": 0.4398806095123291,
-      "h": 0.4400707483291626
+      "x": 0.4544921815395355,
+      "y": 0.3440292477607727,
+      "w": 0.16341450810432434,
+      "h": 0.2578524351119995
      },
-     "referenceImageWidth": 758,
-     "referenceImageHeight": 960
-    },
-    {
-     "referenceId": "primary",
-     "referenceIndex": 0,
-     "panelId": "american-gothic:primary:panel-2",
-     "id": "american-gothic:primary:panel-2",
-     "order": 2,
-     "step": 1,
-     "roleId": "woman",
-     "actor": "woman",
-     "roleIds": [
-      "woman"
-     ],
-     "box": [
-      0.52,
-      0.1,
-      0.4,
-      0.45
-     ],
-     "label": "эмэгтэй",
-     "features": {
-      "signals": {
-       "smile": 0.2251,
-       "mouthOpen": 0.5886,
-       "browRaise": 0.0432,
-       "eyeOpen": 0.9732,
-       "pucker": 0.8321,
-       "frown": 0.0001,
-       "headTilt": -0.0351
-      },
-      "weights": {
-       "smile": 1.2,
-       "mouthOpen": 1.0,
-       "browRaise": 0.7,
-       "eyeOpen": 0.6,
-       "pucker": 0.9,
-       "frown": 0.8,
-       "headTilt": 0.8
-      },
-      "required": [
-       "pucker",
-       "mouthOpen"
-      ],
-      "coverageMin": 0.4,
-      "similarityMin": 0.56,
-      "quality": 1.0
-     },
-     "featureKey": "american-gothic:primary:1",
-     "sourceSha256": "fa92d1f0e6d74e2744d1ff237265e27dba99354840c14b3fd1a8d5868b2fb796",
-     "jobFingerprint": "d9081aef13a0598651f8ba9ba20a2e726bb0f2c9705a82b12d6ba5f4f6899108",
-     "featureSha256": "88725dce988cd3fd517d57b3cfd4a1c26c8d49d69b9691e943ade9e8a93a55a1",
-     "signalQuality": {
-      "smile": 0.9,
-      "mouthOpen": 1.0,
-      "browRaise": 1.0,
-      "eyeOpen": 1.0,
-      "pucker": 1.0,
-      "frown": 1.0,
-      "headTilt": 1.0
-     },
-     "referenceFaceBox": {
-      "x": 0.20721419155597687,
-      "y": 0.15838953852653503,
-      "w": 0.4820489138364792,
-      "h": 0.4848187267780304
-     },
-     "referenceImageWidth": 707,
-     "referenceImageHeight": 960
+     "referenceImageWidth": 600,
+     "referenceImageHeight": 450
     }
    ],
    "tags": [
-    "head"
+    "hand_face",
+    "upper_body"
    ],
-   "notes": "Хоёр хүн зэрэгцэн зогсож, ноцтой царайлна; нэг нь сэрээ барина. Хоёр хүний зэрэгцээ байрлалыг тусдаа дүрээр харьцуулна.",
+   "notes": "Хоёр гараа нүүрний хажууд өргөж, долоовор, дунд хуруугаа хөдөлгөж «хашилт» хийнэ.",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "referenceQuality": 1.0,
+   "referenceQuality": 0.75,
    "reviewedBy": "agent",
    "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
    "manualAdjustments": [],
@@ -265,8 +212,8 @@
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:BatmanningStudent.jpg",
    "image": {
-    "preview": "media/batmanning-82c3e997bd7f.webp",
-    "thumb": "media/batmanning-thumb-4d35bbd0e92d.webp",
+    "preview": "media/batmanning-14d44153bf14-720-q84-webp-v2.webp",
+    "thumb": "media/batmanning-thumb-14d44153bf14-320-q78-webp-v2.webp",
     "width": 302,
     "height": 720,
     "aspect": 0.4194,
@@ -280,8 +227,8 @@
      "file": "File:BatmanningStudent.jpg",
      "sourceSha256": "14d44153bf149c61936e221943781397ef937d8f4afb977da1e7facecdab3493",
      "image": {
-      "preview": "media/batmanning-82c3e997bd7f.webp",
-      "thumb": "media/batmanning-thumb-4d35bbd0e92d.webp",
+      "preview": "media/batmanning-14d44153bf14-720-q84-webp-v2.webp",
+      "thumb": "media/batmanning-thumb-14d44153bf14-320-q78-webp-v2.webp",
       "width": 302,
       "height": 720,
       "aspect": 0.4194,
@@ -323,11 +270,10 @@
     "mimic"
    ],
    "panelCount": 1,
-   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "үндсэн дүр"
+     "label": "бүтэн кадр"
     }
    ],
    "panels": [
@@ -335,11 +281,8 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "batmanning:primary:panel-1",
-     "id": "batmanning:primary:panel-1",
      "order": 1,
-     "step": 0,
      "roleId": "primary",
-     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -427,8 +370,8 @@
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:BIBI_2024_TV10_cheek_heart.png",
    "image": {
-    "preview": "media/cheek-heart-7c470b287688.webp",
-    "thumb": "media/cheek-heart-thumb-07f512bf1b55.webp",
+    "preview": "media/cheek-heart-6c11456f5ba9-720-q84-webp-v2.webp",
+    "thumb": "media/cheek-heart-thumb-6c11456f5ba9-320-q78-webp-v2.webp",
     "width": 720,
     "height": 720,
     "aspect": 1.0,
@@ -442,8 +385,8 @@
      "file": "File:BIBI 2024 TV10 cheek heart.png",
      "sourceSha256": "6c11456f5ba937d8c9f8ba72a1039af9d817a65592c51490ea187eb1fde57071",
      "image": {
-      "preview": "media/cheek-heart-7c470b287688.webp",
-      "thumb": "media/cheek-heart-thumb-07f512bf1b55.webp",
+      "preview": "media/cheek-heart-6c11456f5ba9-720-q84-webp-v2.webp",
+      "thumb": "media/cheek-heart-thumb-6c11456f5ba9-320-q78-webp-v2.webp",
       "width": 720,
       "height": 720,
       "aspect": 1.0,
@@ -486,11 +429,10 @@
     "mimic"
    ],
    "panelCount": 1,
-   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "үндсэн дүр"
+     "label": "бүтэн кадр"
     }
    ],
    "panels": [
@@ -498,11 +440,8 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "cheek-heart:primary:panel-1",
-     "id": "cheek-heart:primary:panel-1",
      "order": 1,
-     "step": 0,
      "roleId": "primary",
-     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -534,7 +473,7 @@
        "pucker": 0.9,
        "frown": 0.8,
        "headTilt": 0.8,
-       "handCheek": 2.0,
+       "handCheek": 1.6,
        "handEar": 1.3,
        "pointing": 0.7
       },
@@ -548,7 +487,7 @@
      "featureKey": "cheek-heart:primary:0",
      "sourceSha256": "6c11456f5ba937d8c9f8ba72a1039af9d817a65592c51490ea187eb1fde57071",
      "jobFingerprint": "b6b70caaaa8fa6ed6215792d7712a447d20dbbeb4c416cd7e38e33ece079884c",
-     "featureSha256": "42b8c48a8abe73fb6c14859ae07282bb0938dfce0804da250140d85b0cb5bf76",
+     "featureSha256": "38b451450642f47ecc3c27a9a4f71d141b9f34cd6c4b668fd55fef660ab27759",
      "signalQuality": {
       "smile": 1.0,
       "mouthOpen": 1.0,
@@ -597,8 +536,8 @@
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Awesome_Con_DC_2018_(41261069231).jpg",
    "image": {
-    "preview": "media/dab-83317e8ec1e8.webp",
-    "thumb": "media/dab-thumb-fb06ec9ad30b.webp",
+    "preview": "media/dab-469742750ba2-720-q84-webp-v2.webp",
+    "thumb": "media/dab-thumb-469742750ba2-320-q78-webp-v2.webp",
     "width": 481,
     "height": 720,
     "aspect": 0.6681,
@@ -612,8 +551,8 @@
      "file": "File:Awesome Con DC 2018 (41261069231).jpg",
      "sourceSha256": "469742750ba27d2facf0326db44f4dabb008b3419741249b44d9fbdd749ace53",
      "image": {
-      "preview": "media/dab-83317e8ec1e8.webp",
-      "thumb": "media/dab-thumb-fb06ec9ad30b.webp",
+      "preview": "media/dab-469742750ba2-720-q84-webp-v2.webp",
+      "thumb": "media/dab-thumb-469742750ba2-320-q78-webp-v2.webp",
       "width": 481,
       "height": 720,
       "aspect": 0.6681,
@@ -655,11 +594,10 @@
     "mimic"
    ],
    "panelCount": 1,
-   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "үндсэн дүр"
+     "label": "бүтэн кадр"
     }
    ],
    "panels": [
@@ -667,11 +605,8 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "dab:primary:panel-1",
-     "id": "dab:primary:panel-1",
      "order": 1,
-     "step": 0,
      "roleId": "primary",
-     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -745,6 +680,166 @@
    "sequenceMode": "none"
   },
   {
+   "id": "duck-face",
+   "name": "Duck Face",
+   "aliases": [
+    "Duck Lips",
+    "Duckface"
+   ],
+   "formerIds": [],
+   "conceptId": "duck-face",
+   "canonicalSource": true,
+   "sourceVariants": [],
+   "family": "duck-face",
+   "source": "wikimedia-commons",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Duckface03.jpg",
+   "image": {
+    "preview": "media/duck-face-d6a765037b94-720-q84-webp-v2.webp",
+    "thumb": "media/duck-face-thumb-d6a765037b94-320-q78-webp-v2.webp",
+    "width": 720,
+    "height": 480,
+    "aspect": 1.5,
+    "sha256": "5e749e590ef6688c1d550ebbad5e2de2110bef8dca40bd9ffc3732e4333f13c7"
+   },
+   "references": [
+    {
+     "id": "primary",
+     "label": "бүтэн кадр",
+     "role": "source",
+     "file": "File:Duckface03.jpg",
+     "sourceSha256": "d6a765037b942e9a55c7ae5856be5a2b2a9648ce046f6142377784f6307ed40d",
+     "image": {
+      "preview": "media/duck-face-d6a765037b94-720-q84-webp-v2.webp",
+      "thumb": "media/duck-face-thumb-d6a765037b94-320-q78-webp-v2.webp",
+      "width": 720,
+      "height": 480,
+      "aspect": 1.5,
+      "sha256": "5e749e590ef6688c1d550ebbad5e2de2110bef8dca40bd9ffc3732e4333f13c7",
+      "bytes": 28708,
+      "thumbBytes": 7222,
+      "thumbWidth": 320,
+      "thumbHeight": 213
+     },
+     "attribution": {
+      "author": "Terry Robinson",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Duckface03.jpg",
+      "creditLine": "Terry Robinson · CC BY-SA 2.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+      "checkedAt": "2026-12-03"
+     },
+     "panels": [
+      0
+     ],
+     "mergedFrom": "duck-face"
+    }
+   ],
+   "attribution": {
+    "author": "Terry Robinson",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Duckface03.jpg",
+    "creditLine": "Terry Robinson · CC BY-SA 2.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+    "checkedAt": "2026-12-03"
+   },
+   "rightsBasis": "cc-by-sa",
+   "rightsStatus": "cleared",
+   "categories": [
+    "head"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "panelCount": 1,
+   "roles": [
+    {
+     "roleId": "primary",
+     "label": "бүтэн кадр"
+    }
+   ],
+   "panels": [
+    {
+     "referenceId": "primary",
+     "referenceIndex": 0,
+     "panelId": "duck-face:primary:panel-1",
+     "order": 1,
+     "roleId": "primary",
+     "roleIds": [
+      "primary"
+     ],
+     "box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "label": "бүтэн кадр",
+     "features": {
+      "signals": {
+       "smile": 0.2618,
+       "mouthOpen": 0.1813,
+       "browRaise": 0.0731,
+       "eyeOpen": 0.944,
+       "pucker": 0.3329,
+       "frown": 0.0,
+       "headTilt": 0.3514,
+       "handRaised": 1.0
+      },
+      "weights": {
+       "smile": 1.2,
+       "mouthOpen": 1.0,
+       "browRaise": 0.7,
+       "eyeOpen": 0.6,
+       "pucker": 1.8,
+       "frown": 0.8,
+       "headTilt": 1.1,
+       "handRaised": 1.0
+      },
+      "required": [
+       "pucker",
+       "headTilt"
+      ],
+      "coverageMin": 0.4,
+      "similarityMin": 0.56,
+      "quality": 1.0
+     },
+     "featureKey": "duck-face:primary:0",
+     "sourceSha256": "d6a765037b942e9a55c7ae5856be5a2b2a9648ce046f6142377784f6307ed40d",
+     "jobFingerprint": "39097724725d9fb8fa1dc9bf07d94052fcb9777003f34cc3f9404c5d5643b356",
+     "featureSha256": "19b5da0b7d983b4ce97228fd4e7de798fabbf58d6fe9ac9159cb2018a4745fae",
+     "signalQuality": {
+      "smile": 0.9,
+      "mouthOpen": 1.0,
+      "browRaise": 1.0,
+      "eyeOpen": 1.0,
+      "pucker": 1.0,
+      "frown": 1.0,
+      "headTilt": 1.0,
+      "handRaised": 0.75
+     },
+     "referenceFaceBox": {
+      "x": 0.38765281438827515,
+      "y": 0.2897241711616516,
+      "w": 0.22555041313171387,
+      "h": 0.39243537187576294
+     },
+     "referenceImageWidth": 960,
+     "referenceImageHeight": 640
+    }
+   ],
+   "tags": [
+    "head"
+   ],
+   "notes": "Уруулаа шахан, хацраа соруулж, толгойгоо хазайлган «duck face» поз гаргана.",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "referenceQuality": 1.0,
+   "reviewedBy": "agent",
+   "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
+   "manualAdjustments": [],
+   "sequenceMode": "none"
+  },
+  {
    "id": "einstein-tongue",
    "name": "Einstein Tongue",
    "aliases": [
@@ -759,8 +854,8 @@
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_sticks_his_tongue.jpg",
    "image": {
-    "preview": "media/einstein-tongue-5b2a13c34b4a.webp",
-    "thumb": "media/einstein-tongue-thumb-7e9661b9b6a4.webp",
+    "preview": "media/einstein-tongue-3bf44cbf97a1-720-q84-webp-v2.webp",
+    "thumb": "media/einstein-tongue-thumb-3bf44cbf97a1-320-q78-webp-v2.webp",
     "width": 564,
     "height": 720,
     "aspect": 0.7833,
@@ -774,8 +869,8 @@
      "file": "File:Albert Einstein sticks his tongue.jpg",
      "sourceSha256": "3bf44cbf97a18ffde5ca6b1a6ea7e400e79f48c8917d3fa5a0b2ba527ac2cb01",
      "image": {
-      "preview": "media/einstein-tongue-5b2a13c34b4a.webp",
-      "thumb": "media/einstein-tongue-thumb-7e9661b9b6a4.webp",
+      "preview": "media/einstein-tongue-3bf44cbf97a1-720-q84-webp-v2.webp",
+      "thumb": "media/einstein-tongue-thumb-3bf44cbf97a1-320-q78-webp-v2.webp",
       "width": 564,
       "height": 720,
       "aspect": 0.7833,
@@ -817,11 +912,10 @@
     "mimic"
    ],
    "panelCount": 1,
-   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "үндсэн дүр"
+     "label": "бүтэн кадр"
     }
    ],
    "panels": [
@@ -829,11 +923,8 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "einstein-tongue:primary:panel-1",
-     "id": "einstein-tongue:primary:panel-1",
      "order": 1,
-     "step": 0,
      "roleId": "primary",
-     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -919,8 +1010,8 @@
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Facepalm.jpg",
    "image": {
-    "preview": "media/facepalm-5372512cea80.webp",
-    "thumb": "media/facepalm-thumb-9238eaeeb309.webp",
+    "preview": "media/facepalm-f01ade2d972f-720-q84-webp-v2.webp",
+    "thumb": "media/facepalm-thumb-f01ade2d972f-320-q78-webp-v2.webp",
     "width": 482,
     "height": 720,
     "aspect": 0.6694,
@@ -934,8 +1025,8 @@
      "file": "File:Facepalm.jpg",
      "sourceSha256": "f01ade2d972f693e232ecea6cad22f5d259121982b6a6b9779af36f1da77487c",
      "image": {
-      "preview": "media/facepalm-5372512cea80.webp",
-      "thumb": "media/facepalm-thumb-9238eaeeb309.webp",
+      "preview": "media/facepalm-f01ade2d972f-720-q84-webp-v2.webp",
+      "thumb": "media/facepalm-thumb-f01ade2d972f-320-q78-webp-v2.webp",
       "width": 482,
       "height": 720,
       "aspect": 0.6694,
@@ -978,11 +1069,10 @@
     "mimic"
    ],
    "panelCount": 1,
-   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "үндсэн дүр"
+     "label": "бүтэн кадр"
     }
    ],
    "panels": [
@@ -990,11 +1080,8 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "facepalm:primary:panel-1",
-     "id": "facepalm:primary:panel-1",
      "order": 1,
-     "step": 0,
      "roleId": "primary",
-     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -1025,7 +1112,7 @@
        "pucker": 0.9,
        "frown": 0.8,
        "headTilt": 0.8,
-       "handCheek": 2.0,
+       "handCheek": 1.6,
        "palmOpen": 0.6
       },
       "required": [
@@ -1038,7 +1125,7 @@
      "featureKey": "facepalm:primary:0",
      "sourceSha256": "f01ade2d972f693e232ecea6cad22f5d259121982b6a6b9779af36f1da77487c",
      "jobFingerprint": "94f7d226948b1938d0cdf349fc89e817647ef98d7d93fe280d180b890e474299",
-     "featureSha256": "c36d581896dc956af671488af4d1810dbdc1d50daf1cb75e03e9bb2587fb8e0a",
+     "featureSha256": "9fc7d914d4acee9f17e7c1546c9c20ccac115d6311b0301f073f215080959804",
      "signalQuality": {
       "smile": 0.4902,
       "mouthOpen": 0.5447,
@@ -1073,6 +1160,168 @@
    "sequenceMode": "none"
   },
   {
+   "id": "finger-heart",
+   "name": "Finger Heart",
+   "aliases": [
+    "Korean Finger Heart",
+    "손하트"
+   ],
+   "formerIds": [],
+   "conceptId": "finger-heart",
+   "canonicalSource": true,
+   "sourceVariants": [],
+   "family": "finger-heart",
+   "source": "wikimedia-commons",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Kim_Soo-hyun_finger_heart_(2024).jpg",
+   "image": {
+    "preview": "media/finger-heart-c245f13d9996-720-q84-webp-v2.webp",
+    "thumb": "media/finger-heart-thumb-c245f13d9996-320-q78-webp-v2.webp",
+    "width": 468,
+    "height": 720,
+    "aspect": 0.65,
+    "sha256": "762b023e99c5e2dd4a77ba0438993df726f3d19c19866e4cba849e90b1250373"
+   },
+   "references": [
+    {
+     "id": "primary",
+     "label": "бүтэн кадр",
+     "role": "source",
+     "file": "File:Kim Soo-hyun finger heart (2024).jpg",
+     "sourceSha256": "c245f13d999653eac94709b4a5f6cf8864adbc6463fd2659bc0a1d273867d053",
+     "image": {
+      "preview": "media/finger-heart-c245f13d9996-720-q84-webp-v2.webp",
+      "thumb": "media/finger-heart-thumb-c245f13d9996-320-q78-webp-v2.webp",
+      "width": 468,
+      "height": 720,
+      "aspect": 0.65,
+      "sha256": "762b023e99c5e2dd4a77ba0438993df726f3d19c19866e4cba849e90b1250373",
+      "bytes": 25752,
+      "thumbBytes": 8830,
+      "thumbWidth": 208,
+      "thumbHeight": 320
+     },
+     "attribution": {
+      "author": "TV10",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kim_Soo-hyun_finger_heart_(2024).jpg",
+      "creditLine": "TV10 · CC BY 3.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+      "checkedAt": "2026-12-03"
+     },
+     "panels": [
+      0
+     ],
+     "mergedFrom": "finger-heart"
+    }
+   ],
+   "attribution": {
+    "author": "TV10",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kim_Soo-hyun_finger_heart_(2024).jpg",
+    "creditLine": "TV10 · CC BY 3.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+    "checkedAt": "2026-12-03"
+   },
+   "rightsBasis": "cc-by",
+   "rightsStatus": "cleared",
+   "categories": [
+    "head",
+    "hand_face"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "panelCount": 1,
+   "roles": [
+    {
+     "roleId": "primary",
+     "label": "бүтэн кадр"
+    }
+   ],
+   "panels": [
+    {
+     "referenceId": "primary",
+     "referenceIndex": 0,
+     "panelId": "finger-heart:primary:panel-1",
+     "order": 1,
+     "roleId": "primary",
+     "roleIds": [
+      "primary"
+     ],
+     "box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "label": "бүтэн кадр",
+     "features": {
+      "signals": {
+       "smile": 0.6324,
+       "mouthOpen": 0.0029,
+       "browRaise": 0.0089,
+       "eyeOpen": 0.8061,
+       "pucker": 0.0051,
+       "frown": 0.0002,
+       "headTilt": -0.2351,
+       "handsTogether": 0.9413
+      },
+      "weights": {
+       "smile": 1.1,
+       "mouthOpen": 1.0,
+       "browRaise": 0.7,
+       "eyeOpen": 0.6,
+       "pucker": 0.9,
+       "frown": 0.8,
+       "headTilt": 0.8,
+       "handsTogether": 1.8
+      },
+      "required": [
+       "handsTogether",
+       "smile"
+      ],
+      "coverageMin": 0.45,
+      "similarityMin": 0.56,
+      "quality": 0.7938
+     },
+     "featureKey": "finger-heart:primary:0",
+     "sourceSha256": "c245f13d999653eac94709b4a5f6cf8864adbc6463fd2659bc0a1d273867d053",
+     "jobFingerprint": "62af84d8ba739bd58f0c37aba052ec4b06f047b3632e431a8b0f40180dec9c6a",
+     "featureSha256": "d6c94e9b84248aec410c0b4bc8ba832c2dac5e26db771213411106564b263eb9",
+     "signalQuality": {
+      "smile": 0.3143,
+      "mouthOpen": 0.3143,
+      "browRaise": 0.3143,
+      "eyeOpen": 0.3143,
+      "pucker": 0.3143,
+      "frown": 0.3143,
+      "headTilt": 0.3143,
+      "handsTogether": 0.7938
+     },
+     "referenceFaceBox": {
+      "x": 0.4285808205604553,
+      "y": 0.1998220682144165,
+      "w": 0.15959417819976807,
+      "h": 0.12089475989341736
+     },
+     "referenceImageWidth": 624,
+     "referenceImageHeight": 960
+    }
+   ],
+   "tags": [
+    "head",
+    "hand_face"
+   ],
+   "notes": "Эрхий, долоовор хуруугаа нийлүүлж жижиг зүрх үүсгээд, цээж/нүүрнийхээ ойролцоо барина.",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "referenceQuality": 0.7938,
+   "reviewedBy": "agent",
+   "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
+   "manualAdjustments": [],
+   "sequenceMode": "none"
+  },
+  {
    "id": "gangnam-style",
    "name": "Gangnam Style",
    "aliases": [
@@ -1087,8 +1336,8 @@
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Nasa_gangnam_style.jpg",
    "image": {
-    "preview": "media/gangnam-style-b5bc14e703f4.webp",
-    "thumb": "media/gangnam-style-thumb-b26640fd4288.webp",
+    "preview": "media/gangnam-style-b2db75d790f4-720-q84-webp-v2.webp",
+    "thumb": "media/gangnam-style-thumb-b2db75d790f4-320-q78-webp-v2.webp",
     "width": 568,
     "height": 580,
     "aspect": 0.9793,
@@ -1102,8 +1351,8 @@
      "file": "File:Nasa gangnam style.jpg",
      "sourceSha256": "b2db75d790f44aeb66b75f526aec87f296b5a435c270de779a03f2ced42fa72d",
      "image": {
-      "preview": "media/gangnam-style-b5bc14e703f4.webp",
-      "thumb": "media/gangnam-style-thumb-b26640fd4288.webp",
+      "preview": "media/gangnam-style-b2db75d790f4-720-q84-webp-v2.webp",
+      "thumb": "media/gangnam-style-thumb-b2db75d790f4-320-q78-webp-v2.webp",
       "width": 568,
       "height": 580,
       "aspect": 0.9793,
@@ -1145,11 +1394,10 @@
     "mimic"
    ],
    "panelCount": 1,
-   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "үндсэн дүр"
+     "label": "бүтэн кадр"
     }
    ],
    "panels": [
@@ -1157,11 +1405,8 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "gangnam-style:primary:panel-1",
-     "id": "gangnam-style:primary:panel-1",
      "order": 1,
-     "step": 0,
      "roleId": "primary",
-     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -1243,8 +1488,8 @@
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:151020_%ED%8A%B8%EC%99%80%EC%9D%B4%EC%8A%A4_-_%EB%8D%B0%EB%B7%94_%EC%87%BC%EC%BC%80%EC%9D%B4%EC%8A%A4_TWICE_-_Debut_Showcase_29.jpg",
    "image": {
-    "preview": "media/heart-hands-14f32f19c9e3.webp",
-    "thumb": "media/heart-hands-thumb-f339da1df0bd.webp",
+    "preview": "media/heart-hands-9e5f8d8f649b-720-q84-webp-v2.webp",
+    "thumb": "media/heart-hands-thumb-9e5f8d8f649b-320-q78-webp-v2.webp",
     "width": 480,
     "height": 720,
     "aspect": 0.6667,
@@ -1258,8 +1503,8 @@
      "file": "File:151020 트와이스 - 데뷔 쇼케이스 TWICE - Debut Showcase 29.jpg",
      "sourceSha256": "9e5f8d8f649b949074ab6bb23b7f94a65776ae9cc7c234927d749d7ad29cf26b",
      "image": {
-      "preview": "media/heart-hands-14f32f19c9e3.webp",
-      "thumb": "media/heart-hands-thumb-f339da1df0bd.webp",
+      "preview": "media/heart-hands-9e5f8d8f649b-720-q84-webp-v2.webp",
+      "thumb": "media/heart-hands-thumb-9e5f8d8f649b-320-q78-webp-v2.webp",
       "width": 480,
       "height": 720,
       "aspect": 0.6667,
@@ -1301,11 +1546,10 @@
     "mimic"
    ],
    "panelCount": 1,
-   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "үндсэн дүр"
+     "label": "бүтэн кадр"
     }
    ],
    "panels": [
@@ -1313,11 +1557,8 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "heart-hands:primary:panel-1",
-     "id": "heart-hands:primary:panel-1",
      "order": 1,
-     "step": 0,
      "roleId": "primary",
-     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -1345,8 +1586,7 @@
        "torsoAngle": 0.0815,
        "handsOnHips": 0.0,
        "handAcrossChest": 0.3402,
-       "handToHead": 0.2243,
-       "handChin": 0.0
+       "handToHead": 0.2243
       },
       "weights": {
        "smile": 1.2,
@@ -1364,8 +1604,7 @@
        "torsoAngle": 1.1,
        "handsOnHips": 1.1,
        "handAcrossChest": 0.4,
-       "handToHead": 0.3,
-       "handChin": 1.2
+       "handToHead": 0.3
       },
       "required": [
        "handsTogether"
@@ -1377,7 +1616,7 @@
      "featureKey": "heart-hands:primary:0",
      "sourceSha256": "9e5f8d8f649b949074ab6bb23b7f94a65776ae9cc7c234927d749d7ad29cf26b",
      "jobFingerprint": "81d4161f28c352e8acfcb5d8db85eec7217a75a6c46552e699fd4e394d115dd1",
-     "featureSha256": "5e82c5f8efaca420bfc4a69043da80bb18b49e4bced327c1d81cfb51c0428e31",
+     "featureSha256": "bea6f6b2de4f5f2ddeca6d28abec6696394c4cea78cd752e444a778c4486d1b5",
      "signalQuality": {
       "smile": 0.5228,
       "mouthOpen": 0.5228,
@@ -1394,8 +1633,7 @@
       "torsoAngle": 1.0,
       "handsOnHips": 1.0,
       "handAcrossChest": 1.0,
-      "handToHead": 1.0,
-      "handChin": 0.62
+      "handToHead": 1.0
      },
      "referenceFaceBox": {
       "x": 0.3131183385848999,
@@ -1415,14 +1653,7 @@
    "referenceQuality": 1.0,
    "reviewedBy": "agent",
    "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
-   "manualAdjustments": [
-    {
-     "signals": [
-      "handChin"
-     ],
-     "reason": "Heart Hands нь цээжин дээр хоёр алга нийлүүлдэг; эрүүнд хүрэхгүй. Merkel-Raute-ийн эрүүний ойролцоох гартай ялгах сөрөг шинж."
-    }
-   ],
+   "manualAdjustments": [],
    "sequenceMode": "none"
   },
   {
@@ -1440,8 +1671,8 @@
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Arat%C3%B3_Andr%C3%A1s.jpg",
    "image": {
-    "preview": "media/hide-the-pain-harold-7060d7713c43.webp",
-    "thumb": "media/hide-the-pain-harold-thumb-8d2b804622b2.webp",
+    "preview": "media/hide-the-pain-harold-2156e1bd67cc-720-q84-webp-v2.webp",
+    "thumb": "media/hide-the-pain-harold-thumb-2156e1bd67cc-320-q78-webp-v2.webp",
     "width": 720,
     "height": 506,
     "aspect": 1.4229,
@@ -1455,8 +1686,8 @@
      "file": "File:Arató András.jpg",
      "sourceSha256": "2156e1bd67cccd70a1c94125a9311111ff1f27e3e368932da9afdfb214f13b59",
      "image": {
-      "preview": "media/hide-the-pain-harold-7060d7713c43.webp",
-      "thumb": "media/hide-the-pain-harold-thumb-8d2b804622b2.webp",
+      "preview": "media/hide-the-pain-harold-2156e1bd67cc-720-q84-webp-v2.webp",
+      "thumb": "media/hide-the-pain-harold-thumb-2156e1bd67cc-320-q78-webp-v2.webp",
       "width": 720,
       "height": 506,
       "aspect": 1.4229,
@@ -1498,11 +1729,10 @@
     "mimic"
    ],
    "panelCount": 1,
-   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "үндсэн дүр"
+     "label": "бүтэн кадр"
     }
    ],
    "panels": [
@@ -1510,11 +1740,8 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "hide-the-pain-harold:primary:panel-1",
-     "id": "hide-the-pain-harold:primary:panel-1",
      "order": 1,
-     "step": 0,
      "roleId": "primary",
-     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -1600,8 +1827,8 @@
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Soldier_takes_ALS_bucket_challenge_after_deployment_to_honor_dad%E2%80%99s_memory_150123-A-DS387-054.jpg",
    "image": {
-    "preview": "media/ice-bucket-challenge-1ad3665a67c3.webp",
-    "thumb": "media/ice-bucket-challenge-thumb-44aa2898430d.webp",
+    "preview": "media/ice-bucket-challenge-d9fe788c318d-720-q84-webp-v2.webp",
+    "thumb": "media/ice-bucket-challenge-thumb-d9fe788c318d-320-q78-webp-v2.webp",
     "width": 480,
     "height": 720,
     "aspect": 0.6667,
@@ -1615,8 +1842,8 @@
      "file": "File:Soldier takes ALS bucket challenge after deployment to honor dad’s memory 150123-A-DS387-054.jpg",
      "sourceSha256": "d9fe788c318d84972d2ee2e5ebbc2d8c4995c4c894aa7de4a87d49bbffc1d4b7",
      "image": {
-      "preview": "media/ice-bucket-challenge-1ad3665a67c3.webp",
-      "thumb": "media/ice-bucket-challenge-thumb-44aa2898430d.webp",
+      "preview": "media/ice-bucket-challenge-d9fe788c318d-720-q84-webp-v2.webp",
+      "thumb": "media/ice-bucket-challenge-thumb-d9fe788c318d-320-q78-webp-v2.webp",
       "width": 480,
       "height": 720,
       "aspect": 0.6667,
@@ -1658,11 +1885,10 @@
     "mimic"
    ],
    "panelCount": 1,
-   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "үндсэн дүр"
+     "label": "бүтэн кадр"
     }
    ],
    "panels": [
@@ -1670,11 +1896,8 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "ice-bucket-challenge:primary:panel-1",
-     "id": "ice-bucket-challenge:primary:panel-1",
      "order": 1,
-     "step": 0,
      "roleId": "primary",
-     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -1738,6 +1961,508 @@
    "sequenceMode": "none"
   },
   {
+   "id": "jazz-hands",
+   "name": "Jazz Hands",
+   "aliases": [
+    "Spirit Fingers"
+   ],
+   "formerIds": [],
+   "conceptId": "jazz-hands",
+   "canonicalSource": true,
+   "sourceVariants": [],
+   "family": "jazz-hands",
+   "source": "wikimedia-commons",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:JazzHands.jpg",
+   "image": {
+    "preview": "media/jazz-hands-dbfc73b75057-720-q84-webp-v2.webp",
+    "thumb": "media/jazz-hands-thumb-dbfc73b75057-320-q78-webp-v2.webp",
+    "width": 720,
+    "height": 480,
+    "aspect": 1.5,
+    "sha256": "1280fe49bcc5ea0d59d0b9e5aae1ca578394bdedcbe7855437ec0fab160b0957"
+   },
+   "references": [
+    {
+     "id": "primary",
+     "label": "бүтэн кадр",
+     "role": "source",
+     "file": "File:JazzHands.jpg",
+     "sourceSha256": "dbfc73b75057a908c0186d73a3299bb063b306b7b1201dffcbe8632f7f8ca9ff",
+     "image": {
+      "preview": "media/jazz-hands-dbfc73b75057-720-q84-webp-v2.webp",
+      "thumb": "media/jazz-hands-thumb-dbfc73b75057-320-q78-webp-v2.webp",
+      "width": 720,
+      "height": 480,
+      "aspect": 1.5,
+      "sha256": "1280fe49bcc5ea0d59d0b9e5aae1ca578394bdedcbe7855437ec0fab160b0957",
+      "bytes": 30494,
+      "thumbBytes": 8004,
+      "thumbWidth": 320,
+      "thumbHeight": 213
+     },
+     "attribution": {
+      "author": "Toasterb at English Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:JazzHands.jpg",
+      "creditLine": "Toasterb at English Wikipedia · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+      "checkedAt": "2026-12-03"
+     },
+     "panels": [
+      0
+     ],
+     "mergedFrom": "jazz-hands"
+    }
+   ],
+   "attribution": {
+    "author": "Toasterb at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:JazzHands.jpg",
+    "creditLine": "Toasterb at English Wikipedia · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+    "checkedAt": "2026-12-03"
+   },
+   "rightsBasis": "cc-by-sa",
+   "rightsStatus": "cleared",
+   "categories": [
+    "upper_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "panelCount": 1,
+   "roles": [
+    {
+     "roleId": "primary",
+     "label": "бүтэн кадр"
+    }
+   ],
+   "panels": [
+    {
+     "referenceId": "primary",
+     "referenceIndex": 0,
+     "panelId": "jazz-hands:primary:panel-1",
+     "order": 1,
+     "roleId": "primary",
+     "roleIds": [
+      "primary"
+     ],
+     "box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "label": "бүтэн кадр",
+     "features": {
+      "signals": {
+       "smile": 0.8925,
+       "mouthOpen": 0.3129,
+       "browRaise": 0.0112,
+       "eyeOpen": 0.9491,
+       "pucker": 0.0015,
+       "frown": 0.0168,
+       "headTilt": -0.1752,
+       "palmOpen": 1.0,
+       "handRaised": 1.0,
+       "armRaise": 1.0,
+       "lean": 0.0,
+       "shoulderTilt": 1.0,
+       "torsoAngle": 0.0,
+       "handsOnHips": 0.0
+      },
+      "weights": {
+       "smile": 1.2,
+       "mouthOpen": 1.0,
+       "browRaise": 0.7,
+       "eyeOpen": 0.6,
+       "pucker": 0.9,
+       "frown": 0.8,
+       "headTilt": 0.8,
+       "palmOpen": 1.5,
+       "handRaised": 1.0,
+       "armRaise": 1.0,
+       "lean": 0.7,
+       "shoulderTilt": 0.6,
+       "torsoAngle": 1.1,
+       "handsOnHips": 1.1
+      },
+      "required": [
+       "palmOpen"
+      ],
+      "coverageMin": 0.45,
+      "similarityMin": 0.56,
+      "quality": 0.992
+     },
+     "featureKey": "jazz-hands:primary:0",
+     "sourceSha256": "dbfc73b75057a908c0186d73a3299bb063b306b7b1201dffcbe8632f7f8ca9ff",
+     "jobFingerprint": "ee08744173b31e6a343d827009fb741f0876c659241ecf3d81768f1ad58a01f5",
+     "featureSha256": "f189a40631d961e2c9f17faa6f3a05f44206560d6b2850f7ab6b09baa556bb3d",
+     "signalQuality": {
+      "smile": 0.8242,
+      "mouthOpen": 0.8242,
+      "browRaise": 0.8242,
+      "eyeOpen": 0.8242,
+      "pucker": 0.8242,
+      "frown": 0.8242,
+      "headTilt": 0.8242,
+      "palmOpen": 0.992,
+      "handRaised": 0.75,
+      "armRaise": 0.75,
+      "lean": 0.75,
+      "shoulderTilt": 0.75,
+      "torsoAngle": 0.75,
+      "handsOnHips": 0.75
+     },
+     "referenceFaceBox": {
+      "x": 0.3973497748374939,
+      "y": 0.278399795293808,
+      "w": 0.18362659215927124,
+      "h": 0.3169860541820526
+     },
+     "referenceImageWidth": 800,
+     "referenceImageHeight": 533
+    }
+   ],
+   "tags": [
+    "upper_body"
+   ],
+   "notes": "Хоёр алгаа нээж, хуруугаа сарниулан нүүрний хоёр талд өргөнө.",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "referenceQuality": 0.992,
+   "reviewedBy": "agent",
+   "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
+   "manualAdjustments": [],
+   "sequenceMode": "none"
+  },
+  {
+   "id": "jojo-pose",
+   "name": "JoJo Pose",
+   "aliases": [
+    "JoJo's Pose",
+    "JoJo Dachi"
+   ],
+   "formerIds": [],
+   "conceptId": "jojo-pose",
+   "canonicalSource": true,
+   "sourceVariants": [],
+   "family": "jojo-pose",
+   "source": "wikimedia-commons",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Destination_Tokyo_2022_(52509329187).jpg",
+   "image": {
+    "preview": "media/jojo-pose-32f5d26e2c29-720-q84-webp-v2.webp",
+    "thumb": "media/jojo-pose-thumb-32f5d26e2c29-320-q78-webp-v2.webp",
+    "width": 720,
+    "height": 540,
+    "aspect": 1.3333,
+    "sha256": "89a5cf1f4c50627ea4c074ad231af9b737c481bc6b4982511017636a9fa4b89a"
+   },
+   "references": [
+    {
+     "id": "primary",
+     "label": "бүтэн кадр",
+     "role": "source",
+     "file": "File:Destination Tokyo 2022 (52509329187).jpg",
+     "sourceSha256": "32f5d26e2c297f80c2f8b6967a017c46d2ead6fc2a276eddd814708aaca48bc9",
+     "image": {
+      "preview": "media/jojo-pose-32f5d26e2c29-720-q84-webp-v2.webp",
+      "thumb": "media/jojo-pose-thumb-32f5d26e2c29-320-q78-webp-v2.webp",
+      "width": 720,
+      "height": 540,
+      "aspect": 1.3333,
+      "sha256": "89a5cf1f4c50627ea4c074ad231af9b737c481bc6b4982511017636a9fa4b89a",
+      "bytes": 68680,
+      "thumbBytes": 12872,
+      "thumbWidth": 320,
+      "thumbHeight": 240
+     },
+     "attribution": {
+      "author": "Stéphane Gallay from Laconnex, Switzerland",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Destination_Tokyo_2022_(52509329187).jpg",
+      "creditLine": "Stéphane Gallay from Laconnex, Switzerland · CC BY 2.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+      "checkedAt": "2026-12-03"
+     },
+     "panels": [
+      0
+     ],
+     "mergedFrom": "jojo-pose"
+    }
+   ],
+   "attribution": {
+    "author": "Stéphane Gallay from Laconnex, Switzerland",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Destination_Tokyo_2022_(52509329187).jpg",
+    "creditLine": "Stéphane Gallay from Laconnex, Switzerland · CC BY 2.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+    "checkedAt": "2026-12-03"
+   },
+   "rightsBasis": "cc-by",
+   "rightsStatus": "cleared",
+   "categories": [
+    "head",
+    "hand_face"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "panelCount": 1,
+   "roles": [
+    {
+     "roleId": "primary",
+     "label": "бүтэн кадр"
+    }
+   ],
+   "panels": [
+    {
+     "referenceId": "primary",
+     "referenceIndex": 0,
+     "panelId": "jojo-pose:primary:panel-1",
+     "order": 1,
+     "roleId": "primary",
+     "roleIds": [
+      "primary"
+     ],
+     "box": [
+      0.35,
+      0.0,
+      0.55,
+      0.65
+     ],
+     "label": "нүүр ба гар",
+     "features": {
+      "signals": {
+       "smile": 0.0694,
+       "mouthOpen": 0.0006,
+       "browRaise": 0.489,
+       "eyeOpen": 0.6301,
+       "pucker": 0.0093,
+       "frown": 0.0029,
+       "headTilt": 0.7054,
+       "handCheek": 0.6556,
+       "palmOpen": 1.0,
+       "handRaised": 1.0
+      },
+      "weights": {
+       "smile": 1.2,
+       "mouthOpen": 1.0,
+       "browRaise": 0.7,
+       "eyeOpen": 0.6,
+       "pucker": 0.9,
+       "frown": 0.8,
+       "headTilt": 1.2,
+       "handCheek": 1.6,
+       "palmOpen": 0.6,
+       "handRaised": 1.0
+      },
+      "required": [
+       "handCheek",
+       "headTilt"
+      ],
+      "coverageMin": 0.45,
+      "similarityMin": 0.56,
+      "quality": 0.8583
+     },
+     "featureKey": "jojo-pose:primary:0",
+     "sourceSha256": "32f5d26e2c297f80c2f8b6967a017c46d2ead6fc2a276eddd814708aaca48bc9",
+     "jobFingerprint": "ed861be6047425e291b39d48e22e3d5951bd7a069f38c8f982d10ec2f32ddfe7",
+     "featureSha256": "52a25883e43821dc88e9512c16c72146f190ae87a86de9e0297480a0893a72d9",
+     "signalQuality": {
+      "smile": 0.4642,
+      "mouthOpen": 0.5158,
+      "browRaise": 0.5158,
+      "eyeOpen": 0.5158,
+      "pucker": 0.5158,
+      "frown": 0.5158,
+      "headTilt": 0.5158,
+      "handCheek": 0.8583,
+      "palmOpen": 0.8583,
+      "handRaised": 0.3869
+     },
+     "referenceFaceBox": {
+      "x": 0.5749933123588562,
+      "y": 0.31221622228622437,
+      "w": 0.198527991771698,
+      "h": 0.19838625192642212
+     },
+     "referenceImageWidth": 960,
+     "referenceImageHeight": 852
+    }
+   ],
+   "tags": [
+    "head",
+    "hand_face"
+   ],
+   "notes": "Гараа нүүрнийхээ ойролцоо бариад, биеэ хазайлган хэт драматик «JoJo» поз гаргана.",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "referenceQuality": 0.8583,
+   "reviewedBy": "agent",
+   "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
+   "manualAdjustments": [],
+   "sequenceMode": "none"
+  },
+  {
+   "id": "kamehameha",
+   "name": "Kamehameha",
+   "aliases": [
+    "Kamehameha Wave",
+    "Dragon Ball Pose"
+   ],
+   "formerIds": [],
+   "conceptId": "kamehameha",
+   "canonicalSource": true,
+   "sourceVariants": [],
+   "family": "kamehameha",
+   "source": "wikimedia-commons",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Comic_World_Taiwan_2007_-_Goku_cosplay_(20070812).jpg",
+   "image": {
+    "preview": "media/kamehameha-c3a72e8eb41f-720-q84-webp-v2.webp",
+    "thumb": "media/kamehameha-thumb-c3a72e8eb41f-320-q78-webp-v2.webp",
+    "width": 480,
+    "height": 720,
+    "aspect": 0.6667,
+    "sha256": "502d2b5e8a0e910d05092f46971bb656e0d4892b3aaaa1bf05224e1171dc0bf4"
+   },
+   "references": [
+    {
+     "id": "primary",
+     "label": "бүтэн кадр",
+     "role": "source",
+     "file": "File:Comic World Taiwan 2007 - Goku cosplay (20070812).jpg",
+     "sourceSha256": "c3a72e8eb41f43596bead7d2c7fa3365b06e06aa82478a8465f7e4acf7e39aef",
+     "image": {
+      "preview": "media/kamehameha-c3a72e8eb41f-720-q84-webp-v2.webp",
+      "thumb": "media/kamehameha-thumb-c3a72e8eb41f-320-q78-webp-v2.webp",
+      "width": 480,
+      "height": 720,
+      "aspect": 0.6667,
+      "sha256": "502d2b5e8a0e910d05092f46971bb656e0d4892b3aaaa1bf05224e1171dc0bf4",
+      "bytes": 67840,
+      "thumbBytes": 14580,
+      "thumbWidth": 213,
+      "thumbHeight": 320
+     },
+     "attribution": {
+      "author": "MiNe (sfmine79)",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Comic_World_Taiwan_2007_-_Goku_cosplay_(20070812).jpg",
+      "creditLine": "MiNe (sfmine79) · CC BY 2.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+      "checkedAt": "2026-12-03"
+     },
+     "panels": [
+      0
+     ],
+     "mergedFrom": "kamehameha"
+    }
+   ],
+   "attribution": {
+    "author": "MiNe (sfmine79)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Comic_World_Taiwan_2007_-_Goku_cosplay_(20070812).jpg",
+    "creditLine": "MiNe (sfmine79) · CC BY 2.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+    "checkedAt": "2026-12-03"
+   },
+   "rightsBasis": "cc-by",
+   "rightsStatus": "cleared",
+   "categories": [
+    "full_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "panelCount": 1,
+   "roles": [
+    {
+     "roleId": "primary",
+     "label": "бүтэн кадр"
+    }
+   ],
+   "panels": [
+    {
+     "referenceId": "primary",
+     "referenceIndex": 0,
+     "panelId": "kamehameha:primary:panel-1",
+     "order": 1,
+     "roleId": "primary",
+     "roleIds": [
+      "primary"
+     ],
+     "box": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "label": "бүтэн кадр",
+     "features": {
+      "signals": {
+       "armRaise": 0.1931,
+       "lean": -0.4874,
+       "shoulderTilt": 1.0,
+       "torsoAngle": 0.2107,
+       "handsOnHips": 0.0213,
+       "armExtendedSide": 0.4416,
+       "handAcrossChest": 0.3584,
+       "legVisible": 0.987,
+       "fullBody": 1.0
+      },
+      "weights": {
+       "armRaise": 1.0,
+       "lean": 0.7,
+       "shoulderTilt": 0.6,
+       "torsoAngle": 1.1,
+       "handsOnHips": 1.1,
+       "armExtendedSide": 1.2,
+       "handAcrossChest": 1.5,
+       "legVisible": 0.4,
+       "fullBody": 0.5
+      },
+      "required": [
+       "fullBody",
+       "handAcrossChest"
+      ],
+      "coverageMin": 0.5,
+      "similarityMin": 0.56,
+      "quality": 1.0
+     },
+     "featureKey": "kamehameha:primary:0",
+     "sourceSha256": "c3a72e8eb41f43596bead7d2c7fa3365b06e06aa82478a8465f7e4acf7e39aef",
+     "jobFingerprint": "f096c8ee589b03211c01fbf53037e288a250b83332360d16f6aeaa12f73139d4",
+     "featureSha256": "fa656661453232be7d06d8c997760613375910b3279cf72706e3700d5585f6a6",
+     "signalQuality": {
+      "armRaise": 1.0,
+      "lean": 1.0,
+      "shoulderTilt": 1.0,
+      "torsoAngle": 1.0,
+      "handsOnHips": 1.0,
+      "armExtendedSide": 1.0,
+      "handAcrossChest": 1.0,
+      "legVisible": 0.9935,
+      "fullBody": 0.9825
+     },
+     "referenceFaceBox": null,
+     "referenceImageWidth": 640,
+     "referenceImageHeight": 960
+    }
+   ],
+   "tags": [
+    "full_body"
+   ],
+   "notes": "Хоёр алгаа хажуудаа нийлүүлж, биеэ хазайлган «Kamehameha» энергийн долгион шидэх поз.",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "referenceQuality": 1.0,
+   "reviewedBy": "agent",
+   "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
+   "manualAdjustments": [],
+   "sequenceMode": "none"
+  },
+  {
    "id": "merkel-raute",
    "name": "Merkel-Raute",
    "aliases": [
@@ -1752,8 +2477,8 @@
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Christine_Lagarde_at_Albright_Institute_public_forum.jpg",
    "image": {
-    "preview": "media/merkel-raute-fb3a51f830e3.webp",
-    "thumb": "media/merkel-raute-thumb-2f187a956c8f.webp",
+    "preview": "media/merkel-raute-0d56671ae285-720-q84-webp-v2.webp",
+    "thumb": "media/merkel-raute-thumb-0d56671ae285-320-q78-webp-v2.webp",
     "width": 720,
     "height": 480,
     "aspect": 1.5,
@@ -1767,8 +2492,8 @@
      "file": "File:Christine Lagarde at Albright Institute public forum.jpg",
      "sourceSha256": "0d56671ae28568d0be1b6ea2532c7540577aced32e188c99b103bd766d66defc",
      "image": {
-      "preview": "media/merkel-raute-fb3a51f830e3.webp",
-      "thumb": "media/merkel-raute-thumb-2f187a956c8f.webp",
+      "preview": "media/merkel-raute-0d56671ae285-720-q84-webp-v2.webp",
+      "thumb": "media/merkel-raute-thumb-0d56671ae285-320-q78-webp-v2.webp",
       "width": 720,
       "height": 480,
       "aspect": 1.5,
@@ -1811,11 +2536,10 @@
     "mimic"
    ],
    "panelCount": 1,
-   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "үндсэн дүр"
+     "label": "бүтэн кадр"
     }
    ],
    "panels": [
@@ -1823,11 +2547,8 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "merkel-raute:primary:panel-1",
-     "id": "merkel-raute:primary:panel-1",
      "order": 1,
-     "step": 0,
      "roleId": "primary",
-     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -1859,9 +2580,9 @@
        "pucker": 0.9,
        "frown": 0.8,
        "headTilt": 0.8,
-       "handChin": 1.3,
+       "handChin": 0.3,
        "palmOpen": 0.6,
-       "handsTogether": 2.0
+       "handsTogether": 4.0
       },
       "required": [
        "handsTogether"
@@ -1873,7 +2594,7 @@
      "featureKey": "merkel-raute:primary:0",
      "sourceSha256": "0d56671ae28568d0be1b6ea2532c7540577aced32e188c99b103bd766d66defc",
      "jobFingerprint": "33ff03cdc31a6df8d3548a76e789bc1583b820c98f6b1d4b7c053a3bc4a66140",
-     "featureSha256": "f81fa34ae5aa424c793eab0fb5b6696fcd3e1e736ae91ceb262182643badbcbf",
+     "featureSha256": "3da4250bce0e6cbabe460fbb66e7d62a0f65c48aecec886b3cc37c4fdcb4bc23",
      "signalQuality": {
       "smile": 0.7172,
       "mouthOpen": 0.7969,
@@ -1922,8 +2643,8 @@
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Barack_Obama_Mic_Drop_2016.jpg",
    "image": {
-    "preview": "media/mic-drop-587f5512f5e8.webp",
-    "thumb": "media/mic-drop-thumb-40297a751990.webp",
+    "preview": "media/mic-drop-448fadda1c8d-720-q84-webp-v2.webp",
+    "thumb": "media/mic-drop-thumb-448fadda1c8d-320-q78-webp-v2.webp",
     "width": 720,
     "height": 402,
     "aspect": 1.791,
@@ -1937,8 +2658,8 @@
      "file": "File:Barack Obama Mic Drop 2016.jpg",
      "sourceSha256": "448fadda1c8d000ec44253ad7a77b112e68064e578a6702f7c1ec19315eeb9e0",
      "image": {
-      "preview": "media/mic-drop-587f5512f5e8.webp",
-      "thumb": "media/mic-drop-thumb-40297a751990.webp",
+      "preview": "media/mic-drop-448fadda1c8d-720-q84-webp-v2.webp",
+      "thumb": "media/mic-drop-thumb-448fadda1c8d-320-q78-webp-v2.webp",
       "width": 720,
       "height": 402,
       "aspect": 1.791,
@@ -1980,11 +2701,10 @@
     "mimic"
    ],
    "panelCount": 1,
-   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "үндсэн дүр"
+     "label": "бүтэн кадр"
     }
    ],
    "panels": [
@@ -1992,11 +2712,8 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "mic-drop:primary:panel-1",
-     "id": "mic-drop:primary:panel-1",
      "order": 1,
-     "step": 0,
      "roleId": "primary",
-     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -2093,6 +2810,164 @@
    "sequenceMode": "none"
   },
   {
+   "id": "nae-nae",
+   "name": "Nae Nae",
+   "aliases": [
+    "NaeNae",
+    "Watch Me Nae Nae"
+   ],
+   "formerIds": [],
+   "conceptId": "nae-nae",
+   "canonicalSource": true,
+   "sourceVariants": [],
+   "family": "nae-nae",
+   "source": "wikimedia-commons",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Nae_Nae_Dance.png",
+   "image": {
+    "preview": "media/nae-nae-12337dcd810c-720-q84-webp-v2.webp",
+    "thumb": "media/nae-nae-thumb-12337dcd810c-320-q78-webp-v2.webp",
+    "width": 720,
+    "height": 426,
+    "aspect": 1.6901,
+    "sha256": "1c8fb0fe5b4cd4e583631f40f0bac1ac580e4811f50c388cb0fc03a938e4b278"
+   },
+   "references": [
+    {
+     "id": "primary",
+     "label": "бүтэн кадр",
+     "role": "source",
+     "file": "File:Nae Nae Dance.png",
+     "sourceSha256": "12337dcd810c05d35524e4f19e66465a206e76d01681a5aff03951bab30e21b3",
+     "image": {
+      "preview": "media/nae-nae-12337dcd810c-720-q84-webp-v2.webp",
+      "thumb": "media/nae-nae-thumb-12337dcd810c-320-q78-webp-v2.webp",
+      "width": 720,
+      "height": 426,
+      "aspect": 1.6901,
+      "sha256": "1c8fb0fe5b4cd4e583631f40f0bac1ac580e4811f50c388cb0fc03a938e4b278",
+      "bytes": 59668,
+      "thumbBytes": 13378,
+      "thumbWidth": 320,
+      "thumbHeight": 189
+     },
+     "attribution": {
+      "author": "Six Flags Over Texas",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nae_Nae_Dance.png",
+      "creditLine": "Six Flags Over Texas · CC BY 3.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+      "checkedAt": "2026-12-03"
+     },
+     "panels": [
+      0
+     ],
+     "mergedFrom": "nae-nae"
+    }
+   ],
+   "attribution": {
+    "author": "Six Flags Over Texas",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nae_Nae_Dance.png",
+    "creditLine": "Six Flags Over Texas · CC BY 3.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+    "checkedAt": "2026-12-03"
+   },
+   "rightsBasis": "cc-by",
+   "rightsStatus": "cleared",
+   "categories": [
+    "full_body"
+   ],
+   "modes": [
+    "find",
+    "mimic"
+   ],
+   "panelCount": 1,
+   "roles": [
+    {
+     "roleId": "primary",
+     "label": "бүтэн кадр"
+    }
+   ],
+   "panels": [
+    {
+     "referenceId": "primary",
+     "referenceIndex": 0,
+     "panelId": "nae-nae:primary:panel-1",
+     "order": 1,
+     "roleId": "primary",
+     "roleIds": [
+      "primary"
+     ],
+     "box": [
+      0.35,
+      0.1,
+      0.35,
+      0.85
+     ],
+     "label": "нэг бүжигчин",
+     "features": {
+      "signals": {
+       "armRaise": 0.4123,
+       "lean": 0.0322,
+       "shoulderTilt": -1.0,
+       "torsoAngle": 0.0143,
+       "handsOnHips": 0.0,
+       "armExtendedSide": 0.7605,
+       "kneeBend": 0.2423,
+       "legVisible": 0.9924,
+       "fullBody": 1.0
+      },
+      "weights": {
+       "armRaise": 1.4,
+       "lean": 0.7,
+       "shoulderTilt": 0.6,
+       "torsoAngle": 1.1,
+       "handsOnHips": 1.1,
+       "armExtendedSide": 1.2,
+       "kneeBend": 0.8,
+       "legVisible": 0.4,
+       "fullBody": 0.5
+      },
+      "required": [
+       "armRaise",
+       "fullBody"
+      ],
+      "coverageMin": 0.5,
+      "similarityMin": 0.56,
+      "quality": 1.0
+     },
+     "featureKey": "nae-nae:primary:0",
+     "sourceSha256": "12337dcd810c05d35524e4f19e66465a206e76d01681a5aff03951bab30e21b3",
+     "jobFingerprint": "d18f31ed461b5988fead342239b4c6892b00c4f77c4fb8f2a655ce7df6a3dfc9",
+     "featureSha256": "6b3304692ec9e3b14b25614a60247372208d48a8d5717572aacf249a20acabc5",
+     "signalQuality": {
+      "armRaise": 1.0,
+      "lean": 1.0,
+      "shoulderTilt": 1.0,
+      "torsoAngle": 1.0,
+      "handsOnHips": 1.0,
+      "armExtendedSide": 1.0,
+      "kneeBend": 1.0,
+      "legVisible": 0.9962,
+      "fullBody": 0.9916
+     },
+     "referenceFaceBox": null,
+     "referenceImageWidth": 608,
+     "referenceImageHeight": 873
+    }
+   ],
+   "tags": [
+    "full_body"
+   ],
+   "notes": "Нэг гараа дээш өргөж, биеэ хажуу тийш найгуулж бүжиглэнэ. Зураг нь тайзны тоглолт; нэг бүжигчний хэсгийг авсан.",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "referenceQuality": 1.0,
+   "reviewedBy": "agent",
+   "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
+   "manualAdjustments": [],
+   "sequenceMode": "none"
+  },
+  {
    "id": "owling",
    "name": "Owling",
    "aliases": [
@@ -2106,8 +2981,8 @@
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Owling_man_RH.jpg",
    "image": {
-    "preview": "media/owling-5bd23f03fb57.webp",
-    "thumb": "media/owling-thumb-b20ee33b4ae1.webp",
+    "preview": "media/owling-3c33c411b2e0-720-q84-webp-v2.webp",
+    "thumb": "media/owling-thumb-3c33c411b2e0-320-q78-webp-v2.webp",
     "width": 480,
     "height": 720,
     "aspect": 0.6667,
@@ -2121,8 +2996,8 @@
      "file": "File:Owling man RH.jpg",
      "sourceSha256": "3c33c411b2e0d050eff9c6d47f5cbb8396deb50d37a6b2f08ab22d71cd6fc890",
      "image": {
-      "preview": "media/owling-5bd23f03fb57.webp",
-      "thumb": "media/owling-thumb-b20ee33b4ae1.webp",
+      "preview": "media/owling-3c33c411b2e0-720-q84-webp-v2.webp",
+      "thumb": "media/owling-thumb-3c33c411b2e0-320-q78-webp-v2.webp",
       "width": 480,
       "height": 720,
       "aspect": 0.6667,
@@ -2164,11 +3039,10 @@
     "mimic"
    ],
    "panelCount": 1,
-   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "үндсэн дүр"
+     "label": "бүтэн кадр"
     }
    ],
    "panels": [
@@ -2176,11 +3050,8 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "owling:primary:panel-1",
-     "id": "owling:primary:panel-1",
      "order": 1,
-     "step": 0,
      "roleId": "primary",
-     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -2267,8 +3138,8 @@
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Planking_in_a_bookstore.jpg",
    "image": {
-    "preview": "media/planking-d06752084494.webp",
-    "thumb": "media/planking-thumb-851300329182.webp",
+    "preview": "media/planking-200efce595ff-720-q84-webp-v2.webp",
+    "thumb": "media/planking-thumb-200efce595ff-320-q78-webp-v2.webp",
     "width": 720,
     "height": 541,
     "aspect": 1.3309,
@@ -2282,8 +3153,8 @@
      "file": "File:Planking in a bookstore.jpg",
      "sourceSha256": "200efce595ff1e2ca87bac7cd6827c931dda2527f77447b7b361c945eda8d3ec",
      "image": {
-      "preview": "media/planking-d06752084494.webp",
-      "thumb": "media/planking-thumb-851300329182.webp",
+      "preview": "media/planking-200efce595ff-720-q84-webp-v2.webp",
+      "thumb": "media/planking-thumb-200efce595ff-320-q78-webp-v2.webp",
       "width": 720,
       "height": 541,
       "aspect": 1.3309,
@@ -2325,11 +3196,10 @@
     "mimic"
    ],
    "panelCount": 1,
-   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "үндсэн дүр"
+     "label": "бүтэн кадр"
     }
    ],
    "panels": [
@@ -2337,11 +3207,8 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "planking:primary:panel-1",
-     "id": "planking:primary:panel-1",
      "order": 1,
-     "step": 0,
      "roleId": "primary",
-     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -2435,8 +3302,8 @@
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Shrugs.jpg",
    "image": {
-    "preview": "media/shrug-4c134de08359.webp",
-    "thumb": "media/shrug-thumb-0e51e9f6e768.webp",
+    "preview": "media/shrug-f62efa84ee7d-720-q84-webp-v2.webp",
+    "thumb": "media/shrug-thumb-f62efa84ee7d-320-q78-webp-v2.webp",
     "width": 720,
     "height": 480,
     "aspect": 1.5,
@@ -2450,8 +3317,8 @@
      "file": "File:Shrugs.jpg",
      "sourceSha256": "f62efa84ee7d5e45b12b195ffa09c4126cc08dbd101ac3962188abaedc5c5ca0",
      "image": {
-      "preview": "media/shrug-4c134de08359.webp",
-      "thumb": "media/shrug-thumb-0e51e9f6e768.webp",
+      "preview": "media/shrug-f62efa84ee7d-720-q84-webp-v2.webp",
+      "thumb": "media/shrug-thumb-f62efa84ee7d-320-q78-webp-v2.webp",
       "width": 720,
       "height": 480,
       "aspect": 1.5,
@@ -2493,11 +3360,10 @@
     "mimic"
    ],
    "panelCount": 1,
-   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "үндсэн дүр"
+     "label": "бүтэн кадр"
     }
    ],
    "panels": [
@@ -2505,11 +3371,8 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "shrug:primary:panel-1",
-     "id": "shrug:primary:panel-1",
      "order": 1,
-     "step": 0,
      "roleId": "primary",
-     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -2534,8 +3397,7 @@
        "lean": -0.0117,
        "shoulderTilt": 1.0,
        "torsoAngle": 0.0112,
-       "handsOnHips": 0.0,
-       "handsTogether": 0.0
+       "handsOnHips": 0.0
       },
       "weights": {
        "smile": 1.2,
@@ -2550,8 +3412,7 @@
        "lean": 0.7,
        "shoulderTilt": 0.4,
        "torsoAngle": 1.1,
-       "handsOnHips": 1.1,
-       "handsTogether": 1.5
+       "handsOnHips": 1.1
       },
       "required": [
        "palmOpen"
@@ -2563,7 +3424,7 @@
      "featureKey": "shrug:primary:0",
      "sourceSha256": "f62efa84ee7d5e45b12b195ffa09c4126cc08dbd101ac3962188abaedc5c5ca0",
      "jobFingerprint": "1bf79c298a67e11f5e8e4f225b1421683aae5df943e78786f84a375edb39dc61",
-     "featureSha256": "6b0842163c456d82d3dfd42e2a650b552954e6d2cd7f5e1499b06afd65090035",
+     "featureSha256": "8916d9e07adcd126ef83edaaa11e0f2228b618ab76e53a49df5d31c0dd6a8358",
      "signalQuality": {
       "smile": 0.4677,
       "mouthOpen": 0.4677,
@@ -2577,8 +3438,7 @@
       "lean": 1.0,
       "shoulderTilt": 1.0,
       "torsoAngle": 1.0,
-      "handsOnHips": 1.0,
-      "handsTogether": 0.62
+      "handsOnHips": 1.0
      },
      "referenceFaceBox": {
       "x": 0.37269118428230286,
@@ -2598,14 +3458,7 @@
    "referenceQuality": 1.0,
    "reviewedBy": "agent",
    "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
-   "manualAdjustments": [
-    {
-     "signals": [
-      "handsTogether"
-     ],
-     "reason": "Shrug-ийн хоёр алга зайтай, нийлээгүй; Merkel-Raute-ийн нийлсэн гартай андуурахаас сэргийлж тэмдэглэв."
-    }
-   ],
+   "manualAdjustments": [],
    "sequenceMode": "none"
   },
   {
@@ -2623,8 +3476,8 @@
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Gopnik_Fr%C3%A9.jpg",
    "image": {
-    "preview": "media/slav-squat-120fe4f2b85b.webp",
-    "thumb": "media/slav-squat-thumb-3b41b0457183.webp",
+    "preview": "media/slav-squat-1d286a8fbdc3-720-q84-webp-v2.webp",
+    "thumb": "media/slav-squat-thumb-1d286a8fbdc3-320-q78-webp-v2.webp",
     "width": 720,
     "height": 637,
     "aspect": 1.1303,
@@ -2638,8 +3491,8 @@
      "file": "File:Gopnik Fré.jpg",
      "sourceSha256": "1d286a8fbdc3ab46e8dd596edce3ad1362a00cdab75a48075696efa21939aba1",
      "image": {
-      "preview": "media/slav-squat-120fe4f2b85b.webp",
-      "thumb": "media/slav-squat-thumb-3b41b0457183.webp",
+      "preview": "media/slav-squat-1d286a8fbdc3-720-q84-webp-v2.webp",
+      "thumb": "media/slav-squat-thumb-1d286a8fbdc3-320-q78-webp-v2.webp",
       "width": 720,
       "height": 637,
       "aspect": 1.1303,
@@ -2681,11 +3534,10 @@
     "mimic"
    ],
    "panelCount": 1,
-   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "үндсэн дүр"
+     "label": "бүтэн кадр"
     }
    ],
    "panels": [
@@ -2693,11 +3545,8 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "slav-squat:primary:panel-1",
-     "id": "slav-squat:primary:panel-1",
      "order": 1,
-     "step": 0,
      "roleId": "primary",
-     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -2811,8 +3660,8 @@
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tim_Tebow_Tebowing.jpg",
    "image": {
-    "preview": "media/tebowing-d2d15a84cc59.webp",
-    "thumb": "media/tebowing-thumb-6548bbd1635f.webp",
+    "preview": "media/tebowing-d7558f72393e-720-q84-webp-v2.webp",
+    "thumb": "media/tebowing-thumb-d7558f72393e-320-q78-webp-v2.webp",
     "width": 478,
     "height": 720,
     "aspect": 0.6639,
@@ -2826,8 +3675,8 @@
      "file": "File:Tim Tebow Tebowing.jpg",
      "sourceSha256": "d7558f72393eacc0fa6fb99844396fd96bc5e5a31c3a00d1456c780d68fa27c3",
      "image": {
-      "preview": "media/tebowing-d2d15a84cc59.webp",
-      "thumb": "media/tebowing-thumb-6548bbd1635f.webp",
+      "preview": "media/tebowing-d7558f72393e-720-q84-webp-v2.webp",
+      "thumb": "media/tebowing-thumb-d7558f72393e-320-q78-webp-v2.webp",
       "width": 478,
       "height": 720,
       "aspect": 0.6639,
@@ -2869,11 +3718,10 @@
     "mimic"
    ],
    "panelCount": 1,
-   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "үндсэн дүр"
+     "label": "бүтэн кадр"
     }
    ],
    "panels": [
@@ -2881,11 +3729,8 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "tebowing:primary:panel-1",
-     "id": "tebowing:primary:panel-1",
      "order": 1,
-     "step": 0,
      "roleId": "primary",
-     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -2976,8 +3821,8 @@
    "source": "wikimedia-commons",
    "sourcePage": "https://commons.wikimedia.org/wiki/File:Festival_Cuir,_La_Paz_-_Bolivia_2025_09.jpg",
    "image": {
-    "preview": "media/voguing-6ce5924ea25f.webp",
-    "thumb": "media/voguing-thumb-f29dbdd0583e.webp",
+    "preview": "media/voguing-2490222b7294-720-q84-webp-v2.webp",
+    "thumb": "media/voguing-thumb-2490222b7294-320-q78-webp-v2.webp",
     "width": 540,
     "height": 720,
     "aspect": 0.75,
@@ -2991,8 +3836,8 @@
      "file": "File:Festival Cuir, La Paz - Bolivia 2025 09.jpg",
      "sourceSha256": "2490222b7294ed5729477be64f55ffa0bb72b9fa4aaf2726e657807fa474c90a",
      "image": {
-      "preview": "media/voguing-6ce5924ea25f.webp",
-      "thumb": "media/voguing-thumb-f29dbdd0583e.webp",
+      "preview": "media/voguing-2490222b7294-720-q84-webp-v2.webp",
+      "thumb": "media/voguing-thumb-2490222b7294-320-q78-webp-v2.webp",
       "width": 540,
       "height": 720,
       "aspect": 0.75,
@@ -3034,11 +3879,10 @@
     "mimic"
    ],
    "panelCount": 1,
-   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "үндсэн дүр"
+     "label": "бүтэн кадр"
     }
    ],
    "panels": [
@@ -3046,11 +3890,8 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "voguing:primary:panel-1",
-     "id": "voguing:primary:panel-1",
      "order": 1,
-     "step": 0,
      "roleId": "primary",
-     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -3118,5 +3959,5 @@
    "sequenceMode": "none"
   }
  ],
- "contentSha256": "0094a6958e35d5cde0192055ecbeb523f44c498fe8a1fe5925254740911cfbc5"
+ "contentSha256": "788f0f2d51a2bd2ae509a8948e3ad0e2b91c7792b3bc860edc9a6b3f6ed3a4bd"
 }

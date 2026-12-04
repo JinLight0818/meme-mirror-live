@@ -1,39 +1,39 @@
 {
  "reportSchemaVersion": 1,
- "generatedAt": "2026-12-03T16:23:49+00:00",
+ "generatedAt": "2026-12-03T16:09:09+00:00",
  "featureModel": "mediapipe-tasks-1.2.3/features-4",
  "schemaVersion": 2,
  "indexSchemaVersion": 2,
- "buildFingerprint": "99b71328ba6c8dc804900f2d8241c0877e89c034dfec62e1fc319421f1692295",
- "contentSha256": "0094a6958e35d5cde0192055ecbeb523f44c498fe8a1fe5925254740911cfbc5",
+ "buildFingerprint": "6554a275d9af4decc636a833e4be70587afa656a7c784859580ed0098745b98f",
+ "contentSha256": "788f0f2d51a2bd2ae509a8948e3ad0e2b91c7792b3bc860edc9a6b3f6ed3a4bd",
  "target": 1000,
  "counts": {
-  "curatedSources": 19,
-  "preparedTemplates": 19,
-  "preparedRows": 19,
-  "preparedReferences": 19,
-  "downloadedFiles": 19,
-  "dedupedRows": 19,
+  "curatedSources": 25,
+  "preparedTemplates": 25,
+  "preparedRows": 25,
+  "preparedReferences": 25,
+  "downloadedFiles": 25,
+  "dedupedRows": 25,
   "duplicateRowsMerged": 0,
   "reviewBlockedRows": 0,
-  "references": 18,
-  "templates": 18,
-  "verifiedMemeCount": 18,
-  "conceptGroups": 19,
-  "concepts": 18,
-  "poseOnlyReady": 8,
-  "cameraReady": 18,
-  "preparedPanels": 20,
-  "panels": 19,
+  "references": 24,
+  "templates": 24,
+  "verifiedMemeCount": 24,
+  "conceptGroups": 25,
+  "concepts": 24,
+  "poseOnlyReady": 10,
+  "cameraReady": 24,
+  "preparedPanels": 25,
+  "panels": 24,
   "templatesWithMultipleRefs": 0,
   "candidateRegistry": 100,
   "unresolvedDedupePairs": 0,
   "excluded": 1,
-  "newlyAdded": 12,
+  "newlyAdded": 18,
   "removed": 0,
-  "gapToTarget": 982,
+  "gapToTarget": 976,
   "historicalGap": 994,
-  "gapDelta": -12,
+  "gapDelta": -18,
   "target": 1000
  },
  "definitions": {
@@ -63,26 +63,32 @@
    "owling",
    "tebowing"
   ],
-  "verifiedMemeCount": 18,
+  "verifiedMemeCount": 24,
   "added": [
-   "american-gothic",
+   "air-quotes",
    "batmanning",
    "cheek-heart",
+   "duck-face",
    "einstein-tongue",
    "facepalm",
+   "finger-heart",
    "heart-hands",
    "hide-the-pain-harold",
+   "jazz-hands",
+   "jojo-pose",
+   "kamehameha",
    "mic-drop",
+   "nae-nae",
    "planking",
    "shrug",
    "slav-squat",
    "voguing"
   ],
   "removed": [],
-  "gap": 982,
+  "gap": 976,
   "historicalGap": 994,
-  "gapDelta": -12,
-  "explanation": "Зөрүү -12: нэмэгдсэн 12, хасагдсан 0."
+  "gapDelta": -18,
+  "explanation": "Зөрүү -18: нэмэгдсэн 18, хасагдсан 0."
  },
  "cameraReadyExclusions": [],
  "dedupe": {
@@ -104,10 +110,10 @@
    "calibration": {
     "identicalResizedAndCompressed": 0,
     "mirrored": 0,
-    "textOverlay": "review",
-    "differentMeme": ">10",
+    "textOverlay": "auto-merge (pHash or local geometry)",
+    "differentMeme": "16-28 bits; 16-bit dab/facepalm is review + explicit different decision",
     "calibratedOn": "data/dedupe_calibration.json",
-    "note": "Auto-merge only near-identical hashes (0-4) or a strong local-geometry match. Cropped/text/border variants at 5-18 go to manual review; they are never auto-deleted. Closest distinct pair was 20 bits on the 6-template calibration set."
+    "note": "Auto-merge only near-identical hashes (0-4) or a strong local-geometry match. Cropped/text/border/aspect/screenshot variants at 5-22 merge when ORB+RANSAC is strong; weak close pairs stay in review and are never auto-deleted. On the 24-template calibration set the worst same-source distance was 22 and the closest different-meme distance was 16. Three different-meme pairs (dab/facepalm, batmanning/facepalm, nae-nae/voguing) land in the review band and are settled as different in data/dedupe_decisions.json."
    }
   },
   "calibration": "data/dedupe_calibration.json",
@@ -130,10 +136,34 @@
     "reviewedAt": ""
    },
    {
+    "a": "voguing",
+    "b": "nae-nae",
+    "decision": "different",
+    "reason": "Voguing is a solo stylised pose with one hand framing the head; Nae Nae is a group stage dance with one arm raised. The 16-bit crop match is not a shared source or concept.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "duck-face",
+    "b": "jazz-hands",
+    "decision": "different",
+    "reason": "Duck Face is a head-and-lips selfie pose; Jazz Hands is a two-palm performance gesture. The 18-bit mirrored/crop match is a low-information collision.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "t-pose",
+    "b": "jojo-pose",
+    "decision": "different",
+    "reason": "T-pose is a horizontal-arm fursuit group; JoJo pose is a fashion pose with one hand near the face. The 18-bit crop/mirror match has only 6 ORB inliers and is a low-information collision.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
     "a": "hide-the-pain-harold",
     "b": "heart-hands",
     "decision": "different",
-    "reason": "Портрет Андраш Арато ба K-pop хоёр гарны зүрхний поз; pHash 18, ORB/RANSAC inlier 5 (сул). Нэг эх биш.",
+    "reason": "Hide the Pain Harold is a head-and-shoulders portrait; heart-hands is a two-hand gesture. The shared light background/crop is not a shared source.",
     "by": "agent",
     "reviewedAt": ""
    },
@@ -141,34 +171,42 @@
     "a": "cheek-heart",
     "b": "voguing",
     "decision": "different",
-    "reason": "Хацар дээрх нэг гарны зүрх ба voguing-ийн толгой/гар поз; pHash 16, inlier 6 (сул). Нэг эх биш.",
-    "by": "agent",
-    "reviewedAt": ""
-   },
-   {
-    "a": "t-pose",
-    "b": "american-gothic",
-    "decision": "different",
-    "reason": "T-pose fursuit group vs Grant Wood American Gothic painting; pHash 18, ORB inliers 5, distinct sources.",
+    "reason": "Cheek heart is a hand-on-cheek close-up; voguing is a full-body stylised dance pose. The 16-bit panel-crop match has only 6 ORB inliers.",
     "by": "agent",
     "reviewedAt": ""
    },
    {
     "a": "voguing",
-    "b": "american-gothic",
+    "b": "kamehameha",
     "decision": "different",
-    "reason": "Voguing performance vs American Gothic painting; pHash 18, ORB inliers 6, distinct sources.",
+    "reason": "Voguing is a solo hand-to-head pose; Kamehameha is a full-body cosplay energy-blast pose. Different concepts and sources.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "voguing",
+    "b": "jazz-hands",
+    "decision": "different",
+    "reason": "Voguing is a hand-to-head pose; jazz hands is a two-palm performance gesture. The 18-bit crop match has only 6 ORB inliers.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "finger-heart",
+    "b": "nae-nae",
+    "decision": "different",
+    "reason": "Finger heart is a close-up hand gesture; Nae Nae is a full-body group dance. Different concepts and sources.",
     "by": "agent",
     "reviewedAt": ""
    }
   ],
   "groups": [
    {
-    "groupId": "american-gothic",
-    "conceptId": "american-gothic",
-    "canonicalId": "american-gothic",
+    "groupId": "air-quotes",
+    "conceptId": "air-quotes",
+    "canonicalId": "air-quotes",
     "memberIds": [
-     "american-gothic"
+     "air-quotes"
     ],
     "status": "single",
     "publishable": true,
@@ -228,6 +266,22 @@
     "variants": []
    },
    {
+    "groupId": "duck-face",
+    "conceptId": "duck-face",
+    "canonicalId": "duck-face",
+    "memberIds": [
+     "duck-face"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
     "groupId": "einstein-tongue",
     "conceptId": "einstein-tongue",
     "canonicalId": "einstein-tongue",
@@ -249,6 +303,22 @@
     "canonicalId": "facepalm",
     "memberIds": [
      "facepalm"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "finger-heart",
+    "conceptId": "finger-heart",
+    "canonicalId": "finger-heart",
+    "memberIds": [
+     "finger-heart"
     ],
     "status": "single",
     "publishable": true,
@@ -324,6 +394,54 @@
     "variants": []
    },
    {
+    "groupId": "jazz-hands",
+    "conceptId": "jazz-hands",
+    "canonicalId": "jazz-hands",
+    "memberIds": [
+     "jazz-hands"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "jojo-pose",
+    "conceptId": "jojo-pose",
+    "canonicalId": "jojo-pose",
+    "memberIds": [
+     "jojo-pose"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "kamehameha",
+    "conceptId": "kamehameha",
+    "canonicalId": "kamehameha",
+    "memberIds": [
+     "kamehameha"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
     "groupId": "merkel-raute",
     "conceptId": "merkel-raute",
     "canonicalId": "merkel-raute",
@@ -345,6 +463,22 @@
     "canonicalId": "mic-drop",
     "memberIds": [
      "mic-drop"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "nae-nae",
+    "conceptId": "nae-nae",
+    "canonicalId": "nae-nae",
+    "memberIds": [
+     "nae-nae"
     ],
     "status": "single",
     "publishable": true,
@@ -472,26 +606,6 @@
   "reviewPairs": [],
   "decisionsApplied": [
    {
-    "a": "t-pose",
-    "b": "american-gothic",
-    "decision": "different",
-    "reason": "T-pose fursuit group vs Grant Wood American Gothic painting; pHash 18, ORB inliers 5, distinct sources.",
-    "by": "agent",
-    "reviewedAt": "",
-    "outcome": "different",
-    "effective": "manual"
-   },
-   {
-    "a": "voguing",
-    "b": "american-gothic",
-    "decision": "different",
-    "reason": "Voguing performance vs American Gothic painting; pHash 18, ORB inliers 6, distinct sources.",
-    "by": "agent",
-    "reviewedAt": "",
-    "outcome": "different",
-    "effective": "manual"
-   },
-   {
     "a": "facepalm",
     "b": "batmanning",
     "decision": "different",
@@ -505,7 +619,7 @@
     "a": "cheek-heart",
     "b": "voguing",
     "decision": "different",
-    "reason": "Хацар дээрх нэг гарны зүрх ба voguing-ийн толгой/гар поз; pHash 16, inlier 6 (сул). Нэг эх биш.",
+    "reason": "Cheek heart is a hand-on-cheek close-up; voguing is a full-body stylised dance pose. The 16-bit panel-crop match has only 6 ORB inliers.",
     "by": "agent",
     "reviewedAt": "",
     "outcome": "different",
@@ -522,10 +636,70 @@
     "effective": "manual"
    },
    {
+    "a": "duck-face",
+    "b": "jazz-hands",
+    "decision": "different",
+    "reason": "Duck Face is a head-and-lips selfie pose; Jazz Hands is a two-palm performance gesture. The 18-bit mirrored/crop match is a low-information collision.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "finger-heart",
+    "b": "nae-nae",
+    "decision": "different",
+    "reason": "Finger heart is a close-up hand gesture; Nae Nae is a full-body group dance. Different concepts and sources.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
     "a": "hide-the-pain-harold",
     "b": "heart-hands",
     "decision": "different",
-    "reason": "Портрет Андраш Арато ба K-pop хоёр гарны зүрхний поз; pHash 18, ORB/RANSAC inlier 5 (сул). Нэг эх биш.",
+    "reason": "Hide the Pain Harold is a head-and-shoulders portrait; heart-hands is a two-hand gesture. The shared light background/crop is not a shared source.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "voguing",
+    "b": "jazz-hands",
+    "decision": "different",
+    "reason": "Voguing is a hand-to-head pose; jazz hands is a two-palm performance gesture. The 18-bit crop match has only 6 ORB inliers.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "t-pose",
+    "b": "jojo-pose",
+    "decision": "different",
+    "reason": "T-pose is a horizontal-arm fursuit group; JoJo pose is a fashion pose with one hand near the face. The 18-bit crop/mirror match has only 6 ORB inliers and is a low-information collision.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "voguing",
+    "b": "kamehameha",
+    "decision": "different",
+    "reason": "Voguing is a solo hand-to-head pose; Kamehameha is a full-body cosplay energy-blast pose. Different concepts and sources.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "voguing",
+    "b": "nae-nae",
+    "decision": "different",
+    "reason": "Voguing is a solo stylised pose with one hand framing the head; Nae Nae is a group stage dance with one arm raised. The 16-bit crop match is not a shared source or concept.",
     "by": "agent",
     "reviewedAt": "",
     "outcome": "different",
@@ -534,10 +708,10 @@
   ],
   "conflicts": [],
   "counts": {
-   "groups": 19,
+   "groups": 25,
    "duplicates": 0,
    "reviewPairs": 0,
-   "decisionsApplied": 6,
+   "decisionsApplied": 10,
    "conflicts": 0,
    "reviewBlockedRows": 0
   }
@@ -562,28 +736,41 @@
  "duplicates": [],
  "reviewPairs": [],
  "categories": {
-  "full_body": 5,
-  "hand_face": 3,
-  "head": 6,
-  "upper_body": 7
+  "full_body": 7,
+  "hand_face": 6,
+  "head": 8,
+  "upper_body": 9
  },
  "licenses": {
-  "CC BY 2.0": 2,
-  "CC BY 3.0": 2,
+  "CC BY 2.0": 4,
+  "CC BY 3.0": 4,
   "CC BY 4.0": 1,
-  "CC BY-SA 2.0": 1,
-  "CC BY-SA 3.0": 2,
+  "CC BY-SA 2.0": 2,
+  "CC BY-SA 3.0": 4,
   "CC BY-SA 4.0": 5,
-  "Public domain": 5
+  "Public domain": 4
  },
- "statement": "18 өвөрмөц, нийтлэх эрх нь шалгагдсан, камерт бэлэн мем индексжсэн; үүний 8 нь зөвхөн позын лавлахтай. 1000-ийн зорилтоос 982 зөрүүтэй. Үлдсэн мөрүүдэд эх сурвалжийн зөвшөөрөл, лиценз, давхардлын шийдвэр эсвэл камерт харагдах шинж дутуу байна.",
- "samples": 6,
- "sampleExcluded": [],
- "sampleExcludedByReason": {},
+ "statement": "24 өвөрмөц, нийтлэх эрх нь шалгагдсан, камерт бэлэн мем индексжсэн; үүний 10 нь зөвхөн позын лавлахтай. 1000-ийн зорилтоос 976 зөрүүтэй. Үлдсэн мөрүүдэд эх сурвалжийн зөвшөөрөл, лиценз, давхардлын шийдвэр эсвэл камерт харагдах шинж дутуу байна.",
+ "samples": 4,
+ "sampleExcluded": [
+  {
+   "id": "shrug-demo",
+   "reason": "sample-missing",
+   "detail": "File:Felicia Day (52112742811).jpg"
+  },
+  {
+   "id": "cheek-heart-demo",
+   "reason": "sample-missing",
+   "detail": "File:20240809 Sana Minatozaki 湊﨑 紗夏 for PRADA 2024 03.jpg"
+  }
+ ],
+ "sampleExcludedByReason": {
+  "sample-missing": 2
+ },
  "attribution": {
   "page": "public/attribution.html",
-  "cameraReadyRows": 18,
-  "referenceRows": 18,
-  "sampleRows": 6
+  "cameraReadyRows": 24,
+  "referenceRows": 24,
+  "sampleRows": 4
  }
 }

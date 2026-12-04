@@ -161,6 +161,7 @@ async function main() {
         source: sourcePath,
         angle,
         maxSide,
+        featureModel: detected.featureModel,
         original: { width, height },
         rotated: { width: rotated.info.width, height: rotated.info.height },
         ...summarise(mapped, obs, width / height),
@@ -181,12 +182,23 @@ async function main() {
       }
     }
     const counterexamples = [];
-    const vertical = ["dab", "merkel-raute", "tebowing", "owling"];
+    // Only genuinely upright standing figures are valid counterexamples for
+    // "did the mapping turn a vertical person horizontal?". Kneeling/crouching
+    // memes are recorded separately so they cannot produce a false failure.
+    const vertical = ["dab", "ice-bucket-challenge", "mic-drop"];
     for (const id of vertical) {
       const source = resolve(root, `data/raw/sources/${id}.jpg`);
       if (!existsSync(source)) continue;
       for (const angle of [0, 90, 270]) {
         counterexamples.push(await run(id, source, angle, 960));
+      }
+    }
+    const poseVariants = [];
+    for (const id of ["merkel-raute", "tebowing", "owling"]) {
+      const source = resolve(root, `data/raw/sources/${id}.jpg`);
+      if (!existsSync(source)) continue;
+      for (const angle of [0, 90, 270]) {
+        poseVariants.push(await run(id, source, angle, 960));
       }
     }
     const best = experiment
@@ -195,34 +207,43 @@ async function main() {
     const verticalWrong = counterexamples.filter(
       (row) => row.computedTorsoAngle !== null && row.computedTorsoAngle > 0.65,
     );
+    const verticalGood = counterexamples.filter(
+      (row) => row.computedTorsoAngle !== null && row.computedTorsoAngle < 0.5,
+    );
+    const ambiguousTorso = !!best && (best.computedTorsoAngle === null || best.computedTorsoAngle < 0.9);
     const conclusion = {
       bestRotation: best ? best.angle : null,
       bestDetectedBody: !!best,
       bestFullBody: !!best && best.fullBody === 1,
       bestTorsoAngle: best ? best.computedTorsoAngle : null,
       verticalCounterexamples: counterexamples.length,
+      verticalCounterexamplesStillVertical: verticalGood.length,
       verticalWronglyHorizontal: verticalWrong.map((row) => ({
         id: row.name,
         angle: row.angle,
         torsoAngle: row.computedTorsoAngle,
       })),
+      ambiguousHorizontalTorso: ambiguousTorso,
       referenceIsFullBodyInFrame: true,
       exifOrientation: 1,
-      sourceSize: "1920x1440 (downloaded 1920px Commons thumb; original 2816x2112)",
+      sourceSize: "1920px Commons thumb; see data/raw/sources/planking.jpg metadata",
       finding: best
-        ? "Модель хэвтээ биеийг зөвхөн эргүүлсний дараа илрүүлнэ. Эх координатад буцаахад torsoAngle хэвтээ хэвээр байна."
+        ? "Модель хэвтээ биеийг илрүүлж, цэгүүдийг эх координатад буцаахад torsoAngle хэвтээ хэвээр байна."
         : "Модель бүх туршсан эргүүлэлтэд хэвтээ биеийг бүтнээр илрүүлсэнгүй.",
-      recommendation: best
-        ? "A3 runtime-д хэвтээ биеийн rotation fallback нэмбэл дахин extraction хийж planking-ийг нээж болно. Одоогоор runtime-тай ижил кодоор лавлагаа гаргах боломжгүй тул хассан хэвээр."
-        : "planking-ийг хассан хэвээр үлдээж, өөр лицензтэй лавлах эх хайна.",
+      recommendation: best && !verticalWrong.length && !ambiguousTorso
+        ? "Автомат шалгалт тэнцсэн. Хүний нэг удаагийн spot-check хийсний дараа editorial exclusion-ийг авах боломжтой."
+        : best
+          ? "Автомат илрүүлэлт байгаа ч torsoAngle бүрэн хэвтээ биш эсвэл босоо эсрэг жишээ зөрсөн тул хүний хяналт хүртэл хассан хэвээр үлдээнэ."
+          : "planking-ийг хассан хэвээр үлдээж, өөр лицензтэй лавлах эх хайна.",
     };
     const output = {
       generatedAt: new Date().toISOString(),
-      featureModel: "mediapipe-tasks-1.2.3/features-3",
+      featureModel: experiment[0]?.featureModel ?? counterexamples[0]?.featureModel ?? null,
       method: "Rotate reference, detect raw landmarks, map points back to original coordinates, then call the shared extractObservation().",
       experiment,
       resolutions,
       counterexamples,
+      poseVariants,
       conclusion,
     };
     mkdirSync(dirname(outPath), { recursive: true });

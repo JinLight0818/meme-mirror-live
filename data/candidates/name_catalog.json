@@ -1193,6 +1193,69 @@
     "keyMotion": "Frame the face with one hand and strike a stylized pose.",
     "catalogId": "voguing",
     "publishable": true
+   },
+   {
+    "name": "Duck Face",
+    "aliases": [
+     "Duck Lips"
+    ],
+    "keyMotion": "Pout the lips and suck in the cheeks.",
+    "catalogId": "duck-face",
+    "publishable": true
+   },
+   {
+    "name": "Finger Heart",
+    "aliases": [
+     "Korean Finger Heart"
+    ],
+    "keyMotion": "Cross thumb and index finger into a tiny heart.",
+    "catalogId": "finger-heart",
+    "publishable": true
+   },
+   {
+    "name": "Nae Nae",
+    "aliases": [
+     "NaeNae"
+    ],
+    "keyMotion": "Raise one arm and sway side to side.",
+    "catalogId": "nae-nae",
+    "publishable": true
+   },
+   {
+    "name": "Kamehameha",
+    "aliases": [
+     "Kamehameha Wave"
+    ],
+    "keyMotion": "Cup both hands at the side and thrust them forward.",
+    "catalogId": "kamehameha",
+    "publishable": true
+   },
+   {
+    "name": "JoJo Pose",
+    "aliases": [
+     "JoJo's Pose"
+    ],
+    "keyMotion": "Twist the torso into a dramatic asymmetric stance.",
+    "catalogId": "jojo-pose",
+    "publishable": true
+   },
+   {
+    "name": "Air Quotes",
+    "aliases": [
+     "Finger Quotes"
+    ],
+    "keyMotion": "Raise both hands and flex two fingers like quote marks.",
+    "catalogId": "air-quotes",
+    "publishable": true
+   },
+   {
+    "name": "Jazz Hands",
+    "aliases": [
+     "Spirit Fingers"
+    ],
+    "keyMotion": "Extend both palms with fingers splayed.",
+    "catalogId": "jazz-hands",
+    "publishable": true
    }
   ]
  }

@@ -140,6 +140,8 @@ def main() -> int:
     reviewed_same = sum(1 for x in same if x["outcome"] == "review")
     merged_different = [x for x in different if x["outcome"].startswith("merge")]
     separated_same = [x for x in same if x["outcome"] == "separate"]
+    review_different = [x for x in different if x["outcome"] == "review"]
+    review_desc = ", ".join(f"{x['a']}/{x['b']}" for x in review_different)
     report = {
         "generatedAt": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(timespec="seconds"),
         "samePairs": same,
@@ -153,15 +155,23 @@ def main() -> int:
             "reviewSame": reviewed_same,
             "wronglySeparatedSame": len(separated_same),
             "differentPairs": len(different),
+            "differentReviewPairs": len(review_different),
             "wronglyMergedDifferent": len(merged_different),
             "strongLocalSame": sum(1 for x in same if (x["local"] or {}).get("strong")),
             "strongLocalDifferent": sum(1 for x in different if (x["local"] or {}).get("strong")),
         },
+        "differentReview": [
+            {"a": x["a"], "b": x["b"], "distance": x["distance"], "matchedVariants": x["matchedVariants"]}
+            for x in review_different
+        ],
         "statement": (
             f"Calibration: worst same-source pHash distance {same_max}, closest different-meme distance {diff_min}. "
             f"{merged_same}/{len(same)} same-source variants merge (pHash or local ORB+RANSAC); "
-            f"{reviewed_same} stay in review; {len(merged_different)} different-meme pairs merged incorrectly. "
-            "Text, border, aspect-ratio, screenshot and 65% crop variants are real pixels from the six catalog previews."
+            f"{reviewed_same} same-source variants stay in review; "
+            f"{len(review_different)} different-meme pairs fall in the review band and need an explicit decision "
+            f"({review_desc} are settled as different in data/dedupe_decisions.json); "
+            f"{len(merged_different)} different-meme pairs merged incorrectly. "
+            f"Text, border, aspect-ratio, screenshot and 65% crop variants are real pixels from the {len(templates)} catalog previews."
         ),
     }
     if merged_different or separated_same:

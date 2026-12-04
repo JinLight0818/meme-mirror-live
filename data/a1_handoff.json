@@ -1,16 +1,16 @@
 {
- "generatedAt": "2026-12-03T16:23:49+00:00",
+ "generatedAt": "2026-12-03T16:09:09+00:00",
  "featureModel": "mediapipe-tasks-1.2.3/features-4",
  "schemaVersion": 2,
- "buildFingerprint": "99b71328ba6c8dc804900f2d8241c0877e89c034dfec62e1fc319421f1692295",
+ "buildFingerprint": "6554a275d9af4decc636a833e4be70587afa656a7c784859580ed0098745b98f",
  "accepted": [
   {
-   "id": "american-gothic",
-   "name": "American Gothic",
+   "id": "air-quotes",
+   "name": "Air Quotes",
    "status": "ready",
    "references": 1,
-   "panels": 2,
-   "rightsBasis": "public-domain",
+   "panels": 1,
+   "rightsBasis": "cc-by-sa",
    "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
   },
   {
@@ -41,6 +41,15 @@
    "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
   },
   {
+   "id": "duck-face",
+   "name": "Duck Face",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by-sa",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
    "id": "einstein-tongue",
    "name": "Einstein Tongue",
    "status": "ready",
@@ -52,6 +61,15 @@
   {
    "id": "facepalm",
    "name": "Facepalm",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "finger-heart",
+   "name": "Finger Heart",
    "status": "ready",
    "references": 1,
    "panels": 1,
@@ -95,6 +113,33 @@
    "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
   },
   {
+   "id": "jazz-hands",
+   "name": "Jazz Hands",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by-sa",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "jojo-pose",
+   "name": "JoJo Pose",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "kamehameha",
+   "name": "Kamehameha",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
    "id": "merkel-raute",
    "name": "Merkel-Raute",
    "status": "ready",
@@ -110,6 +155,15 @@
    "references": 1,
    "panels": 1,
    "rightsBasis": "public-domain",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "nae-nae",
+   "name": "Nae Nae",
+   "status": "ready",
+   "references": 1,
+   "panels": 1,
+   "rightsBasis": "cc-by",
    "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
   },
   {
@@ -173,13 +227,24 @@
    "reason": "too-few-visible-signals",
    "detail": "камерт бэлэн болгох шалгалт",
    "referenceId": null,
-   "action": "Эх сурвалж, лиценз эсвэл лавлах шинжийг зассаны дараа дахин build хийнэ."
+   "action": "Бүтэн кадрт нүүр/биеийн landmark хангалттай гараагүй. Илүү тод, бүтэн биетэй (эсвэл нүүр/гар нь саадгүй) эх зураг сонгоод дахин build хийнэ.",
+   "evidence": [
+    {
+     "key": "t-pose:primary:0",
+     "referenceId": "primary",
+     "bodyVisible": false,
+     "facePresent": false,
+     "handsInFrame": 0,
+     "signals": [],
+     "notes": []
+    }
+   ]
   }
  ],
  "counts": {
-  "accepted": 18,
+  "accepted": 24,
   "rejected": 1,
-  "verifiedMemeCount": 18,
-  "poseOnlyReady": 8
+  "verifiedMemeCount": 24,
+  "poseOnlyReady": 10
  }
 }
