@@ -357,15 +357,54 @@ Holdout дээр nae-nae 9 клипээс 3-т top-1 болж байна (B1 с�
 - `exp/c-arm-diagonal` — `f20cefc`; `exp/b4-on-master-plan` — `e076412`.
 - `eval/third-set` — `3d95f2e` (түгжсэн manifest), `2ab8b39` (README).
 
-### Нээлттэй асуудлууд (эзний шийдвэр)
+## Фаз 7 — origin/main нэгтгэл, гурав дахь багцын шалгалт, шийдвэрүүд
 
-1. **E1** — adopt хийх эсэх. Зөвлөмж: **одоохондоо хийхгүй**. 3-р сорилд бүрэн батлагдаагүй; planking-ийн буруу top-1 нь дээрх механизмтай холбогдож байна.
-2. **c** — зөвлөмж: **хаах**. Holdout ба 3-р сорил хоёуланд буурсан.
-3. **B4** — зөвлөмж: adopt хийхгүй, branch-ийг хадгална. Holdout −0.0111; 3-р сорилд ач холбогдолгүй.
-4. **Хэтийн чиглэл:** E1-ийн хувилбар (тэг орчмын шинжийг хасахын оронд «neutral» оноо өгөх, эсвэл зөвхөн босоо биетэд хамаатуулах) — туршиж болно, гэхдээ **шинэ, хөндөгдөөгүй 4-р багц** шаардлагатай; энэ 3-р сорилыг дахин тохируулгад ашиглаж болохгүй.
-5. **Deploy** — e2e ногоон; эзний зөвшөөрөл хүлээж байна.
-6. `origin/main`-д `fix/master-plan`-д байхгүй 2 commit (`fe603f0`, `3b8d6c3`) — нэгтгэх үед зөрчил гарч магадгүй.
-7. `scripts/fetch-public-set.mjs` (main checkout, untracked) — ашиглагдаагүй; устгаагүй.
+### origin/main-ийн өөрчлөлт (нэгтгэхээс өмнө)
+
+- `fe603f0` «Improve camera startup and adaptive matching cadence» — зохиогч `JinLight0818`, 20 файл (+564 / −69): fetch cache (`src/vision/fetch-cache.ts`), delegate summary (`delegate.ts`), startup bench (`scripts/bench-startup.mjs`), asset версийн бүртгэл (`asset-versions.json`), stabilizer ба performance өөрчлөлт, `tests/vision-fallback-e2e.mjs`.
+- `3b8d6c3` — PR #1 (`codex/p0-runtime-20261204`) merge. Merge commit-ийн author `MIXIN`, committer `GitHub`; агуулга нь `fe603f0`.
+
+### Нэгтгэл `fdec193` (merge, rebase биш)
+
+Зөрчил 2 файлд гарсан; хоёр талыг нь хадгалсан:
+- `package.json`, `test:e2e:all`: бидний `still-isolation-e2e` (B1) ба origin/main-ийн `vision-fallback-e2e` — хоёуланг нь.
+- `src/vision/detector.ts`, import: origin/main-ийн `prefetchWasm`, `startModelFetches`, `summarizeDelegates`, `VisionDelegate` ба бидний `poseCount` (B3). `numPoses` дуудлага зөрчилгүй `poseCount(this.runningMode, maxPeople)` хэлбэрээр нэгдсэн.
+
+Бусад файл автоматаар нэгдсэн. `vision-worker.ts`-ийн B3 (`poseCount("VIDEO", …)`) хэвээр байна.
+
+### Нэгтгэсний дараах баталгаа (`fdec193`)
+
+| Шалгалт | Үр дүн |
+|---|---|
+| `npm test` | 21 файл, 178 тэст тэнцсэн, 2 skipped (өмнө 167; origin/main нэмсэн тест) |
+| `npm run test:python` | 35 тэст OK |
+| `npm run build` | амжилттай (`prepare-assets`, `tsc --noEmit`, `vite build`) |
+| `npm run catalog:verify` | exit 0; 25 verified meme, 25 reference, 26 panel; «target not met: 25 camera-ready, 975 short» — өмнөх зорилт, тайлагдсан |
+| CI-тэй адил `verify_catalog.py --dist-base /meme-mirror-live/` | exit 0 |
+| `npm run test:e2e:worker` | OK |
+| `npm run test:e2e:camera` | OK |
+| `tests/still-isolation-e2e.mjs` | OK |
+| `tests/vision-fallback-e2e.mjs` | OK |
+| Holdout (9) | Top-1 0/9, Top-3 2/9, MRR 0.1426 — V1-тэй клип бүрээр ижил |
+| Self-match (25) | 22/25 top-1 ба top-3 — V1-тэй ижил |
+| Гурав дахь сорил (урагш, нэг удаа) | Top-1 4/31, Top-3 13/31, MRR 0.3401 — V1-тэй клип бүрээр ижил |
+
+### Шийдвэрүүд
+
+- **E1** (nae-nae, `exp/e-neutral-posture`, `a39b346`): adopt хийгээгүй. Branch-ийг origin дээр хадгалсан.
+- **c** (armExtendedSide, `exp/c-arm-diagonal`, `f20cefc`): **rejected**. Holdout MRR 0.1426 → 0.1364; гурав дахь сорил MRR 0.3401 → 0.3326. Branch устгаагүй.
+- **B4** (`exp/b4-on-master-plan`, `e076412`): хадгалсан, adopt хийгээгүй. Holdout MRR 0.1315; гурав дахь сорил 0.3422 (ач холбогдолгүй).
+
+### Гурав дахь багцын хүчинтэй байдал (`3d95f2e`)
+
+- `git log eval/third-set`: `a7c2433` (23:29:56) → `3d95f2e` (23:33:50) → `2ab8b39` (23:34:14). Бүгд `JinLight0818` account-аас.
+- `a7c2433` → `3d95f2e`: 32 → 31 клип. Хасагдсан: `dab-03` (`Wedding_Dab.jpg`). Солигдсон: `air-quotes-01`-ийн эх сурвалж (160510 Conference «Living well with(out) Dementia» → `File:Air_Quotes.jpg`, CC BY-SA 3.0; зураг 1280×854 → 480×640). Нэмэлтээр 12 клипийн `person` тэмдэгтийн дугаар дахин нэрлэгдсэн (агуулгад нөлөөгүй); `kamehameha-01`-ийн `selectionNote` үг цэвэрлэгдсэн.
+- README (`2ab8b39`)-ийн хасалтын жишээ нь хайлтын бүх илэрцийн тооллого биш. «Поз тодорхойгүй» 4-ийн 2 нь (Wedding Dab, Dementia) энэ өөрчлөлтөд орсон. Үлдсэн 2 (Senators Tebowing, Richmond Flying Squirrels), давхардал 3 (Soccer dab; Owling; Sana Minatozaki-ийн demo), эрх 1, чанар 1 нь `a7c2433`-д огт байгаагүй → lock-оос өмнө хасагдсан. Owling ба Sana нь манифестын `comparison.samples` (нийтэлсэн demo жагсаалт)-д байгаа, клип биш.
+- Дүгнэлт: өөрчлөлт README-ийн хасалттай таарч байна. «Давхардал 3» нь энэ diff-д байхгүй, lock-оос өмнөх хасалт. `3d95f2e` хүчинтэй гэж үзсэн; гурав дахь сорилын үр дүн түүнтэй холбогдоно.
+
+### Deploy
+
+- `.github/workflows/pages.yml`: `main`-д push (merge) болгонд build job, дараа нь deploy job автоматаар ажиллана. CI-д `npm test`, `npm run test:python`, `npm run build`, `verify_catalog --dist-base` ажиллана; e2e CI-д ордоггүй — дээрх e2e-г локал дээр ажиллуулсан. Deploy-г гараар ажиллуулаагүй.
 
 ## Тодорхойгүй / хийгдээгүй
 
