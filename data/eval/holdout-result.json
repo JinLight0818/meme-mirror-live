@@ -2,8 +2,8 @@
   "dataset": "public-photo-holdout-2026-12 (NOT a human imitation study)",
   "consent": "Public licensed photos; not human recordings and not a human-subject study.",
   "note": "Each clip is one trial; frames are aggregated by max score per template and are not counted as separate people.",
-  "generatedAt": "2026-12-04T12:57:53.218Z",
-  "featureModel": "mediapipe-tasks-1.2.3/features-5",
+  "generatedAt": "2026-12-04T15:34:26.093Z",
+  "featureModel": "mediapipe-tasks-1.2.3/features-6",
   "overall": {
     "n": 9,
     "strictTop1": 0,
@@ -97,12 +97,12 @@
       "acceptable": [
         "dab"
       ],
-      "rank": null,
+      "rank": 10,
       "top1": "nae-nae",
       "top3": [
         "nae-nae",
-        "air-quotes",
-        "ice-bucket-challenge"
+        "ice-bucket-challenge",
+        "air-quotes"
       ],
       "strictTop1": false,
       "acceptableTop1": false,
@@ -129,10 +129,10 @@
         "gangnam-style"
       ],
       "rank": 10,
-      "top1": "hide-the-pain-harold",
+      "top1": "kamehameha",
       "top3": [
-        "hide-the-pain-harold",
         "kamehameha",
+        "hide-the-pain-harold",
         "nae-nae"
       ],
       "strictTop1": false,
@@ -252,7 +252,7 @@
       "acceptable": [
         "ice-bucket-challenge"
       ],
-      "rank": 10,
+      "rank": 9,
       "top1": "air-quotes",
       "top3": [
         "air-quotes",
@@ -283,12 +283,12 @@
       "acceptable": [
         "ice-bucket-challenge"
       ],
-      "rank": 2,
+      "rank": 3,
       "top1": "slav-squat",
       "top3": [
         "slav-squat",
-        "ice-bucket-challenge",
-        "owling"
+        "owling",
+        "ice-bucket-challenge"
       ],
       "strictTop1": false,
       "acceptableTop1": false,
