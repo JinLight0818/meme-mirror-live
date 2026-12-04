@@ -15,7 +15,7 @@ import { MatchStabilizer, SequenceRecognizer } from "../vision/stabilizer";
 import { SceneTracker, sceneTemplateFromMeme, searchScene } from "../vision/scene";
 import { VisionError, type LoadProgress } from "../vision/detector";
 import { VisionCancelledError, VisionRuntime } from "../vision/runtime";
-import { handCadence, RollingStats, selectDetectionProfile, shouldRunHands } from "../vision/performance";
+import { adaptDetectionProfile, handCadence, RollingStats, selectDetectionProfile, shouldRunHands } from "../vision/performance";
 import {
   captureProgress,
   countdownAnnouncement,
@@ -128,7 +128,7 @@ export class MemeMirrorApp {
   private featureStats = new RollingStats();
   private searchStats = new RollingStats();
   private stabilizeStats = new RollingStats();
-  private inferStats = new RollingStats();
+  private inferStats = new RollingStats(24);
   private lastStatsAt = 0;
   private lastResultChangeAt = 0;
   private lastMatchAt = 0;
@@ -696,6 +696,7 @@ export class MemeMirrorApp {
       inferFps: this.inferFps,
       inferTotal: this.inferTotal,
       handTotal: this.handTotal,
+      loadMs: this.runtime?.loadMs ?? null,
       firstMatchMs: this.firstMatchLatency || null,
       featureMs: this.featureStats.summary(),
       searchMs: this.searchStats.summary(),
@@ -835,6 +836,9 @@ export class MemeMirrorApp {
     this.frameSeq = 0;
     this.demoSeq = 0;
     this.inferTotal = 0;
+    this.inferFrames = 0;
+    this.inferFps = 0;
+    this.lastStatsAt = 0;
     this.handTotal = 0;
     this.handsAgeMs = 0;
     this.lastHandsRunAt = null;
@@ -1058,15 +1062,14 @@ export class MemeMirrorApp {
             }
             this.handleObservation(observation, result.capturedAt);
             if (!this.firstMatchLatency && this.activeResult) {
-              this.firstMatchLatency = result.capturedAt - this.cameraStartedAt;
+              this.firstMatchLatency = performance.now() - this.cameraStartedAt;
             }
-            const profile = selectDetectionProfile({
+            const profile = adaptDetectionProfile({
               viewportWidth: window.innerWidth,
               devicePixelRatio: window.devicePixelRatio,
-              lastInferenceMs: result.inferenceMs,
               currentWidth: this.inputWidth,
               currentInterval: this.inferInterval,
-            });
+            }, this.inferStats.summary());
             this.inputWidth = profile.inputMaxWidth;
             this.inferInterval = profile.intervalMs;
           })
@@ -2457,7 +2460,7 @@ export class MemeMirrorApp {
     panel.textContent = [
       `model=${FEATURE_MODEL}`,
       `vision=${this.runtime?.activeMode ?? "-"} backend=${this.runtime?.activeDelegate ?? "-"} hand=${this.runtime?.hasHands ? "on" : "off"}`,
-      `previewFPS=${this.previewFps} inferFPS=${this.inferFps} interval=${this.inferInterval | 0}ms input=${this.inputWidth}px firstMatch=${this.firstMatchLatency ? `${(this.firstMatchLatency / 1000).toFixed(1)}s` : "—"} handEvery=${handCadence(this.inferInterval)} handsRan=${this.handTotal}/${this.inferTotal} handsAge=${this.handsAgeMs.toFixed(0)}ms feat=${this.featureStats.summary().mean.toFixed(2)}ms search=${this.searchStats.summary().mean.toFixed(2)}ms stab=${this.stabilizeStats.summary().mean.toFixed(2)}ms`,
+      `previewFPS=${this.previewFps} inferFPS=${this.inferFps} interval=${this.inferInterval | 0}ms inferP95=${this.inferStats.summary().p95.toFixed(0)}ms load=${this.runtime ? `${this.runtime.loadMs.toFixed(0)}ms` : "—"} input=${this.inputWidth}px firstMatch=${this.firstMatchLatency ? `${this.firstMatchLatency.toFixed(0)}ms` : "—"} handEvery=${handCadence(this.inferInterval)} handsRan=${this.handTotal}/${this.inferTotal} handsAge=${this.handsAgeMs.toFixed(0)}ms feat=${this.featureStats.summary().mean.toFixed(2)}ms search=${this.searchStats.summary().mean.toFixed(2)}ms stab=${this.stabilizeStats.summary().mean.toFixed(2)}ms`,
       `faces=${obs?.faceCount ?? 0} hands=${obs?.handsInFrame ?? 0} people=${obs?.people?.length ?? 0} body=${obs?.bodyVisible ? "yes" : "no"}`,
       `signals=${obs ? Object.entries(obs.signals).map(([k, v]) => `${k}=${(v as number).toFixed(2)}`).join(" ") : "-"}`,
       `index=${this.index?.counts.templates ?? 0} cameraReady=${this.index?.counts.cameraReady ?? 0}`,

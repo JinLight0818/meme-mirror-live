@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  adaptDetectionProfile,
   handCadence,
   handFreshness,
   RollingStats,
@@ -37,6 +38,32 @@ describe("adaptive detection profile", () => {
   it("never goes below the minimum interval", () => {
     const p = selectDetectionProfile({ viewportWidth: 1280, lastInferenceMs: 30, currentWidth: 640, currentInterval: 90 });
     expect(p.intervalMs).toBeGreaterThanOrEqual(90);
+  });
+});
+
+describe("recent inference p95 cadence", () => {
+  it("waits for twenty samples and recovers after sustained lower load", () => {
+    const stats = new RollingStats(24);
+    let interval = 110;
+    const update = (value: number) => {
+      stats.push(value);
+      interval = adaptDetectionProfile({ viewportWidth: 1280, currentWidth: 640, currentInterval: interval }, stats.summary()).intervalMs;
+    };
+    for (let i = 0; i < 19; i++) update(300);
+    expect(interval).toBe(110);
+    update(300);
+    expect(interval).toBe(280);
+    for (let i = 0; i < 24; i++) update(120);
+    expect(interval).toBe(132);
+  });
+
+  it("ignores one isolated outlier and keeps the interval in bounds", () => {
+    const stats = new RollingStats(24);
+    for (let i = 0; i < 23; i++) stats.push(70);
+    stats.push(2000);
+    const profile = adaptDetectionProfile({ viewportWidth: 1280, currentInterval: 110 }, stats.summary());
+    expect(profile.intervalMs).toBe(90);
+    expect(stats.summary().p95).toBe(70);
   });
 });
 

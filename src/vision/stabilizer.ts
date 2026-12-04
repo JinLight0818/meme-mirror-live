@@ -30,6 +30,7 @@ interface Tick {
   t: number;
   /** `template.id:panelIndex` of the top-1 candidate, or null when nothing was eligible. */
   key: string | null;
+  strong: boolean;
 }
 
 function keyOf(result: SearchResult): string {
@@ -84,8 +85,12 @@ export class MatchStabilizer {
     }
 
     const top = candidates[0] ?? null;
-    this.record(now, top ? keyOf(top) : null);
     this.refreshActive(candidates, activeScore);
+    const runnerUp = top ? candidates.find((candidate) => !this.sameCandidate(candidate, top)) : null;
+    const strong = !!top && personPresent &&
+      (!runnerUp || top.score - runnerUp.score >= STABILITY.strongMargin) &&
+      (!this.active || top.score - this.active.score >= STABILITY.strongMargin);
+    this.record(now, top ? keyOf(top) : null, strong);
 
     if (!top) {
       if (this.active && now - this.lastEligibleAt > STABILITY.lowConfidenceClearMs) {
@@ -115,10 +120,10 @@ export class MatchStabilizer {
   }
 
   /** Keeps the newest `evidenceWindow` observations. A gap past gapLimitMs, or a backwards clock, starts over. */
-  private record(now: number, key: string | null): void {
+  private record(now: number, key: string | null, strong: boolean): void {
     const last = this.ticks[this.ticks.length - 1];
     if (last && (now < last.t || now - last.t > this.gapLimitMs())) this.ticks = [];
-    this.ticks.push({ t: now, key });
+    this.ticks.push({ t: now, key, strong });
     if (this.ticks.length > STABILITY.evidenceWindow) this.ticks.shift();
   }
 
@@ -130,7 +135,7 @@ export class MatchStabilizer {
    */
   private gapLimitMs(): number {
     const spacing = this.ticks.slice(1).map((tick, i) => tick.t - this.ticks[i].t);
-    if (!spacing.length) return Infinity;
+    if (!spacing.length) return 3 * 700;
     spacing.sort((x, y) => x - y);
     return Math.max(STABILITY.holdMs, 3 * spacing[Math.floor(spacing.length / 2)]);
   }
@@ -140,10 +145,14 @@ export class MatchStabilizer {
     const hits = this.ticks.filter((tick) => tick.key === key);
     if (hits.length < STABILITY.minChallengerHits) return false;
     if (hits.length / this.ticks.length < STABILITY.minChallengerShare) return false;
+    let streakStart = this.ticks.length;
+    while (streakStart > 0 && this.ticks[streakStart - 1].key === key && this.ticks[streakStart - 1].strong) streakStart--;
+    const strong = this.ticks.length - streakStart >= STABILITY.strongConsecutive &&
+      now - this.ticks[streakStart].t >= STABILITY.strongHoldMs;
     // The challenger's own evidence must span holdMs, so a short burst cannot switch.
-    if (now - hits[0].t < STABILITY.holdMs) return false;
+    if (!strong && now - hits[0].t < STABILITY.holdMs) return false;
     if (this.active) {
-      if (now - this.lastSwitch < STABILITY.switchCooldownMs) return false;
+      if (now - this.lastSwitch < (strong ? STABILITY.strongCooldownMs : STABILITY.switchCooldownMs)) return false;
       if (top.score - this.active.score < STABILITY.minMargin) return false;
     }
     return true;
