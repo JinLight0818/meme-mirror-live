@@ -194,3 +194,20 @@ describe("shared feature language", () => {
     expect(mirrored.headTilt).toBeCloseTo(-0.5);
   });
 });
+
+describe("hand landmark age", () => {
+  it("fades hand-sourced signal quality with hand age and leaves face signals alone", () => {
+    const raw = rawObservation(handAt(0.32, 0.5));
+    const fresh = extractObservation(raw, 1, 0, [], { handsAgeMs: 0 });
+    const stale = extractObservation(raw, 1, 0, [], { handsAgeMs: 900 });
+    expect(stale.quality.handCheek!).toBeLessThan(fresh.quality.handCheek!);
+    expect(stale.quality.smile).toBe(fresh.quality.smile);
+  });
+
+  it("a normally skipped frame (110 ms old hands) changes no quality", () => {
+    const raw = rawObservation(handAt(0.32, 0.5));
+    const fresh = extractObservation(raw, 1, 0, [], { handsAgeMs: 0 });
+    const skipped = extractObservation(raw, 1, 0, [], { handsAgeMs: 110 });
+    expect(skipped.quality).toEqual(fresh.quality);
+  });
+});

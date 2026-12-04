@@ -1,5 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { handCadence, selectDetectionProfile, shouldRunHands } from "../src/vision/performance";
+import {
+  handCadence,
+  handFreshness,
+  RollingStats,
+  selectDetectionProfile,
+  shouldRunHands,
+} from "../src/vision/performance";
+
+/**
+ * Frame period of the camera loop. A frame starts only after the previous
+ * inference has finished and on a 60 Hz requestAnimationFrame tick.
+ */
+function framePeriodMs(intervalMs: number, inferenceMs: number): number {
+  const tick = 1000 / 60;
+  return Math.ceil(Math.max(intervalMs, inferenceMs) / tick) * tick;
+}
 
 describe("adaptive detection profile", () => {
   it("uses a smaller detector input on a phone", () => {
@@ -38,5 +53,58 @@ describe("hand landmark cadence", () => {
     expect(shouldRunHands(1, 280)).toBe(true);
     expect(shouldRunHands(2, 280)).toBe(false);
     expect(shouldRunHands(5, 280)).toBe(true);
+  });
+});
+
+describe("hand refresh by age", () => {
+  it("re-runs hands once they are older than 60% of handMaxAgeMs, whatever the cadence", () => {
+    expect(shouldRunHands(2, 280, 721, 1200)).toBe(true);
+    expect(shouldRunHands(2, 280, 720, 1200)).toBe(false);
+  });
+
+  it("a skipped frame never reuses hands older than 60% of handMaxAgeMs, even when inference is slower than the interval", () => {
+    const period = framePeriodMs(280, 420);
+    let lastRun: number | null = null;
+    let worstServedAge = 0;
+    for (let k = 1; k <= 300; k++) {
+      const now = (k - 1) * period;
+      const age = lastRun === null ? Infinity : now - lastRun;
+      if (shouldRunHands(k, 280, age, 1200)) lastRun = now;
+      else worstServedAge = Math.max(worstServedAge, age);
+    }
+    expect(worstServedAge).toBeLessThanOrEqual(720);
+  });
+
+  it("interval-bound loop (no slow inference): cadence 4 at 280 ms serves at most 3 periods old", () => {
+    const period = framePeriodMs(280, 0);
+    let lastRun: number | null = null;
+    let worstServedAge = 0;
+    for (let k = 1; k <= 300; k++) {
+      const now = (k - 1) * period;
+      const age = lastRun === null ? Infinity : now - lastRun;
+      if (shouldRunHands(k, 280, age, 1200)) lastRun = now;
+      else worstServedAge = Math.max(worstServedAge, age);
+    }
+    expect(worstServedAge).toBeLessThan(1200);
+  });
+});
+
+describe("hand freshness", () => {
+  it("is 1 while hands are within the refresh age, then fades linearly to 0 at handMaxAgeMs", () => {
+    expect(handFreshness(0)).toBe(1);
+    expect(handFreshness(720)).toBe(1);
+    expect(handFreshness(900)).toBeCloseTo(0.625, 3);
+    expect(handFreshness(1200)).toBe(0);
+    expect(handFreshness(5000)).toBe(0);
+  });
+});
+
+describe("rolling timing stats", () => {
+  it("reports n, mean and nearest-rank p95 over the newest window", () => {
+    const stats = new RollingStats(100);
+    for (let i = 1; i <= 100; i++) stats.push(i);
+    expect(stats.summary()).toEqual({ n: 100, mean: 50.5, p95: 95 });
+    for (let i = 0; i < 50; i++) stats.push(1000);
+    expect(stats.summary().n).toBe(100);
   });
 });

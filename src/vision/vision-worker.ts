@@ -7,6 +7,7 @@ import {
 } from "@mediapipe/tasks-vision";
 import type { RawHand, RawObservation } from "../types";
 import { installWasmFetchCache } from "./fetch-cache";
+import { HandCache } from "./hand-cache";
 import { faceResult, handResult, hardwareWebglAvailable, poseResult } from "./landmarks";
 import type {
   DetectorOptions,
@@ -65,8 +66,7 @@ let pose: PoseLandmarker | null = null;
 let options: DetectorOptions = { maxPeople: 1, useGpu: true, handMaxAgeMs: 1200 };
 let delegate: "GPU" | "CPU" = "CPU";
 let lastTimestamp = 0;
-let lastHands: RawHand[] = [];
-let lastHandsAt = 0;
+const handCache = new HandCache<RawHand>();
 let currentSession = 0;
 const warnings: string[] = [];
 
@@ -193,28 +193,29 @@ async function load(request: InitRequest): Promise<void> {
   progress("ready", "Загварууд бэлэн.", true);
 }
 
-function detect(request: FrameRequest): RawObservation {
+function detect(request: FrameRequest): { observation: RawObservation; handsRan: boolean; handsAgeMs: number } {
   if (!face || !pose) throw new Error("Загвар бэлэн биш байна.");
   const ts = Math.max(lastTimestamp + 1, Math.round(request.capturedAt));
   lastTimestamp = ts;
-  let hands = lastHands;
+  let handsRan = false;
   if (hand && request.runHands) {
     try {
-      hands = handResult(hand.detectForVideo(request.bitmap, ts));
-      lastHands = hands;
-      lastHandsAt = request.capturedAt;
+      handCache.store(handResult(hand.detectForVideo(request.bitmap, ts)), request.capturedAt);
+      handsRan = true;
     } catch (e) {
       warnings.push("Гарын кадр боловсруулагдсангүй; өмнөх гар байрлалыг ашиглав.");
       console.warn("worker hand detect", e);
     }
-  } else if (lastHands.length && request.capturedAt - lastHandsAt > options.handMaxAgeMs) {
-    hands = [];
-    lastHands = [];
   }
+  const cached = handCache.read(request.capturedAt, options.handMaxAgeMs);
   return {
-    faces: faceResult(face.detectForVideo(request.bitmap, ts)),
-    hands,
-    poses: poseResult(pose.detectForVideo(request.bitmap, ts)),
+    observation: {
+      faces: faceResult(face.detectForVideo(request.bitmap, ts)),
+      hands: cached.hands,
+      poses: poseResult(pose.detectForVideo(request.bitmap, ts)),
+    },
+    handsRan,
+    handsAgeMs: handsRan ? 0 : cached.ageMs,
   };
 }
 
@@ -234,8 +235,7 @@ scope.addEventListener("message", (event) => {
   }
   if (request.type === "reset") {
     currentSession = request.sessionId;
-    lastHands = [];
-    lastHandsAt = 0;
+    handCache.clear();
     return;
   }
   if (request.type === "close") {
@@ -243,7 +243,7 @@ scope.addEventListener("message", (event) => {
     pose?.close();
     hand?.close();
     face = pose = hand = null;
-    lastHands = [];
+    handCache.clear();
     return;
   }
   if (request.type === "frame") {
@@ -253,7 +253,7 @@ scope.addEventListener("message", (event) => {
     }
     const started = performance.now();
     try {
-      const observation = detect(request);
+      const frame = detect(request);
       const response: WorkerResponse = {
         type: "result",
         id: request.id,
@@ -261,9 +261,9 @@ scope.addEventListener("message", (event) => {
         frameSeq: request.frameSeq,
         capturedAt: request.capturedAt,
         inferenceMs: performance.now() - started,
-        handsRan: !!hand && request.runHands,
-        handsAgeMs: request.runHands ? 0 : Math.max(0, request.capturedAt - lastHandsAt),
-        observation,
+        handsRan: frame.handsRan,
+        handsAgeMs: frame.handsAgeMs,
+        observation: frame.observation,
       };
       scope.postMessage(response);
     } catch (e) {

@@ -13,9 +13,50 @@ export function handCadence(intervalMs: number): number {
     : DETECTION.handEveryNthFrame;
 }
 
-export function shouldRunHands(frameSeq: number, intervalMs: number): boolean {
+/**
+ * Run the hand model on this frame? Cadence decides, unless the cached hands
+ * have reached the refresh age; then they are re-run regardless of cadence.
+ */
+export function shouldRunHands(
+  frameSeq: number,
+  intervalMs: number,
+  handsAgeMs = 0,
+  handMaxAgeMs = DETECTION.handMaxAgeMs,
+): boolean {
+  if (handsAgeMs > handMaxAgeMs * DETECTION.handRefreshFraction) return true;
   const cadence = handCadence(intervalMs);
   return (Math.max(1, frameSeq) - 1) % cadence === 0;
+}
+
+/** 1 while cached hands are within the refresh age, falling linearly to 0 at handMaxAgeMs. */
+export function handFreshness(handsAgeMs: number, handMaxAgeMs = DETECTION.handMaxAgeMs): number {
+  const start = handMaxAgeMs * DETECTION.handRefreshFraction;
+  if (handsAgeMs <= start) return 1;
+  return Math.max(0, Math.min(1, (handMaxAgeMs - handsAgeMs) / (handMaxAgeMs - start)));
+}
+
+/** Rolling sample of a timing in ms. The summary uses nearest-rank p95. */
+export class RollingStats {
+  private values: number[] = [];
+
+  constructor(private readonly capacity = 300) {}
+
+  push(value: number): void {
+    this.values.push(value);
+    if (this.values.length > this.capacity) this.values.shift();
+  }
+
+  reset(): void {
+    this.values = [];
+  }
+
+  summary(): { n: number; mean: number; p95: number } {
+    const n = this.values.length;
+    if (!n) return { n: 0, mean: 0, p95: 0 };
+    const sorted = [...this.values].sort((a, b) => a - b);
+    const mean = this.values.reduce((sum, v) => sum + v, 0) / n;
+    return { n, mean, p95: sorted[Math.min(n - 1, Math.ceil(0.95 * n) - 1)] };
+  }
 }
 
 export interface DetectionProfileInput {

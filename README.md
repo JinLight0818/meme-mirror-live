@@ -152,6 +152,7 @@ node tests/two-person-e2e.mjs      # American Gothic scene path
 node tests/daily-gif-e2e.mjs       # A4 daily 3 + real GIF
 npm run test:e2e:all               # browser + fake camera + worker + two-person + daily/GIF
 npm run eval:holdout               # public photo holdout, not human study
+npm run bench:hands                # hand cadence A/B on the production worker (headless CPU)
 ```
 
 ## Хэрхэн харьцуулдаг вэ
@@ -164,14 +165,14 @@ npm run eval:holdout               # public photo holdout, not human study
 - Хоёр гар нийлсэн, нэг гар хажуу тийш, гар толгойд, бие хэвтээ, өвдөг бөхийсөн зэрэг вирусын позуудад зориулсан шинж.
 - Толин тусгал: directional `lean`, `headTilt`, `shoulderTilt`-ийг хоёр чиглэлээр туршиж, хамгийн сайн тохирлыг авна. Preview болон тооцооны координатыг тусдаа шалгана.
 - Итгэл: `similarity` (хэр ойр), `coverage` (хичнээн шаардлагатай шинж харагдав), `quality` (илрүүлэлтийн чанар) гэсэн 3 тусдаа хэмжигдэхүүн. Илрээгүй шаардлагатай шинж байвал coverage шийтгэгдэж, зөвхөн ам харагдсанаар хоёр гар шаардсан мем түрүүлэхгүй. Оноо нь **магадлал биш**; UI дээр «төстэй байдлын оноо X/100» гэж бичнэ.
-- Тогтвортой байдал: шинэ тэргүүлэгч 650ms дэмжлэг хуримтлуулсан (top-1 хэлбэлзвэл тасарсан хэсэг decay-тай), өмнөхөөс 5+ оноо илүү, 800ms cooldown өнгөрсний дараа л солигдоно. Хүн кадраас гарвал 900ms дараа цэвэрлэнэ. Хуучин кадр шинэ үр дүнг дарж бичихгүй; кадрууд дараалалд хуримтлагдахгүй.
+- Тогтвортой байдал: шинэ тэргүүлэгч нь сүүлийн 10 кадрын дотор ≥3 удаа, ≥30% хувиар top-1 байж, ≥650ms хугацаанд нотлогдож, 800ms cooldown өнгөрч, **одоогийн кадрын оноогоор** идэвхтэй мемээс ≥5 илүү байвал л солигдоно. Идэвхтэй мемийн оноо кадр бүрт шинэчлэгдэнэ. Хүн кадраас гарвал 900ms дараа цэвэрлэнэ.
 - **Дараалсан хоёр алхам** (`SequenceRecognizer`) ба **хоёр хүний scene** (`PersonTracker`, `scene.ts`) код, unit test-тэй. Нийтэлсэн каталогт одоогоор **нэг ч ordered-panel эх байхгүй**; тиймээс тоглоомын дараалсан горимыг бодит мемээр ажиллуулсан гэж хэлэхгүй. `American Gothic` л бодит хоёр хүний загвар.
 
 ## Тестийн бодит үр дүн
 
 | Шалгалт | Үр дүн |
 |---|---|
-| `npm test` | **144 passed**, 1 benchmark skip |
+| `npm test` | **162 passed**, 2 skipped (benchmark, simulation: `BENCH=1`, `SIM=1`) |
 | `npm run test:python` | **35/35 passed** |
 | `catalog:verify` | 25 мем, 26 panel/25 reference, license/attribution/preview OK; 975 gap warning |
 | `npm run test:e2e` | 25 template; demo Merkel **78/100**, mimic **81/100**, mobile OK, camera cleanup OK |
@@ -179,10 +180,12 @@ npm run eval:holdout               # public photo holdout, not human study
 | Two-person | American Gothic **70/100** (`man 78`, `woman 62`), 2 highlight, 2 хүн chip |
 | A4 daily | 3/3 tasks, summary, share link; GIF **1,497,420 байт**, `GIF89a` |
 | A5 worker | `vision=worker`, preview **15–16 FPS**, inference **6–9 FPS**, input 480–640px, first match 0.7–0.8 сек, search **0.2–0.3 ms**; `?worker=0` → main-thread |
+| Main-thread cost (headless CPU, n=34) | featureMs **0.22** (p95 0.5), searchMs **0.33** (p95 1.2), stabilizeMs **0.04** (p95 0.1) |
+| Hand cadence A/B (`bench:hands`, 3 runs, n=150/160) | mean inferenceMs **84.9–89.2 → 65.0–68.9** (−22.4…−23.4%); p95 ойролцоо (88–95 мс), tail сайжраагүй |
 | PNG / WebM / GIF | PNG `89504e47`; WebM EBML `1a45dfa3`; GIF `474946383961` |
 | Live Pages | 25 template, 26 panel, **62 asset** шалгасан, 0 failure; HTTPS 200 |
 
-**Тогтвортой байдлын засвар (2026-12-04):** идэвхтэй мемийн оноо кадр бүрт одоогийн кандидатаас шинэчлэгдэнэ; хуучин өндөр оноо сайн өрсөлдөгчийг блоклохгүй. Сорилт тэргүүлэгчийн 650ms дэмжлэг нь top-1 хэлбэлзэх үед хуримтлагдана (тасарсан үед decay-тай). Гарын landmark нь хэвийн үед 2, удаан үед 4 кадр тутам; `?debug` мөрөнд `searchMs`, `handEvery` гарна. Хайлт 25 template дээр **0.2–0.3ms** тул inference-ийн зардал биш.
+**Round 3 (2026-12-04):** гарын кэш (720ms-ээс хуучирвал дахин ажиллуулна; хуучирсан гарын шинжийн quality буурна; worker нь алдаатай кадрт гарын насыг худлаа 0 гэж мэдэгддэггүй болсон), идэвхтэй мемийн бодит оноо, цонхон дээрх шилжилт, удаан төхөөрөмжийн завсрын засвар. Хэмжилт: `mainThreadMs` (`npm run test:e2e:worker`), `npm run bench:hands` (hand cadence A/B), `SIM=1 npx vitest run tests/stability-sim.test.ts` (шилжилтийн симуляци, бодит камер биш). Holdout 1/9 Top-1 хэвээр.
 
 ### Held-out Dab / Gangnam / Ice confusion
 
@@ -220,6 +223,8 @@ npm run eval:holdout               # public photo holdout, not human study
 5. **GIF/WebM** — GIF нь бодит олон кадртай; WebM зөвхөн MediaRecorder дэмжсэн орчинд; Safari-д PNG/GIF fallback.
 6. **Worker** — MediaPipe worker, search/stabilizer main thread; хурд нь төхөөрөмжөөс хамаарна. Headless хэмжилт нь утасны FPS биш.
 7. **Бодит төхөөрөмж** — iPhone/Safari, Android камер, өөр гэрэл/зай/хувцасны сорил хийгдээгүй.
+9. **Удаан төхөөрөмж** — нэг observation ~700ms байвал цонхны 10 кадр ~7 секунд болж, p=0.40 flicker 3 секундэд шилжих магадлал 27% (90–283ms-д 86–99%). Шилжилтийн нотолгоо (≥3 кадр) нь ийм хурдтай 3 секундэд багтахгүй.
+10. **Domain gap** — holdout Top-1 1/9 хэвээр; энэ шатанд scoring-ийн шинж өөрчлөгдөөгүй.
 8. **t-pose** — fursuit эхээс pose landmark гарсангүй тул хасагдсан. `planking` одоо бодит bookstore эхээр бэлэн.
 
 ## Судалгааны эх сурвалж

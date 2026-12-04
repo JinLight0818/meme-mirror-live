@@ -1,3 +1,4 @@
+import { handFreshness } from "./performance";
 import type {
   FaceBox,
   Observation,
@@ -696,6 +697,29 @@ function personBodyBox(pose: PoseSlot | null): FaceBox | null {
   return pose?.box ?? null;
 }
 
+/** Signals whose value comes from hand landmarks; their quality fades as the hands age. */
+const HAND_SOURCED_SIGNALS: SignalKey[] = [
+  "handCheek",
+  "handMouth",
+  "handChin",
+  "handEar",
+  "handForehead",
+  "handNose",
+  "pointing",
+  "palmOpen",
+  "handsTogether",
+];
+
+function freshenHandSignals(observation: Observation, freshness: number): Observation {
+  if (freshness >= 1) return observation;
+  const quality: QualityMap = { ...observation.quality };
+  for (const key of HAND_SOURCED_SIGNALS) {
+    const value = quality[key];
+    if (value !== undefined) quality[key] = value * freshness;
+  }
+  return { ...observation, quality };
+}
+
 /**
  * Convert model output to the single shared feature language. Both the browser
  * runtime and the Python catalog extractor implement this same contract.
@@ -705,7 +729,9 @@ export function extractObservation(
   aspect: number,
   capturedAt = 0,
   notes: string[] = [],
+  options: { handsAgeMs?: number } = {},
 ): Observation {
+  const freshness = handFreshness(options.handsAgeMs ?? 0);
   const faces: FaceSlot[] = raw.faces
     .map((face, index) => ({ index, face, box: faceBoxOf(face.points) }))
     .filter((f): f is { index: number; face: RawFace; box: FaceBox } => !!f.box)
@@ -724,15 +750,9 @@ export function extractObservation(
       hands: assignedHands,
       poses: pose ? [pose] : [],
     };
-    const observation = deriveFrame(
-      face.face,
-      face.box,
-      assignedHands,
-      pose,
-      aspect,
-      capturedAt,
-      personRaw,
-      [],
+    const observation = freshenHandSignals(
+      deriveFrame(face.face, face.box, assignedHands, pose, aspect, capturedAt, personRaw, []),
+      freshness,
     );
     return {
       id: `face-${face.index}`,
@@ -758,15 +778,18 @@ export function extractObservation(
     .sort((a, b) => b.quality - a.quality)[0]?.pose;
   const primaryPose = primary ? facePoses[0]?.pose ?? null : fallbackPose ?? null;
   const globalNotes = notes.slice();
-  const global = deriveFrame(
-    primary?.face ?? null,
-    primary?.box ?? null,
-    primaryHands,
-    primaryPose,
-    aspect,
-    capturedAt,
-    raw,
-    globalNotes,
+  const global = freshenHandSignals(
+    deriveFrame(
+      primary?.face ?? null,
+      primary?.box ?? null,
+      primaryHands,
+      primaryPose,
+      aspect,
+      capturedAt,
+      raw,
+      globalNotes,
+    ),
+    freshness,
   );
 
   if (faces.length > 1) globalNotes.push(`${faces.length} хүн илэрсэн`);

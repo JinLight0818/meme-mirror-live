@@ -38,18 +38,31 @@ export const DISPLAY_GATE = {
   minScore: 52,
 } as const;
 
-/** Stability requirements before the visible meme is replaced. */
+/**
+ * Stability requirements before the visible meme is replaced.
+ * A switch needs: top-1 in ≥ minChallengerHits and ≥ minChallengerShare of the
+ * last evidenceWindow observations, those hits spanning holdMs, the cooldown
+ * since the last switch, and a current-frame margin of minMargin.
+ */
 export const STABILITY = {
+  /** 10 observations: at the fastest 90 ms cadence they span 810 ms, enough for holdMs. */
+  evidenceWindow: 10,
+  minChallengerHits: 3,
+  /** The lowest share the p=0.30 acceptance case needs. 0.6 would make p=0.40 unreachable. */
+  minChallengerShare: 0.3,
   holdMs: 650,
   minMargin: 5,
   switchCooldownMs: 800,
   clearAfterMs: 900,
   lowConfidenceClearMs: 1600,
-  /** Points per second deducted from an active match that has fallen out of the candidate list. */
-  activeScoreDecayPerSecond: 30,
-  /** Support for a challenger decays this fast while another key is on top. */
-  challengerDecayRatio: 0.5,
 } as const;
+
+/**
+ * First-visit transfer of the vision runtime: MediaPipe WASM loader, WASM and
+ * the three task models, as gzip on the wire. Measured from GitHub Pages
+ * Content-Length on 2026-12-04 (uncompressed on disk: ~32 MB).
+ */
+export const FIRST_LOAD_MB = 18.5;
 
 /** Mimic mode capture window. */
 export const MIMIC = {
@@ -67,7 +80,13 @@ export const DETECTION = {
   maxIntervalMs: 280,
   handEveryNthFrame: 2,
   maxHandEveryNthFrame: 4,
+  /** Cached hand landmarks are dropped after this age (worker and main thread). */
   handMaxAgeMs: 1200,
+  /**
+   * A frame reuses cached hands only while they are at most this share of
+   * handMaxAgeMs old (0.6 × 1200 = 720 ms). Older hands trigger a hand run.
+   */
+  handRefreshFraction: 0.6,
   inputMaxWidth: 640,
   minInputMaxWidth: 360,
   /** Conservative input ladder used when inference is slower than wall time. */

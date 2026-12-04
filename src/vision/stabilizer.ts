@@ -26,16 +26,22 @@ export interface StabilizerOutput {
   pending: boolean;
 }
 
-interface Challenge {
-  /** Accumulated time this key has spent on top, including interrupted runs. */
-  supportMs: number;
+interface Tick {
+  t: number;
+  /** `template.id:panelIndex` of the top-1 candidate, or null when nothing was eligible. */
+  key: string | null;
+}
+
+function keyOf(result: SearchResult): string {
+  return `${result.template.id}:${result.panelIndex}`;
 }
 
 /**
  * Prevents the meme panel from flickering between near-equal candidates.
- * A challenger must accumulate `holdMs` of top-1 support (interruptions decay)
- * and beat the active meme's current score by `minMargin`. No candidate is
- * ever invented, and an active meme's old score is never treated as current.
+ * A challenger must be top-1 in enough of the recent observations, for long
+ * enough, and beat the active meme's current score by `minMargin`. No candidate
+ * is ever invented. The active meme is scored on the current frame whenever it
+ * can be re-scored.
  */
 export class MatchStabilizer {
   private active: SearchResult | null = null;
@@ -43,8 +49,7 @@ export class MatchStabilizer {
   private lastSwitch = 0;
   private lastPersonAt = 0;
   private lastEligibleAt = 0;
-  private challenges = new Map<string, Challenge>();
-  private lastUpdateAt: number | null = null;
+  private ticks: Tick[] = [];
   private lastChangedAt = 0;
 
   reset(): void {
@@ -53,8 +58,7 @@ export class MatchStabilizer {
     this.lastSwitch = 0;
     this.lastPersonAt = 0;
     this.lastEligibleAt = 0;
-    this.challenges.clear();
-    this.lastUpdateAt = null;
+    this.ticks = [];
     this.lastChangedAt = 0;
   }
 
@@ -62,97 +66,103 @@ export class MatchStabilizer {
     return this.active;
   }
 
-  update(candidates: SearchResult[], now: number, personPresent: boolean): StabilizerOutput {
-    const dt = this.lastUpdateAt !== null ? Math.max(0, Math.min(1000, now - this.lastUpdateAt)) : 0;
-    this.lastUpdateAt = now;
-
+  /**
+   * `activeScore` is the visible meme's score on this frame and replaces the
+   * stored score even when the meme is missing from `candidates`. Pass null when
+   * it cannot be re-scored (a two-person scene): the last known score is kept.
+   */
+  update(
+    candidates: SearchResult[],
+    now: number,
+    personPresent: boolean,
+    activeScore: number | null = null,
+  ): StabilizerOutput {
     if (personPresent) this.lastPersonAt = now;
     else if (this.active && now - this.lastPersonAt > STABILITY.clearAfterMs) {
-      this.active = null;
-      this.challenges.clear();
-      this.lastChangedAt = now;
+      this.clear(now);
       return { result: null, changed: true, cleared: true, pending: false };
     }
 
-    // The active meme's score must reflect the current frame, even when it is
-    // no longer the top candidate. Otherwise an early high score can block a
-    // better challenger forever. If it fell out of the candidate list, decay
-    // it rather than pretending the old score is still current.
-    if (this.active) {
-      const current = candidates.find((c) => this.sameCandidate(this.active!, c));
-      if (current) {
-        this.active = { ...current, template: this.active.template };
-      } else if (dt > 0) {
-        this.active = {
-          ...this.active,
-          score: Math.max(0, this.active.score - (dt / 1000) * STABILITY.activeScoreDecayPerSecond),
-        };
-      }
-    }
-
     const top = candidates[0] ?? null;
+    this.record(now, top ? keyOf(top) : null);
+    this.refreshActive(candidates, activeScore);
+
     if (!top) {
-      this.decayChallenges(dt, null);
       if (this.active && now - this.lastEligibleAt > STABILITY.lowConfidenceClearMs) {
-        this.active = null;
-        this.lastChangedAt = now;
+        this.clear(now);
         return { result: null, changed: true, cleared: true, pending: false };
       }
-      return { result: this.active, changed: false, cleared: false, pending: this.challenges.size > 0 };
+      return { result: this.active, changed: false, cleared: false, pending: false };
     }
     this.lastEligibleAt = now;
 
     if (this.active && this.sameCandidate(this.active, top)) {
-      this.active = { ...top, template: this.active.template };
-      // Do not erase a challenger's interrupted support merely because the
-      // active meme won one frame. It still has to accumulate the full hold.
-      this.decayChallenges(dt, null);
       return { result: this.active, changed: false, cleared: false, pending: false };
     }
 
-    const key = `${top.template.id}:${top.panelIndex}`;
-    this.decayChallenges(dt, key);
-    const challenge = this.challenges.get(key) ?? { supportMs: 0 };
-    challenge.supportMs += dt;
-    this.challenges.set(key, challenge);
-
-    if (!this.active) {
-      if (challenge.supportMs >= STABILITY.holdMs) {
-        this.active = top;
-        this.activeSince = now;
-        this.lastSwitch = now;
-        this.challenges.clear();
-        this.lastChangedAt = now;
-        return { result: this.active, changed: true, cleared: false, pending: false };
-      }
-      return { result: null, changed: false, cleared: false, pending: true };
+    if (!this.challengerReady(top, now)) {
+      // Keep the previous meme during the decision window: the UI shows the
+      // last stable match, never a random one.
+      return { result: this.active, changed: false, cleared: false, pending: true };
     }
 
-    const margin = top.score - this.active.score;
-    const held = challenge.supportMs >= STABILITY.holdMs;
-    const cooled = now - this.lastSwitch >= STABILITY.switchCooldownMs;
-    const better = margin >= STABILITY.minMargin;
-    if (held && cooled && better) {
-      this.active = top;
-      this.activeSince = now;
-      this.lastSwitch = now;
-      this.challenges.clear();
-      this.lastChangedAt = now;
-      return { result: this.active, changed: true, cleared: false, pending: false };
-    }
-
-    // Keep the previous meme during the short decision window. This is
-    // deliberate: the UI shows the last stable match, never a random one.
-    return { result: this.active, changed: false, cleared: false, pending: true };
+    this.active = top;
+    this.activeSince = now;
+    this.lastSwitch = now;
+    this.lastChangedAt = now;
+    this.ticks = [];
+    return { result: this.active, changed: true, cleared: false, pending: false };
   }
 
-  private decayChallenges(dt: number, keepKey: string | null): void {
-    if (dt <= 0) return;
-    for (const [key, challenge] of this.challenges) {
-      if (key === keepKey) continue;
-      challenge.supportMs = Math.max(0, challenge.supportMs - dt * STABILITY.challengerDecayRatio);
-      if (challenge.supportMs <= 0) this.challenges.delete(key);
+  /** Keeps the newest `evidenceWindow` observations. A gap past gapLimitMs, or a backwards clock, starts over. */
+  private record(now: number, key: string | null): void {
+    const last = this.ticks[this.ticks.length - 1];
+    if (last && (now < last.t || now - last.t > this.gapLimitMs())) this.ticks = [];
+    this.ticks.push({ t: now, key });
+    if (this.ticks.length > STABILITY.evidenceWindow) this.ticks.shift();
+  }
+
+  /**
+   * A gap is an interruption once it is 3 typical observation periods (median
+   * spacing in the window), and never shorter than holdMs. Scaling with the
+   * period keeps a slow device, one observation every 700 ms, from resetting
+   * on every frame.
+   */
+  private gapLimitMs(): number {
+    const spacing = this.ticks.slice(1).map((tick, i) => tick.t - this.ticks[i].t);
+    if (!spacing.length) return Infinity;
+    spacing.sort((x, y) => x - y);
+    return Math.max(STABILITY.holdMs, 3 * spacing[Math.floor(spacing.length / 2)]);
+  }
+
+  private challengerReady(top: SearchResult, now: number): boolean {
+    const key = keyOf(top);
+    const hits = this.ticks.filter((tick) => tick.key === key);
+    if (hits.length < STABILITY.minChallengerHits) return false;
+    if (hits.length / this.ticks.length < STABILITY.minChallengerShare) return false;
+    // The challenger's own evidence must span holdMs, so a short burst cannot switch.
+    if (now - hits[0].t < STABILITY.holdMs) return false;
+    if (this.active) {
+      if (now - this.lastSwitch < STABILITY.switchCooldownMs) return false;
+      if (top.score - this.active.score < STABILITY.minMargin) return false;
     }
+    return true;
+  }
+
+  /** Takes the active meme's current candidate fields and, when known, its current score. */
+  private refreshActive(candidates: SearchResult[], activeScore: number | null): void {
+    const active = this.active;
+    if (!active) return;
+    const current = candidates.find((c) => this.sameCandidate(active, c));
+    let next = current ? { ...current, template: active.template } : active;
+    if (activeScore !== null) next = { ...next, score: Math.round(activeScore) };
+    this.active = next;
+  }
+
+  private clear(now: number): void {
+    this.active = null;
+    this.ticks = [];
+    this.lastChangedAt = now;
   }
 
   private sameCandidate(a: SearchResult, b: SearchResult): boolean {

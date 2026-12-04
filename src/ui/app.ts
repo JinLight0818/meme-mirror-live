@@ -7,7 +7,7 @@ import {
   loadDemoShots,
   type DemoShot,
 } from "../catalog";
-import { CATEGORY_LABELS, DETECTION, MIMIC, SIGNALS } from "../config";
+import { CATEGORY_LABELS, DETECTION, FIRST_LOAD_MB, MIMIC, SIGNALS } from "../config";
 import type { FrameTracking, MemeTemplate, Observation, SearchIndex, SearchResult } from "../types";
 import { extractObservation, FEATURE_MODEL } from "../vision/features";
 import { bestFrame, mimicAdvice, scoreTemplate, searchCatalog, debugCandidates, type MimicFraming } from "../vision/matcher";
@@ -15,7 +15,7 @@ import { MatchStabilizer, SequenceRecognizer } from "../vision/stabilizer";
 import { SceneTracker, sceneTemplateFromMeme, searchScene } from "../vision/scene";
 import { VisionError, type LoadProgress } from "../vision/detector";
 import { VisionCancelledError, VisionRuntime } from "../vision/runtime";
-import { handCadence, selectDetectionProfile, shouldRunHands } from "../vision/performance";
+import { handCadence, RollingStats, selectDetectionProfile, shouldRunHands } from "../vision/performance";
 import {
   captureProgress,
   countdownAnnouncement,
@@ -123,7 +123,12 @@ export class MemeMirrorApp {
   private inferFps = 0;
   private inferTotal = 0;
   private handTotal = 0;
-  private searchMs = 0;
+  private handsAgeMs = 0;
+  private lastHandsRunAt: number | null = null;
+  private featureStats = new RollingStats();
+  private searchStats = new RollingStats();
+  private stabilizeStats = new RollingStats();
+  private inferStats = new RollingStats();
   private lastStatsAt = 0;
   private lastResultChangeAt = 0;
   private lastMatchAt = 0;
@@ -692,7 +697,12 @@ export class MemeMirrorApp {
       inferTotal: this.inferTotal,
       handTotal: this.handTotal,
       firstMatchMs: this.firstMatchLatency || null,
-      searchMs: this.searchMs,
+      featureMs: this.featureStats.summary(),
+      searchMs: this.searchStats.summary(),
+      stabilizeMs: this.stabilizeStats.summary(),
+      inferMs: this.inferStats.summary(),
+      handCadence: handCadence(this.inferInterval),
+      handsAgeMs: this.handsAgeMs,
       templates: this.index?.counts.templates ?? 0,
       cameraReady: this.index?.counts.cameraReady ?? 0,
       personCount: this.lastObservation?.people?.length ?? 0,
@@ -826,6 +836,12 @@ export class MemeMirrorApp {
     this.demoSeq = 0;
     this.inferTotal = 0;
     this.handTotal = 0;
+    this.handsAgeMs = 0;
+    this.lastHandsRunAt = null;
+    this.featureStats.reset();
+    this.searchStats.reset();
+    this.stabilizeStats.reset();
+    this.inferStats.reset();
     this.personTrackId = `person-${sessionId}-primary`;
     this.sceneTracker.reset();
     this.cameraState = "requesting";
@@ -1009,12 +1025,22 @@ export class MemeMirrorApp {
         this.busy = true;
         const session = this.sessionId;
         const frameSeq = ++this.frameSeq;
+        const handsAgeMs = this.lastHandsRunAt === null ? Infinity : now - this.lastHandsRunAt;
+        const runHands = shouldRunHands(frameSeq, this.inferInterval, handsAgeMs, DETECTION.handMaxAgeMs);
         this.lastInfer = now;
         this.runtime
-          .detect(frame, now, { frameSeq, runHands: shouldRunHands(frameSeq, this.inferInterval) })
+          .detect(frame, now, { frameSeq, runHands })
           .then((result) => {
             if (this.destroyed || !this.stream || this.sessionId !== session) return;
-            const observation = extractObservation(result.raw, frame.width / Math.max(1, frame.height), result.capturedAt);
+            const featureStarted = performance.now();
+            const observation = extractObservation(
+              result.raw,
+              frame.width / Math.max(1, frame.height),
+              result.capturedAt,
+              [],
+              { handsAgeMs: result.handsAgeMs },
+            );
+            this.featureStats.push(performance.now() - featureStarted);
             observation.tracking = {
               sessionId: session,
               frameSeq: result.frameSeq,
@@ -1024,7 +1050,12 @@ export class MemeMirrorApp {
             this.lastObservation = observation;
             this.inferFrames++;
             this.inferTotal++;
-            if (result.handsRan) this.handTotal++;
+            this.inferStats.push(result.inferenceMs);
+            this.handsAgeMs = result.handsAgeMs;
+            if (result.handsRan) {
+              this.handTotal++;
+              this.lastHandsRunAt = result.capturedAt;
+            }
             this.handleObservation(observation, result.capturedAt);
             if (!this.firstMatchLatency && this.activeResult) {
               this.firstMatchLatency = result.capturedAt - this.cameraStartedAt;
@@ -1072,10 +1103,12 @@ export class MemeMirrorApp {
       const single = searchCatalog(this.index, observation, 3);
       const scene = this.sceneCandidate(observation, now);
       const candidates = scene ? [scene, ...single].sort((a, b) => b.score - a.score) : single;
-      this.searchMs = performance.now() - searchStarted;
+      this.searchStats.push(performance.now() - searchStarted);
       this.latestCandidates = candidates;
       const person = observation.facePresent || observation.bodyVisible;
-      const out = this.stabilizer.update(candidates, now, person);
+      const stabilizeStarted = performance.now();
+      const out = this.stabilizer.update(candidates, now, person, this.activeScoreOf(observation));
+      this.stabilizeStats.push(performance.now() - stabilizeStarted);
       if (out.result) {
         const key = `${out.result.template.id}:${out.result.panelIndex}`;
         if (out.changed || key !== this.lastRenderedResultKey) {
@@ -1103,6 +1136,17 @@ export class MemeMirrorApp {
     } else if (this.mimic) {
       this.updateMimic(observation, now);
     }
+  }
+
+  /**
+   * The visible meme's score on this frame, so a stale score cannot hold or
+   * trigger a switch. Scene matches need the whole scene and keep their last score.
+   */
+  private activeScoreOf(observation: Observation): number | null {
+    const active = this.stabilizer.current;
+    if (!active || active.sceneAssignments) return null;
+    const panel = scoreTemplate(active.template, observation).panels[active.panelIndex];
+    return panel ? Math.round(panel.score) : null;
   }
 
   private sceneCandidate(observation: Observation, now: number): SearchResult | null {
@@ -2042,7 +2086,7 @@ export class MemeMirrorApp {
     kicker.textContent = "Загвар";
     title.textContent = "Харааны загвар ачаалж байна";
     text.textContent =
-      this.modelProgress?.detail ?? "Эхний удаа 45 MB орчим татна. Дараа нь хөтчийн кэшээс ачаална.";
+      this.modelProgress?.detail ?? `Эхний удаа ~${FIRST_LOAD_MB} МБ (gzip) загвар татна. Дараа нь хөтчийн кэшээс ачаална.`;
     const percent = modelStagePercent(this.modelProgress?.stage);
     progress.hidden = false;
     fill.style.width = `${percent}%`;
@@ -2413,7 +2457,7 @@ export class MemeMirrorApp {
     panel.textContent = [
       `model=${FEATURE_MODEL}`,
       `vision=${this.runtime?.activeMode ?? "-"} backend=${this.runtime?.activeDelegate ?? "-"} hand=${this.runtime?.hasHands ? "on" : "off"}`,
-      `previewFPS=${this.previewFps} inferFPS=${this.inferFps} interval=${this.inferInterval | 0}ms input=${this.inputWidth}px firstMatch=${this.firstMatchLatency ? `${(this.firstMatchLatency / 1000).toFixed(1)}s` : "—"} searchMs=${this.searchMs.toFixed(2)} handEvery=${handCadence(this.inferInterval)} handsRan=${this.handTotal}/${this.inferTotal}`,
+      `previewFPS=${this.previewFps} inferFPS=${this.inferFps} interval=${this.inferInterval | 0}ms input=${this.inputWidth}px firstMatch=${this.firstMatchLatency ? `${(this.firstMatchLatency / 1000).toFixed(1)}s` : "—"} handEvery=${handCadence(this.inferInterval)} handsRan=${this.handTotal}/${this.inferTotal} handsAge=${this.handsAgeMs.toFixed(0)}ms feat=${this.featureStats.summary().mean.toFixed(2)}ms search=${this.searchStats.summary().mean.toFixed(2)}ms stab=${this.stabilizeStats.summary().mean.toFixed(2)}ms`,
       `faces=${obs?.faceCount ?? 0} hands=${obs?.handsInFrame ?? 0} people=${obs?.people?.length ?? 0} body=${obs?.bodyVisible ? "yes" : "no"}`,
       `signals=${obs ? Object.entries(obs.signals).map(([k, v]) => `${k}=${(v as number).toFixed(2)}`).join(" ") : "-"}`,
       `index=${this.index?.counts.templates ?? 0} cameraReady=${this.index?.counts.cameraReady ?? 0}`,
