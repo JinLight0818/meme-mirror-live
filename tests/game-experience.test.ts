@@ -279,9 +279,9 @@ describe("two-person split", () => {
     const observation = observationFromRaw(raw);
     const first = observationFromRaw({ ...raw, faces: [raw.faces[0]], poses: [raw.poses[0]], hands: [raw.hands[0]] });
     const second = observationFromRaw({ ...raw, faces: [raw.faces[1]], poses: [raw.poses[1]], hands: [raw.hands[1]] });
-    (observation as Observation & { people?: Array<{ observation: Observation }> }).people = [
-      { observation: first },
-      { observation: second },
+    (observation as unknown as Observation & { people?: Array<{ observation: Observation }> }).people = [
+      { observation: first } as never,
+      { observation: second } as never,
     ];
     const pair = duoPair(observation);
     expect(pair).not.toBeNull();
