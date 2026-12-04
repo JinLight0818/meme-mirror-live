@@ -376,7 +376,7 @@ Holdout дээр nae-nae 9 клипээс 3-т top-1 болж байна (B1 с�
 
 | Шалгалт | Үр дүн |
 |---|---|
-| `npm test` | 21 файл, 178 тэст тэнцсэн, 2 skipped (өмнө 167; origin/main нэмсэн тест) |
+| `npm test` | 21 файл, 178 тэст тэнцсэн, 2 skipped  |
 | `npm run test:python` | 35 тэст OK |
 | `npm run build` | амжилттай (`prepare-assets`, `tsc --noEmit`, `vite build`) |
 | `npm run catalog:verify` | exit 0; 25 verified meme, 25 reference, 26 panel; «target not met: 25 camera-ready, 975 short» — өмнөх зорилт, тайлагдсан |
