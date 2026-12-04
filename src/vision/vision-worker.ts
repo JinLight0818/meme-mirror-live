@@ -6,6 +6,7 @@ import {
   PoseLandmarker,
 } from "@mediapipe/tasks-vision";
 import type { RawHand, RawObservation } from "../types";
+import { installWasmFetchCache } from "./fetch-cache";
 import { faceResult, handResult, hardwareWebglAvailable, poseResult } from "./landmarks";
 import type {
   DetectorOptions,
@@ -24,6 +25,39 @@ type WorkerScope = {
 };
 
 const scope = self as unknown as WorkerScope;
+
+/**
+ * Vite serves module workers in dev, while the production build is an IIFE
+ * classic worker. MediaPipe's WASM loader calls importScripts(); module
+ * workers define it but throw. Fall back to a synchronous fetch + global eval
+ * so both dev and production use the same task loader.
+ */
+function installImportScriptsShim() {
+  const target = self as unknown as {
+    importScripts?: (...urls: string[]) => void;
+    location: Location;
+  };
+  const native = target.importScripts?.bind(self);
+  target.importScripts = (...urls: string[]) => {
+    if (native) {
+      try {
+        native(...urls);
+        return;
+      } catch (e) {
+        if (!(e instanceof TypeError)) throw e;
+      }
+    }
+    for (const url of urls) {
+      const xhr = new XMLHttpRequest();
+      xhr.open("GET", new URL(url, target.location.href).href, false);
+      xhr.send();
+      if (xhr.status < 200 || xhr.status >= 300) throw new Error(`importScripts ${xhr.status}: ${url}`);
+      (0, eval)(`${xhr.responseText}\n//# sourceURL=${url}`);
+    }
+  };
+}
+
+installImportScriptsShim();
 
 let face: FaceLandmarker | null = null;
 let hand: HandLandmarker | null = null;
@@ -63,6 +97,7 @@ function chooseGpu(): boolean {
 }
 
 async function load(request: InitRequest): Promise<void> {
+  installWasmFetchCache(self as unknown as { fetch: typeof fetch });
   const started = performance.now();
   options = request.options;
   const root = request.base.replace(/\/?$/, "/");
@@ -88,10 +123,12 @@ async function load(request: InitRequest): Promise<void> {
         return instance;
       } catch (e) {
         warnings.push(`${label}: GPU ажилласангүй, CPU руу шилжлээ.`);
+        delegate = "CPU";
         console.warn("worker", label, e);
       }
     }
     const instance = await factory("CPU");
+    if (!useGpu) delegate = "CPU";
     return instance;
   };
 
@@ -134,7 +171,8 @@ async function load(request: InitRequest): Promise<void> {
       HandLandmarker.createFromOptions(fileset, {
         baseOptions: { modelAssetPath: `${models}/hand_landmarker.task`, delegate: d },
         runningMode: "VIDEO",
-        numHands: options.maxPeople,
+        // One person can still use both hands (Merkel-Raute, dab, …).
+        numHands: Math.max(2, options.maxPeople),
       }),
     );
   } catch (e) {

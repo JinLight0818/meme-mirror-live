@@ -35,7 +35,8 @@ function chromePath() {
 
 const base = process.env.TEST_BASE || "/meme-mirror-live/";
 const port = Number(process.env.E2E_PORT || process.env.FAKE_E2E_PORT || 4181);
-const server = await startPagesServer({ dist: resolve(root, "dist"), base, port });
+const dist = resolve(process.env.E2E_DIST || resolve(root, "dist"));
+const server = await startPagesServer({ dist, base, port });
 const url = server.url;
 const failures = [];
 const warnings = [];
@@ -106,13 +107,11 @@ try {
   await page.click('[data-shot="merkel-demo"]');
   await page.waitForFunction(
     () => {
-      const status = document.querySelector("#statusText")?.textContent ?? "";
       const content = document.querySelector("#resultContent")?.textContent ?? "";
-      const title = document.querySelector("#resultContent .result-title")?.textContent ?? "";
       return (
-        (!!title || content.includes("Одоохондоо") || content.includes("итгэлтэй тохирол")) &&
-        !status.includes("боловсруулж") &&
-        !status.includes("ачаал")
+        !!document.querySelector("#resultContent .result-title") ||
+        content.includes("Одоохондоо") ||
+        content.includes("хангалттай итгэлтэй тохирол олдсонгүй")
       );
     },
     { timeout: 180_000 },
@@ -121,7 +120,9 @@ try {
   const demoResult = await page.$eval("#resultContent", (el) => el.textContent);
   const demoScore = await page.$eval("#resultContent", (el) => el.querySelector(".score-value")?.textContent ?? "");
   const demoImage = await page.$eval("#resultVisual img", (el) => el.getAttribute("src")).catch(() => null);
-  check(!!demoImage || demoResult.includes("Одоохондоо") || demoResult.includes("итгэлтэй тохирол"), "demo search did not render a meme image or a no-match state");
+  if (!demoResult.includes("Одоохондоо") && !demoResult.includes("олдсонгүй")) {
+    check(!!demoImage, "demo search did not render a meme image");
+  }
   check(/\/100/.test(demoScore) || demoResult.includes("Одоохондоо"), "demo score is missing /100");
   if (demoResult.includes("Одоохондоо") || demoResult.includes("олдсонгүй")) {
     warnings.push(`demo cross-image search returned no match: ${demoStatus}`);

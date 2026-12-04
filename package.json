@@ -13,6 +13,11 @@
     "test:catalog": "python3 python/verify_catalog.py",
     "test:python": "python3 -m unittest discover -s python/tests -v",
     "test:e2e": "node tests/browser-smoke.mjs",
+    "test:e2e:all": "node tests/browser-smoke.mjs && node tests/fake-camera-e2e.mjs && node tests/runtime-e2e.mjs && node tests/two-person-e2e.mjs",
+    "test:e2e:camera": "node tests/fake-camera-e2e.mjs",
+    "test:e2e:runtime": "node tests/runtime-e2e.mjs",
+    "test:e2e:two-person": "node tests/two-person-e2e.mjs",
+    "test:pages": "node tests/live-pages-check.mjs",
     "test:load-budget": "node tests/load-budget.mjs",
     "catalog:fetch": "python3 python/fetch_catalog.py",
     "catalog:features": "node scripts/extract-features.mjs --manifest data/raw/feature_jobs.json --out data/features.json",
@@ -22,9 +27,7 @@
     "catalog:diagnose:planking": "node scripts/planking-diagnose.mjs",
     "catalog:benchmark": "python3 python/benchmark_catalog.py",
     "assets": "node scripts/prepare-assets.mjs",
-    "test:e2e:camera": "node tests/fake-camera-e2e.mjs",
-    "test:e2e:two-person": "node tests/two-person-e2e.mjs",
-    "test:pages": "node tests/live-pages-check.mjs"
+    "eval:mimic": "node scripts/evaluate-mimic.mjs"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^1.2.3"

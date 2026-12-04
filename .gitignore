@@ -15,3 +15,6 @@ data/raw/feature_jobs.json
 docs/demo.webm
 
 data/raw/
+
+data/eval/local/
+data/eval/*.local.json

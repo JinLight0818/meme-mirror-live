@@ -1,5 +1,6 @@
 import type { RawObservation } from "../types";
 import { VisionDetector, VisionError, type DetectorOptions, type LoadProgress } from "./detector";
+import { clearWasmFetchCache } from "./fetch-cache";
 import type {
   DetectorOptions as WorkerDetectorOptions,
   FrameRequest,
@@ -153,9 +154,19 @@ export class VisionRuntime {
   }
 
   private async loadWorker(base: string, report: (p: LoadProgress) => void): Promise<void> {
-    const worker = new Worker(new URL("./vision-worker.ts", import.meta.url), {
-      name: "meme-mirror-vision",
-    });
+    // Vite dev serves native module workers; the production build is a classic
+    // IIFE worker so MediaPipe's importScripts() works without a bundler.
+    let worker: Worker;
+    if (import.meta.env.DEV) {
+      worker = new Worker(new URL("./vision-worker.ts", import.meta.url), {
+        type: "module",
+        name: "meme-mirror-vision",
+      });
+    } else {
+      worker = new Worker(new URL("./vision-worker.ts", import.meta.url), {
+        name: "meme-mirror-vision",
+      });
+    }
     this.worker = worker;
     const options: WorkerDetectorOptions = {
       maxPeople: this.options.maxPeople,
@@ -242,7 +253,7 @@ export class VisionRuntime {
 
     const expectedSession = this.sessionId;
     const bitmap = source instanceof ImageBitmap ? source : await createImageBitmap(source);
-    if (expectedSession !== this.sessionId || this.sessionId === 0 || !this.ready) {
+    if (expectedSession !== this.sessionId || !this.ready) {
       bitmap.close();
       throw new VisionCancelledError();
     }
@@ -328,7 +339,10 @@ export class VisionRuntime {
   }
 
   getResourceEntries(): ResourceEntry[] {
-    return this.mode === "worker" ? this.resources.slice() : this.collectPageResources();
+    const page = this.collectPageResources();
+    if (this.mode !== "worker") return page;
+    const seen = new Set(page.map((r) => r.name));
+    return [...page, ...this.resources.filter((r) => !seen.has(r.name))];
   }
 
   getLoadStages(): { stage: string; atMs: number; detail?: string }[] {
@@ -365,5 +379,6 @@ export class VisionRuntime {
     }
     this.detector?.close();
     this.detector = null;
+    if (typeof window !== "undefined") clearWasmFetchCache(window);
   }
 }

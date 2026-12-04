@@ -62,10 +62,19 @@ export const DETECTION = {
   minIntervalMs: 90,
   maxIntervalMs: 280,
   handEveryNthFrame: 2,
+  maxHandEveryNthFrame: 4,
   handMaxAgeMs: 1200,
   inputMaxWidth: 640,
-  /** One-person runtime default; two-person mode can construct a runtime with 2. */
+  minInputMaxWidth: 360,
+  /** Conservative input ladder used when inference is slower than wall time. */
+  inputWidthSteps: [640, 512, 448, 384] as const,
+  /** Two-person scene support; one-person search still chooses the largest face. */
   maxPeople: 2,
+  slowInferenceMs: 180,
+  fastInferenceMs: 85,
+  slowFramesBeforeBackoff: 6,
+  fastFramesBeforeRecovery: 16,
+  backoffCooldownMs: 2500,
 } as const;
 
 export function signalLabel(key: SignalKey): string {

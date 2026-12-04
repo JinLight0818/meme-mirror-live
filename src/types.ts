@@ -77,7 +77,7 @@ export interface FaceBox {
 
 /**
  * Session-local frame metadata. sessionId changes on camera start/stop/switch,
- * frameSeq starts at 1, capturedAt is monotonic performance.now(), and
+ * frameSeq starts at 1, capturedAt is a monotonic performance.now() value, and
  * personTrackId is a temporary label (never a biometric identity).
  */
 export interface FrameTracking {
@@ -85,12 +85,14 @@ export interface FrameTracking {
   frameSeq: number;
   source: "camera" | "demo";
   personTrackId: string | null;
+  /** Same monotonic performance.now() value as Observation.capturedAt. */
+  capturedAt?: number;
 }
 
 /** Derived, comparable description of one live/sample frame. */
 export interface Observation {
   capturedAt: number;
-  /** Optional runtime metadata for pose/matcher consumers. */
+  /** Optional runtime metadata for pose/matcher consumers (A3). */
   tracking?: FrameTracking;
   aspect: number;
   faceCount: number;

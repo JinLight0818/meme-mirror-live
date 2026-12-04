@@ -1,0 +1,42 @@
+{
+  "dataset": "public-demo-fixtures (NOT a human imitation study)",
+  "consent": "The four images are public CC BY / CC BY-SA / public-domain samples already shipped in public/samples. This example exists only to test the evaluator.",
+  "clips": [
+    {
+      "id": "demo-merkel",
+      "person": "public-sample-1",
+      "category": "hand_face",
+      "selected": "merkel-raute",
+      "acceptable": ["tebowing"],
+      "visibleBody": ["head", "hands", "upper_body"],
+      "frames": ["../../public/samples/merkel-demo.webp"]
+    },
+    {
+      "id": "demo-dab",
+      "person": "public-sample-2",
+      "category": "upper_body",
+      "selected": "dab",
+      "acceptable": ["gangnam-style"],
+      "visibleBody": ["head", "hands", "upper_body"],
+      "frames": ["../../public/samples/dab-demo.webp"]
+    },
+    {
+      "id": "demo-owling",
+      "person": "public-sample-3",
+      "category": "full_body",
+      "selected": "owling",
+      "acceptable": ["tebowing"],
+      "visibleBody": ["head", "hands", "upper_body", "legs"],
+      "frames": ["../../public/samples/owling-demo.webp"]
+    },
+    {
+      "id": "demo-gangnam",
+      "person": "public-sample-4",
+      "category": "upper_body",
+      "selected": "gangnam-style",
+      "acceptable": ["dab"],
+      "visibleBody": ["head", "hands", "upper_body"],
+      "frames": ["../../public/samples/gangnam-demo.webp"]
+    }
+  ]
+}

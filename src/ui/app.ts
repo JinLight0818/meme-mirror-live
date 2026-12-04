@@ -506,6 +506,74 @@ export class MemeMirrorApp {
     }
   }
 
+  /** Read-only runtime metrics used by the browser E2E/debug harness. */
+  getMetrics(): Record<string, unknown> {
+    return {
+      featureModel: FEATURE_MODEL,
+      cameraState: this.cameraState,
+      visionMode: this.runtime?.activeMode ?? null,
+      backend: this.runtime?.activeDelegate ?? null,
+      handsModel: this.runtime?.hasHands ?? false,
+      workerSupported: typeof Worker !== "undefined",
+      sessionId: this.sessionId,
+      inputWidth: this.inputWidth,
+      inferInterval: this.inferInterval,
+      previewFps: this.previewFps,
+      inferFps: this.inferFps,
+      firstMatchMs: this.firstMatchLatency || null,
+      templates: this.index?.counts.templates ?? 0,
+      cameraReady: this.index?.counts.cameraReady ?? 0,
+      personCount: this.lastObservation?.people?.length ?? 0,
+    };
+  }
+
+  /**
+   * Evaluate one still through the same detector/features/search path used by
+   * the live camera, without changing the visible result panel. Used only by
+   * the local evaluation harness.
+   */
+  async evaluateImage(dataUrl: string): Promise<{
+    observation: { facePresent: boolean; bodyVisible: boolean; handsInFrame: number; faceCount: number };
+    candidates: { id: string; score: number; panelIndex: number }[];
+  }> {
+    if (!this.index) throw new Error("Каталог ачаалагдаагүй.");
+    const runtime = await this.ensureDetector();
+    if (!runtime) throw new Error("Харааны загвар ачаалагдаагүй.");
+    const img = await this.loadImage(dataUrl);
+    const canvas = document.createElement("canvas");
+    const max = 960;
+    const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas 2D context үүсгэж чадсангүй.");
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const demoSession = ++this.sessionId;
+    runtime.setSession(demoSession);
+    const result = await runtime.detect(canvas, performance.now(), { runHands: true, frameSeq: ++this.demoSeq });
+    const observation = extractObservation(result.raw, canvas.width / canvas.height, result.capturedAt);
+    const candidates = searchCatalog(this.index, observation, 5).map((r) => ({
+      id: r.template.id,
+      score: r.score,
+      panelIndex: r.panelIndex,
+    }));
+    const debug = debugCandidates(this.index, observation, 10).map((c) => ({ id: c.id, score: c.score, panelIndex: 0 }));
+    const merged = new Map<string, { id: string; score: number; panelIndex: number }>();
+    for (const c of [...candidates, ...debug]) {
+      const prev = merged.get(c.id);
+      if (!prev || c.score > prev.score) merged.set(c.id, c);
+    }
+    return {
+      observation: {
+        facePresent: observation.facePresent,
+        bodyVisible: observation.bodyVisible,
+        handsInFrame: observation.handsInFrame,
+        faceCount: observation.faceCount,
+      },
+      candidates: [...merged.values()].sort((a, b) => b.score - a.score),
+    };
+  }
+
   private loadImage(url: string): Promise<HTMLImageElement> {
     return new Promise((resolve, reject) => {
       const img = new Image();

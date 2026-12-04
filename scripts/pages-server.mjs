@@ -45,8 +45,15 @@ export async function startPagesServer({ dist = resolve("dist"), base = "/meme-m
         // Single-page fallback, like GitHub Pages for unknown routes.
         file = join(distRoot, "index.html");
       }
-      const type = MIME[extname(file).toLowerCase()] || "application/octet-stream";
-      res.writeHead(200, { "content-type": type, "cache-control": "no-cache" });
+      const ext = extname(file).toLowerCase();
+      const type = MIME[ext] || "application/octet-stream";
+      // Hashed JS/CSS and versioned model/WASM/media files are safe to cache.
+      // HTML and JSON stay revalidated so a new deploy is visible immediately.
+      const cacheable = [".js", ".css", ".webp", ".png", ".wasm", ".task", ".svg", ".ico"].includes(ext);
+      res.writeHead(200, {
+        "content-type": type,
+        "cache-control": cacheable ? "public, max-age=31536000, immutable" : "no-cache",
+      });
       if (req.method === "HEAD") {
         res.end();
         return;

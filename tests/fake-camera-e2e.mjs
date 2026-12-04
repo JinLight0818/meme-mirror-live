@@ -59,7 +59,8 @@ if (!existsSync(fixture)) {
   );
 }
 
-const server = await startPagesServer({ dist: resolve(root, "dist"), base, port });
+const dist = resolve(process.env.E2E_DIST || resolve(root, "dist"));
+const server = await startPagesServer({ dist, base, port });
 let browser;
 try {
   browser = await puppeteer.launch({
