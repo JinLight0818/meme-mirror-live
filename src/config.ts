@@ -45,6 +45,10 @@ export const STABILITY = {
   switchCooldownMs: 800,
   clearAfterMs: 900,
   lowConfidenceClearMs: 1600,
+  /** Points per second deducted from an active match that has fallen out of the candidate list. */
+  activeScoreDecayPerSecond: 30,
+  /** Support for a challenger decays this fast while another key is on top. */
+  challengerDecayRatio: 0.5,
 } as const;
 
 /** Mimic mode capture window. */

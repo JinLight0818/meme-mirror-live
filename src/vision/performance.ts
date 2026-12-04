@@ -6,6 +6,18 @@ export interface DetectionProfile {
   reason: string;
 }
 
+/** Hand landmarks are stable enough to reuse for one skipped frame. */
+export function handCadence(intervalMs: number): number {
+  return intervalMs >= DETECTION.maxIntervalMs * 0.75
+    ? DETECTION.maxHandEveryNthFrame
+    : DETECTION.handEveryNthFrame;
+}
+
+export function shouldRunHands(frameSeq: number, intervalMs: number): boolean {
+  const cadence = handCadence(intervalMs);
+  return (Math.max(1, frameSeq) - 1) % cadence === 0;
+}
+
 export interface DetectionProfileInput {
   viewportWidth: number;
   devicePixelRatio?: number;

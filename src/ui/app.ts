@@ -15,7 +15,7 @@ import { MatchStabilizer, SequenceRecognizer } from "../vision/stabilizer";
 import { SceneTracker, sceneTemplateFromMeme, searchScene } from "../vision/scene";
 import { VisionError, type LoadProgress } from "../vision/detector";
 import { VisionCancelledError, VisionRuntime } from "../vision/runtime";
-import { selectDetectionProfile } from "../vision/performance";
+import { handCadence, selectDetectionProfile, shouldRunHands } from "../vision/performance";
 import {
   captureProgress,
   countdownAnnouncement,
@@ -121,6 +121,9 @@ export class MemeMirrorApp {
   private previewFps = 0;
   private inferFrames = 0;
   private inferFps = 0;
+  private inferTotal = 0;
+  private handTotal = 0;
+  private searchMs = 0;
   private lastStatsAt = 0;
   private lastResultChangeAt = 0;
   private lastMatchAt = 0;
@@ -686,7 +689,10 @@ export class MemeMirrorApp {
       inferInterval: this.inferInterval,
       previewFps: this.previewFps,
       inferFps: this.inferFps,
+      inferTotal: this.inferTotal,
+      handTotal: this.handTotal,
       firstMatchMs: this.firstMatchLatency || null,
+      searchMs: this.searchMs,
       templates: this.index?.counts.templates ?? 0,
       cameraReady: this.index?.counts.cameraReady ?? 0,
       personCount: this.lastObservation?.people?.length ?? 0,
@@ -818,6 +824,8 @@ export class MemeMirrorApp {
     this.inferInterval = profile.intervalMs;
     this.frameSeq = 0;
     this.demoSeq = 0;
+    this.inferTotal = 0;
+    this.handTotal = 0;
     this.personTrackId = `person-${sessionId}-primary`;
     this.sceneTracker.reset();
     this.cameraState = "requesting";
@@ -1003,7 +1011,7 @@ export class MemeMirrorApp {
         const frameSeq = ++this.frameSeq;
         this.lastInfer = now;
         this.runtime
-          .detect(frame, now, { frameSeq })
+          .detect(frame, now, { frameSeq, runHands: shouldRunHands(frameSeq, this.inferInterval) })
           .then((result) => {
             if (this.destroyed || !this.stream || this.sessionId !== session) return;
             const observation = extractObservation(result.raw, frame.width / Math.max(1, frame.height), result.capturedAt);
@@ -1015,6 +1023,8 @@ export class MemeMirrorApp {
             };
             this.lastObservation = observation;
             this.inferFrames++;
+            this.inferTotal++;
+            if (result.handsRan) this.handTotal++;
             this.handleObservation(observation, result.capturedAt);
             if (!this.firstMatchLatency && this.activeResult) {
               this.firstMatchLatency = result.capturedAt - this.cameraStartedAt;
@@ -1058,9 +1068,11 @@ export class MemeMirrorApp {
   private handleObservation(observation: Observation, now: number): void {
     if (!this.index) return;
     if (this.mode === "find") {
+      const searchStarted = performance.now();
       const single = searchCatalog(this.index, observation, 3);
       const scene = this.sceneCandidate(observation, now);
       const candidates = scene ? [scene, ...single].sort((a, b) => b.score - a.score) : single;
+      this.searchMs = performance.now() - searchStarted;
       this.latestCandidates = candidates;
       const person = observation.facePresent || observation.bodyVisible;
       const out = this.stabilizer.update(candidates, now, person);
@@ -2401,7 +2413,7 @@ export class MemeMirrorApp {
     panel.textContent = [
       `model=${FEATURE_MODEL}`,
       `vision=${this.runtime?.activeMode ?? "-"} backend=${this.runtime?.activeDelegate ?? "-"} hand=${this.runtime?.hasHands ? "on" : "off"}`,
-      `previewFPS=${this.previewFps} inferFPS=${this.inferFps} interval=${this.inferInterval | 0}ms input=${this.inputWidth}px firstMatch=${this.firstMatchLatency ? `${(this.firstMatchLatency / 1000).toFixed(1)}s` : "—"}`,
+      `previewFPS=${this.previewFps} inferFPS=${this.inferFps} interval=${this.inferInterval | 0}ms input=${this.inputWidth}px firstMatch=${this.firstMatchLatency ? `${(this.firstMatchLatency / 1000).toFixed(1)}s` : "—"} searchMs=${this.searchMs.toFixed(2)} handEvery=${handCadence(this.inferInterval)} handsRan=${this.handTotal}/${this.inferTotal}`,
       `faces=${obs?.faceCount ?? 0} hands=${obs?.handsInFrame ?? 0} people=${obs?.people?.length ?? 0} body=${obs?.bodyVisible ? "yes" : "no"}`,
       `signals=${obs ? Object.entries(obs.signals).map(([k, v]) => `${k}=${(v as number).toFixed(2)}`).join(" ") : "-"}`,
       `index=${this.index?.counts.templates ?? 0} cameraReady=${this.index?.counts.cameraReady ?? 0}`,

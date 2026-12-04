@@ -164,23 +164,25 @@ npm run eval:holdout               # public photo holdout, not human study
 - Хоёр гар нийлсэн, нэг гар хажуу тийш, гар толгойд, бие хэвтээ, өвдөг бөхийсөн зэрэг вирусын позуудад зориулсан шинж.
 - Толин тусгал: directional `lean`, `headTilt`, `shoulderTilt`-ийг хоёр чиглэлээр туршиж, хамгийн сайн тохирлыг авна. Preview болон тооцооны координатыг тусдаа шалгана.
 - Итгэл: `similarity` (хэр ойр), `coverage` (хичнээн шаардлагатай шинж харагдав), `quality` (илрүүлэлтийн чанар) гэсэн 3 тусдаа хэмжигдэхүүн. Илрээгүй шаардлагатай шинж байвал coverage шийтгэгдэж, зөвхөн ам харагдсанаар хоёр гар шаардсан мем түрүүлэхгүй. Оноо нь **магадлал биш**; UI дээр «төстэй байдлын оноо X/100» гэж бичнэ.
-- Тогтвортой байдал: шинэ тэргүүлэгч 650ms тогтворжсон, өмнөхөөс 5+ оноо илүү, 800ms cooldown өнгөрсний дараа л солигдоно. Хүн кадраас гарвал 900ms дараа цэвэрлэнэ. Хуучин кадр шинэ үр дүнг дарж бичихгүй; кадрууд дараалалд хуримтлагдахгүй.
+- Тогтвортой байдал: шинэ тэргүүлэгч 650ms дэмжлэг хуримтлуулсан (top-1 хэлбэлзвэл тасарсан хэсэг decay-тай), өмнөхөөс 5+ оноо илүү, 800ms cooldown өнгөрсний дараа л солигдоно. Хүн кадраас гарвал 900ms дараа цэвэрлэнэ. Хуучин кадр шинэ үр дүнг дарж бичихгүй; кадрууд дараалалд хуримтлагдахгүй.
 - **Дараалсан хоёр алхам** (`SequenceRecognizer`) ба **хоёр хүний scene** (`PersonTracker`, `scene.ts`) код, unit test-тэй. Нийтэлсэн каталогт одоогоор **нэг ч ordered-panel эх байхгүй**; тиймээс тоглоомын дараалсан горимыг бодит мемээр ажиллуулсан гэж хэлэхгүй. `American Gothic` л бодит хоёр хүний загвар.
 
 ## Тестийн бодит үр дүн
 
 | Шалгалт | Үр дүн |
 |---|---|
-| `npm test` | **140 passed**, 1 benchmark skip |
+| `npm test` | **144 passed**, 1 benchmark skip |
 | `npm run test:python` | **35/35 passed** |
 | `catalog:verify` | 25 мем, 26 panel/25 reference, license/attribution/preview OK; 975 gap warning |
 | `npm run test:e2e` | 25 template; demo Merkel **78/100**, mimic **81/100**, mobile OK, camera cleanup OK |
 | Fake camera live | worker, Merkel-Raute **75/100**; track live, stop → `srcObject=null` |
 | Two-person | American Gothic **70/100** (`man 78`, `woman 62`), 2 highlight, 2 хүн chip |
 | A4 daily | 3/3 tasks, summary, share link; GIF **1,497,420 байт**, `GIF89a` |
-| A5 worker | `vision=worker`, preview **15 FPS**, inference **6 FPS**, input 480px, first match 0.7–0.8 сек; `?worker=0` → main-thread |
+| A5 worker | `vision=worker`, preview **15–16 FPS**, inference **6–9 FPS**, input 480–640px, first match 0.7–0.8 сек, search **0.2–0.3 ms**; `?worker=0` → main-thread |
 | PNG / WebM / GIF | PNG `89504e47`; WebM EBML `1a45dfa3`; GIF `474946383961` |
 | Live Pages | 25 template, 26 panel, **62 asset** шалгасан, 0 failure; HTTPS 200 |
+
+**Тогтвортой байдлын засвар (2026-12-04):** идэвхтэй мемийн оноо кадр бүрт одоогийн кандидатаас шинэчлэгдэнэ; хуучин өндөр оноо сайн өрсөлдөгчийг блоклохгүй. Сорилт тэргүүлэгчийн 650ms дэмжлэг нь top-1 хэлбэлзэх үед хуримтлагдана (тасарсан үед decay-тай). Гарын landmark нь хэвийн үед 2, удаан үед 4 кадр тутам; `?debug` мөрөнд `searchMs`, `handEvery` гарна. Хайлт 25 template дээр **0.2–0.3ms** тул inference-ийн зардал биш.
 
 ### Held-out Dab / Gangnam / Ice confusion
 

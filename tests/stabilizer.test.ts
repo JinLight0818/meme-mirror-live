@@ -48,6 +48,35 @@ describe("stable meme switching", () => {
     }
   });
 
+  it("uses the active meme's current score when it stops being top", () => {
+    const s = new MatchStabilizer();
+    s.update([result("a", 85)], 0, true);
+    expect(s.update([result("a", 85)], 700, true).result?.template.id).toBe("a");
+
+    // b is now top, but a's real score dropped from 85 to 60. The stale 85
+    // must not block the switch once the challenger has held and cooled.
+    expect(s.update([result("b", 80), result("a", 60)], 900, true).result?.template.id).toBe("a");
+    expect(s.update([result("b", 80), result("a", 60)], 1400, true).result?.template.id).toBe("a");
+    const switched = s.update([result("b", 80), result("a", 60)], 1600, true);
+    expect(switched.result?.template.id).toBe("b");
+    expect(switched.changed).toBe(true);
+  });
+
+  it("does not let a flapping top-1 block a clear challenger forever", () => {
+    const s = new MatchStabilizer();
+    s.update([result("a", 85)], 0, true);
+    expect(s.update([result("a", 85)], 700, true).result?.template.id).toBe("a");
+
+    let now = 900;
+    let out = s.update([result("b", 80), result("a", 60)], now, true);
+    for (let i = 0; i < 30 && out.result?.template.id === "a"; i++) {
+      now += 110;
+      out = s.update([result(i % 2 === 0 ? "c" : "b", 80), result("a", 60)], now, true);
+    }
+    expect(["b", "c"]).toContain(out.result?.template.id);
+    expect(out.changed).toBe(true);
+  });
+
   it("clears the last meme when the person leaves the frame", () => {
     const s = new MatchStabilizer();
     const a = result("a", 80);
