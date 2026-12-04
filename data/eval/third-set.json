@@ -1184,26 +1184,26 @@
         "upper_body"
       ],
       "source": {
-        "page": "https://commons.wikimedia.org/wiki/File:160510_Conference_Living_well_with(out)_Dementia_(26900170656).jpg",
-        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/160510_Conference_Living_well_with%28out%29_Dementia_%2826900170656%29.jpg/1280px-160510_Conference_Living_well_with%28out%29_Dementia_%2826900170656%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "license": "CC BY 2.0",
-        "author": "EU2016 NL from The Netherlands",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        "page": "https://commons.wikimedia.org/wiki/File:Air_Quotes.jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Air_Quotes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY-SA 3.0",
+        "author": "Historydude69",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
-      "sha256": "2c34cca17aa70dff4043f71a62a5e1b128274984613a051019d84e7a27a64bab",
-      "phash": "7ec02764d1e7388b",
+      "sha256": "7cf5dae513b1056d6f33b3873343f9eeeda27dcbb28f69c23fccbaffbeeb045c",
+      "phash": "096c64ceba57c32d",
       "phashes": {
-        "full": "7ec02764d1e7388b",
-        "full_mirror": "d46a8dce7b4d9221",
-        "crop90": "7fc8a774c087388b",
-        "crop90_mirror": "d5620dde727d9221",
-        "crop75": "3ff887764883309b",
-        "crop75_mirror": "d5522ddce2399a31",
-        "crop55": "377448bf681fb019",
-        "crop55_mirror": "8ddee214c2b51ab3"
+        "full": "096c64ceba57c32d",
+        "full_mirror": "a3c6ce6410fd298f",
+        "crop90": "046c748eba7bc725",
+        "crop90_mirror": "aec6de2410d16d8f",
+        "crop75": "26aec60a9b7347a5",
+        "crop75_mirror": "8c047cf431d9e51f",
+        "crop55": "158d996b39616d95",
+        "crop55_mirror": "3527338113cb473f"
       },
-      "width": 1280,
-      "height": 854,
+      "width": 480,
+      "height": 640,
       "selectionNote": "Хүн хоёр гараа өргөн тус бүрийн хоёр хуруугаар агаарт хашилт үзүүлжээ."
     },
     {
@@ -1343,42 +1343,8 @@
       "selectionNote": "Хүн нэг гараа хажуу тийш сунган нөгөө тохойн дотор тал руу нүүрээ нууж dab хийжээ."
     },
     {
-      "id": "dab-03",
-      "person": "public-third-photo-21",
-      "category": "upper_body",
-      "selected": "dab",
-      "acceptable": [],
-      "visibleBody": [
-        "head",
-        "hands",
-        "upper_body"
-      ],
-      "source": {
-        "page": "https://commons.wikimedia.org/wiki/File:Wedding_Dab.jpg",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/8/87/Wedding_Dab.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-        "license": "CC0",
-        "author": "LibertyMan1776",
-        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
-      },
-      "sha256": "ae34fb94d43604bf950fd58c51887ebfb28e330ee8f2c14a40ab5c126d1e4240",
-      "phash": "ad1d72c08f3509e7",
-      "phashes": {
-        "full": "ad1d72c08f3509e7",
-        "full_mirror": "07b7d860651fa34d",
-        "crop90": "bd1952c2cdb52947",
-        "crop90_mirror": "1733d860651f83ed",
-        "crop75": "f3092ac60db5b947",
-        "crop75_mirror": "59a3806ca71f13ed",
-        "crop55": "5f577c460c12d12f",
-        "crop55_mirror": "f534966ca6386b85"
-      },
-      "width": 1186,
-      "height": 1187,
-      "selectionNote": "Хос хоёулаа нэг гараа сунгаж нөгөө тохой руу нүүрээ ойртуулан dab хийжээ."
-    },
-    {
       "id": "heart-hands-01",
-      "person": "public-third-photo-22",
+      "person": "public-third-photo-21",
       "category": "upper_body",
       "selected": "heart-hands",
       "acceptable": [],
@@ -1412,7 +1378,7 @@
     },
     {
       "id": "heart-hands-02",
-      "person": "public-third-photo-23",
+      "person": "public-third-photo-22",
       "category": "upper_body",
       "selected": "heart-hands",
       "acceptable": [],
@@ -1446,7 +1412,7 @@
     },
     {
       "id": "heart-hands-03",
-      "person": "public-third-photo-24",
+      "person": "public-third-photo-23",
       "category": "upper_body",
       "selected": "heart-hands",
       "acceptable": [],
@@ -1480,7 +1446,7 @@
     },
     {
       "id": "shrug-01",
-      "person": "public-third-photo-25",
+      "person": "public-third-photo-24",
       "category": "upper_body",
       "selected": "shrug",
       "acceptable": [],
@@ -1514,7 +1480,7 @@
     },
     {
       "id": "shrug-02",
-      "person": "public-third-photo-26",
+      "person": "public-third-photo-25",
       "category": "upper_body",
       "selected": "shrug",
       "acceptable": [],
@@ -1548,7 +1514,7 @@
     },
     {
       "id": "planking-01",
-      "person": "public-third-photo-27",
+      "person": "public-third-photo-26",
       "category": "full_body",
       "selected": "planking",
       "acceptable": [],
@@ -1583,7 +1549,7 @@
     },
     {
       "id": "planking-02",
-      "person": "public-third-photo-28",
+      "person": "public-third-photo-27",
       "category": "full_body",
       "selected": "planking",
       "acceptable": [],
@@ -1618,7 +1584,7 @@
     },
     {
       "id": "slav-squat-01",
-      "person": "public-third-photo-29",
+      "person": "public-third-photo-28",
       "category": "full_body",
       "selected": "slav-squat",
       "acceptable": [],
@@ -1653,7 +1619,7 @@
     },
     {
       "id": "slav-squat-02",
-      "person": "public-third-photo-30",
+      "person": "public-third-photo-29",
       "category": "full_body",
       "selected": "slav-squat",
       "acceptable": [],
@@ -1688,7 +1654,7 @@
     },
     {
       "id": "kamehameha-01",
-      "person": "public-third-photo-31",
+      "person": "public-third-photo-30",
       "category": "full_body",
       "selected": "kamehameha",
       "acceptable": [],
@@ -1719,11 +1685,11 @@
       },
       "width": 1280,
       "height": 1920,
-      "selectionNote": "Косплэйчин хоёр алгаа нийлүүлэн урагш чиглүүлж Kamehameha байрлал үзүүлжээ."
+      "selectionNote": "Косплэйчин хоёр гараа хамт урагш сунган алгаа дэлгэж Kamehameha байрлал үзүүлжээ."
     },
     {
       "id": "kamehameha-02",
-      "person": "public-third-photo-32",
+      "person": "public-third-photo-31",
       "category": "full_body",
       "selected": "kamehameha",
       "acceptable": [],
