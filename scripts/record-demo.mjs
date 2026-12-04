@@ -30,7 +30,7 @@ if (!existsSync(fixture)) {
       "-i",
       sample,
       "-t",
-      "12",
+      "20",
       "-vf",
       "scale=640:480:force_original_aspect_ratio=decrease,pad=640:480:(ow-iw)/2:(oh-ih)/2",
       "-r",
@@ -66,10 +66,34 @@ try {
   const webm = resolve(docs, "demo.webm");
   if (existsSync(webm)) rmSync(webm);
   const recorder = await page.screencast({ path: webm, overwrite: true });
-  await new Promise((r) => setTimeout(r, 1400));
+  await new Promise((r) => setTimeout(r, 600));
   await page.click("#startBtn");
-  await page.waitForFunction(() => document.querySelector("#resultContent .result-title"), { timeout: 60000 });
-  await new Promise((r) => setTimeout(r, 1800));
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#cameraBadgeText")?.textContent?.includes("асаалттай") &&
+      !!document.querySelector("#resultContent .result-title"),
+    { timeout: 120000 },
+  );
+  await new Promise((r) => setTimeout(r, 1000));
+  if (await page.$("#guideToggle")) {
+    await page.click("#guideToggle");
+    await page.waitForFunction(() => document.querySelector("#cameraFrame")?.getAttribute("data-guide") === "on", {
+      timeout: 30000,
+    });
+    await new Promise((r) => setTimeout(r, 1200));
+  }
+  const firstMatch = await page.$(".match-card");
+  if (firstMatch) {
+    await firstMatch.click();
+    await page.waitForSelector("#mimicStart", { timeout: 10000 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await new Promise((r) => setTimeout(r, 1200));
+    await page.click("#mimicStart");
+    await page.waitForSelector(".advice-card", { timeout: 25000 });
+    await page.evaluate(() => document.querySelector("#resultContent")?.scrollIntoView({ block: "start" }));
+    await new Promise((r) => setTimeout(r, 1800));
+  }
+  await new Promise((r) => setTimeout(r, 200));
   await page.screenshot({ path: resolve(docs, "demo-poster.png") });
   await recorder.stop();
   console.log("Recorded", webm);
@@ -86,7 +110,7 @@ execFileSync(
     "-i",
     resolve(docs, "demo.webm"),
     "-vf",
-    "fps=10,scale=900:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=128[p];[s1][p]paletteuse",
+    "fps=6,scale=720:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=64[p];[s1][p]paletteuse",
     "-loop",
     "0",
     gif,
