@@ -2,8 +2,8 @@
   "dataset": "public-photo-holdout-2026-12 (NOT a human imitation study)",
   "consent": "Public licensed photos; not human recordings and not a human-subject study.",
   "note": "Each clip is one trial; frames are aggregated by max score per template and are not counted as separate people.",
-  "generatedAt": "2026-12-04T12:09:44.988Z",
-  "featureModel": "mediapipe-tasks-1.2.3/features-4",
+  "generatedAt": "2026-12-04T12:25:39.466Z",
+  "featureModel": "mediapipe-tasks-1.2.3/features-5",
   "overall": {
     "n": 9,
     "strictTop1": 0,
@@ -97,7 +97,7 @@
       "acceptable": [
         "dab"
       ],
-      "rank": 9,
+      "rank": null,
       "top1": "nae-nae",
       "top3": [
         "nae-nae",
@@ -128,12 +128,12 @@
       "acceptable": [
         "gangnam-style"
       ],
-      "rank": 9,
-      "top1": "nae-nae",
+      "rank": 10,
+      "top1": "hide-the-pain-harold",
       "top3": [
-        "nae-nae",
         "hide-the-pain-harold",
-        "kamehameha"
+        "kamehameha",
+        "nae-nae"
       ],
       "strictTop1": false,
       "acceptableTop1": false,
@@ -164,7 +164,7 @@
       "top3": [
         "shrug",
         "einstein-tongue",
-        "jazz-hands"
+        "hide-the-pain-harold"
       ],
       "strictTop1": false,
       "acceptableTop1": false,
@@ -195,7 +195,7 @@
       "top3": [
         "nae-nae",
         "voguing",
-        "owling"
+        "batmanning"
       ],
       "strictTop1": false,
       "acceptableTop1": false,
@@ -252,12 +252,12 @@
       "acceptable": [
         "ice-bucket-challenge"
       ],
-      "rank": 4,
+      "rank": 10,
       "top1": "air-quotes",
       "top3": [
         "air-quotes",
         "voguing",
-        "jazz-hands"
+        "duck-face"
       ],
       "strictTop1": false,
       "acceptableTop1": false,

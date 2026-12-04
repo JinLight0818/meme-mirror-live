@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-export const EXTRACTOR_VERSION = "browser-features-4";
+export const EXTRACTOR_VERSION = "browser-features-5";
 
 export function sha256Hex(value) {
   return createHash("sha256").update(value).digest("hex");
