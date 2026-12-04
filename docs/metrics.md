@@ -167,7 +167,7 @@ Live зам өөрчлөгдөөгүй. 3 удаагийн ажиллуулал�
 
 ### Каталогийн дахин гаргалтын аюулгүй байдал
 
-Анхны `catalog:build` нь `data/raw/sources/`-д 26-гийн 7 эх л байхад 19 загварыг `no-metadata` гэж хасаж, нийтлэгдсэн 40 media файлыг **устгасан**. `git checkout` + шинэ untracked файл устгаж сэргээсэн. Эх хувь нь `R2` worktree (`80e846f`)-д байсан; түүнийг `data/raw/`-д хуулсны дараа build нь `public/data/index.json`-ийг байтаар яг давтсан (git diff 0). `data/raw/` нь gitignore-д байдаг тул эх хувийг зөвхөн дискэнд хадгална. `catalog:build` нь network fetch-ийг анхдагчаар ажиллуулдаг (`--skip-fetch` байхгүй бол).
+Анхны `catalog:build` нь `data/raw/sources/`-д 26-гийн 7 эх л байхад 19 загварыг `no-metadata` гэж хасаж, нийтлэгдсэн 38 media файлыг (19 загварын 720px зураг + 320px thumb) **устгасан**. `git checkout` + шинэ untracked файл устгаж сэргээсэн. Эх хувь нь `R2` worktree (`80e846f`)-д байсан; түүнийг `data/raw/`-д хуулсны дараа build нь `public/data/index.json`-ийг байтаар яг давтсан (git diff 0). `data/raw/` нь gitignore-д байдаг тул эх хувийг зөвхөн дискэнд хадгална. `catalog:build` нь network fetch-ийг анхдагчаар ажиллуулдаг (`--skip-fetch` байхгүй бол).
 
 ### Фаз 1 — B5 ба B6
 
