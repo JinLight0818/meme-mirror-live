@@ -39,6 +39,39 @@ function toleranceOf(key: SignalKey): number {
   return SIGNALS[key]?.tolerance ?? 0.4;
 }
 
+/**
+ * Extra-signal penalty (B4). A strong, reliable user signal that the reference
+ * does not have used to be ignored, so a raised arm scored the same as no raised
+ * arm. Each such signal costs a fixed 5%, capped at 15%. The values were fixed
+ * before measuring and are not tuned on the holdout set.
+ */
+const EXTRA_SIGNAL_STEP = 0.05;
+const EXTRA_SIGNAL_CAP = 0.15;
+/**
+ * Gestures the penalty applies to: hand signals and arm/hand poses. Face
+ * expressions and body posture (lean, torso, legs) are not gestures, so a
+ * visible smile does not penalise a body-only template.
+ */
+const GESTURE_SIGNALS: readonly SignalKey[] = [
+  "handCheek",
+  "handMouth",
+  "handChin",
+  "handEar",
+  "handForehead",
+  "handNose",
+  "pointing",
+  "palmOpen",
+  "handRaised",
+  "handsBothRaised",
+  "handsTogether",
+  "armRaise",
+  "armExtendedSide",
+  "handAcrossChest",
+  "handToHead",
+  "handsOnHips",
+  "handsOnKnees",
+];
+
 export function scorePanel(
   features: TemplateSignalSet,
   observation: Observation,
@@ -114,6 +147,20 @@ export function scorePanel(
   const normalisedSimilarity = actualWeight > 0 ? weightedSimilarity / actualWeight : 0;
   const coverage = totalWeight > 0 ? availableWeight / totalWeight : 0;
   const quality = actualWeight > 0 ? weightedQuality / actualWeight : 0;
+  // Strong, reliable signals that the reference does not have (B4). Lower-body
+  // signals are skipped when the framing says the legs are not applicable.
+  let extraSignals = 0;
+  for (const key of Object.keys(observed) as SignalKey[]) {
+    if (!GESTURE_SIGNALS.includes(key)) continue;
+    if (features.signals[key] !== undefined) continue;
+    if (ignoreLowerBody && (LOWER_BODY_SIGNALS as readonly SignalKey[]).includes(key)) continue;
+    const value = observed[key];
+    const characteristic = SIGNALS[key]?.characteristic;
+    if (typeof value !== "number" || characteristic === undefined || value < characteristic) continue;
+    if (!reliableSignal(observed, qualities, key)) continue;
+    extraSignals++;
+  }
+  const extraPenalty = 1 - Math.min(EXTRA_SIGNAL_CAP, EXTRA_SIGNAL_STEP * extraSignals);
   const coveragePenalty = missingRequired.length > 0 ? 0.45 : 1;
   // A missing required hand/leg/full-body signal must never produce a strong
   // number that happens to sit just under the display gate. The score stays
@@ -126,7 +173,7 @@ export function scorePanel(
   const specificity = clamp((totalWeight - 1) / 2);
   const specificityFactor = 0.75 + 0.25 * specificity;
   const base = clamp(normalisedSimilarity * (0.4 + 0.6 * coverage * coveragePenalty) * (0.65 + 0.35 * quality));
-  const score = clamp(base * specificityFactor) * 100 * requiredPenalty;
+  const score = clamp(base * specificityFactor) * 100 * requiredPenalty * extraPenalty;
 
   contributions.sort((a, b) => b.contribution - a.contribution);
   evidence.sort((a, b) => b.similarity - a.similarity);
