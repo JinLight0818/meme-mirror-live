@@ -46,7 +46,7 @@ tebowing, voguing
 
 A2-ын долоон шинэ ID: `duck-face`, `finger-heart`, `nae-nae`, `kamehameha`, `jojo-pose`, `air-quotes`, `jazz-hands`. Эдгээр нь бүгд индексэд байна. `american-gothic` нь хоёр дүр/хоёр panel-тайгаа хадгалагдсан.
 
-**Тооллын задаргаа:** `cameraReady=25`; үүнээс **танигдсан эх/субъекттой 5** (`american-gothic`, `einstein-tongue`, `hide-the-pain-harold`, `mic-drop`, `tebowing`) ба **зөвхөн поз/үйлдлийн лавлахтай 20**. Эх зургийн эх 2 (`american-gothic`, `einstein-tongue`), мемын субъект/ижил хүний лавлагаа 3. `t-pose` нь pose landmark гарсангүй тул нийтлэгдээгүй. Дэлгэрэнгүй: `data/catalog_breakdown.json`.
+**Тооллын задаргаа:** `cameraReady=25`; үүнээс **танигдсан эх/субъекттой 5** (`american-gothic`, `einstein-tongue`, `hide-the-pain-harold`, `mic-drop`, `tebowing`) ба **зөвхөн поз/үйлдлийн лавлахтай 20**. Эх зургийн эх 2 (`american-gothic`, `einstein-tongue`), мемын субъект/ижил хүний лавлагаа 3. `t-pose` нь pose landmark гарсангүй тул нийтлэгдээгүй. Дэлгэрэнгүй: `data/catalog_breakdown.json`; `npm run catalog:breakdown` дахин үүсгэнэ.
 
 `t-pose` эх нь эрх, лицензийн шалгалтад тэнцсэн ч fursuit хувцасны full-body pose landmark хангалттай гарсангүй тул **камерт бэлэн тоонд ороогүй**. Хиймэл координат зохиож, худал «бэлэн» гэж тэмдэглээгүй. `hide-the-pain-harold` нь мемын баатар Андраш Аратогийн **өөр, зөвшөөрөлтэй хөрөг**; анхны сток кадр биш гэдгийг `notes`-д бичсэн. `american-gothic` нь public-domain уран зураг бөгөөд хоёр хүний позын загвар. A1-ийн 7 нэмэлт ID болон American Gothic-ыг нэгтгэсний дараа `cameraReady=25`.
 
@@ -180,7 +180,7 @@ npm run eval:holdout               # public photo holdout, not human study
 | A4 daily | 3/3 tasks, summary, share link; GIF **1,497,420 байт**, `GIF89a` |
 | A5 worker | `vision=worker`, preview **15 FPS**, inference **6 FPS**, input 480px, first match 0.7 сек; `?worker=0` → main-thread |
 | PNG / WebM / GIF | PNG `89504e47`; WebM EBML `1a45dfa3`; GIF `474946383961` |
-| Live Pages | 25 template, 26 panel, 54 asset шалгасан, 0 failure (deploy дараа) |
+| Live Pages | 25 template, 26 panel, **62 asset** шалгасан, 0 failure; HTTPS 200 |
 
 ### Held-out Dab / Gangnam / Ice confusion
 
