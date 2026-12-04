@@ -114,9 +114,132 @@ Live зам өөрчлөгдөөгүй. 3 удаагийн ажиллуулал�
 
 Хэмнэлт нь хоёр build дээр ойролцоо. Live зам өөрчлөгдөөгүй тул B1 засварын нөлөө гэж үзэхгүй.
 
+## Фаз 1–3 (2026-12-04)
+
+Орчин: Linux, Node v24.23.0, Python 3.12.16 (`.venv`). Windows PowerShell дээр ажиллуулаагүй. Бүх «headless / fake camera» тоо нь бодит хүний сорил биш.
+
+### Фаз 1 — `atan2` ба ханалтын шалгалт
+
+| Байршил | Томьёо | Дүгнэлт |
+|---|---|---|
+| `features.ts` shoulderTilt | `atan2(R12.y−L11.y, (R12.x−L11.x)·aspect)` | **B2.** Камер руу харсан хүнд landmark 12 зургийн зүүн талд → ±180°, ханасан. Засвар: `exp/b2-shoulder-tilt` (доор). |
+| `features.ts` headTilt | `atan2(263.y−33.y, (263.x−33.x)·aspect)` | Зөв. Нэр нь зургийн зүүн/баруун (image-space). Каталогт −0.524…+0.705, ханаагүй. |
+| `features.ts` мөрний дараах `else if` (≈154) | `atan2(mouth.x−eyeMid.x, max(1e-6, eyeMid.y−mouth.y))` | **Үхсэн код.** `eyeMid` нь хоёр нүд байгаа үед л үүсдэг тул `else if` хэзээ ч биелэхгүй. Өөрчлөөгүй. |
+| `features.ts` torsoAngle | `\|atan2(dx, max(1e-6, −dy))\|/(π/2)` | Босоо биед `−dy>0` тул зөв. Толгойгоороо эргэсэн биед 1.0 (90°-т зориуд хязгаарласан). |
+| `ui/reference-guide.ts` | `atan2(target)−atan2(source)` | Эргэлт үечилдэг тул алдаа биш. |
+| `scripts/planking-diagnose.mjs` | torsoAngle-ийн хуулбар | Оношлогоо; апп-д ашиглагдахгүй. |
+
+Мөн `IGNORED_REFERENCE_SIGNALS` repo-д огт байхгүй тул хасах зүйл алга (prompt-ийн B2 мөр буруу).
+
+### Фаз 1 — каталогийн шинжийн тархалт (`features-4`, одоогийн `fix/master-plan`, 27 мөр)
+
+| Шинж | n | min | max | std | Тэмдэглэл |
+|---|---:|---:|---:|---:|---|
+| shoulderTilt | 22 | −1.000 | 1.000 | 0.952 | **21/22 нь ±1** (B2) |
+| frown | 16 | 0.000 | 0.017 | 0.004 | Ялгах чадваргүй |
+| handForehead | 5 | 0 | 0 | 0 | Ялгах чадваргүй |
+| handNose | 5 | 0.000 | 0.192 | 0.077 | Ялгах чадваргүй (ихэвчлэн 0) |
+| fullBody | 8 | 1.000 | 1.000 | 0 | Бүх мөр 1.0 — ялгах чадваргүй |
+| palmOpen | 11 | 0 | 1 | 0.498 | Хоёртын; 6/11 = 1 |
+| handRaised | 22 | 0 | 1 | 0.466 | Хоёртын; 7/22 = 1 |
+| handsBothRaised | 22 | 0 | 1 | 0.287 | Хоёртын; 2/22 = 1 |
+| pointing | 11 | 0 | 1 | 0.287 | Хоёртын; 1/11 = 1 |
+| armExtendedSide | 3 | 0.442 | 0.767 | 0.152 | Хамрах хүрээ маш бага |
+| handAcrossChest | 9 | 0.135 | 0.706 | 0.191 | Хамрах хүрээ бага |
+| handToHead | 7 | 0.192 | 0.626 | 0.159 | Хамрах хүрээ бага |
+| headTilt | 16 | −0.524 | 0.705 | 0.285 | Ханаагүй |
+| lean | 22 | −0.722 | 0.559 | 0.257 | Ханаагүй |
+| torsoAngle | 22 | 0.000 | 1.000 | 0.283 | Ханаагүй |
+
+Хоёртын шинжийг «ялгах чадваргүй» гэж тэмдэглээгүй: тэдгээр нь 0/1 утгатай, зарим лавлахад 1 байдаг. Харин `frown`, `handForehead`, `handNose`, `fullBody` нь бараг бүх лавлахад ижил утгатай.
+
+### Фаз 1 — B2: засвар, туршилт, шийдвэр (`exp/b2-shoulder-tilt`, коммит `c3725a4`)
+
+Засвар: нуруу-мөрийн шугамыг зургийн x-ээр эрэмбэлсэн (зүүн → баруун). `FEATURE_MODEL` → `features-5`, `EXTRACTOR_VERSION` → `browser-features-5`, каталогийг дахин гаргасан. **`fix/master-plan`-д нэвтрээгүй.**
+
+- Бодит зураг (`tests/fixtures/real/`, тоон landmark; зураг биш): shrug — өмнө +1.000, одоо −0.9°; mic-drop — өмнө +1.000, одоо −9.2°; hide-the-pain-harold — өмнө −1.000, одоо +8.9°. `tests/shoulder-tilt.test.ts` (3 тест) өмнөх томьёон дээр бүгд унаж, шинэ дээр тэнцсэн (баталсан).
+- Каталог: ханасан 21/22 → 0/22. Шинэ хязгаар −0.367…+0.728. dab-ийн лавлах +0.728 (≈44°): зургийг харахад бие хажуу тийш ихээр хазайсан, мөр диагональ — физикийн хувьд боломжтой.
+- `npm test` 165 тэнцсэн (2 skipped), `tsc`, `build`, `catalog:verify` ногоон (exp салбар).
+- Self-match: **22/25 → 22/25**.
+- Holdout: strict Top-1 **0/9 → 0/9**, Top-3 **2/9 → 2/9**, **MRR 0.1728 → 0.1426**. Өөрчлөгдсөн: `dab-holdout-fxc17` 9 → байхгүй; `gangnam-holdout-psy07` 9 → 10; `ice-holdout-doing` 4 → 10.
+- Шалтгаан (нотолгоотой, баталсан эсэх тодорхойгүй): dab/gangnam/ice-ийн лавлахын shoulderTilt өмнө ±1 байсан тул «хоёулаа +1» мэт санамсаргүй тохирол оноо өгдөг байжээ. Одоо тэр алга болсон. 9 клипээр баталгаажаагүй.
+- **Шийдвэр:** holdout-ийн non-regression шалгуур хангаагүй тул нэвтрүүлээгүй. Эзэн дараахаас сонгоно: (a) зөрчлөөр авах, эсвэл (b) тохируулгад ашиглаагүй гурав дахь зургийн багц бэлдэж дахин үнэлэх.
+
+### Каталогийн дахин гаргалтын аюулгүй байдал
+
+Анхны `catalog:build` нь `data/raw/sources/`-д 26-гийн 7 эх л байхад 19 загварыг `no-metadata` гэж хасаж, нийтлэгдсэн 40 media файлыг **устгасан**. `git checkout` + шинэ untracked файл устгаж сэргээсэн. Эх хувь нь `R2` worktree (`80e846f`)-д байсан; түүнийг `data/raw/`-д хуулсны дараа build нь `public/data/index.json`-ийг байтаар яг давтсан (git diff 0). `data/raw/` нь gitignore-д байдаг тул эх хувийг зөвхөн дискэнд хадгална. `catalog:build` нь network fetch-ийг анхдагчаар ажиллуулдаг (`--skip-fetch` байхгүй бол).
+
+### Фаз 1 — B5 ба B6
+
+- **B5.** `npm run catalog:breakdown`: `cameraReady 25` = танигдсан эх/субъект **5** (origin 2: american-gothic, einstein-tongue; субъектын лавлах 3: hide-the-pain-harold, mic-drop, tebowing) + зөвхөн поз/үйлдлийн лавлах **20**. Тусдаа тайлан байгаа ч `counts.verifiedMemeCount` толгой тоо (25) хуваагдаагүй хэвээр. Тоолох логикийг өөрчлөөгүй.
+- **B6.** Бодит камер руу харсан fixture нэмсэн (`tests/fixtures/real/`, `scripts/capture-raw-fixture.mjs`, `exp` салбар). Синтетик pose fixture-үүд (`features.test.ts`, `quality.test.ts`, `scene.test.ts`, `game-experience.test.ts`) landmark 11-ийг зургийн зүүн талд (x≈0.35–0.4) тавьсан, өөрөөр хэлбэл ар тал руу харсан байрлал. Тэдгээр нь B2-г илрүүлж чадаагүй. Гарын (21 цэгийн) fixture нь мөрний шинжид хамаарахгүй. Фixture-үүдийг өөрчлөөгүй: засварын дараа бүх тест тэнцсэн тул томьёо тэдгээрт хамаарахгүй.
+
+### Фаз 2 — B4: confusion ба онош (засагдаагүй)
+
+Holdout (`3667cd8`, `data/eval/holdout-result.json`):
+
+| Клип | Хүлээгдсэн | Top-1 | Expected-ийн rank |
+|---|---|---|---:|
+| dab-holdout-soccer | dab | batmanning | — |
+| dab-holdout-christian | dab | air-quotes | 4 |
+| dab-holdout-fxc17 | dab | nae-nae | 9 |
+| gangnam-holdout-psy07 | gangnam-style | nae-nae | 9 |
+| gangnam-holdout-psy08 | gangnam-style | shrug | — |
+| gangnam-holdout-korea | gangnam-style | nae-nae | — |
+| ice-holdout-sister | ice-bucket-challenge | nae-nae | 3 |
+| ice-holdout-doing | ice-bucket-challenge | air-quotes | 4 |
+| ice-holdout-seth | ice-bucket-challenge | slav-squat | 2 |
+
+- Self-match (22/25): dab, gangnam, ice, nae-nae, air-quotes — бүгд өөрийгөө top-1-ээр олсон. Алдаа гурав: american-gothic → duck-face; heart-hands → einstein-tongue; jojo-pose → gangnam-style.
+- `nae-nae` нь holdout-ийн 9 клипийн **4-т** top-1 болсон.
+
+**Код дээр баталсан шалтгаан:**
+
+1. `scorePanel` (`src/vision/matcher.ts`) зөвхөн **лавлахад байгаа** дохиог тооцдог. Хэрэглэгчийн хийсэн, лавлахад байхгүй дохио ямар ч торгууль авдаггүй.
+2. Dab-ийн лавлахад `armExtendedSide` байхгүй. Dab-ийн row-д `armExtendedSide` утга огт үүсээгүй (`undefined`), харин ice/nae-nae-д 0.77 / 0.76. Шалтгаан: `features.ts` нь `extended > 0.2` үед л утга тавьдаг, `extended` нь `level = |wrist.y − shoulder.y|/torso`-оор багасдаг. Dab-ийн гар дээш диагональ сунасан тул `level` том → шинж гарахгүй. Лавлахын builder биш, **шинжийн тодорхойлолт** л шалтгаан.
+
+**Гипотез (туршаагүй):** `nae-nae` нь хамгийн олон лавлах шинжтэй (11) тул `specificity` коэффициент өндөр; `fullBody`, `handsBothRaised` зэрэг ялгах чадваргүй шинжүүд ижил утгатай тохирдог.
+
+**Туршаагүй:** `scorePanel`-ийн илүүдэл дохионы торгууль; `armExtendedSide`-ийн тодорхойлолтын өөрчлөлт; тохой/бугуйн хос шинж; нүүрний горим (Duck Face, Harold, Einstein, Facepalm). Гурав дахь (тохируулгад ашиглаагүй) зургийн багц байхгүй тул гурван хэмжүүрийн шалгалт бүрэн боломжгүй. Санал: эхлээд `armExtendedSide`-ийн тодорхойлолт (dab-д тохирох), дараа нь торгууль; аль нэгийг нь holdout + self-match-аар хэмжих.
+
+### Фаз 3 — хурд ба ажиллагаа
+
+- **`startCamera`-ийн overwrite** (`app.ts`): `this.inferInterval = DETECTION.intervalMs;` устгасан (`a2c9cf3`). **Үр дүн: өөрчлөлт байхгүй.** `selectDetectionProfile` эхний дуудалтад `max(minIntervalMs 90, intervalMs 110) = 110` буцаадаг тул утга аль хэдийн 110 байсан. `test:e2e:camera` тэнцсэн (headless fake camera).
+- **Debug.** `gpuRequested` ба `warnings` нэмсэн (`a2c9cf3`). `backend` (`activeDelegate`) нь өмнөөс GPU/CPU харуулдаг байсан. GPU → CPU fallback одоо `backend=CPU` + `gpuRequested=true` + шалтгаан (`warnings`)-аар харагдана.
+- **Worker init 90 с timeout — өөрчлөөгүй.** Progress мессеж (`wasm`, `face`, `pose`, `hand`) нь модел бүрийн *өмнө* ирдэг, татаж байх үед биш. Stall таймер тавивал удаан сүлжээнд хэвийн татаж байгаа модел дээр хугацаа дуусч, main thread руу шилжиж, ижил моделийг дахин татна. Бодит төхөөрөмжийн татах хугацаа бидэнд байхгүй тул хэмжээгүйгээр өөрчлөхгүй.
+- **B3 (numPoses) — нээлттэй.** Prompt-д «numPoses:1 болгосон» гэж бичсэн. Repo дээр: `DETECTION.maxPeople = 2` (`config.ts:95`) → app нь `maxPeople` дамжуулдаг → live дээр `numFaces = numPoses = 2`, `numHands = 2`. Засвар байхгүй (`meme-mirror-fix.patch` олдоогүй). Pose-ийн хурдны өөрчлөлт нь хоёр дахь хүний body-сигналыг хасна; хоёр хүний holdout байхгүй тул нарийвчлалыг хэмжих боломжгүй. Prompt-ийн дүрмээр pose өөрчлөлт бүр A/B + нарийвчлалын шалгалттай байх ёстой тул автоматаар өөрчлөөгүй.
+- **WASM хувилбарын аудит** — хийгдээгүй.
+- **Pose cadence A/B** — хийгдээгүй (нарийвчлалын хэмжилт cadence бүрт holdout ажиллуулах шаардлагатай; swiftshader-ийн хугацаа бодит төхөөрөмжийг илэрхийлэхгүй).
+- **Worker e2e cadence тест (ачаалалд мэдрэмтгий)** — засаагүй. Дээрх «Worker e2e» хэсгийг үзнэ үү.
+
+### Фаз 4 — мемийн сан
+
+Камерт бэлэн: **25 / 1000** (`catalog:verify`: «975 short»). Шинэ эрхтэй эх нэмээгүй; нэр дэвшигчийн жагсаалт бэлтгээгүй. Үлдсэн 975-ыг одоогийн хэмжилтээр хаах боломжгүй.
+
+### Фаз 5 — бодит хүний сорил
+
+Хийгдээгүй. `data/eval/local/`-д зөвшөөрөлтэй хүний бичлэг байхгүй (зөвхөн `holdout-local.json`, нийтийн 9 фото). Top-1/Top-3 зохиогоогүй.
+
+### B1–B6 төлөв
+
+| # | Төлөв |
+|---|---|
+| B1 | Засагдсан (`3667cd8`), тесттэй (still-isolation e2e). Holdout: өмнөх «1/9» нь дарааллаас хамаарсан суурь байсан; одоогийн 0/9 нь дараалалд бие даасан. Урвуу дарааллын үр дүнтэй харьцуулахад «муудсан» гэж тооцогдох эсэхийг эзэн шийднэ. |
+| B2 | Засагдсан `exp/b2-shoulder-tilt` салбарт, тесттэй. `fix/master-plan`-д **нэвтрээгүй**: holdout MRR 0.173 → 0.143. |
+| B3 | **Нээлттэй.** Live `numPoses = 2`. Prompt-ийн «засагдсан» гэдэг нь repo-д тусгагдаагүй. |
+| B4 | Оношлогдсон, **засагдаагүй** (дээрх Фаз 2). |
+| B5 | Хэсэгчлэн: тусдаа тайлан (`catalog:breakdown`) байгаа; толгой тоо (25) хуваагдаагүй. |
+| B6 | Хэсэгчлэн: бодит fixture + тест (exp салбар). Синтетик ар-тал fixture-үүд үлдсэн; тэдгээр нь томьёог хамаардаггүй гэж баталсан. |
+
+### Нээлттэй асуудлууд
+
+- B2, B3-ыг `fix/master-plan`-д нэвтрүүлэх эсэх — эзний шийдвэр (дээрх «Шийдвэр»).
+- Holdout-ийн нүүр илрээгүй 7/9 — шалтгааныг судлаагүй.
+- Worker e2e cadence тест ачаалалд мэдрэмтгий (`hands ran on 15/31 frames; cadence 4 expects about 1/4`) — adaptive profile-тай холбоотой; тестийг засаагүй.
+
 ## Тодорхойгүй / хийгдээгүй
 
 - Бодит хүний дуурайлтын Top-1/Top-3 — **хэмжигдээгүй** (зөвшөөрөлтэй бичлэг байхгүй).
 - Утас, Safari, Android камерын FPS, санах ой — **хэмжигдээгүй**. IMAGE бүрдэл нэмсэн тул worker-ийн санах ой нэмэгдэнэ (тоо хэмжээгүй).
 - GPU delegate бодитоор ажилласан эсэх — headless software GL дээр `backend=CPU`; бодит GPU хэмжилт байхгүй.
-- Holdout дээрх нүүр илрээгүй 7/9 — B1-ээр засагдаагүй; шалтгааныг Phase 2-т судална.
+- Holdout дээрх нүүр илрээгүй 7/9 — B1-ээр засагдаагүй; шалтгааныг судлаагүй (нээлттэй).

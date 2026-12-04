@@ -185,7 +185,7 @@ npm run bench:hands                # hand cadence A/B on the production worker (
 | PNG / WebM / GIF | PNG `89504e47`; WebM EBML `1a45dfa3`; GIF `474946383961` |
 | Live Pages | 25 template, 26 panel, **62 asset** шалгасан, 0 failure; HTTPS 200 |
 
-**Round 3 (2026-12-04):** гарын кэш (720ms-ээс хуучирвал дахин ажиллуулна; хуучирсан гарын шинжийн quality буурна; worker нь алдаатай кадрт гарын насыг худлаа 0 гэж мэдэгддэггүй болсон), идэвхтэй мемийн бодит оноо, цонхон дээрх шилжилт, удаан төхөөрөмжийн завсрын засвар. Хэмжилт: `mainThreadMs` (`npm run test:e2e:worker`), `npm run bench:hands` (hand cadence A/B), `SIM=1 npx vitest run tests/stability-sim.test.ts` (шилжилтийн симуляци, бодит камер биш). Holdout 1/9 Top-1 хэвээр.
+**Round 3 (2026-12-04):** гарын кэш (720ms-ээс хуучирвал дахин ажиллуулна; хуучирсан гарын шинжийн quality буурна; worker нь алдаатай кадрт гарын насыг худлаа 0 гэж мэдэгддэггүй болсон), идэвхтэй мемийн бодит оноо, цонхон дээрх шилжилт, удаан төхөөрөмжийн завсрын засвар. Хэмжилт: `mainThreadMs` (`npm run test:e2e:worker`), `npm run bench:hands` (hand cadence A/B), `SIM=1 npx vitest run tests/stability-sim.test.ts` (шилжилтийн симуляци, бодит камер биш). Holdout (`3667cd8`): strict Top-1 **0/9**, Top-3 **2/9**. Өмнө бичсэн «1/9» нь дарааллаас хамаарсан суурь хэмжилт байсан (`docs/metrics.md`).
 
 ### Held-out Dab / Gangnam / Ice confusion
 
@@ -194,11 +194,11 @@ npm run bench:hands                # hand cadence A/B on the production worker (
 | Зорилтот | Клип | Strict Top-1 | Strict Top-3 | Гол андуурсан top-1 |
 |---|---:|---:|---:|---|
 | Dab | 3 | 0/3 | 0/3 | Batmanning, Air Quotes, Nae Nae |
-| Gangnam Style | 3 | 0/3 | 1/3 | Nae Nae, Shrug |
-| Ice Bucket Challenge | 3 | 1/3 | 1/3 | Voguing, Air Quotes |
-| **Нийт** | **9** | **1/9 (11.1%)** | **2/9 (22.2%)** | — |
+| Gangnam Style | 3 | 0/3 | 0/3 | Nae Nae (2), Shrug |
+| Ice Bucket Challenge | 3 | 0/3 | 2/3 | Air Quotes, Slav Squat, Nae Nae |
+| **Нийт** | **9** | **0/9 (0%)** | **2/9 (22.2%)** | — |
 
-Энэ нь **сул үр дүн**. Gangnam-ийн 3 фотоас 2 нь улаан киноны шагналын кадр бөгөөд морь унах поз биш; Dab-ийн зарим кадрт хүн жижиг/групп байна. Харагдах үйлдэлтэй 5 фото дээр ч Top-1 1/5, Top-3 2/5. Шалтгаан: нэг агшны `armRaise/handAcrossChest/palmOpen` шинж нь Air Quotes, Nae Nae, Batmanning, Voguing-той давхцаж байна. Үүнийг 3×5 хүний сорил гэж нэрлэхгүй.
+Хэмжилт: `3667cd8` дээр, `data/eval/holdout-result.json`. 9 клип бүгд `upper_body` ангилалтай. Энэ нь **сул үр дүн**: `nae-nae` нь 9 клипийн 4-т top-1 болсон. Dab, Gangnam, Ice-ийн андуурал, `armExtendedSide`-ийн дутагдал зэргийг `docs/metrics.md`-ийн Фаз 2-т тайлбарласан. Энэ бол 9 клипийн жижиг багц; статистик баталгаа биш. Үүнийг 3×5 хүний сорил гэж нэрлэхгүй.
 
 **3 хүн × 5 мем хүний сорил хийгдээгүй.** `data/eval/local/`-д зөвшөөрөлтэй хүний бичлэг байхгүй; зөвхөн нийтийн holdout фото байна. Top-1/Top-3-ыг зохиогоогүй.
 
@@ -224,7 +224,8 @@ npm run bench:hands                # hand cadence A/B on the production worker (
 6. **Worker** — MediaPipe worker, search/stabilizer main thread; хурд нь төхөөрөмжөөс хамаарна. Headless хэмжилт нь утасны FPS биш.
 7. **Бодит төхөөрөмж** — iPhone/Safari, Android камер, өөр гэрэл/зай/хувцасны сорил хийгдээгүй.
 9. **Удаан төхөөрөмж** — нэг observation ~700ms байвал цонхны 10 кадр ~7 секунд болж, p=0.40 flicker 3 секундэд шилжих магадлал 27% (90–283ms-д 86–99%). Шилжилтийн нотолгоо (≥3 кадр) нь ийм хурдтай 3 секундэд багтахгүй.
-10. **Domain gap** — holdout Top-1 1/9 хэвээр; энэ шатанд scoring-ийн шинж өөрчлөгдөөгүй.
+10. **Domain gap** — holdout strict Top-1 0/9, Top-3 2/9 (`3667cd8`); scoring-ийн шинж өөрчлөгдөөгүй. Dab/Gangnam/Ice-ийг таних нь дутуу (`docs/metrics.md`, Фаз 2).
+11. **shoulderTilt (B2)** — каталогийн 22 лавлахын 21 нь ±1-д наалдсан. Засвар `exp/b2-shoulder-tilt` салбарт байгаа; holdout-ийн non-regression хангаагүй (MRR 0.173 → 0.143) тул `fix/master-plan`-д нэвтрээгүй (`docs/metrics.md`).
 8. **t-pose** — fursuit эхээс pose landmark гарсангүй тул хасагдсан. `planking` одоо бодит bookstore эхээр бэлэн.
 
 ## Судалгааны эх сурвалж
