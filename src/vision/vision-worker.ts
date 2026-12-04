@@ -70,6 +70,19 @@ const handCache = new HandCache<RawHand>();
 let currentSession = 0;
 const warnings: string[] = [];
 
+// Still images (demo uploads, evaluation) use IMAGE-mode landmarkers. VIDEO mode
+// keeps tracking state between calls, so a still would start from the previous
+// frame's region and could miss a face that is there. The IMAGE set is created
+// on the first still, so a camera-only session never pays for it.
+const STILL_PEOPLE = 2; // Same as VisionDetector in IMAGE mode, so stills match the catalog extractor.
+let loadedFileset: Awaited<ReturnType<typeof FilesetResolver.forVisionTasks>> | null = null;
+let modelsRoot = "";
+let stillUseGpu = false;
+let stillFace: FaceLandmarker | null = null;
+let stillPose: PoseLandmarker | null = null;
+let stillHand: HandLandmarker | null = null;
+let stillReady: Promise<void> | null = null;
+
 function progress(stage: string, detail?: string, done = false) {
   const message: ProgressResponse = { type: "progress", stage, detail, done };
   scope.postMessage(message);
@@ -114,7 +127,10 @@ async function load(request: InitRequest): Promise<void> {
     });
   }
 
+  loadedFileset = fileset;
+  modelsRoot = models;
   const useGpu = chooseGpu();
+  stillUseGpu = useGpu;
   const create = async <T>(label: string, factory: (delegate: "GPU" | "CPU") => Promise<T>): Promise<T> => {
     if (useGpu) {
       try {
@@ -219,6 +235,104 @@ function detect(request: FrameRequest): { observation: RawObservation; handsRan:
   };
 }
 
+function ensureStillLandmarkers(): Promise<void> {
+  stillReady ??= createStillLandmarkers().catch((e: unknown) => {
+    stillReady = null;
+    throw e;
+  });
+  return stillReady;
+}
+
+async function createStillLandmarkers(): Promise<void> {
+  if (!loadedFileset) throw new Error("Загвар бэлэн биш байна.");
+  const fileset = loadedFileset;
+  const create = async <T>(factory: (delegate: "GPU" | "CPU") => Promise<T>): Promise<T> => {
+    if (stillUseGpu) {
+      try {
+        return await factory("GPU");
+      } catch (e) {
+        console.warn("worker still landmarker: GPU failed, using CPU", e);
+      }
+    }
+    return factory("CPU");
+  };
+  const face = await create((d) =>
+    FaceLandmarker.createFromOptions(fileset, {
+      baseOptions: { modelAssetPath: `${modelsRoot}/face_landmarker.task`, delegate: d },
+      runningMode: "IMAGE",
+      numFaces: STILL_PEOPLE,
+      outputFaceBlendshapes: true,
+    }),
+  );
+  const pose = await create((d) =>
+    PoseLandmarker.createFromOptions(fileset, {
+      baseOptions: { modelAssetPath: `${modelsRoot}/pose_landmarker_lite.task`, delegate: d },
+      runningMode: "IMAGE",
+      numPoses: STILL_PEOPLE,
+    }),
+  );
+  let hand: HandLandmarker | null = null;
+  try {
+    hand = await create((d) =>
+      HandLandmarker.createFromOptions(fileset, {
+        baseOptions: { modelAssetPath: `${modelsRoot}/hand_landmarker.task`, delegate: d },
+        runningMode: "IMAGE",
+        numHands: Math.max(2, STILL_PEOPLE),
+      }),
+    );
+  } catch (e) {
+    console.warn("worker still hand model failed; face and pose continue", e);
+  }
+  stillFace = face;
+  stillPose = pose;
+  stillHand = hand;
+}
+
+function detectStill(request: FrameRequest): { observation: RawObservation; handsRan: boolean; handsAgeMs: number } {
+  if (!stillFace || !stillPose) throw new Error("Загвар бэлэн биш байна.");
+  const runHands = !!stillHand && request.runHands;
+  return {
+    observation: {
+      faces: faceResult(stillFace.detect(request.bitmap)),
+      hands: runHands && stillHand ? handResult(stillHand.detect(request.bitmap)) : [],
+      poses: poseResult(stillPose.detect(request.bitmap)),
+    },
+    handsRan: runHands,
+    handsAgeMs: 0,
+  };
+}
+
+async function handleFrame(request: FrameRequest): Promise<void> {
+  try {
+    if (request.still) await ensureStillLandmarkers();
+    const started = performance.now();
+    const frame = request.still ? detectStill(request) : detect(request);
+    const response: WorkerResponse = {
+      type: "result",
+      id: request.id,
+      sessionId: request.sessionId,
+      frameSeq: request.frameSeq,
+      capturedAt: request.capturedAt,
+      inferenceMs: performance.now() - started,
+      handsRan: frame.handsRan,
+      handsAgeMs: frame.handsAgeMs,
+      observation: frame.observation,
+    };
+    scope.postMessage(response);
+  } catch (e) {
+    const response: WorkerResponse = {
+      type: "error",
+      id: request.id,
+      sessionId: request.sessionId,
+      stage: "detect",
+      message: (e as Error).message || "Кадр боловсруулагдсангүй.",
+    };
+    scope.postMessage(response);
+  } finally {
+    request.bitmap.close();
+  }
+}
+
 scope.addEventListener("message", (event) => {
   const request = event.data;
   if (request.type === "init") {
@@ -243,6 +357,11 @@ scope.addEventListener("message", (event) => {
     pose?.close();
     hand?.close();
     face = pose = hand = null;
+    stillFace?.close();
+    stillPose?.close();
+    stillHand?.close();
+    stillFace = stillPose = stillHand = null;
+    stillReady = null;
     handCache.clear();
     return;
   }
@@ -251,33 +370,7 @@ scope.addEventListener("message", (event) => {
       request.bitmap.close();
       return;
     }
-    const started = performance.now();
-    try {
-      const frame = detect(request);
-      const response: WorkerResponse = {
-        type: "result",
-        id: request.id,
-        sessionId: request.sessionId,
-        frameSeq: request.frameSeq,
-        capturedAt: request.capturedAt,
-        inferenceMs: performance.now() - started,
-        handsRan: frame.handsRan,
-        handsAgeMs: frame.handsAgeMs,
-        observation: frame.observation,
-      };
-      scope.postMessage(response);
-    } catch (e) {
-      const response: WorkerResponse = {
-        type: "error",
-        id: request.id,
-        sessionId: request.sessionId,
-        stage: "detect",
-        message: (e as Error).message || "Кадр боловсруулагдсангүй.",
-      };
-      scope.postMessage(response);
-    } finally {
-      request.bitmap.close();
-    }
+    void handleFrame(request);
   }
 });
 

@@ -192,15 +192,16 @@ export class VisionDetector {
     const started = performance.now();
     if (this.runningMode === "IMAGE") {
       const still = source as HTMLCanvasElement | HTMLImageElement | ImageBitmap;
+      const runHands = options.runHands !== false && !!this.hand;
       const raw: RawObservation = {
         faces: faceResult(this.face.detect(still)),
-        hands: this.hand ? handResult(this.hand.detect(still)) : [],
+        hands: runHands ? handResult(this.hand!.detect(still)) : [],
         poses: poseResult(this.pose.detect(still)),
       };
       return {
         raw,
         inferenceMs: performance.now() - started,
-        handsRan: !!this.hand,
+        handsRan: runHands,
         handsAgeMs: 0,
       };
     }

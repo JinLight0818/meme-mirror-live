@@ -2,20 +2,20 @@
   "dataset": "public-photo-holdout-2026-12 (NOT a human imitation study)",
   "consent": "Public licensed photos; not human recordings and not a human-subject study.",
   "note": "Each clip is one trial; frames are aggregated by max score per template and are not counted as separate people.",
-  "generatedAt": "2026-12-04T03:02:50.115Z",
+  "generatedAt": "2026-12-04T12:09:44.988Z",
   "featureModel": "mediapipe-tasks-1.2.3/features-4",
   "overall": {
     "n": 9,
-    "strictTop1": 0.1111111111111111,
-    "acceptableTop1": 0.1111111111111111,
+    "strictTop1": 0,
+    "acceptableTop1": 0,
     "strictTop3": 0.2222222222222222,
     "acceptableTop3": 0.2222222222222222
   },
   "byCategory": {
     "upper_body": {
       "n": 9,
-      "strictTop1": 0.1111111111111111,
-      "acceptableTop1": 0.1111111111111111,
+      "strictTop1": 0,
+      "acceptableTop1": 0,
       "strictTop3": 0.2222222222222222,
       "acceptableTop3": 0.2222222222222222
     }
@@ -128,12 +128,12 @@
       "acceptable": [
         "gangnam-style"
       ],
-      "rank": null,
+      "rank": 9,
       "top1": "nae-nae",
       "top3": [
         "nae-nae",
         "hide-the-pain-harold",
-        "air-quotes"
+        "kamehameha"
       ],
       "strictTop1": false,
       "acceptableTop1": false,
@@ -159,7 +159,7 @@
       "acceptable": [
         "gangnam-style"
       ],
-      "rank": 10,
+      "rank": null,
       "top1": "shrug",
       "top3": [
         "shrug",
@@ -190,17 +190,17 @@
       "acceptable": [
         "gangnam-style"
       ],
-      "rank": 3,
+      "rank": null,
       "top1": "nae-nae",
       "top3": [
         "nae-nae",
-        "kamehameha",
-        "gangnam-style"
+        "voguing",
+        "owling"
       ],
       "strictTop1": false,
       "acceptableTop1": false,
-      "strictTop3": true,
-      "acceptableTop3": true,
+      "strictTop3": false,
+      "acceptableTop3": false,
       "observed": {
         "facePresent": false,
         "bodyVisible": true,
@@ -221,17 +221,17 @@
       "acceptable": [
         "ice-bucket-challenge"
       ],
-      "rank": 9,
-      "top1": "voguing",
+      "rank": 3,
+      "top1": "nae-nae",
       "top3": [
-        "voguing",
         "nae-nae",
-        "air-quotes"
+        "kamehameha",
+        "ice-bucket-challenge"
       ],
       "strictTop1": false,
       "acceptableTop1": false,
-      "strictTop3": false,
-      "acceptableTop3": false,
+      "strictTop3": true,
+      "acceptableTop3": true,
       "observed": {
         "facePresent": false,
         "bodyVisible": true,
@@ -252,12 +252,12 @@
       "acceptable": [
         "ice-bucket-challenge"
       ],
-      "rank": 8,
+      "rank": 4,
       "top1": "air-quotes",
       "top3": [
         "air-quotes",
-        "nae-nae",
-        "planking"
+        "voguing",
+        "jazz-hands"
       ],
       "strictTop1": false,
       "acceptableTop1": false,
@@ -283,15 +283,15 @@
       "acceptable": [
         "ice-bucket-challenge"
       ],
-      "rank": 1,
-      "top1": "ice-bucket-challenge",
+      "rank": 2,
+      "top1": "slav-squat",
       "top3": [
+        "slav-squat",
         "ice-bucket-challenge",
-        "voguing",
-        "air-quotes"
+        "owling"
       ],
-      "strictTop1": true,
-      "acceptableTop1": true,
+      "strictTop1": false,
+      "acceptableTop1": false,
       "strictTop3": true,
       "acceptableTop3": true,
       "observed": {
