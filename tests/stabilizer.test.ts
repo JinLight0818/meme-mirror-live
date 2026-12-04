@@ -20,7 +20,8 @@ function result(id: string, score: number): SearchResult {
 
 /** `a` alone for three observations (0, 350, 700 ms): it becomes the visible meme at 700 ms. */
 function activate(s: MatchStabilizer, a: SearchResult): void {
-  for (const t of [0, 350, 700]) s.update([a], t, true, a.score);
+  const closeRunner = result("close-runner", a.score - 1);
+  for (const t of [0, 350, 700]) s.update([a, closeRunner], t, true, a.score);
 }
 
 /**
@@ -109,9 +110,13 @@ describe("active meme score is the current frame's score", () => {
     expect(dropped.result?.score).toBe(60);
 
     let out = dropped;
-    for (const t of [1100, 1300, 1500, 1700]) out = s.update([b], t, true, 60);
+    let switched = false;
+    for (const t of [1100, 1300, 1500, 1700]) {
+      out = s.update([b], t, true, 60);
+      switched ||= out.changed;
+    }
     expect(out.result?.template.id).toBe("b");
-    expect(out.changed).toBe(true);
+    expect(switched).toBe(true);
   });
 
   it("the active score is shown as a whole number", () => {
@@ -130,6 +135,57 @@ describe("active meme score is the current frame's score", () => {
       expect(out.result?.template.id).toBe("a");
       expect(out.changed).toBe(false);
     }
+  });
+});
+
+describe("strong, consecutive leads", () => {
+  it("requires three observations and 240 ms, including when frames are 90 ms apart", () => {
+    const s = new MatchStabilizer();
+    const leader = result("a", 90);
+    const next = result("b", 78);
+    for (const t of [0, 90, 180]) expect(s.update([leader, next], t, true).result).toBeNull();
+    expect(s.update([leader, next], 270, true).result?.template.id).toBe("a");
+  });
+
+  it("requires a strong lead over both the runner-up and the active result on each frame", () => {
+    const s = new MatchStabilizer();
+    const a = result("a", 70);
+    activate(s, a);
+    const b = result("b", 90);
+    expect(s.update([b, result("c", 79)], 800, true, 70).result?.template.id).toBe("a");
+    expect(s.update([b, a], 920, true, 70).result?.template.id).toBe("a");
+    expect(s.update([b, a], 1040, true, 70).result?.template.id).toBe("a");
+    expect(s.update([b, a], 1160, true, 70).result?.template.id).toBe("b");
+  });
+
+  it("requires the 400 ms cooldown even after three strong observations", () => {
+    const s = new MatchStabilizer();
+    const a = result("a", 70);
+    activate(s, a);
+    const b = result("b", 90);
+    for (const t of [710, 830, 950]) expect(s.update([b, a], t, true, 70).result?.template.id).toBe("a");
+    expect(s.update([b, a], 1100, true, 70).result?.template.id).toBe("b");
+  });
+
+  it("does not use the fast path when the active score is within 12 points", () => {
+    const s = new MatchStabilizer();
+    const a = result("a", 80);
+    activate(s, a);
+    const b = result("b", 90);
+    for (const t of [800, 920, 1040, 1160]) {
+      expect(s.update([b, result("c", 70)], t, true, 80).result?.template.id).toBe("a");
+    }
+  });
+
+  it("does not turn a single spike or interrupted streak into a fast switch", () => {
+    const s = new MatchStabilizer();
+    const a = result("a", 70);
+    activate(s, a);
+    const b = result("b", 95);
+    for (const t of [800, 920]) s.update([b, a], t, true, 70);
+    s.update([a], 1040, true, 70);
+    expect(s.update([b, a], 1160, true, 70).result?.template.id).toBe("a");
+    expect(s.update([b, a], 5000, true, 70).result?.template.id).toBe("a");
   });
 });
 

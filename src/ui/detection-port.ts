@@ -1,5 +1,6 @@
 import type { RawObservation } from "../types";
 import { VisionDetector, type LoadProgress } from "../vision/detector";
+import type { VisionDelegate } from "../vision/delegate";
 
 /**
  * UI-facing detector contract. A5 can replace the legacy adapter with a new
@@ -11,7 +12,7 @@ export interface DetectionPort {
   readonly ready: boolean;
   readonly hasHands: boolean;
   readonly supportsDuo: boolean;
-  readonly activeDelegate: "GPU" | "CPU";
+  readonly activeDelegate: VisionDelegate;
   readonly warnings: string[];
   load(base: string, report: (progress: LoadProgress) => void): Promise<void>;
   detect(source: HTMLVideoElement | HTMLCanvasElement | HTMLImageElement | ImageBitmap, timestamp?: number): RawObservation;
@@ -34,7 +35,7 @@ export class LegacyDetectionAdapter implements DetectionPort {
     return true;
   }
 
-  get activeDelegate(): "GPU" | "CPU" {
+  get activeDelegate(): VisionDelegate {
     return this.detector.activeDelegate;
   }
 

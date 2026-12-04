@@ -1,4 +1,5 @@
 import type { RawObservation } from "../types";
+import type { VisionDelegate } from "./delegate";
 
 /** Options shared by the vision worker and the main-thread fallback. */
 export interface DetectorOptions {
@@ -62,7 +63,7 @@ export interface ProgressResponse {
 export interface ReadyResponse {
   type: "ready";
   loadMs: number;
-  delegate: "GPU" | "CPU";
+  delegate: VisionDelegate;
   warnings: string[];
   hand: boolean;
   resources: ResourceEntry[];

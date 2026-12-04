@@ -1,6 +1,7 @@
 import type { RawObservation } from "../types";
 import { VisionDetector, VisionError, type DetectorOptions, type LoadProgress } from "./detector";
 import { clearWasmFetchCache } from "./fetch-cache";
+import type { VisionDelegate } from "./delegate";
 import type {
   DetectorOptions as WorkerDetectorOptions,
   FrameRequest,
@@ -97,7 +98,7 @@ export class VisionRuntime {
     return this.mode;
   }
 
-  get activeDelegate(): "GPU" | "CPU" {
+  get activeDelegate(): VisionDelegate {
     if (this.mode === "worker") return this.workerDelegate;
     return this.detector?.activeDelegate ?? "CPU";
   }
@@ -107,7 +108,7 @@ export class VisionRuntime {
     return this.detector?.hasHands ?? false;
   }
 
-  private workerDelegate: "GPU" | "CPU" = "CPU";
+  private workerDelegate: VisionDelegate = "CPU";
   private workerHasHands = true;
 
   async load(

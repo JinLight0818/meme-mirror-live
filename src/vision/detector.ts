@@ -5,7 +5,8 @@ import {
   PoseLandmarker,
 } from "@mediapipe/tasks-vision";
 import type { RawHand, RawObservation } from "../types";
-import { installWasmFetchCache } from "./fetch-cache";
+import { installWasmFetchCache, prefetchWasm, startModelFetches } from "./fetch-cache";
+import { summarizeDelegates, type VisionDelegate } from "./delegate";
 import { poseCount } from "./landmarker-counts";
 import { faceResult, handResult, hardwareWebglAvailable, poseResult } from "./landmarks";
 
@@ -59,7 +60,7 @@ export class VisionDetector {
   private lastTimestamp = 0;
   private lastHands: RawHand[] = [];
   private lastHandsAt = 0;
-  private delegate: "GPU" | "CPU" = "CPU";
+  private delegates = new Set<"GPU" | "CPU">();
   private options: Required<DetectorOptions> = {
     maxPeople: 1,
     useGpu: true,
@@ -83,8 +84,8 @@ export class VisionDetector {
     return !!this.hand;
   }
 
-  get activeDelegate(): "GPU" | "CPU" {
-    return this.delegate;
+  get activeDelegate(): VisionDelegate {
+    return summarizeDelegates(this.delegates);
   }
 
   async load(
@@ -97,11 +98,13 @@ export class VisionDetector {
     const root = base.replace(/\/?$/, "/");
     const wasmPath = `${root}wasm`;
     const models = `${root}models`;
+    const modelBytes = startModelFetches(root);
     const maxPeople = this.runningMode === "IMAGE" ? 2 : this.options.maxPeople;
     report({ stage: "wasm", detail: "MediaPipe WASM ачаалж байна…" });
     let fileset;
     try {
       fileset = await FilesetResolver.forVisionTasks(wasmPath);
+      await prefetchWasm(fileset.wasmBinaryPath);
     } catch (e) {
       throw new VisionError(
         "Харааны загварын орчин ачаалагдсангүй.",
@@ -117,24 +120,26 @@ export class VisionDetector {
       if (useGpu) {
         try {
           const instance = await factory("GPU");
-          this.delegate = "GPU";
+          this.delegates.add("GPU");
           return instance;
         } catch (e) {
           this.warnings.push(`${label}: GPU ажилласангүй, CPU руу шилжлээ.`);
-          this.delegate = "CPU";
           console.warn(label, e);
         }
       }
       const instance = await factory("CPU");
-      if (!useGpu) this.delegate = "CPU";
+      this.delegates.add("CPU");
       return instance;
     };
 
+    // Downloads overlap, but MediaPipe graphs share ModuleFactory state and
+    // must be created in sequence within this runtime.
     report({ stage: "face", detail: "Нүүрний загвар ачаалж байна…" });
     try {
+      const bytes = new Uint8Array(await modelBytes.face);
       this.face = await create("face", (delegate) =>
         FaceLandmarker.createFromOptions(fileset, {
-          baseOptions: { modelAssetPath: `${models}/face_landmarker.task`, delegate },
+          baseOptions: { modelAssetBuffer: bytes, delegate },
           runningMode: this.runningMode,
           numFaces: maxPeople,
           outputFaceBlendshapes: true,
@@ -150,9 +155,10 @@ export class VisionDetector {
 
     report({ stage: "pose", detail: "Биеийн загвар ачаалж байна…" });
     try {
+      const bytes = new Uint8Array(await modelBytes.pose);
       this.pose = await create("pose", (delegate) =>
         PoseLandmarker.createFromOptions(fileset, {
-          baseOptions: { modelAssetPath: `${models}/pose_landmarker_lite.task`, delegate },
+          baseOptions: { modelAssetBuffer: bytes, delegate },
           runningMode: this.runningMode,
           numPoses: poseCount(this.runningMode, maxPeople),
         }),
@@ -167,9 +173,10 @@ export class VisionDetector {
 
     report({ stage: "hand", detail: "Гарын загвар ачаалж байна…" });
     try {
+      const bytes = new Uint8Array(await modelBytes.hand);
       this.hand = await create("hand", (delegate) =>
         HandLandmarker.createFromOptions(fileset, {
-          baseOptions: { modelAssetPath: `${models}/hand_landmarker.task`, delegate },
+          baseOptions: { modelAssetBuffer: bytes, delegate },
           runningMode: this.runningMode,
           // One person can still use both hands (Merkel-Raute, dab, …).
           numHands: Math.max(2, maxPeople),
