@@ -30,7 +30,7 @@ export class LegacyDetectionAdapter implements DetectionPort {
   }
 
   get supportsDuo(): boolean {
-    // VisionDetector is configured with numFaces=2 and numPoses=2.
+    // Live frames use numFaces=2 and numPoses=1 (B3); the second person is read from the face.
     return true;
   }
 

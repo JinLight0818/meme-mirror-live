@@ -6,6 +6,7 @@ import {
 } from "@mediapipe/tasks-vision";
 import type { RawHand, RawObservation } from "../types";
 import { installWasmFetchCache } from "./fetch-cache";
+import { poseCount } from "./landmarker-counts";
 import { faceResult, handResult, hardwareWebglAvailable, poseResult } from "./landmarks";
 
 export class VisionError extends Error {
@@ -153,7 +154,7 @@ export class VisionDetector {
         PoseLandmarker.createFromOptions(fileset, {
           baseOptions: { modelAssetPath: `${models}/pose_landmarker_lite.task`, delegate },
           runningMode: this.runningMode,
-          numPoses: maxPeople,
+          numPoses: poseCount(this.runningMode, maxPeople),
         }),
       );
     } catch (e) {

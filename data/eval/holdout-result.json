@@ -2,7 +2,7 @@
   "dataset": "public-photo-holdout-2026-12 (NOT a human imitation study)",
   "consent": "Public licensed photos; not human recordings and not a human-subject study.",
   "note": "Each clip is one trial; frames are aggregated by max score per template and are not counted as separate people.",
-  "generatedAt": "2026-12-04T12:25:39.466Z",
+  "generatedAt": "2026-12-04T12:57:53.218Z",
   "featureModel": "mediapipe-tasks-1.2.3/features-5",
   "overall": {
     "n": 9,

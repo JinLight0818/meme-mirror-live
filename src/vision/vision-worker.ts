@@ -8,6 +8,7 @@ import {
 import type { RawHand, RawObservation } from "../types";
 import { installWasmFetchCache } from "./fetch-cache";
 import { HandCache } from "./hand-cache";
+import { poseCount } from "./landmarker-counts";
 import { faceResult, handResult, hardwareWebglAvailable, poseResult } from "./landmarks";
 import type {
   DetectorOptions,
@@ -171,7 +172,7 @@ async function load(request: InitRequest): Promise<void> {
       PoseLandmarker.createFromOptions(fileset, {
         baseOptions: { modelAssetPath: `${models}/pose_landmarker_lite.task`, delegate: d },
         runningMode: "VIDEO",
-        numPoses: options.maxPeople,
+        numPoses: poseCount("VIDEO", options.maxPeople),
       }),
     );
   } catch (e) {

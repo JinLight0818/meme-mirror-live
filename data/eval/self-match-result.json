@@ -2,7 +2,7 @@
   "dataset": "catalog-self-match: reference previews through the app pipeline",
   "consent": "Catalog's own licensed reference previews; not a human-subject test.",
   "note": "One reference = one trial. Ranks are over templates (best score per template).",
-  "generatedAt": "2026-12-04T12:25:34.543Z",
+  "generatedAt": "2026-12-04T12:57:48.700Z",
   "featureModel": "mediapipe-tasks-1.2.3/features-5",
   "buildFingerprint": "6b40a55c3591663f72bf7ac04f13c831907d717ad6485b3a0183cdcb447b428a",
   "contentSha256": "1d96531509506b556c83578d20e56de50d582e36b1ce86082742dc9001b0512a",
