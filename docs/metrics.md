@@ -336,9 +336,9 @@ Holdout дээр nae-nae 9 клипээс 3-т top-1 болж байна (B1 с�
 
 ### Гурав дахь сорилын түгжилт
 
-- Одоогийн түгжилт: `3d95f2e` (`eval/third-set`, «Lock the reviewed 31-image third-set manifest»), 31 клип, 12 template; ангилал: head 9, hand_face 9, upper_body 7, full_body 6 зураг (template тус бүр 3). `2ab8b39` нь README-г түгжсэн.
+- Одоогийн түгжилт: `3d95f2e` (`eval/third-set`, «Lock the reviewed 31-image third-set manifest»), 31 клип, 12 template; ангилал: head 9, hand_face 9, upper_body 7, full_body 6 зураг (7 template-д 3 клип, 5 template-д 2 клип). `2ab8b39` нь README-г түгжсэн.
 - `scripts/check-third-set.mjs --online`: failures 0, warnings 0. Commons API, 31 локал зураг, 41 лавлагаа шалгагдсан. Curated (catalog), holdout, samples лавлагаатай SHA-256 болон pHash (≤ 8)-аар давхцал илрээгүй.
-- Өмнөх `a7c2433` (32 клип) түгжилт хүчингүй болсон: ажлын хуулбар 23:30:14-д commit-гүйгээр өөрчлөгдсөн (`dab-03` хасагдсан, `air-quotes-01` солигдсон). Хэн өөрчилснийг бид баталгаажуулаагүй; дараагийн commit-ууд эзний account-аар орсон.
+- Өмнөх `a7c2433` (32 клип) түгжилтыг `3d95f2e` орлуулсан. Ажлын хуулбар 23:30:14-д commit-гүйгээр өөрчлөгдсөн (`dab-03` хасагдсан, `air-quotes-01` солигдсан); энэ нь `3d95f2e`-ийн diff-тэй ижил. Хэн өөрчилснийг git-ээр тогтоох боломжгүй (commit хооронд байгаагүй); дараагийн commit-ууд git author `JinLight0818`-аар орсон.
 - Үр дүн `3d95f2e`-ийн эсрэг гарсан. E1-ийн commit (`a39b346`) түгжилтийн дараа, үр дүнгээс өмнө орсон.
 
 ### Тест, build, e2e (`fix/master-plan` @ `4dcd8ff`, deploy-ийн өмнө)
@@ -392,15 +392,19 @@ Holdout дээр nae-nae 9 клипээс 3-т top-1 болж байна (B1 с�
 ### Шийдвэрүүд
 
 - **E1** (nae-nae, `exp/e-neutral-posture`, `a39b346`): adopt хийгээгүй. Branch-ийг origin дээр хадгалсан.
-- **c** (armExtendedSide, `exp/c-arm-diagonal`, `f20cefc`): **rejected**. Holdout MRR 0.1426 → 0.1364; гурав дахь сорил MRR 0.3401 → 0.3326. Branch устгаагүй.
-- **B4** (`exp/b4-on-master-plan`, `e076412`): хадгалсан, adopt хийгээгүй. Holdout MRR 0.1315; гурав дахь сорил 0.3422 (ач холбогдолгүй).
+- **c** (armExtendedSide, `exp/c-arm-diagonal`, `f20cefc`): **rejected**. Holdout MRR 0.1426 → 0.1364; гурав дахь сорил MRR 0.3401 → 0.3326. Branch устгаагүй (локал: `exp/c-arm-diagonal`; origin-д push хийгээгүй).
+- **B4** (`exp/b4-on-master-plan`, `e076412`): хадгалсан (локал; origin-д push хийгээгүй), adopt хийгээгүй. Holdout MRR 0.1315; гурав дахь сорил 0.3422 (ач холбогдолгүй).
 
 ### Гурав дахь багцын хүчинтэй байдал (`3d95f2e`)
 
-- `git log eval/third-set`: `a7c2433` (23:29:56) → `3d95f2e` (23:33:50) → `2ab8b39` (23:34:14). Бүгд `JinLight0818` account-аас.
-- `a7c2433` → `3d95f2e`: 32 → 31 клип. Хасагдсан: `dab-03` (`Wedding_Dab.jpg`). Солигдсон: `air-quotes-01`-ийн эх сурвалж (160510 Conference «Living well with(out) Dementia» → `File:Air_Quotes.jpg`, CC BY-SA 3.0; зураг 1280×854 → 480×640). Нэмэлтээр 12 клипийн `person` тэмдэгтийн дугаар дахин нэрлэгдсэн (агуулгад нөлөөгүй); `kamehameha-01`-ийн `selectionNote` үг цэвэрлэгдсэн.
-- README (`2ab8b39`)-ийн хасалтын жишээ нь хайлтын бүх илэрцийн тооллого биш. «Поз тодорхойгүй» 4-ийн 2 нь (Wedding Dab, Dementia) энэ өөрчлөлтөд орсон. Үлдсэн 2 (Senators Tebowing, Richmond Flying Squirrels), давхардал 3 (Soccer dab; Owling; Sana Minatozaki-ийн demo), эрх 1, чанар 1 нь `a7c2433`-д огт байгаагүй → lock-оос өмнө хасагдсан. Owling ба Sana нь манифестын `comparison.samples` (нийтэлсэн demo жагсаалт)-д байгаа, клип биш.
-- Дүгнэлт: өөрчлөлт README-ийн хасалттай таарч байна. «Давхардал 3» нь энэ diff-д байхгүй, lock-оос өмнөх хасалт. `3d95f2e` хүчинтэй гэж үзсэн; гурав дахь сорилын үр дүн түүнтэй холбогдоно.
+- `git log --format='%h %an %ad %s' eval/third-set` (commit-ийн author нэр): `a7c2433` JinLight0818 2026-12-04 23:29:56 → `3d95f2e` JinLight0818 23:33:50 → `2ab8b39` JinLight0818 23:34:14 (+0800). GitHub account-ийг энд баталгаажуулаагүй.
+- `git diff a7c2433 3d95f2e -- data/eval/third-set.json`: 30 нэмэлт / 64 хасалт. Бүх өөрчлөлт дөрвөн зүйлд багтана:
+  - (1) `dab-03` (`Wedding Dab.jpg`, CC0) хасагдсан — README-ийн «поз тодорхойгүй» жагсаалтад байсан.
+  - (2) `air-quotes-01`-ийн эх сурвалж солигдсон: `160510 Conference Living well with(out) Dementia` (CC BY 2.0, «поз тодорхойгүй») → `File:Air_Quotes.jpg` (CC BY-SA 3.0, зохиогч Historydude69); 1280×854 → 480×640; sha256 шинэчлэгдсэн.
+  - (3) 11 клипийн `person` тэмдэгт 1-ээр урагшилсан (`dab-03` хасагдсаны дараа; агуулгад нөлөөгүй).
+  - (4) `kamehameha-01`-ийн `selectionNote` текст засагдсан; зураг, `selected`, `acceptable` өөрчлөгдөөгүй.
+- README-ийн хасалт (`2ab8b39`, `data/eval/third-set-README.md`): 9 зүйл — эрх 1 (`Planking at an art gallery opening 2`); давхцал 3 (`Soccer dab` — holdout-ийн хөлбөмбөгийн тайралт; `Owling at California State Fair`, `Sana Minatozaki` — нийтэлсэн demo-той ижил Commons файл); поз тодорхойгүй 4 (`Senators Tebowing`, `Richmond Flying Squirrels`, `Wedding Dab`, `Dementia`); чанар 1 (`Kévin LePajolec`). Commons файлын нэрээр шалгахад: `a7c2433`-д хасагдсан 2 (`Wedding Dab` → dab-03, `Dementia` → air-quotes-01) байсан; `3d95f2e`-д 9-ийн аль нь ч байхгүй. Үлдсэн 7 нь `a7c2433`-д аль хэдийн байгаагүй.
+- Дүгнэлт: diff-ийн 4 өөрчлөлтөөс 2 нь (dab-03, air-quotes-01) README-ийн «поз тодорхойгүй» хасалттай шууд таарч байна; үлдсэн 7 хасалт хоёр lock-д байхгүй. Өөрчлөлт README-ийн хасалттай таарч байна. `3d95f2e` хүчинтэй гэж үзсэн; гурав дахь сорилын үр дүн түүнтэй холбогдоно.
 
 ### Deploy
 
