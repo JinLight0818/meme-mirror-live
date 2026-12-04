@@ -1,6 +1,6 @@
 {
  "source": "https://api.imgflip.com/get_memes",
- "fetchedAt": "2026-12-03T16:09:10+00:00",
+ "fetchedAt": "2026-12-04T02:31:06+00:00",
  "apiRights": "API provides template metadata and URLs; it does not grant redistribution rights for the images.",
  "status": "candidate-only",
  "count": 100,
@@ -12,7 +12,7 @@
    "width": 1200,
    "height": 1200,
    "box_count": 2,
-   "captions": 1593000,
+   "captions": 1594250,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -23,7 +23,7 @@
    "width": 600,
    "height": 908,
    "box_count": 3,
-   "captions": 1235500,
+   "captions": 1236250,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -34,7 +34,7 @@
    "width": 1200,
    "height": 800,
    "box_count": 3,
-   "captions": 1209250,
+   "captions": 1209750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -45,7 +45,7 @@
    "width": 750,
    "height": 750,
    "box_count": 2,
-   "captions": 361500,
+   "captions": 362000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -56,7 +56,7 @@
    "width": 500,
    "height": 494,
    "box_count": 2,
-   "captions": 673250,
+   "captions": 673750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -67,7 +67,7 @@
    "width": 960,
    "height": 540,
    "box_count": 2,
-   "captions": 257000,
+   "captions": 257250,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -78,7 +78,7 @@
    "width": 768,
    "height": 768,
    "box_count": 3,
-   "captions": 159500,
+   "captions": 159750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -89,7 +89,7 @@
    "width": 804,
    "height": 767,
    "box_count": 3,
-   "captions": 749750,
+   "captions": 750250,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -100,7 +100,7 @@
    "width": 700,
    "height": 449,
    "box_count": 4,
-   "captions": 393500,
+   "captions": 393750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -111,7 +111,7 @@
    "width": 900,
    "height": 645,
    "box_count": 3,
-   "captions": 274750,
+   "captions": 275250,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -122,7 +122,7 @@
    "width": 500,
    "height": 375,
    "box_count": 2,
-   "captions": 449500,
+   "captions": 450000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -133,7 +133,7 @@
    "width": 761,
    "height": 1024,
    "box_count": 5,
-   "captions": 608500,
+   "captions": 608750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -144,7 +144,7 @@
    "width": 618,
    "height": 499,
    "box_count": 2,
-   "captions": 238750,
+   "captions": 239000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -177,7 +177,7 @@
    "width": 2118,
    "height": 1440,
    "box_count": 2,
-   "captions": 416750,
+   "captions": 417000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -188,7 +188,7 @@
    "width": 926,
    "height": 688,
    "box_count": 2,
-   "captions": 73000,
+   "captions": 73250,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -210,7 +210,7 @@
    "width": 680,
    "height": 438,
    "box_count": 2,
-   "captions": 415250,
+   "captions": 415500,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -232,7 +232,7 @@
    "width": 600,
    "height": 471,
    "box_count": 2,
-   "captions": 236750,
+   "captions": 237000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -254,7 +254,7 @@
    "width": 598,
    "height": 420,
    "box_count": 2,
-   "captions": 74000,
+   "captions": 74250,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -276,7 +276,7 @@
    "width": 502,
    "height": 353,
    "box_count": 2,
-   "captions": 459750,
+   "captions": 460000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -287,7 +287,7 @@
    "width": 1587,
    "height": 1425,
    "box_count": 3,
-   "captions": 245750,
+   "captions": 246000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -298,7 +298,7 @@
    "width": 619,
    "height": 403,
    "box_count": 2,
-   "captions": 51750,
+   "captions": 52000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -309,7 +309,7 @@
    "width": 500,
    "height": 437,
    "box_count": 2,
-   "captions": 389000,
+   "captions": 389250,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -320,7 +320,7 @@
    "width": 300,
    "height": 180,
    "box_count": 2,
-   "captions": 33000,
+   "captions": 33250,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -331,18 +331,7 @@
    "width": 500,
    "height": 680,
    "box_count": 3,
-   "captions": 149250,
-   "rightsStatus": "not-cleared",
-   "publishable": false
-  },
-  {
-   "externalId": "252758727",
-   "name": "Mother Ignoring Kid Drowning In A Pool",
-   "url": "https://i.imgflip.com/46hhvr.jpg",
-   "width": 782,
-   "height": 1032,
-   "box_count": 4,
-   "captions": 82750,
+   "captions": 149500,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -353,7 +342,18 @@
    "width": 620,
    "height": 465,
    "box_count": 2,
-   "captions": 229500,
+   "captions": 229750,
+   "rightsStatus": "not-cleared",
+   "publishable": false
+  },
+  {
+   "externalId": "252758727",
+   "name": "Mother Ignoring Kid Drowning In A Pool",
+   "url": "https://i.imgflip.com/46hhvr.jpg",
+   "width": 782,
+   "height": 1032,
+   "box_count": 4,
+   "captions": 83000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -364,7 +364,7 @@
    "width": 857,
    "height": 1202,
    "box_count": 4,
-   "captions": 487750,
+   "captions": 488000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -375,7 +375,7 @@
    "width": 936,
    "height": 725,
    "box_count": 2,
-   "captions": 35250,
+   "captions": 35500,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -386,7 +386,18 @@
    "width": 520,
    "height": 358,
    "box_count": 2,
-   "captions": 76000,
+   "captions": 76250,
+   "rightsStatus": "not-cleared",
+   "publishable": false
+  },
+  {
+   "externalId": "3218037",
+   "name": "This Is Where I'd Put My Trophy If I Had One",
+   "url": "https://i.imgflip.com/1wz1x.jpg",
+   "width": 300,
+   "height": 418,
+   "box_count": 2,
+   "captions": 167750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -402,24 +413,13 @@
    "publishable": false
   },
   {
-   "externalId": "3218037",
-   "name": "This Is Where I'd Put My Trophy If I Had One",
-   "url": "https://i.imgflip.com/1wz1x.jpg",
-   "width": 300,
-   "height": 418,
-   "box_count": 2,
-   "captions": 167500,
-   "rightsStatus": "not-cleared",
-   "publishable": false
-  },
-  {
    "externalId": "180190441",
    "name": "They're The Same Picture",
    "url": "https://i.imgflip.com/2za3u1.jpg",
    "width": 1363,
    "height": 1524,
    "box_count": 3,
-   "captions": 192500,
+   "captions": 192750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -430,7 +430,7 @@
    "width": 800,
    "height": 582,
    "box_count": 2,
-   "captions": 290750,
+   "captions": 291000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -441,7 +441,7 @@
    "width": 580,
    "height": 282,
    "box_count": 2,
-   "captions": 169500,
+   "captions": 169750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -452,7 +452,7 @@
    "width": 540,
    "height": 540,
    "box_count": 2,
-   "captions": 104500,
+   "captions": 104750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -474,7 +474,7 @@
    "width": 671,
    "height": 673,
    "box_count": 2,
-   "captions": 53500,
+   "captions": 53750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -485,7 +485,7 @@
    "width": 624,
    "height": 352,
    "box_count": 2,
-   "captions": 57750,
+   "captions": 58000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -507,7 +507,7 @@
    "width": 675,
    "height": 499,
    "box_count": 3,
-   "captions": 39500,
+   "captions": 39750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -545,17 +545,6 @@
    "publishable": false
   },
   {
-   "externalId": "195515965",
-   "name": "Clown Applying Makeup",
-   "url": "https://i.imgflip.com/38el31.jpg",
-   "width": 750,
-   "height": 798,
-   "box_count": 4,
-   "captions": 133250,
-   "rightsStatus": "not-cleared",
-   "publishable": false
-  },
-  {
    "externalId": "206151308",
    "name": "Spider Man Triple",
    "url": "https://i.imgflip.com/3eqjd8.jpg",
@@ -563,6 +552,28 @@
    "height": 551,
    "box_count": 3,
    "captions": 47500,
+   "rightsStatus": "not-cleared",
+   "publishable": false
+  },
+  {
+   "externalId": "195515965",
+   "name": "Clown Applying Makeup",
+   "url": "https://i.imgflip.com/38el31.jpg",
+   "width": 750,
+   "height": 798,
+   "box_count": 4,
+   "captions": 133500,
+   "rightsStatus": "not-cleared",
+   "publishable": false
+  },
+  {
+   "externalId": "163573",
+   "name": "Imagination Spongebob",
+   "url": "https://i.imgflip.com/3i7p.jpg",
+   "width": 500,
+   "height": 366,
+   "box_count": 2,
+   "captions": 80250,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -578,13 +589,13 @@
    "publishable": false
   },
   {
-   "externalId": "163573",
-   "name": "Imagination Spongebob",
-   "url": "https://i.imgflip.com/3i7p.jpg",
-   "width": 500,
-   "height": 366,
+   "externalId": "84341851",
+   "name": "Evil Kermit",
+   "url": "https://i.imgflip.com/1e7ql7.jpg",
+   "width": 700,
+   "height": 325,
    "box_count": 2,
-   "captions": 80000,
+   "captions": 169250,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -600,13 +611,24 @@
    "publishable": false
   },
   {
-   "externalId": "84341851",
-   "name": "Evil Kermit",
-   "url": "https://i.imgflip.com/1e7ql7.jpg",
-   "width": 700,
-   "height": 325,
+   "externalId": "187102311",
+   "name": "Three-headed Dragon",
+   "url": "https://i.imgflip.com/33e92f.jpg",
+   "width": 680,
+   "height": 544,
+   "box_count": 4,
+   "captions": 56500,
+   "rightsStatus": "not-cleared",
+   "publishable": false
+  },
+  {
+   "externalId": "61585",
+   "name": "Bad Luck Brian",
+   "url": "https://i.imgflip.com/1bip.jpg",
+   "width": 475,
+   "height": 562,
    "box_count": 2,
-   "captions": 169250,
+   "captions": 201000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -618,17 +640,6 @@
    "height": 649,
    "box_count": 4,
    "captions": 414250,
-   "rightsStatus": "not-cleared",
-   "publishable": false
-  },
-  {
-   "externalId": "187102311",
-   "name": "Three-headed Dragon",
-   "url": "https://i.imgflip.com/33e92f.jpg",
-   "width": 680,
-   "height": 544,
-   "box_count": 4,
-   "captions": 56500,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -655,35 +666,13 @@
    "publishable": false
   },
   {
-   "externalId": "61585",
-   "name": "Bad Luck Brian",
-   "url": "https://i.imgflip.com/1bip.jpg",
-   "width": 475,
-   "height": 562,
-   "box_count": 2,
-   "captions": 201000,
-   "rightsStatus": "not-cleared",
-   "publishable": false
-  },
-  {
    "externalId": "114585149",
    "name": "Inhaling Seagull",
    "url": "https://i.imgflip.com/1w7ygt.jpg",
    "width": 1269,
    "height": 2825,
    "box_count": 4,
-   "captions": 255250,
-   "rightsStatus": "not-cleared",
-   "publishable": false
-  },
-  {
-   "externalId": "99683372",
-   "name": "Sleeping Shaq",
-   "url": "https://i.imgflip.com/1nck6k.jpg",
-   "width": 640,
-   "height": 631,
-   "box_count": 2,
-   "captions": 117750,
+   "captions": 255500,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -695,6 +684,17 @@
    "height": 497,
    "box_count": 2,
    "captions": 75500,
+   "rightsStatus": "not-cleared",
+   "publishable": false
+  },
+  {
+   "externalId": "99683372",
+   "name": "Sleeping Shaq",
+   "url": "https://i.imgflip.com/1nck6k.jpg",
+   "width": 640,
+   "height": 631,
+   "box_count": 2,
+   "captions": 117750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -721,13 +721,13 @@
    "publishable": false
   },
   {
-   "externalId": "316466202",
-   "name": "where monkey",
-   "url": "https://i.imgflip.com/58eyvu.png",
-   "width": 1113,
-   "height": 629,
-   "box_count": 2,
-   "captions": 65250,
+   "externalId": "145139900",
+   "name": "Scooby doo mask reveal",
+   "url": "https://i.imgflip.com/2eeunw.jpg",
+   "width": 720,
+   "height": 960,
+   "box_count": 4,
+   "captions": 36000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -738,18 +738,18 @@
    "width": 640,
    "height": 881,
    "box_count": 3,
-   "captions": 228750,
+   "captions": 229000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
   {
-   "externalId": "145139900",
-   "name": "Scooby doo mask reveal",
-   "url": "https://i.imgflip.com/2eeunw.jpg",
-   "width": 720,
-   "height": 960,
-   "box_count": 4,
-   "captions": 36000,
+   "externalId": "316466202",
+   "name": "where monkey",
+   "url": "https://i.imgflip.com/58eyvu.png",
+   "width": 1113,
+   "height": 629,
+   "box_count": 2,
+   "captions": 65250,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -776,6 +776,17 @@
    "publishable": false
   },
   {
+   "externalId": "221578498",
+   "name": "Grant Gustin over grave",
+   "url": "https://i.imgflip.com/3nx72a.png",
+   "width": 500,
+   "height": 475,
+   "box_count": 2,
+   "captions": 63000,
+   "rightsStatus": "not-cleared",
+   "publishable": false
+  },
+  {
    "externalId": "216523697",
    "name": "All My Homies Hate",
    "url": "https://i.imgflip.com/3kwur5.jpg",
@@ -787,13 +798,13 @@
    "publishable": false
   },
   {
-   "externalId": "221578498",
-   "name": "Grant Gustin over grave",
-   "url": "https://i.imgflip.com/3nx72a.png",
-   "width": 500,
-   "height": 475,
+   "externalId": "234202281",
+   "name": "AJ Styles & Undertaker",
+   "url": "https://i.imgflip.com/3vfrmx.jpg",
+   "width": 933,
+   "height": 525,
    "box_count": 2,
-   "captions": 63000,
+   "captions": 49000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -820,13 +831,13 @@
    "publishable": false
   },
   {
-   "externalId": "234202281",
-   "name": "AJ Styles & Undertaker",
-   "url": "https://i.imgflip.com/3vfrmx.jpg",
-   "width": 933,
-   "height": 525,
-   "box_count": 2,
-   "captions": 49000,
+   "externalId": "104893621",
+   "name": "Grim Reaper Knocking Door",
+   "url": "https://i.imgflip.com/1qg8fp.jpg",
+   "width": 500,
+   "height": 312,
+   "box_count": 3,
+   "captions": 32000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -842,13 +853,13 @@
    "publishable": false
   },
   {
-   "externalId": "104893621",
-   "name": "Grim Reaper Knocking Door",
-   "url": "https://i.imgflip.com/1qg8fp.jpg",
-   "width": 500,
-   "height": 312,
-   "box_count": 3,
-   "captions": 32000,
+   "externalId": "61520",
+   "name": "Futurama Fry",
+   "url": "https://i.imgflip.com/1bgw.jpg",
+   "width": 552,
+   "height": 414,
+   "box_count": 2,
+   "captions": 324000,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -864,24 +875,13 @@
    "publishable": false
   },
   {
-   "externalId": "61520",
-   "name": "Futurama Fry",
-   "url": "https://i.imgflip.com/1bgw.jpg",
-   "width": 552,
-   "height": 414,
-   "box_count": 2,
-   "captions": 324000,
-   "rightsStatus": "not-cleared",
-   "publishable": false
-  },
-  {
    "externalId": "133946291",
    "name": "You know, I'm something of a scientist myself",
    "url": "https://i.imgflip.com/27qxmb.jpg",
    "width": 1200,
    "height": 600,
    "box_count": 2,
-   "captions": 29500,
+   "captions": 29750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -892,7 +892,7 @@
    "width": 1024,
    "height": 768,
    "box_count": 2,
-   "captions": 43250,
+   "captions": 43500,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -903,7 +903,7 @@
    "width": 1280,
    "height": 1440,
    "box_count": 3,
-   "captions": 145250,
+   "captions": 145500,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -919,17 +919,6 @@
    "publishable": false
   },
   {
-   "externalId": "119139145",
-   "name": "Blank Nut Button",
-   "url": "https://i.imgflip.com/1yxkcp.jpg",
-   "width": 600,
-   "height": 446,
-   "box_count": 2,
-   "captions": 321500,
-   "rightsStatus": "not-cleared",
-   "publishable": false
-  },
-  {
    "externalId": "72525473",
    "name": "say the line bart! simpsons",
    "url": "https://i.imgflip.com/176h0h.jpg",
@@ -937,6 +926,17 @@
    "height": 650,
    "box_count": 3,
    "captions": 33000,
+   "rightsStatus": "not-cleared",
+   "publishable": false
+  },
+  {
+   "externalId": "119139145",
+   "name": "Blank Nut Button",
+   "url": "https://i.imgflip.com/1yxkcp.jpg",
+   "width": 600,
+   "height": 446,
+   "box_count": 2,
+   "captions": 321750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -1018,17 +1018,6 @@
    "publishable": false
   },
   {
-   "externalId": "123999232",
-   "name": "The Scroll Of Truth",
-   "url": "https://i.imgflip.com/21tqf4.jpg",
-   "width": 1280,
-   "height": 1236,
-   "box_count": 2,
-   "captions": 237750,
-   "rightsStatus": "not-cleared",
-   "publishable": false
-  },
-  {
    "externalId": "29617627",
    "name": "Look At Me",
    "url": "https://i.imgflip.com/hmt3v.jpg",
@@ -1036,6 +1025,17 @@
    "height": 300,
    "box_count": 2,
    "captions": 72000,
+   "rightsStatus": "not-cleared",
+   "publishable": false
+  },
+  {
+   "externalId": "123999232",
+   "name": "The Scroll Of Truth",
+   "url": "https://i.imgflip.com/21tqf4.jpg",
+   "width": 1280,
+   "height": 1236,
+   "box_count": 2,
+   "captions": 237750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -1051,6 +1051,17 @@
    "publishable": false
   },
   {
+   "externalId": "29562797",
+   "name": "I'm The Captain Now",
+   "url": "https://i.imgflip.com/hlmst.jpg",
+   "width": 478,
+   "height": 350,
+   "box_count": 2,
+   "captions": 44000,
+   "rightsStatus": "not-cleared",
+   "publishable": false
+  },
+  {
    "externalId": "249257686",
    "name": "Bugs bunny communist",
    "url": "https://i.imgflip.com/44eggm.png",
@@ -1058,17 +1069,6 @@
    "height": 284,
    "box_count": 2,
    "captions": 51750,
-   "rightsStatus": "not-cleared",
-   "publishable": false
-  },
-  {
-   "externalId": "29562797",
-   "name": "I'm The Captain Now",
-   "url": "https://i.imgflip.com/hlmst.jpg",
-   "width": 478,
-   "height": 350,
-   "box_count": 2,
-   "captions": 43750,
    "rightsStatus": "not-cleared",
    "publishable": false
   },
@@ -1101,7 +1101,7 @@
    "width": 916,
    "height": 900,
    "box_count": 2,
-   "captions": 29250,
+   "captions": 29500,
    "rightsStatus": "not-cleared",
    "publishable": false
   }

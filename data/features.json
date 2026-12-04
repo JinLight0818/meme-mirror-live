@@ -16,7 +16,7 @@
    "jobFingerprint": "c783bec7554872771146a2872dfad772848c116b8efa0c6940b979f9251bc3f3",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:12:27.898Z",
+   "extractedAt": "2026-12-04T02:57:11.008Z",
    "extraction": {
     "signals": {
      "smile": 0.41165571701091397,
@@ -78,6 +78,116 @@
    }
   },
   {
+   "key": "american-gothic:primary:0",
+   "templateId": "american-gothic",
+   "referenceId": "primary",
+   "panelIndex": 0,
+   "sourcePath": "data/raw/sources/american-gothic.jpg",
+   "sourceSha256": "fa92d1f0e6d74e2744d1ff237265e27dba99354840c14b3fd1a8d5868b2fb796",
+   "box": [
+    0.05,
+    0.2,
+    0.4,
+    0.42
+   ],
+   "jobFingerprint": "b6b512b8bb08f0ab1a25fb0ea7b50e6b3e4911bc2b056f914efb1f387f6a3c56",
+   "extractorVersion": "browser-features-4",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "extractedAt": "2026-12-04T02:57:11.176Z",
+   "extraction": {
+    "signals": {
+     "smile": 0.18583916604525832,
+     "frown": 0.004054222954437137,
+     "mouthOpen": 0.09000860899686813,
+     "pucker": 0.04995117336511612,
+     "browRaise": 0.0035229339729994534,
+     "eyeOpen": 0.956891842186451,
+     "headTilt": 0.06483991293432287
+    },
+    "quality": {
+     "smile": 0.9,
+     "frown": 1,
+     "mouthOpen": 1,
+     "pucker": 1,
+     "browRaise": 1,
+     "eyeOpen": 1,
+     "headTilt": 1
+    },
+    "faceCount": 1,
+    "facePresent": true,
+    "faceQuality": 1,
+    "faceBox": {
+     "x": 0.2912684679031372,
+     "y": 0.1786157488822937,
+     "w": 0.4398806095123291,
+     "h": 0.4400707483291626
+    },
+    "bodyVisible": false,
+    "handsInFrame": 0,
+    "notes": [
+     "нүүр илэрсэн"
+    ],
+    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "imageWidth": 758,
+    "imageHeight": 960
+   }
+  },
+  {
+   "key": "american-gothic:primary:1",
+   "templateId": "american-gothic",
+   "referenceId": "primary",
+   "panelIndex": 1,
+   "sourcePath": "data/raw/sources/american-gothic.jpg",
+   "sourceSha256": "fa92d1f0e6d74e2744d1ff237265e27dba99354840c14b3fd1a8d5868b2fb796",
+   "box": [
+    0.52,
+    0.1,
+    0.4,
+    0.45
+   ],
+   "jobFingerprint": "d9081aef13a0598651f8ba9ba20a2e726bb0f2c9705a82b12d6ba5f4f6899108",
+   "extractorVersion": "browser-features-4",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "extractedAt": "2026-12-04T02:57:11.328Z",
+   "extraction": {
+    "signals": {
+     "smile": 0.22514448165925965,
+     "frown": 0.00007256361277541146,
+     "mouthOpen": 0.5886479616165161,
+     "pucker": 0.8321089744567871,
+     "browRaise": 0.04316704701632261,
+     "eyeOpen": 0.9732452062889934,
+     "headTilt": -0.0350687786367776
+    },
+    "quality": {
+     "smile": 0.9,
+     "frown": 1,
+     "mouthOpen": 1,
+     "pucker": 1,
+     "browRaise": 1,
+     "eyeOpen": 1,
+     "headTilt": 1
+    },
+    "faceCount": 1,
+    "facePresent": true,
+    "faceQuality": 1,
+    "faceBox": {
+     "x": 0.20721419155597687,
+     "y": 0.15838953852653503,
+     "w": 0.4820489138364792,
+     "h": 0.4848187267780304
+    },
+    "bodyVisible": false,
+    "handsInFrame": 0,
+    "notes": [
+     "нүүр илэрсэн"
+    ],
+    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "imageWidth": 707,
+    "imageHeight": 960
+   }
+  },
+  {
    "key": "batmanning:primary:0",
    "templateId": "batmanning",
    "referenceId": "primary",
@@ -93,7 +203,7 @@
    "jobFingerprint": "9aa25f4fda601a1ed22606a4580d6ab5d889c51138133de06a5dd84de81aae3f",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:12:28.172Z",
+   "extractedAt": "2026-12-04T02:57:11.448Z",
    "extraction": {
     "signals": {
      "armRaise": 0.5558011242869098,
@@ -152,7 +262,7 @@
    "jobFingerprint": "b6b70caaaa8fa6ed6215792d7712a447d20dbbeb4c416cd7e38e33ece079884c",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:13:44.132Z",
+   "extractedAt": "2026-12-04T02:57:11.602Z",
    "extraction": {
     "signals": {
      "smile": 0.7143575251102448,
@@ -239,7 +349,7 @@
    "jobFingerprint": "43232c7d58aea571a66240aff0dad1df653e88fb9574436bd9133214ed0b4eb7",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:03:29.746Z",
+   "extractedAt": "2026-12-04T02:57:11.763Z",
    "extraction": {
     "signals": {
      "armRaise": 1,
@@ -300,7 +410,7 @@
    "jobFingerprint": "39097724725d9fb8fa1dc9bf07d94052fcb9777003f34cc3f9404c5d5643b356",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:12:28.501Z",
+   "extractedAt": "2026-12-04T02:57:11.910Z",
    "extraction": {
     "signals": {
      "smile": 0.26184776075688526,
@@ -370,7 +480,7 @@
    "jobFingerprint": "c878293dd9ed34680685e4a8d8854aaf066ed59fbcff62dda05d86410530656a",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:03:30.043Z",
+   "extractedAt": "2026-12-04T02:57:12.071Z",
    "extraction": {
     "signals": {
      "smile": 0.6445822417736053,
@@ -425,7 +535,7 @@
    "jobFingerprint": "94f7d226948b1938d0cdf349fc89e817647ef98d7d93fe280d180b890e474299",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:03:30.352Z",
+   "extractedAt": "2026-12-04T02:57:12.256Z",
    "extraction": {
     "signals": {
      "smile": 0.3357666430633844,
@@ -522,7 +632,7 @@
    "jobFingerprint": "62af84d8ba739bd58f0c37aba052ec4b06f047b3632e431a8b0f40180dec9c6a",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:13:44.390Z",
+   "extractedAt": "2026-12-04T02:57:12.417Z",
    "extraction": {
     "signals": {
      "smile": 0.6323955059051514,
@@ -604,7 +714,7 @@
    "jobFingerprint": "a96025ff0cfede0ffb60ee34a85c9a38a59d2c805998604f4776d986e9226ede",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:03:30.456Z",
+   "extractedAt": "2026-12-04T02:57:12.499Z",
    "extraction": {
     "signals": {
      "armRaise": 0.46646329159832267,
@@ -661,7 +771,7 @@
    "jobFingerprint": "81d4161f28c352e8acfcb5d8db85eec7217a75a6c46552e699fd4e394d115dd1",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:13:44.740Z",
+   "extractedAt": "2026-12-04T02:57:12.712Z",
    "extraction": {
     "signals": {
      "smile": 0.660690039396286,
@@ -744,7 +854,7 @@
    "jobFingerprint": "d333bb9d56c8e111b368d9d882e7dc3c82ffd1306e46d2a36f0cc1165b5e6f5f",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:03:30.577Z",
+   "extractedAt": "2026-12-04T02:57:12.818Z",
    "extraction": {
     "signals": {
      "smile": 0.21224432634425808,
@@ -808,7 +918,7 @@
    "jobFingerprint": "37cc099fc282bf02744c5aa5a7b6eb3fbad8649e9db299d6217358a3c0f8a4f3",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:03:30.934Z",
+   "extractedAt": "2026-12-04T02:57:13.011Z",
    "extraction": {
     "signals": {
      "armRaise": 0.5243618673002917,
@@ -865,7 +975,7 @@
    "jobFingerprint": "ee08744173b31e6a343d827009fb741f0876c659241ecf3d81768f1ad58a01f5",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:13:44.945Z",
+   "extractedAt": "2026-12-04T02:57:13.159Z",
    "extraction": {
     "signals": {
      "smile": 0.8925098776817322,
@@ -942,7 +1052,7 @@
    "jobFingerprint": "ed861be6047425e291b39d48e22e3d5951bd7a069f38c8f982d10ec2f32ddfe7",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:15:41.145Z",
+   "extractedAt": "2026-12-04T02:57:13.331Z",
    "extraction": {
     "signals": {
      "smile": 0.06942070459233585,
@@ -1018,7 +1128,7 @@
    "jobFingerprint": "f096c8ee589b03211c01fbf53037e288a250b83332360d16f6aeaa12f73139d4",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:13:45.550Z",
+   "extractedAt": "2026-12-04T02:57:13.522Z",
    "extraction": {
     "signals": {
      "armRaise": 0.19309587735412018,
@@ -1077,7 +1187,7 @@
    "jobFingerprint": "33ff03cdc31a6df8d3548a76e789bc1583b820c98f6b1d4b7c053a3bc4a66140",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:03:31.317Z",
+   "extractedAt": "2026-12-04T02:57:13.718Z",
    "extraction": {
     "signals": {
      "smile": 0.2792142189795024,
@@ -1166,7 +1276,7 @@
    "jobFingerprint": "b665ae00d6490b7996ecfa6bfbbca1e2506360eec7ed4f9b12700c456f2308a9",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:03:31.652Z",
+   "extractedAt": "2026-12-04T02:57:13.884Z",
    "extraction": {
     "signals": {
      "smile": 0.23519106558208833,
@@ -1257,7 +1367,7 @@
    "jobFingerprint": "d18f31ed461b5988fead342239b4c6892b00c4f77c4fb8f2a655ce7df6a3dfc9",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:13:45.832Z",
+   "extractedAt": "2026-12-04T02:57:14.135Z",
    "extraction": {
     "signals": {
      "armRaise": 0.41231932694239687,
@@ -1316,7 +1426,7 @@
    "jobFingerprint": "d4d1b84b78a30317a14ccad0d637ef0d293fb66ce21c441b6ef4cc2eabf90c0d",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:03:31.899Z",
+   "extractedAt": "2026-12-04T02:57:14.264Z",
    "extraction": {
     "signals": {
      "armRaise": 0,
@@ -1375,7 +1485,7 @@
    "jobFingerprint": "ca684fb519bcf086e90c35b7d99337dc3f9c7a9be568c7512dbdcd209a3cabfe",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:03:32.123Z",
+   "extractedAt": "2026-12-04T02:57:14.428Z",
    "extraction": {
     "signals": {
      "armRaise": 0.9119837637941098,
@@ -1434,7 +1544,7 @@
    "jobFingerprint": "1bf79c298a67e11f5e8e4f225b1421683aae5df943e78786f84a375edb39dc61",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:12:28.899Z",
+   "extractedAt": "2026-12-04T02:57:14.618Z",
    "extraction": {
     "signals": {
      "smile": 0.5534805953502655,
@@ -1509,7 +1619,7 @@
    "jobFingerprint": "2f2e9fd83cd5318e446e01c09afb05508f8cbebafbb7500be886f945d945ab38",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:03:32.325Z",
+   "extractedAt": "2026-12-04T02:57:14.793Z",
    "extraction": {
     "signals": {
      "smile": 0.2712798563281572,
@@ -1593,7 +1703,7 @@
    "jobFingerprint": "ad1697f0c11d749a89af50a82f654964db9e6800c65f33f47e393b4403f558c1",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:03:32.659Z",
+   "extractedAt": "2026-12-04T02:57:14.994Z",
    "extraction": {
     "signals": {},
     "quality": {},
@@ -1625,7 +1735,7 @@
    "jobFingerprint": "da47fe623641c215249ff6fe30a561baed4ada6dade75e5d0bd7dfdb5391dbd5",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:03:33.064Z",
+   "extractedAt": "2026-12-04T02:57:15.226Z",
    "extraction": {
     "signals": {
      "armRaise": 0,
@@ -1686,7 +1796,7 @@
    "jobFingerprint": "f57e8c4d351de03e7bb89552f656c435f42442e88fc9c2e3ede07d7f69701985",
    "extractorVersion": "browser-features-4",
    "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-03T16:13:46.053Z",
+   "extractedAt": "2026-12-04T02:57:15.382Z",
    "extraction": {
     "signals": {
      "armRaise": 0.7182171336115308,
@@ -1727,5 +1837,5 @@
   }
  ],
  "featureModel": "mediapipe-tasks-1.2.3/features-4",
- "generatedAt": "2026-12-03T16:15:41.148Z"
+ "generatedAt": "2026-12-04T02:57:15.382Z"
 }

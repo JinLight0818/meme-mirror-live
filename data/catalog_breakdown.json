@@ -1,0 +1,92 @@
+{
+ "generatedAt": "2026-12-04T02:31:05+00:00",
+ "cameraReady": 25,
+ "knownSourceMeme": {
+  "count": 5,
+  "ids": [
+   "american-gothic",
+   "einstein-tongue",
+   "hide-the-pain-harold",
+   "mic-drop",
+   "tebowing"
+  ],
+  "roles": {
+   "american-gothic": "origin",
+   "einstein-tongue": "origin",
+   "hide-the-pain-harold": "licensed-subject-portrait",
+   "mic-drop": "origin-subject",
+   "tebowing": "same-subject-reference"
+  }
+ },
+ "poseOrActionReferenceOnly": {
+  "count": 20,
+  "ids": [
+   "air-quotes",
+   "batmanning",
+   "cheek-heart",
+   "dab",
+   "duck-face",
+   "facepalm",
+   "finger-heart",
+   "gangnam-style",
+   "heart-hands",
+   "ice-bucket-challenge",
+   "jazz-hands",
+   "jojo-pose",
+   "kamehameha",
+   "merkel-raute",
+   "nae-nae",
+   "owling",
+   "planking",
+   "shrug",
+   "slav-squat",
+   "voguing"
+  ]
+ },
+ "breakdown": {
+  "originImage": {
+   "count": 2,
+   "ids": [
+    "american-gothic",
+    "einstein-tongue"
+   ]
+  },
+  "knownSubjectReference": {
+   "count": 3,
+   "ids": [
+    "hide-the-pain-harold",
+    "mic-drop",
+    "tebowing"
+   ]
+  },
+  "poseOrActionOnly": {
+   "count": 20,
+   "ids": [
+    "air-quotes",
+    "batmanning",
+    "cheek-heart",
+    "dab",
+    "duck-face",
+    "facepalm",
+    "finger-heart",
+    "gangnam-style",
+    "heart-hands",
+    "ice-bucket-challenge",
+    "jazz-hands",
+    "jojo-pose",
+    "kamehameha",
+    "merkel-raute",
+    "nae-nae",
+    "owling",
+    "planking",
+    "shrug",
+    "slav-squat",
+    "voguing"
+   ]
+  }
+ },
+ "excluded": [
+  "t-pose"
+ ],
+ "note": "A pose/action reference is a licensed photo of a person doing the meme, not the original copyrighted source image. It is still a valid camera reference, but it is counted separately from source-linked rows."
+}

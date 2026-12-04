@@ -1,12 +1,13 @@
 {
- "generatedAt": "2026-12-03T16:09:09+00:00",
+ "generatedAt": "2026-12-04T02:31:05+00:00",
  "schemaVersion": 2,
  "featureModel": "mediapipe-tasks-1.2.3/features-4",
- "contentSha256": "788f0f2d51a2bd2ae509a8948e3ad0e2b91c7792b3bc860edc9a6b3f6ed3a4bd",
- "verifiedMemeCount": 24,
+ "contentSha256": "3b78322216b31872a8e4a85c0feba6a45b222d054146de7525292c5ba5b9dc82",
+ "verifiedMemeCount": 25,
  "poseOnlyReady": 10,
  "ids": [
   "air-quotes",
+  "american-gothic",
   "batmanning",
   "cheek-heart",
   "dab",
@@ -34,6 +35,8 @@
  "media": [
   "air-quotes-d664a5039c88-720-q84-webp-v2.webp",
   "air-quotes-thumb-d664a5039c88-320-q78-webp-v2.webp",
+  "american-gothic-fa92d1f0e6d7-720-q84-webp-v2.webp",
+  "american-gothic-thumb-fa92d1f0e6d7-320-q78-webp-v2.webp",
   "batmanning-14d44153bf14-720-q84-webp-v2.webp",
   "batmanning-thumb-14d44153bf14-320-q78-webp-v2.webp",
   "cheek-heart-6c11456f5ba9-720-q84-webp-v2.webp",

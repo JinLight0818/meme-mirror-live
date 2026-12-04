@@ -28,6 +28,17 @@ import {
 } from "./game-utils";
 import { pickNonRepeatingMimic } from "./mimic-selection";
 import { orderedStepViewModel, type OrderedStepProgress } from "./ordered-steps";
+import {
+  challengeTemplates,
+  challengeUrl,
+  localDateKey,
+  resolveChallenge,
+  todayChallenge,
+  DAILY_LINK_PARAM,
+  DAILY_VERSION_PARAM,
+  type DailyChallenge,
+} from "./daily-challenge";
+import { buildShortLoop } from "../export/short-loop";
 
 type Mode = "find" | "mimic";
 type CameraState = "idle" | "requesting" | "loading-models" | "live" | "error";
@@ -52,6 +63,13 @@ interface MimicState {
   timer: number | null;
   /** Where the best snapshot came from. WebM is only offered for camera runs. */
   captureSource: "camera" | "image";
+}
+
+interface DailyState {
+  challenge: DailyChallenge;
+  templates: MemeTemplate[];
+  index: number;
+  results: { name: string; score: number; targetId: string }[];
 }
 
 interface RecordingSession {
@@ -129,6 +147,8 @@ export class MemeMirrorApp {
   private recordingMime = "";
   private recordingError: string | null = null;
   private orderedStepProgress: OrderedStepProgress | null = null;
+  private daily: DailyState | null = null;
+  private dailyBusy = false;
 
   constructor(root: HTMLElement) {
     this.root = root;
@@ -155,6 +175,7 @@ export class MemeMirrorApp {
             <span>Meme Mirror</span>
           </a>
           <nav aria-label="Туслах цэс">
+            <button class="ghost-btn" id="dailyBtn" type="button">Өдрийн 3</button>
             <button class="ghost-btn" id="aboutBtn" type="button">Хэрхэн ажилладаг вэ?</button>
           </nav>
         </header>
@@ -223,6 +244,7 @@ export class MemeMirrorApp {
                 <div class="example-strip" id="exampleStrip"></div>
               </div>
               <div class="meme-card">
+                <div class="daily-bar" id="dailyBar" hidden></div>
                 <div class="mode-tabs" role="tablist" aria-label="Горим">
                   <button class="mode-tab" id="findTab" role="tab" aria-selected="true" aria-controls="memePanel" type="button">Мемээ ол</button>
                   <button class="mode-tab" id="mimicTab" role="tab" aria-selected="false" aria-controls="memePanel" type="button">Мемийг дуурай</button>
@@ -301,6 +323,7 @@ export class MemeMirrorApp {
     $("#findTab", this.root)?.addEventListener("click", () => this.setMode("find"));
     $("#mimicTab", this.root)?.addEventListener("click", () => this.setMode("mimic"));
     this.bindTabKeyboard();
+    $("#dailyBtn", this.root)?.addEventListener("click", () => this.startDaily());
     $("#aboutBtn", this.root)?.addEventListener("click", () => this.openAbout());
     $("#aboutBtn2", this.root)?.addEventListener("click", () => this.openAbout());
     $("#cameraSelect", this.root)?.addEventListener("change", (e) => {
@@ -361,6 +384,149 @@ export class MemeMirrorApp {
       this.renderCatalogError(this.indexError);
     }
     this.demoShots = await loadDemoShots();
+    this.initDailyFromUrl();
+  }
+
+  private initDailyFromUrl(): void {
+    if (!this.index) return;
+    const params = new URLSearchParams(location.search);
+    const id = params.get(DAILY_LINK_PARAM);
+    const version = params.get(DAILY_VERSION_PARAM);
+    if (!id && !version) return;
+    const resolved = resolveChallenge(this.index, id, version, localDateKey());
+    if (resolved.status !== "ok" || !resolved.challenge) {
+      this.setStatus(resolved.message, "error");
+      return;
+    }
+    this.startDaily(resolved.challenge);
+    if (resolved.old) this.toast(resolved.message);
+  }
+
+  private startDaily(challenge: DailyChallenge | null = null): void {
+    if (!this.index) return;
+    const selected = challenge ?? todayChallenge(this.index);
+    if (!selected) {
+      this.setStatus("Өдрийн сорилд ашиглах мем олдсонгүй.", "error");
+      return;
+    }
+    const templates = challengeTemplates(this.index, selected);
+    if (!templates.length) {
+      this.setStatus("Өдрийн сорилд ашиглах мем олдсонгүй.", "error");
+      return;
+    }
+    this.daily = { challenge: selected, templates, index: 0, results: [] };
+    this.renderDailyBar();
+    this.clearMimicTimer();
+    this.openMimicFor(templates[0]);
+    this.setStatus(
+      `Өдрийн сорил: ${templates.length} мем. 1/${templates.length} эхэллээ.`,
+      "default",
+    );
+  }
+
+  private clearDaily(): void {
+    this.daily = null;
+    this.renderDailyBar();
+  }
+
+  private renderDailyBar(): void {
+    const bar = $("#dailyBar", this.root);
+    if (!bar) return;
+    if (!this.daily) {
+      bar.hidden = true;
+      bar.innerHTML = "";
+      return;
+    }
+    const d = this.daily;
+    const n = d.templates.length;
+    const done = d.results.length;
+    const url = challengeUrl(d.challenge);
+    bar.hidden = false;
+    bar.innerHTML = `
+      <span class="daily-bar-title">Өдрийн 3 · ${esc(d.challenge.date)} · ${done}/${n}</span>
+      <button class="chip-action" id="dailyShare" type="button">Линк хуулах</button>
+      <button class="chip-action" id="dailyExit" type="button">Гарах</button>
+      <input class="sr-only" id="dailyLink" readonly value="${esc(url)}" aria-label="Өдрийн сорилын линк" />
+    `;
+    $("#dailyShare", this.root)?.addEventListener("click", () => void this.copyDailyLink(url));
+    $("#dailyExit", this.root)?.addEventListener("click", () => {
+      this.clearDaily();
+      this.setMode("find");
+    });
+  }
+
+  private async copyDailyLink(url: string): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(url);
+      this.toast("Өдрийн сорилын линк хуулагдлаа.");
+    } catch {
+      const input = $("#dailyLink", this.root) as HTMLInputElement | null;
+      input?.select();
+      this.toast("Линкийг гараар хуулна уу.");
+    }
+  }
+
+  private recordDailyResult(m: MimicState, score: number): void {
+    if (!this.daily) return;
+    const targetId = m.target.id;
+    const entry = { name: m.target.name, score: Math.round(score), targetId };
+    const existing = this.daily.results.findIndex((r) => r.targetId === targetId);
+    if (existing >= 0) this.daily.results[existing] = entry;
+    else this.daily.results.push(entry);
+    this.daily.results = this.daily.results.slice(0, this.daily.templates.length);
+    this.renderDailyBar();
+  }
+
+  private advanceDaily(): void {
+    const d = this.daily;
+    if (!d) {
+      this.prepareMimic();
+      return;
+    }
+    if (d.index + 1 >= d.templates.length) {
+      this.renderDailySummary();
+      return;
+    }
+    d.index++;
+    this.openMimicFor(d.templates[d.index]);
+    this.setStatus(`Өдрийн сорил: ${d.index + 1}/${d.templates.length}.`, "default");
+  }
+
+  private renderDailySummary(): void {
+    const d = this.daily;
+    if (!d) return;
+    const visual = $("#resultVisual", this.root);
+    const content = $("#resultContent", this.root);
+    if (!visual || !content) return;
+    document.body.classList.add("has-result");
+    const total = d.results.reduce((sum, r) => sum + r.score, 0);
+    visual.innerHTML = `<div class="placeholder"><span class="glyph" aria-hidden="true">✓</span><strong>Өдрийн 3 дууслаа</strong><span>${esc(d.challenge.date)} · каталог ${esc(d.challenge.catalogVersion)}</span></div>`;
+    content.innerHTML = `
+      <div class="result-meta">
+        <div><h2 class="result-title">Өдрийн 3 дууслаа</h2><p class="result-aliases">${d.templates.length} мем · нийлбэр ${Math.round(total)}</p></div>
+        <div class="score-box"><div class="score-value">${Math.round(total / Math.max(1, d.results.length))}<small>/100</small></div><span class="score-label">дундаж төстэй байдлын оноо</span></div>
+      </div>
+      <ol class="daily-results">${d.templates
+        .map((t) => {
+          const r = d.results.find((x) => x.targetId === t.id);
+          return `<li><span>${esc(t.name)}</span><strong>${r ? `${r.score}/100` : "—"}</strong></li>`;
+        })
+        .join("")}</ol>
+      <div class="button-row">
+        <button class="primary-btn" id="dailyAgain" type="button">Дахин эхлэх</button>
+        <button class="secondary-btn" id="dailyShare" type="button">Линк хуулах</button>
+        <button class="secondary-btn" id="dailyExit2" type="button">Үндсэн горим</button>
+      </div>
+      <div class="tips"><strong>Анхаар:</strong> энэ нь өдрийн сорилын локал дүн; хүний судалгааны Top-1/Top-3 биш.</div>
+    `;
+    $("#dailyAgain", this.root)?.addEventListener("click", () => this.startDaily(d.challenge));
+    $("#dailyShare", this.root)?.addEventListener("click", () => void this.copyDailyLink(challengeUrl(d.challenge)));
+    $("#dailyExit2", this.root)?.addEventListener("click", () => {
+      this.clearDaily();
+      this.setMode("find");
+    });
+    this.renderDailyBar();
+    this.setStatus("Өдрийн 3 дууслаа. Дүнгээ харна уу.", "ok");
   }
 
   private async openDemo(): Promise<void> {
@@ -1002,7 +1168,11 @@ export class MemeMirrorApp {
   }
 
   private setMode(mode: Mode): void {
-    if (mode === this.mode) return;
+    if (mode === this.mode) {
+      if (this.daily) this.clearDaily();
+      return;
+    }
+    this.clearDaily();
     if (this.stream || this.cameraState === "requesting" || this.cameraState === "loading-models") {
       this.stopCamera("Горим солигдсон тул камер унтарлаа.", false);
     }
@@ -1362,6 +1532,12 @@ export class MemeMirrorApp {
     document.body.classList.add("has-result");
     visual.innerHTML = `<img src="${esc(assetUrl(t.image.preview))}" alt="${esc(t.name)} мем" />`;
     const score = best ? Math.round(best.score) : 0;
+    if (this.daily) this.recordDailyResult(m, score);
+    const nextLabel = this.daily
+      ? this.daily.index + 1 >= this.daily.templates.length
+        ? "Дүгнэлт"
+        : `Дараагийн · ${this.daily.index + 2}/${this.daily.templates.length}`
+      : "Өөр мем";
     const at = m.best && m.captureStartedAt ? Math.max(0, Math.min(MIMIC.durationMs / 1000, (m.best.at - m.captureStartedAt) / 1000)) : 0;
     const summary =
       score >= MIMIC.passScore
@@ -1384,8 +1560,9 @@ export class MemeMirrorApp {
       <div class="ordered-steps" id="mimicSteps" hidden></div>
       <div class="button-row">
         <button class="primary-btn" id="mimicRetry" type="button">Дахин дуурайх</button>
-        <button class="secondary-btn" id="mimicNext" type="button">Өөр мем</button>
+        <button class="secondary-btn" id="mimicNext" type="button">${esc(nextLabel)}</button>
         <button class="secondary-btn" id="mimicExport" type="button">PNG татах</button>
+        <button class="secondary-btn" id="mimicExportGif" type="button">GIF татах</button>
         ${webmControl}
         <button class="secondary-btn" id="mimicAttr" type="button">Эх сурвалж</button>
       </div>
@@ -1397,8 +1574,12 @@ export class MemeMirrorApp {
       this.mimic!.phase = "ready";
       this.renderMimicReady();
     });
-    $("#mimicNext", this.root)?.addEventListener("click", () => this.prepareMimic());
+    $("#mimicNext", this.root)?.addEventListener("click", () => {
+      if (this.daily) this.advanceDaily();
+      else this.prepareMimic();
+    });
     $("#mimicExport", this.root)?.addEventListener("click", () => void this.exportPng());
+    $("#mimicExportGif", this.root)?.addEventListener("click", () => void this.exportGif());
     $("#mimicExportWebm", this.root)?.addEventListener("click", () => void this.exportWebm());
     $("#mimicAttr", this.root)?.addEventListener("click", () => this.openAttribution(t));
     this.updateWebmControl();
@@ -2063,7 +2244,7 @@ export class MemeMirrorApp {
       <p><strong>Оноо:</strong> «төстэй байдлын оноо» 0–100 нь каталогийн лавлахтай харагдах шинжийн ойролцоо байдлыг илэрхийлнэ. Энэ нь магадлал эсвэл таны хэн болохын магадлал биш.</p>
       <p><strong>Харагдах байдал:</strong> Хөл харагдахгүй байхад зөвхөн хөлийн хөдөлгөөнөөр ялгарах мем хүчтэй тохирол болохгүй. Ширээний ард суусан хүний хөлийг «буруу» гэж оноохгүй.</p>
       <p><strong>Каталог:</strong> ${counts ? `${fmt(counts.templates)} нийтлэгдсэн лавлах, ${fmt(counts.cameraReady)} камерт бэлэн.` : "индекс ачаалагдаагүй."} Зөвхөн эх сурвалж, лиценз, давхардлын шалгалт, лавлах шинж бүрэн хангасан мөрүүд орно. Эрх нь тодорхойгүй мемийг нийтлэхгүй.</p>
-      <p><strong>Одоогийн хязгаарлалт:</strong> MediaPipe-ийн нэг агшны байрлалаас хөдөлгөөний чиглэлийг мэдэхгүй. Хоёр алхамт дараалсан мемийн логик энэ хувилбарт бүрэн ороогүй. Хоёр хүний горим байхгүй. PNG болон 5 секундын WebM экспорт зөвхөн таны товчны дараа, browser дотор үүснэ; GIF байхгүй.</p>
+      <p><strong>Одоогийн хязгаарлалт:</strong> MediaPipe-ийн нэг агшны байрлалаас хөдөлгөөний чиглэлийг мэдэхгүй. Хоёр алхамт дараалсан мемийн код/тест байгаа ч нийтэлсэн дараалсан эх байхгүй. Хоёр хүний горимд <em>American Gothic</em> загвар байна. PNG, 5 секундын WebM, GIF экспорт зөвхөн таны товчны дараа, browser дотор үүснэ.</p>
       <p><a href="${esc(assetUrl("attribution.html"))}" target="_blank" rel="noopener">Бүх зургийн эх сурвалж, attribution</a> · <a href="${esc(assetUrl("data/catalog-report.json"))}" target="_blank" rel="noopener">Каталогийн бүрэн тайлан (JSON)</a></p>
     `;
     dialog.showModal();
@@ -2079,6 +2260,43 @@ export class MemeMirrorApp {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
+  private async exportGif(): Promise<void> {
+    const m = this.mimic;
+    if (!m?.bestSnapshot) {
+      this.toast("GIF болгох агшин байхгүй байна.");
+      return;
+    }
+    if (this.dailyBusy) {
+      this.toast("Экспорт үүсэж байна. Түр хүлээнэ үү.");
+      return;
+    }
+    this.dailyBusy = true;
+    try {
+      const t = m.target;
+      this.setStatus("GIF кадр үүсгэж байна…", "loading");
+      const result = await buildShortLoop({
+        format: "gif",
+        userSnapshot: m.bestSnapshot,
+        targetImageUrl: assetUrl(t.image.preview),
+        targetName: t.name,
+        targetAuthor: t.attribution.author,
+        targetLicense: t.attribution.license,
+        targetSource: t.attribution.sourceUrl,
+        score: Math.round(m.best?.score ?? 0),
+        showScore: true,
+        showAttribution: true,
+        liveVideo: null,
+      });
+      this.downloadBlob(result.blob, exportFileName(t.id, "gif"));
+      this.setStatus(`GIF татагдлаа · ${formatBytes(result.blob.size)} · ${result.frames ?? 0} кадр.`, "ok");
+    } catch (e) {
+      console.error(e);
+      this.setStatus(`GIF үүсгэхэд алдаа гарлаа: ${(e as Error).message}`, "error");
+    } finally {
+      this.dailyBusy = false;
+    }
   }
 
   private async exportPng(): Promise<void> {

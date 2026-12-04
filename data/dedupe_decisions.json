@@ -94,6 +94,20 @@
    "decision": "different",
    "reason": "Voguing performance vs American Gothic painting; pHash 18, ORB inliers 6, distinct sources.",
    "by": "agent"
+  },
+  {
+   "a": "kamehameha",
+   "b": "american-gothic",
+   "decision": "different",
+   "reason": "Kamehameha cosplay vs Grant Wood American Gothic; pHash 18, ORB inliers 3/21 (слаб), өөр эх.",
+   "by": "agent"
+  },
+  {
+   "a": "air-quotes",
+   "b": "american-gothic",
+   "decision": "different",
+   "reason": "Air Quotes gesture vs American Gothic painting; pHash 16, ORB inliers 4/15 (слаб), өөр эх.",
+   "by": "agent"
   }
  ]
 }

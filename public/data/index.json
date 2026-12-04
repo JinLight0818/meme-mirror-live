@@ -1,20 +1,20 @@
 {
  "schemaVersion": 2,
  "featureModel": "mediapipe-tasks-1.2.3/features-4",
- "generatedAt": "2026-12-03T16:09:09+00:00",
+ "generatedAt": "2026-12-04T02:31:05+00:00",
  "weightsVersion": "signals-1",
- "buildFingerprint": "6554a275d9af4decc636a833e4be70587afa656a7c784859580ed0098745b98f",
+ "buildFingerprint": "c6fba5838b6d5858363ba4d87f3e2a3bf95c5d53db39bb36f8b8216641dd99e9",
  "counts": {
-  "templates": 24,
-  "cameraReady": 24,
-  "verifiedMemeCount": 24,
-  "concepts": 24,
-  "panels": 24,
-  "references": 24,
+  "templates": 25,
+  "cameraReady": 25,
+  "verifiedMemeCount": 25,
+  "concepts": 25,
+  "panels": 26,
+  "references": 25,
   "byCategory": {
    "full_body": 7,
    "hand_face": 6,
-   "head": 8,
+   "head": 9,
    "upper_body": 9
   }
  },
@@ -65,7 +65,7 @@
       "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:AirQuotes.jpg",
       "creditLine": "Toasterb at the English Wikipedia · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2026-12-04"
      },
      "panels": [
       0
@@ -79,7 +79,7 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:AirQuotes.jpg",
     "creditLine": "Toasterb at the English Wikipedia · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-04"
    },
    "rightsBasis": "cc-by-sa",
    "rightsStatus": "cleared",
@@ -92,10 +92,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -103,8 +104,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "air-quotes:primary:panel-1",
+     "id": "air-quotes:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -199,6 +203,238 @@
    "sequenceMode": "none"
   },
   {
+   "id": "american-gothic",
+   "name": "American Gothic",
+   "aliases": [
+    "Grant Wood American Gothic",
+    "Pitchfork Couple"
+   ],
+   "formerIds": [],
+   "conceptId": "american-gothic",
+   "canonicalSource": true,
+   "sourceVariants": [],
+   "family": "american-gothic",
+   "source": "wikimedia-commons",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg",
+   "image": {
+    "preview": "media/american-gothic-fa92d1f0e6d7-720-q84-webp-v2.webp",
+    "thumb": "media/american-gothic-thumb-fa92d1f0e6d7-320-q78-webp-v2.webp",
+    "width": 597,
+    "height": 720,
+    "aspect": 0.8292,
+    "sha256": "cda4752f7f7702cddf84a1aafac2b69a84cecce6113e1cf997e9e78d1f5c96e5"
+   },
+   "references": [
+    {
+     "id": "primary",
+     "label": "бүтэн кадр",
+     "role": "source",
+     "file": "File:Grant Wood - American Gothic - Google Art Project.jpg",
+     "sourceSha256": "fa92d1f0e6d74e2744d1ff237265e27dba99354840c14b3fd1a8d5868b2fb796",
+     "image": {
+      "preview": "media/american-gothic-fa92d1f0e6d7-720-q84-webp-v2.webp",
+      "thumb": "media/american-gothic-thumb-fa92d1f0e6d7-320-q78-webp-v2.webp",
+      "width": 597,
+      "height": 720,
+      "aspect": 0.8292,
+      "sha256": "cda4752f7f7702cddf84a1aafac2b69a84cecce6113e1cf997e9e78d1f5c96e5",
+      "bytes": 66656,
+      "thumbBytes": 10440,
+      "thumbWidth": 265,
+      "thumbHeight": 320
+     },
+     "attribution": {
+      "author": "Grant Wood",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg",
+      "creditLine": "Grant Wood · Public domain · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+      "checkedAt": "2026-12-04"
+     },
+     "panels": [
+      0,
+      1
+     ],
+     "mergedFrom": "american-gothic"
+    }
+   ],
+   "attribution": {
+    "author": "Grant Wood",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg",
+    "creditLine": "Grant Wood · Public domain · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
+    "checkedAt": "2026-12-04"
+   },
+   "rightsBasis": "public-domain",
+   "rightsStatus": "cleared",
+   "categories": [
+    "head"
+   ],
+   "modes": [
+    "find"
+   ],
+   "panelCount": 2,
+   "personCount": 2,
+   "roles": [
+    {
+     "roleId": "man",
+     "label": "эрэгтэй"
+    },
+    {
+     "roleId": "woman",
+     "label": "эмэгтэй"
+    }
+   ],
+   "panels": [
+    {
+     "referenceId": "primary",
+     "referenceIndex": 0,
+     "panelId": "american-gothic:primary:panel-1",
+     "id": "american-gothic:primary:panel-1",
+     "order": 1,
+     "step": 0,
+     "roleId": "man",
+     "actor": "man",
+     "roleIds": [
+      "man"
+     ],
+     "box": [
+      0.05,
+      0.2,
+      0.4,
+      0.42
+     ],
+     "label": "эрэгтэй",
+     "features": {
+      "signals": {
+       "smile": 0.1858,
+       "mouthOpen": 0.09,
+       "browRaise": 0.0035,
+       "eyeOpen": 0.9569,
+       "pucker": 0.05,
+       "frown": 0.0041,
+       "headTilt": 0.0648
+      },
+      "weights": {
+       "smile": 1.2,
+       "mouthOpen": 1.0,
+       "browRaise": 0.7,
+       "eyeOpen": 0.6,
+       "pucker": 0.9,
+       "frown": 0.8,
+       "headTilt": 0.8
+      },
+      "required": [
+       "eyeOpen"
+      ],
+      "coverageMin": 0.4,
+      "similarityMin": 0.56,
+      "quality": 1.0
+     },
+     "featureKey": "american-gothic:primary:0",
+     "sourceSha256": "fa92d1f0e6d74e2744d1ff237265e27dba99354840c14b3fd1a8d5868b2fb796",
+     "jobFingerprint": "b6b512b8bb08f0ab1a25fb0ea7b50e6b3e4911bc2b056f914efb1f387f6a3c56",
+     "featureSha256": "4595d059dcff167ac37614f45fe7ac7953be7f70e9c3491af556d35df0f98cdb",
+     "signalQuality": {
+      "smile": 0.9,
+      "mouthOpen": 1.0,
+      "browRaise": 1.0,
+      "eyeOpen": 1.0,
+      "pucker": 1.0,
+      "frown": 1.0,
+      "headTilt": 1.0
+     },
+     "referenceFaceBox": {
+      "x": 0.2912684679031372,
+      "y": 0.1786157488822937,
+      "w": 0.4398806095123291,
+      "h": 0.4400707483291626
+     },
+     "referenceImageWidth": 758,
+     "referenceImageHeight": 960
+    },
+    {
+     "referenceId": "primary",
+     "referenceIndex": 0,
+     "panelId": "american-gothic:primary:panel-2",
+     "id": "american-gothic:primary:panel-2",
+     "order": 2,
+     "step": 1,
+     "roleId": "woman",
+     "actor": "woman",
+     "roleIds": [
+      "woman"
+     ],
+     "box": [
+      0.52,
+      0.1,
+      0.4,
+      0.45
+     ],
+     "label": "эмэгтэй",
+     "features": {
+      "signals": {
+       "smile": 0.2251,
+       "mouthOpen": 0.5886,
+       "browRaise": 0.0432,
+       "eyeOpen": 0.9732,
+       "pucker": 0.8321,
+       "frown": 0.0001,
+       "headTilt": -0.0351
+      },
+      "weights": {
+       "smile": 1.2,
+       "mouthOpen": 1.0,
+       "browRaise": 0.7,
+       "eyeOpen": 0.6,
+       "pucker": 0.9,
+       "frown": 0.8,
+       "headTilt": 0.8
+      },
+      "required": [
+       "pucker",
+       "mouthOpen"
+      ],
+      "coverageMin": 0.4,
+      "similarityMin": 0.56,
+      "quality": 1.0
+     },
+     "featureKey": "american-gothic:primary:1",
+     "sourceSha256": "fa92d1f0e6d74e2744d1ff237265e27dba99354840c14b3fd1a8d5868b2fb796",
+     "jobFingerprint": "d9081aef13a0598651f8ba9ba20a2e726bb0f2c9705a82b12d6ba5f4f6899108",
+     "featureSha256": "88725dce988cd3fd517d57b3cfd4a1c26c8d49d69b9691e943ade9e8a93a55a1",
+     "signalQuality": {
+      "smile": 0.9,
+      "mouthOpen": 1.0,
+      "browRaise": 1.0,
+      "eyeOpen": 1.0,
+      "pucker": 1.0,
+      "frown": 1.0,
+      "headTilt": 1.0
+     },
+     "referenceFaceBox": {
+      "x": 0.20721419155597687,
+      "y": 0.15838953852653503,
+      "w": 0.4820489138364792,
+      "h": 0.4848187267780304
+     },
+     "referenceImageWidth": 707,
+     "referenceImageHeight": 960
+    }
+   ],
+   "tags": [
+    "head"
+   ],
+   "notes": "Хоёр хүн зэрэгцэн зогсож, ноцтой царайлна; нэг нь сэрээ барина. Хоёр хүний зэрэгцээ байрлалыг тусдаа дүрээр харьцуулна.",
+   "featureModel": "mediapipe-tasks-1.2.3/features-4",
+   "referenceQuality": 1.0,
+   "reviewedBy": "agent",
+   "reviewNotes": "Лиценз, давхардал, MediaPipe лавлагааг автоматаар шалгаж, эх зургийг гараар сонгосон. Хүний бие даасан хяналт хийгдээгүй.",
+   "manualAdjustments": [],
+   "sequenceMode": "none"
+  },
+  {
    "id": "batmanning",
    "name": "Batmanning",
    "aliases": [
@@ -244,7 +480,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:BatmanningStudent.jpg",
       "creditLine": "Oblivion Oceanite · CC BY-SA 3.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2026-12-04"
      },
      "panels": [
       0
@@ -258,7 +494,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:BatmanningStudent.jpg",
     "creditLine": "Oblivion Oceanite · CC BY-SA 3.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-04"
    },
    "rightsBasis": "cc-by-sa",
    "rightsStatus": "cleared",
@@ -270,10 +506,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -281,8 +518,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "batmanning:primary:panel-1",
+     "id": "batmanning:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -402,7 +642,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:BIBI_2024_TV10_cheek_heart.png",
       "creditLine": "K-POPIT 케이팝잇 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2026-12-04"
      },
      "panels": [
       0
@@ -416,7 +656,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:BIBI_2024_TV10_cheek_heart.png",
     "creditLine": "K-POPIT 케이팝잇 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-04"
    },
    "rightsBasis": "cc-by",
    "rightsStatus": "cleared",
@@ -429,10 +669,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -440,8 +681,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "cheek-heart:primary:panel-1",
+     "id": "cheek-heart:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -594,10 +838,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -605,8 +850,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "dab:primary:panel-1",
+     "id": "dab:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -726,7 +974,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Duckface03.jpg",
       "creditLine": "Terry Robinson · CC BY-SA 2.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2026-12-04"
      },
      "panels": [
       0
@@ -740,7 +988,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Duckface03.jpg",
     "creditLine": "Terry Robinson · CC BY-SA 2.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-04"
    },
    "rightsBasis": "cc-by-sa",
    "rightsStatus": "cleared",
@@ -752,10 +1000,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -763,8 +1012,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "duck-face:primary:panel-1",
+     "id": "duck-face:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -886,7 +1138,7 @@
       "licenseUrl": "",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_sticks_his_tongue.jpg",
       "creditLine": "International News Service · Public domain · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2026-12-04"
      },
      "panels": [
       0
@@ -900,7 +1152,7 @@
     "licenseUrl": "",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_sticks_his_tongue.jpg",
     "creditLine": "International News Service · Public domain · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-04"
    },
    "rightsBasis": "public-domain",
    "rightsStatus": "cleared",
@@ -912,10 +1164,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -923,8 +1176,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "einstein-tongue:primary:panel-1",
+     "id": "einstein-tongue:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -1042,7 +1298,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Facepalm.jpg",
       "creditLine": "Vesa Linja-aho · CC BY 3.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2026-12-04"
      },
      "panels": [
       0
@@ -1056,7 +1312,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Facepalm.jpg",
     "creditLine": "Vesa Linja-aho · CC BY 3.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-04"
    },
    "rightsBasis": "cc-by",
    "rightsStatus": "cleared",
@@ -1069,10 +1325,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -1080,8 +1337,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "facepalm:primary:panel-1",
+     "id": "facepalm:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -1206,7 +1466,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kim_Soo-hyun_finger_heart_(2024).jpg",
       "creditLine": "TV10 · CC BY 3.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2026-12-04"
      },
      "panels": [
       0
@@ -1220,7 +1480,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kim_Soo-hyun_finger_heart_(2024).jpg",
     "creditLine": "TV10 · CC BY 3.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-04"
    },
    "rightsBasis": "cc-by",
    "rightsStatus": "cleared",
@@ -1233,10 +1493,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -1244,8 +1505,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "finger-heart:primary:panel-1",
+     "id": "finger-heart:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -1394,10 +1658,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -1405,8 +1670,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "gangnam-style:primary:panel-1",
+     "id": "gangnam-style:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -1520,7 +1788,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:151020_%ED%8A%B8%EC%99%80%EC%9D%B4%EC%8A%A4_-_%EB%8D%B0%EB%B7%94_%EC%87%BC%EC%BC%80%EC%9D%B4%EC%8A%A4_TWICE_-_Debut_Showcase_29.jpg",
       "creditLine": "den_oppa · CC BY 4.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2026-12-04"
      },
      "panels": [
       0
@@ -1534,7 +1802,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:151020_%ED%8A%B8%EC%99%80%EC%9D%B4%EC%8A%A4_-_%EB%8D%B0%EB%B7%94_%EC%87%BC%EC%BC%80%EC%9D%B4%EC%8A%A4_TWICE_-_Debut_Showcase_29.jpg",
     "creditLine": "den_oppa · CC BY 4.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-04"
    },
    "rightsBasis": "cc-by",
    "rightsStatus": "cleared",
@@ -1546,10 +1814,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -1557,8 +1826,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "heart-hands:primary:panel-1",
+     "id": "heart-hands:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -1703,7 +1975,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arat%C3%B3_Andr%C3%A1s.jpg",
       "creditLine": "Eifert János · CC BY-SA 4.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2026-12-04"
      },
      "panels": [
       0
@@ -1717,7 +1989,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arat%C3%B3_Andr%C3%A1s.jpg",
     "creditLine": "Eifert János · CC BY-SA 4.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-04"
    },
    "rightsBasis": "cc-by-sa",
    "rightsStatus": "cleared",
@@ -1729,10 +2001,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -1740,8 +2013,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "hide-the-pain-harold:primary:panel-1",
+     "id": "hide-the-pain-harold:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -1885,10 +2161,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -1896,8 +2173,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "ice-bucket-challenge:primary:panel-1",
+     "id": "ice-bucket-challenge:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -2006,7 +2286,7 @@
       "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:JazzHands.jpg",
       "creditLine": "Toasterb at English Wikipedia · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2026-12-04"
      },
      "panels": [
       0
@@ -2020,7 +2300,7 @@
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:JazzHands.jpg",
     "creditLine": "Toasterb at English Wikipedia · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-04"
    },
    "rightsBasis": "cc-by-sa",
    "rightsStatus": "cleared",
@@ -2032,10 +2312,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -2043,8 +2324,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "jazz-hands:primary:panel-1",
+     "id": "jazz-hands:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -2183,7 +2467,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Destination_Tokyo_2022_(52509329187).jpg",
       "creditLine": "Stéphane Gallay from Laconnex, Switzerland · CC BY 2.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2026-12-04"
      },
      "panels": [
       0
@@ -2197,7 +2481,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Destination_Tokyo_2022_(52509329187).jpg",
     "creditLine": "Stéphane Gallay from Laconnex, Switzerland · CC BY 2.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-04"
    },
    "rightsBasis": "cc-by",
    "rightsStatus": "cleared",
@@ -2210,10 +2494,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -2221,8 +2506,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "jojo-pose:primary:panel-1",
+     "id": "jojo-pose:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -2351,7 +2639,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Comic_World_Taiwan_2007_-_Goku_cosplay_(20070812).jpg",
       "creditLine": "MiNe (sfmine79) · CC BY 2.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2026-12-04"
      },
      "panels": [
       0
@@ -2365,7 +2653,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Comic_World_Taiwan_2007_-_Goku_cosplay_(20070812).jpg",
     "creditLine": "MiNe (sfmine79) · CC BY 2.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-04"
    },
    "rightsBasis": "cc-by",
    "rightsStatus": "cleared",
@@ -2377,10 +2665,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -2388,8 +2677,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "kamehameha:primary:panel-1",
+     "id": "kamehameha:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -2536,10 +2828,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -2547,8 +2840,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "merkel-raute:primary:panel-1",
+     "id": "merkel-raute:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -2675,7 +2971,7 @@
       "licenseUrl": "",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barack_Obama_Mic_Drop_2016.jpg",
       "creditLine": "The White House · Public domain · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2026-12-04"
      },
      "panels": [
       0
@@ -2689,7 +2985,7 @@
     "licenseUrl": "",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barack_Obama_Mic_Drop_2016.jpg",
     "creditLine": "The White House · Public domain · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-04"
    },
    "rightsBasis": "public-domain",
    "rightsStatus": "cleared",
@@ -2701,10 +2997,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -2712,8 +3009,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "mic-drop:primary:panel-1",
+     "id": "mic-drop:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -2856,7 +3156,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nae_Nae_Dance.png",
       "creditLine": "Six Flags Over Texas · CC BY 3.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2026-12-04"
      },
      "panels": [
       0
@@ -2870,7 +3170,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nae_Nae_Dance.png",
     "creditLine": "Six Flags Over Texas · CC BY 3.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-04"
    },
    "rightsBasis": "cc-by",
    "rightsStatus": "cleared",
@@ -2882,10 +3182,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -2893,8 +3194,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "nae-nae:primary:panel-1",
+     "id": "nae-nae:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -3039,10 +3343,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -3050,8 +3355,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "owling:primary:panel-1",
+     "id": "owling:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -3170,7 +3478,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Planking_in_a_bookstore.jpg",
       "creditLine": "Erin! Nekervis · CC BY-SA 2.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2026-12-04"
      },
      "panels": [
       0
@@ -3184,7 +3492,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Planking_in_a_bookstore.jpg",
     "creditLine": "Erin! Nekervis · CC BY-SA 2.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-04"
    },
    "rightsBasis": "cc-by-sa",
    "rightsStatus": "cleared",
@@ -3196,10 +3504,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -3207,8 +3516,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "planking:primary:panel-1",
+     "id": "planking:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -3334,7 +3646,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shrugs.jpg",
       "creditLine": "Peterlocicero · CC BY-SA 4.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2026-12-04"
      },
      "panels": [
       0
@@ -3348,7 +3660,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shrugs.jpg",
     "creditLine": "Peterlocicero · CC BY-SA 4.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-04"
    },
    "rightsBasis": "cc-by-sa",
    "rightsStatus": "cleared",
@@ -3360,10 +3672,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -3371,8 +3684,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "shrug:primary:panel-1",
+     "id": "shrug:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -3508,7 +3824,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gopnik_Fr%C3%A9.jpg",
       "creditLine": "DirtyT123 · CC BY-SA 4.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2026-12-04"
      },
      "panels": [
       0
@@ -3522,7 +3838,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gopnik_Fr%C3%A9.jpg",
     "creditLine": "DirtyT123 · CC BY-SA 4.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-04"
    },
    "rightsBasis": "cc-by-sa",
    "rightsStatus": "cleared",
@@ -3534,10 +3850,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -3545,8 +3862,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "slav-squat:primary:panel-1",
+     "id": "slav-squat:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -3718,10 +4038,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -3729,8 +4050,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "tebowing:primary:panel-1",
+     "id": "tebowing:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -3853,7 +4177,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Festival_Cuir,_La_Paz_-_Bolivia_2025_09.jpg",
       "creditLine": "Ebloom otsuka · CC BY-SA 4.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2026-12-04"
      },
      "panels": [
       0
@@ -3867,7 +4191,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Festival_Cuir,_La_Paz_-_Bolivia_2025_09.jpg",
     "creditLine": "Ebloom otsuka · CC BY-SA 4.0 · preview: шаардлагатай хэмжээнд жижигрүүлж, WebP болгосон.",
-    "checkedAt": "2026-12-03"
+    "checkedAt": "2026-12-04"
    },
    "rightsBasis": "cc-by-sa",
    "rightsStatus": "cleared",
@@ -3879,10 +4203,11 @@
     "mimic"
    ],
    "panelCount": 1,
+   "personCount": 1,
    "roles": [
     {
      "roleId": "primary",
-     "label": "бүтэн кадр"
+     "label": "үндсэн дүр"
     }
    ],
    "panels": [
@@ -3890,8 +4215,11 @@
      "referenceId": "primary",
      "referenceIndex": 0,
      "panelId": "voguing:primary:panel-1",
+     "id": "voguing:primary:panel-1",
      "order": 1,
+     "step": 0,
      "roleId": "primary",
+     "actor": "primary",
      "roleIds": [
       "primary"
      ],
@@ -3959,5 +4287,5 @@
    "sequenceMode": "none"
   }
  ],
- "contentSha256": "788f0f2d51a2bd2ae509a8948e3ad0e2b91c7792b3bc860edc9a6b3f6ed3a4bd"
+ "contentSha256": "3b78322216b31872a8e4a85c0feba6a45b222d054146de7525292c5ba5b9dc82"
 }

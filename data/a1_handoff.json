@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-03T16:09:09+00:00",
+ "generatedAt": "2026-12-04T02:31:05+00:00",
  "featureModel": "mediapipe-tasks-1.2.3/features-4",
  "schemaVersion": 2,
- "buildFingerprint": "6554a275d9af4decc636a833e4be70587afa656a7c784859580ed0098745b98f",
+ "buildFingerprint": "c6fba5838b6d5858363ba4d87f3e2a3bf95c5d53db39bb36f8b8216641dd99e9",
  "accepted": [
   {
    "id": "air-quotes",
@@ -11,6 +11,15 @@
    "references": 1,
    "panels": 1,
    "rightsBasis": "cc-by-sa",
+   "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
+  },
+  {
+   "id": "american-gothic",
+   "name": "American Gothic",
+   "status": "ready",
+   "references": 1,
+   "panels": 2,
+   "rightsBasis": "public-domain",
    "why": "Эрх, файл, давхардал, лавлах шинж бүгд шалгалтад тэнцсэн."
   },
   {
@@ -242,9 +251,9 @@
   }
  ],
  "counts": {
-  "accepted": 24,
+  "accepted": 25,
   "rejected": 1,
-  "verifiedMemeCount": 24,
+  "verifiedMemeCount": 25,
   "poseOnlyReady": 10
  }
 }

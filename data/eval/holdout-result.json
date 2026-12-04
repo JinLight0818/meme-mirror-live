@@ -1,0 +1,305 @@
+{
+  "dataset": "public-photo-holdout-2026-12 (NOT a human imitation study)",
+  "consent": "Public licensed photos; not human recordings and not a human-subject study.",
+  "note": "Each clip is one trial; frames are aggregated by max score per template and are not counted as separate people.",
+  "generatedAt": "2026-12-04T03:02:50.115Z",
+  "featureModel": "mediapipe-tasks-1.2.3/features-4",
+  "overall": {
+    "n": 9,
+    "strictTop1": 0.1111111111111111,
+    "acceptableTop1": 0.1111111111111111,
+    "strictTop3": 0.2222222222222222,
+    "acceptableTop3": 0.2222222222222222
+  },
+  "byCategory": {
+    "upper_body": {
+      "n": 9,
+      "strictTop1": 0.1111111111111111,
+      "acceptableTop1": 0.1111111111111111,
+      "strictTop3": 0.2222222222222222,
+      "acceptableTop3": 0.2222222222222222
+    }
+  },
+  "clips": [
+    {
+      "id": "dab-holdout-soccer",
+      "person": "public-photo-1",
+      "category": "upper_body",
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "frames": 1,
+      "selected": "dab",
+      "acceptable": [
+        "dab"
+      ],
+      "rank": null,
+      "top1": "batmanning",
+      "top3": [
+        "batmanning",
+        "tebowing",
+        "nae-nae"
+      ],
+      "strictTop1": false,
+      "acceptableTop1": false,
+      "strictTop3": false,
+      "acceptableTop3": false,
+      "observed": {
+        "facePresent": false,
+        "bodyVisible": true,
+        "handsInFrame": 0
+      }
+    },
+    {
+      "id": "dab-holdout-christian",
+      "person": "public-photo-2",
+      "category": "upper_body",
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "frames": 1,
+      "selected": "dab",
+      "acceptable": [
+        "dab"
+      ],
+      "rank": 4,
+      "top1": "air-quotes",
+      "top3": [
+        "air-quotes",
+        "batmanning",
+        "cheek-heart"
+      ],
+      "strictTop1": false,
+      "acceptableTop1": false,
+      "strictTop3": false,
+      "acceptableTop3": false,
+      "observed": {
+        "facePresent": false,
+        "bodyVisible": false,
+        "handsInFrame": 0
+      }
+    },
+    {
+      "id": "dab-holdout-fxc17",
+      "person": "public-photo-3",
+      "category": "upper_body",
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "frames": 1,
+      "selected": "dab",
+      "acceptable": [
+        "dab"
+      ],
+      "rank": 9,
+      "top1": "nae-nae",
+      "top3": [
+        "nae-nae",
+        "air-quotes",
+        "ice-bucket-challenge"
+      ],
+      "strictTop1": false,
+      "acceptableTop1": false,
+      "strictTop3": false,
+      "acceptableTop3": false,
+      "observed": {
+        "facePresent": false,
+        "bodyVisible": true,
+        "handsInFrame": 0
+      }
+    },
+    {
+      "id": "gangnam-holdout-psy07",
+      "person": "public-photo-4",
+      "category": "upper_body",
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "frames": 1,
+      "selected": "gangnam-style",
+      "acceptable": [
+        "gangnam-style"
+      ],
+      "rank": null,
+      "top1": "nae-nae",
+      "top3": [
+        "nae-nae",
+        "hide-the-pain-harold",
+        "air-quotes"
+      ],
+      "strictTop1": false,
+      "acceptableTop1": false,
+      "strictTop3": false,
+      "acceptableTop3": false,
+      "observed": {
+        "facePresent": true,
+        "bodyVisible": true,
+        "handsInFrame": 0
+      }
+    },
+    {
+      "id": "gangnam-holdout-psy08",
+      "person": "public-photo-5",
+      "category": "upper_body",
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "frames": 1,
+      "selected": "gangnam-style",
+      "acceptable": [
+        "gangnam-style"
+      ],
+      "rank": 10,
+      "top1": "shrug",
+      "top3": [
+        "shrug",
+        "einstein-tongue",
+        "jazz-hands"
+      ],
+      "strictTop1": false,
+      "acceptableTop1": false,
+      "strictTop3": false,
+      "acceptableTop3": false,
+      "observed": {
+        "facePresent": true,
+        "bodyVisible": true,
+        "handsInFrame": 1
+      }
+    },
+    {
+      "id": "gangnam-holdout-korea",
+      "person": "public-photo-6",
+      "category": "upper_body",
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "frames": 1,
+      "selected": "gangnam-style",
+      "acceptable": [
+        "gangnam-style"
+      ],
+      "rank": 3,
+      "top1": "nae-nae",
+      "top3": [
+        "nae-nae",
+        "kamehameha",
+        "gangnam-style"
+      ],
+      "strictTop1": false,
+      "acceptableTop1": false,
+      "strictTop3": true,
+      "acceptableTop3": true,
+      "observed": {
+        "facePresent": false,
+        "bodyVisible": true,
+        "handsInFrame": 0
+      }
+    },
+    {
+      "id": "ice-holdout-sister",
+      "person": "public-photo-7",
+      "category": "upper_body",
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "frames": 1,
+      "selected": "ice-bucket-challenge",
+      "acceptable": [
+        "ice-bucket-challenge"
+      ],
+      "rank": 9,
+      "top1": "voguing",
+      "top3": [
+        "voguing",
+        "nae-nae",
+        "air-quotes"
+      ],
+      "strictTop1": false,
+      "acceptableTop1": false,
+      "strictTop3": false,
+      "acceptableTop3": false,
+      "observed": {
+        "facePresent": false,
+        "bodyVisible": true,
+        "handsInFrame": 0
+      }
+    },
+    {
+      "id": "ice-holdout-doing",
+      "person": "public-photo-8",
+      "category": "upper_body",
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "frames": 1,
+      "selected": "ice-bucket-challenge",
+      "acceptable": [
+        "ice-bucket-challenge"
+      ],
+      "rank": 8,
+      "top1": "air-quotes",
+      "top3": [
+        "air-quotes",
+        "nae-nae",
+        "planking"
+      ],
+      "strictTop1": false,
+      "acceptableTop1": false,
+      "strictTop3": false,
+      "acceptableTop3": false,
+      "observed": {
+        "facePresent": false,
+        "bodyVisible": true,
+        "handsInFrame": 0
+      }
+    },
+    {
+      "id": "ice-holdout-seth",
+      "person": "public-photo-9",
+      "category": "upper_body",
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "frames": 1,
+      "selected": "ice-bucket-challenge",
+      "acceptable": [
+        "ice-bucket-challenge"
+      ],
+      "rank": 1,
+      "top1": "ice-bucket-challenge",
+      "top3": [
+        "ice-bucket-challenge",
+        "voguing",
+        "air-quotes"
+      ],
+      "strictTop1": true,
+      "acceptableTop1": true,
+      "strictTop3": true,
+      "acceptableTop3": true,
+      "observed": {
+        "facePresent": false,
+        "bodyVisible": true,
+        "handsInFrame": 0
+      }
+    }
+  ],
+  "runtimeErrors": []
+}

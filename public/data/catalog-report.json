@@ -1,39 +1,39 @@
 {
  "reportSchemaVersion": 1,
- "generatedAt": "2026-12-03T16:09:09+00:00",
+ "generatedAt": "2026-12-04T02:31:05+00:00",
  "featureModel": "mediapipe-tasks-1.2.3/features-4",
  "schemaVersion": 2,
  "indexSchemaVersion": 2,
- "buildFingerprint": "6554a275d9af4decc636a833e4be70587afa656a7c784859580ed0098745b98f",
- "contentSha256": "788f0f2d51a2bd2ae509a8948e3ad0e2b91c7792b3bc860edc9a6b3f6ed3a4bd",
+ "buildFingerprint": "c6fba5838b6d5858363ba4d87f3e2a3bf95c5d53db39bb36f8b8216641dd99e9",
+ "contentSha256": "3b78322216b31872a8e4a85c0feba6a45b222d054146de7525292c5ba5b9dc82",
  "target": 1000,
  "counts": {
-  "curatedSources": 25,
-  "preparedTemplates": 25,
-  "preparedRows": 25,
-  "preparedReferences": 25,
-  "downloadedFiles": 25,
-  "dedupedRows": 25,
+  "curatedSources": 26,
+  "preparedTemplates": 26,
+  "preparedRows": 26,
+  "preparedReferences": 26,
+  "downloadedFiles": 26,
+  "dedupedRows": 26,
   "duplicateRowsMerged": 0,
   "reviewBlockedRows": 0,
-  "references": 24,
-  "templates": 24,
-  "verifiedMemeCount": 24,
-  "conceptGroups": 25,
-  "concepts": 24,
+  "references": 25,
+  "templates": 25,
+  "verifiedMemeCount": 25,
+  "conceptGroups": 26,
+  "concepts": 25,
   "poseOnlyReady": 10,
-  "cameraReady": 24,
-  "preparedPanels": 25,
-  "panels": 24,
+  "cameraReady": 25,
+  "preparedPanels": 27,
+  "panels": 26,
   "templatesWithMultipleRefs": 0,
   "candidateRegistry": 100,
   "unresolvedDedupePairs": 0,
   "excluded": 1,
-  "newlyAdded": 18,
+  "newlyAdded": 19,
   "removed": 0,
-  "gapToTarget": 976,
+  "gapToTarget": 975,
   "historicalGap": 994,
-  "gapDelta": -18,
+  "gapDelta": -19,
   "target": 1000
  },
  "definitions": {
@@ -63,9 +63,10 @@
    "owling",
    "tebowing"
   ],
-  "verifiedMemeCount": 24,
+  "verifiedMemeCount": 25,
   "added": [
    "air-quotes",
+   "american-gothic",
    "batmanning",
    "cheek-heart",
    "duck-face",
@@ -85,10 +86,10 @@
    "voguing"
   ],
   "removed": [],
-  "gap": 976,
+  "gap": 975,
   "historicalGap": 994,
-  "gapDelta": -18,
-  "explanation": "Зөрүү -18: нэмэгдсэн 18, хасагдсан 0."
+  "gapDelta": -19,
+  "explanation": "Зөрүү -19: нэмэгдсэн 19, хасагдсан 0."
  },
  "cameraReadyExclusions": [],
  "dedupe": {
@@ -198,6 +199,38 @@
     "reason": "Finger heart is a close-up hand gesture; Nae Nae is a full-body group dance. Different concepts and sources.",
     "by": "agent",
     "reviewedAt": ""
+   },
+   {
+    "a": "t-pose",
+    "b": "american-gothic",
+    "decision": "different",
+    "reason": "T-pose fursuit group vs Grant Wood American Gothic painting; pHash 18, ORB inliers 5, distinct sources.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "voguing",
+    "b": "american-gothic",
+    "decision": "different",
+    "reason": "Voguing performance vs American Gothic painting; pHash 18, ORB inliers 6, distinct sources.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "kamehameha",
+    "b": "american-gothic",
+    "decision": "different",
+    "reason": "Kamehameha cosplay vs Grant Wood American Gothic; pHash 18, ORB inliers 3/21 (слаб), өөр эх.",
+    "by": "agent",
+    "reviewedAt": ""
+   },
+   {
+    "a": "air-quotes",
+    "b": "american-gothic",
+    "decision": "different",
+    "reason": "Air Quotes gesture vs American Gothic painting; pHash 16, ORB inliers 4/15 (слаб), өөр эх.",
+    "by": "agent",
+    "reviewedAt": ""
    }
   ],
   "groups": [
@@ -207,6 +240,22 @@
     "canonicalId": "air-quotes",
     "memberIds": [
      "air-quotes"
+    ],
+    "status": "single",
+    "publishable": true,
+    "canonicalSelection": {
+     "rule": "template-id",
+     "explicit": false,
+     "conceptConflict": false
+    },
+    "variants": []
+   },
+   {
+    "groupId": "american-gothic",
+    "conceptId": "american-gothic",
+    "canonicalId": "american-gothic",
+    "memberIds": [
+     "american-gothic"
     ],
     "status": "single",
     "publishable": true,
@@ -606,6 +655,46 @@
   "reviewPairs": [],
   "decisionsApplied": [
    {
+    "a": "air-quotes",
+    "b": "american-gothic",
+    "decision": "different",
+    "reason": "Air Quotes gesture vs American Gothic painting; pHash 16, ORB inliers 4/15 (слаб), өөр эх.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "kamehameha",
+    "b": "american-gothic",
+    "decision": "different",
+    "reason": "Kamehameha cosplay vs Grant Wood American Gothic; pHash 18, ORB inliers 3/21 (слаб), өөр эх.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "t-pose",
+    "b": "american-gothic",
+    "decision": "different",
+    "reason": "T-pose fursuit group vs Grant Wood American Gothic painting; pHash 18, ORB inliers 5, distinct sources.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
+    "a": "voguing",
+    "b": "american-gothic",
+    "decision": "different",
+    "reason": "Voguing performance vs American Gothic painting; pHash 18, ORB inliers 6, distinct sources.",
+    "by": "agent",
+    "reviewedAt": "",
+    "outcome": "different",
+    "effective": "manual"
+   },
+   {
     "a": "facepalm",
     "b": "batmanning",
     "decision": "different",
@@ -708,10 +797,10 @@
   ],
   "conflicts": [],
   "counts": {
-   "groups": 25,
+   "groups": 26,
    "duplicates": 0,
    "reviewPairs": 0,
-   "decisionsApplied": 10,
+   "decisionsApplied": 14,
    "conflicts": 0,
    "reviewBlockedRows": 0
   }
@@ -738,7 +827,7 @@
  "categories": {
   "full_body": 7,
   "hand_face": 6,
-  "head": 8,
+  "head": 9,
   "upper_body": 9
  },
  "licenses": {
@@ -748,29 +837,16 @@
   "CC BY-SA 2.0": 2,
   "CC BY-SA 3.0": 4,
   "CC BY-SA 4.0": 5,
-  "Public domain": 4
+  "Public domain": 5
  },
- "statement": "24 өвөрмөц, нийтлэх эрх нь шалгагдсан, камерт бэлэн мем индексжсэн; үүний 10 нь зөвхөн позын лавлахтай. 1000-ийн зорилтоос 976 зөрүүтэй. Үлдсэн мөрүүдэд эх сурвалжийн зөвшөөрөл, лиценз, давхардлын шийдвэр эсвэл камерт харагдах шинж дутуу байна.",
- "samples": 4,
- "sampleExcluded": [
-  {
-   "id": "shrug-demo",
-   "reason": "sample-missing",
-   "detail": "File:Felicia Day (52112742811).jpg"
-  },
-  {
-   "id": "cheek-heart-demo",
-   "reason": "sample-missing",
-   "detail": "File:20240809 Sana Minatozaki 湊﨑 紗夏 for PRADA 2024 03.jpg"
-  }
- ],
- "sampleExcludedByReason": {
-  "sample-missing": 2
- },
+ "statement": "25 өвөрмөц, нийтлэх эрх нь шалгагдсан, камерт бэлэн мем индексжсэн; үүний 10 нь зөвхөн позын лавлахтай. 1000-ийн зорилтоос 975 зөрүүтэй. Үлдсэн мөрүүдэд эх сурвалжийн зөвшөөрөл, лиценз, давхардлын шийдвэр эсвэл камерт харагдах шинж дутуу байна.",
+ "samples": 6,
+ "sampleExcluded": [],
+ "sampleExcludedByReason": {},
  "attribution": {
   "page": "public/attribution.html",
-  "cameraReadyRows": 24,
-  "referenceRows": 24,
-  "sampleRows": 4
+  "cameraReadyRows": 25,
+  "referenceRows": 25,
+  "sampleRows": 6
  }
 }

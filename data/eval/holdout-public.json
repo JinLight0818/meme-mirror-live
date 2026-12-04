@@ -1,0 +1,132 @@
+{
+  "dataset": "public-photo-holdout-2026-12 (NOT a human imitation study)",
+  "note": "Nine public, licensed photos of the three confusion-prone actions. None is a curated reference image or a catalog preview. One photo = one trial; this is an action-recognition stress test, not a person-level Top-1/Top-3 study.",
+  "clips": [
+    {
+      "id": "dab-holdout-soccer",
+      "person": "public-photo-1",
+      "category": "upper_body",
+      "selected": "dab",
+      "acceptable": [],
+      "visibleBody": ["head", "hands", "upper_body"],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:High_school_soccer_player_dab_(27660674672).jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/High_school_soccer_player_dab_%2827660674672%29.jpg/1280px-High_school_soccer_player_dab_%2827660674672%29.jpg",
+        "license": "CC BY 2.0",
+        "author": "Hayden Schiff from Cincinnati, USA"
+      }
+    },
+    {
+      "id": "dab-holdout-christian",
+      "person": "public-photo-2",
+      "category": "upper_body",
+      "selected": "dab",
+      "acceptable": [],
+      "visibleBody": ["head", "hands", "upper_body"],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Christian_dabbing.jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/5/54/Christian_dabbing.jpg",
+        "license": "CC BY-SA 4.0",
+        "author": "Dolson94"
+      }
+    },
+    {
+      "id": "dab-holdout-fxc17",
+      "person": "public-photo-3",
+      "category": "upper_body",
+      "selected": "dab",
+      "acceptable": [],
+      "visibleBody": ["head", "hands", "upper_body"],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:FXC17_dab.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/FXC17_dab.jpg/1280px-FXC17_dab.jpg",
+        "license": "CC BY-SA 4.0",
+        "author": "Nicholas Moreau"
+      }
+    },
+    {
+      "id": "gangnam-holdout-psy07",
+      "person": "public-photo-4",
+      "category": "upper_body",
+      "selected": "gangnam-style",
+      "acceptable": [],
+      "visibleBody": ["head", "hands", "upper_body"],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:PSY_EMTV_logo_07_(8198014391).jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/PSY_EMTV_logo_07_%288198014391%29.jpg/1280px-PSY_EMTV_logo_07_%288198014391%29.jpg",
+        "license": "CC BY-SA 2.0",
+        "author": "Korea.net / Korean Culture and Information Service (Jeon Han)"
+      }
+    },
+    {
+      "id": "gangnam-holdout-psy08",
+      "person": "public-photo-5",
+      "category": "upper_body",
+      "selected": "gangnam-style",
+      "acceptable": [],
+      "visibleBody": ["head", "hands", "upper_body"],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:PSY_EMTV_logo_08_(8199106694).jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/PSY_EMTV_logo_08_%288199106694%29.jpg/1280px-PSY_EMTV_logo_08_%288199106694%29.jpg",
+        "license": "CC BY-SA 2.0",
+        "author": "Korea.net / Korean Culture and Information Service (Jeon Han)"
+      }
+    },
+    {
+      "id": "gangnam-holdout-korea",
+      "person": "public-photo-6",
+      "category": "upper_body",
+      "selected": "gangnam-style",
+      "acceptable": [],
+      "visibleBody": ["head", "hands", "upper_body"],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Gangnam_Style_South_Korea.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Gangnam_Style_South_Korea.jpg/1280px-Gangnam_Style_South_Korea.jpg",
+        "license": "Public domain",
+        "author": "Pacific Air Forces"
+      }
+    },
+    {
+      "id": "ice-holdout-sister",
+      "person": "public-photo-7",
+      "category": "upper_body",
+      "selected": "ice-bucket-challenge",
+      "acceptable": [],
+      "visibleBody": ["head", "hands", "upper_body"],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Ice_bucket_challenge_with_sister_1.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Ice_bucket_challenge_with_sister_1.jpg/1280px-Ice_bucket_challenge_with_sister_1.jpg",
+        "license": "CC0",
+        "author": "Mx. Granger"
+      }
+    },
+    {
+      "id": "ice-holdout-doing",
+      "person": "public-photo-8",
+      "category": "upper_body",
+      "selected": "ice-bucket-challenge",
+      "acceptable": [],
+      "visibleBody": ["head", "hands", "upper_body"],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Doing_the_ALS_Ice_Bucket_Challenge_(14927191426).jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Doing_the_ALS_Ice_Bucket_Challenge_%2814927191426%29.jpg/1280px-Doing_the_ALS_Ice_Bucket_Challenge_%2814927191426%29.jpg",
+        "license": "CC BY 2.0",
+        "author": "slgckgc"
+      }
+    },
+    {
+      "id": "ice-holdout-seth",
+      "person": "public-photo-9",
+      "category": "upper_body",
+      "selected": "ice-bucket-challenge",
+      "acceptable": [],
+      "visibleBody": ["head", "hands", "upper_body"],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Seth_Myers_takes_the_ice_bucket_challenge_at_the_66th_Primetime_Emmy_Awards.jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Seth_Myers_takes_the_ice_bucket_challenge_at_the_66th_Primetime_Emmy_Awards.jpg",
+        "license": "Public domain",
+        "author": "VOA News"
+      }
+    }
+  ]
+}

@@ -12,45 +12,52 @@
 
 ## Юу ажиллаж байна
 
-- **Мемээ ол** — камерын урсгалаас нүүр, гар, биеийн байрлалыг гаргаж, каталогийн лавлах шинжтэй харьцуулна. Идэвхтэй мем нь ойролцоо өрсөлдөгчтэйгээ сэгсрэхгүйн тулд тодорхой хугацаанд тогтворжсоны дараа солигдоно. Хажууд нь зураг, нэр, «Яагаад таарсан» гэсэн нэг мөр, `71/100` хэлбэрийн **төстэй байдлын оноо** гарна. Дараагийн хоёр тохирлыг нээж харна.
+- **Мемээ ол** — камерын урсгалаас нүүр, гар, биеийн байрлалыг гаргаж, каталогийн лавлах шинжтэй харьцуулна. Идэвхтэй мем нь ойролцоо өрсөлдөгчтэйгээ сэгсрэхгүйн тулд тодорхой хугацаанд тогтворжсоны дараа солигдоно. Хажууд нь зураг, нэр, «Яагаад таарсан» гэсэн нэг мөр, `78/100` хэлбэрийн **төстэй байдлын оноо** гарна. Дараагийн хоёр тохирлыг нээж харна.
 - **Мемийг дуурай** — нэг мем үзүүлж, «Бэлэн» товчны дараа 3 секундын бэлтгэл, 5 секундын дуурайлт авна. Хамгийн сайн агшин, нэг сайжруулах зөвлөмж, зорилтот мемтэй зэрэгцсэн кадрыг үзүүлнэ. Ойрхон үед нэг мемийг дахин дахин сонгохгүй.
 - **Хоёр хүн** — камерт хоёр хүн байвал тусдаа түр зуурын ID-аар хянаж, хоёр дүртэй `American Gothic` загварыг хоёр талын байрлалтай харьцуулна. Хоёр хүний дүр/panel-ийг зураг дээр тодруулна.
 - **Web Worker** — MediaPipe Face/Hand/Pose inference нь `vision-worker` дотор ажиллана; worker дэмжихгүй/ачаалагдахгүй үед main-thread fallback. UI-ийн тооцоолол, preview FPS хэвээр.
 - **Камергүй турших** — зөвшөөрөлтэй жишээ зургаар эсвэл өөрийн зургаар ижил хайлтын кодыг ажиллуулна. Зураг сервер рүү илгээгдэхгүй.
-- **PNG + WebM экспорт** — PNG нь таны агшин ба зорилтот мемийг нэг зураг болгоно. WebM нь зөвхөн 5 секундын камерын оролдлогыг `MediaRecorder`-оор бодитоор бичнэ; формат/өргөтгөлийг худлаа солихгүй. GIF байхгүй.
+- **PNG + WebM + GIF экспорт** — PNG нэг кадр, WebM нь 5 секундын камерын оролдлогыг `MediaRecorder`-оор, GIF нь A4-ийн жинхэнэ олон кадртай encoder-оор үүснэ. Бүгд зөвхөн таны товчны дараа, browser дотор; формат/өргөтгөлийг худлаа солихгүй.
+- **Өдрийн 3** — өдрийн огноо + каталогийн хувилбараар тодорхойлогддог 3 мем; линкээр хуваалцаж, 3 даалгаврын дараа локал дүн гарна. Энэ нь хүний судалгааны Top-1/Top-3 биш.
 - Камер зөвхөн товчны дараа асна. Микрофон хэзээ ч хүсэхгүй. Таб нуугдах, камер солих, горим солих, «Камер унтраах» үед track, timer, overlay, recorder, түр зураг цэвэрлэгдэнэ. Камер автоматаар дахин асахгүй.
 
 ## Тоонууд (2026-12-04)
 
 | Хэмжигдэхүүн | Утга |
 |---|---:|
-| Камерт бэлэн, нийтэлсэн өөр template ID | **18** |
-| Бэлтгэсэн, эрх нь шалгагдсан загвар | 19 |
-| Нийтэлсэн panel / reference | 19 / 18 |
-| Татсан, шалгасан эх файл | 19 |
+| Камерт бэлэн, нийтэлсэн өөр template ID | **25** |
+| Бэлтгэсэн, эрх нь шалгагдсан загвар | 26 |
+| Нийтэлсэн panel / reference | 26 / 25 |
+| Татсан, шалгасан эх файл | 26 |
 | Давхардал нэгтгэсэн мөр | 0 |
 | Шийдэгдээгүй давхардлын хос | 0 |
 | Imgflip-ийн эрх тодорхойгүй нэр дэвшигч (нийтлээгүй) | 100 |
-| 1000-ийн зорилтоос зөрүү | **982** |
+| 1000-ийн зорилтоос зөрүү | **975** |
 
 Энэ бол **туршилтын хувилбар**. «1000 файл татсан» гэж ажлыг хаа агүй; программ өөрөө `public/data/index.json`, `data/report.json`-оос дээрх тоог гаргадаг. Нийтэлсэн ID:
 
 ```text
-american-gothic, batmanning, cheek-heart, dab, einstein-tongue, facepalm,
-gangnam-style, heart-hands, hide-the-pain-harold, ice-bucket-challenge,
-merkel-raute, mic-drop, owling, planking, shrug, slav-squat, tebowing, voguing
+air-quotes, american-gothic, batmanning, cheek-heart, dab, duck-face,
+einstein-tongue, facepalm, finger-heart, gangnam-style, heart-hands,
+hide-the-pain-harold, ice-bucket-challenge, jazz-hands, jojo-pose, kamehameha,
+merkel-raute, mic-drop, nae-nae, owling, planking, shrug, slav-squat,
+tebowing, voguing
 ```
 
-`t-pose` эх нь эрх, лицензийн шалгалтад тэнцсэн ч fursuit хувцасны full-body pose landmark хангалттай гарсангүй тул **камерт бэлэн тоонд ороогүй**. Хиймэл координат зохиож, худал «бэлэн» гэж тэмдэглээгүй. `hide-the-pain-harold` нь мемын баатар Андраш Аратогийн **өөр, зөвшөөрөлтэй хөрөг**; анхны сток кадр биш гэдгийг `notes`-д бичсэн. `american-gothic` нь public-domain уран зураг бөгөөд хоёр хүний позын загвар.
+A2-ын долоон шинэ ID: `duck-face`, `finger-heart`, `nae-nae`, `kamehameha`, `jojo-pose`, `air-quotes`, `jazz-hands`. Эдгээр нь бүгд индексэд байна. `american-gothic` нь хоёр дүр/хоёр panel-тайгаа хадгалагдсан.
+
+**Тооллын задаргаа:** `cameraReady=25`; үүнээс **танигдсан эх/субъекттой 5** (`american-gothic`, `einstein-tongue`, `hide-the-pain-harold`, `mic-drop`, `tebowing`) ба **зөвхөн поз/үйлдлийн лавлахтай 20**. Эх зургийн эх 2 (`american-gothic`, `einstein-tongue`), мемын субъект/ижил хүний лавлагаа 3. `t-pose` нь pose landmark гарсангүй тул нийтлэгдээгүй. Дэлгэрэнгүй: `data/catalog_breakdown.json`.
+
+`t-pose` эх нь эрх, лицензийн шалгалтад тэнцсэн ч fursuit хувцасны full-body pose landmark хангалттай гарсангүй тул **камерт бэлэн тоонд ороогүй**. Хиймэл координат зохиож, худал «бэлэн» гэж тэмдэглээгүй. `hide-the-pain-harold` нь мемын баатар Андраш Аратогийн **өөр, зөвшөөрөлтэй хөрөг**; анхны сток кадр биш гэдгийг `notes`-д бичсэн. `american-gothic` нь public-domain уран зураг бөгөөд хоёр хүний позын загвар. A1-ийн 7 нэмэлт ID болон American Gothic-ыг нэгтгэсний дараа `cameraReady=25`.
 
 ### Яагаад 1000 болоогүй вэ?
 
 1000 гэдэг нь «1000 файл» биш: ялгаатай ID, батлагдсан эх, ашиглах боломжтой зураг, шийдэгдсэн давхардал, бодит лавлах шинж, нийтлэх үндэслэл бүгд таарсан мем байх ёстой. Одоогийн эх сурвалжийн бодит хязгаар:
 
-- Wikimedia Commons-ийн мем/поз-ын категориуд, 35 source candidate, 19 эх. Ихэнх алдартай мемийн эх зураг нь зохиогчийн эрхтэй, эсвэл зөвхөн fair-use screenshot.
+- Wikimedia Commons-ийн мем/поз-ын категориуд, 35 source candidate, 26 эх. Ихэнх алдартай мемийн эх зураг нь зохиогчийн эрхтэй, эсвэл зөвхөн fair-use screenshot.
 - Imgflip-ийн албан ёсны API зөвхөн 100 загвар буцаадаг; API нь зургийг дахин нийтлэх эрх өгдөггүй. Тэдгээрийг `data/candidates/imgflip_top100.json`-д «эрх тодорхойгүй нэр дэвшигч» болгон хадгалсан, вебт оруулаагүй.
-- A1-ийн нэр илрүүлэлт 2,330 MetaMeme/Imgflip нэр олсон ч эдгээр нь **нэр**; зургийн нийтлэх эрхгүй. 35 эх нэр дэвшигчээс 19 нь эрх/файл/давхардлын шат дамжсаны дараа үлдсэн.
-- Нэг зургийн 30 орчуулга, augmentation, placeholder, зөвхөн линк, эвдэрсэн холбоосыг тооцохгүй. Тиймээс 1000 хүрэхэд шаардлагатай ~982 эхийн **эрх, давхардлын шийдвэр, эсвэл камерт харагдах лавлах шинж** дутуу байна.
+- A1-ийн нэр илрүүлэлт 2,330 MetaMeme/Imgflip нэр олсон ч эдгээр нь **нэр**; зургийн нийтлэх эрхгүй. 35 эх нэр дэвшигчээс 26 нь эрх/файл/давхардлын шат дамжсаны дараа үлдсэн (25 нь нийтлэгдсэн).
+- Нэг зургийн 30 орчуулга, augmentation, placeholder, зөвхөн линк, эвдэрсэн холбоосыг тооцохгүй. Тиймээс 1000 хүрэхэд шаардлагатай ~975 эхийн **эрх, давхардлын шийдвэр, эсвэл камерт харагдах лавлах шинж** дутуу байна.
 - Хуулийн хувьд эргэлзээтэй «public domain» шошгыг автоматаар хүлээж авахгүй. Жишээ нь Commons дээрх Drake Hotline Bling файл «Public domain» гэсэн ч тайлбар нь эрхийг гуравдагч этгээдэд хамааруулж байсан тул **review-needed** болж, каталогт ороогүй.
 
 Илүү их эх нэмэхэд `data/curated_sources.json`-д эх нэмээд `npm run catalog:build` ажиллуулна. 1000 болгохын тулд зөвшөөрөлтэй эх сурвалж эсвэл эрх эзэмшигчийн зөвшөөрөл шаардлагатай.
@@ -134,12 +141,17 @@ npm run catalog:features   # browser extraction only (manifest from build)
 npm run catalog:build -- --skip-fetch   # cached sources/features
 npm run catalog:review     # unresolved dedupe pairs + review page
 npm run catalog:verify     # index, license, preview, attribution, counts
+npm run catalog:breakdown  # cameraReady / known-source / pose-only counts
 npm run catalog:benchmark  # catalog benchmark (optional)
 npm test                   # TypeScript unit tests
 npm run test:python        # Python pipeline tests (35)
 npm run test:e2e           # production build + browser smoke
 node tests/fake-camera-e2e.mjs     # real video path with fake camera
+node tests/worker-e2e.mjs          # worker + forced main-thread fallback
 node tests/two-person-e2e.mjs      # American Gothic scene path
+node tests/daily-gif-e2e.mjs       # A4 daily 3 + real GIF
+npm run test:e2e:all               # browser + fake camera + worker + two-person + daily/GIF
+npm run eval:holdout               # public photo holdout, not human study
 ```
 
 ## Хэрхэн харьцуулдаг вэ
@@ -159,17 +171,31 @@ node tests/two-person-e2e.mjs      # American Gothic scene path
 
 | Шалгалт | Үр дүн |
 |---|---|
-| `npm test` | **126/126 OK**, 1 benchmark тест skip |
-| `npm run test:python` | **35/35 OK** |
-| `catalog:verify` | 18 нийтлэгдсэн мем, 19 panel, license/attribution/preview OK; 982-ын зөрүү warning |
-| Browser E2E | 18 template; demo Merkel **71/100**; mimic **72/100**; 390×844 layout OK; camera cleanup OK |
-| Fake camera live | Merkel-Raute **69/100**; video track live; worker runtime; stop → `srcObject=null` |
-| Two-person E2E | American Gothic **70/100**, `man 78/100`, `woman 62/100`, 2 panel highlight, 2 хүн chip |
-| Web Worker | `vision=worker`, backend CPU, preview 15 FPS, inference 5 FPS, эхний тохирол 0.7 сек (headless fake camera) |
-| WebM | Final fake-camera export: 102,472 байт, EBML `1a45dfa3`; Chrome 157 MediaRecorder, MIME/сэтгэгдэл шалгагдсан |
-| PNG | 752,233 байт, `89504e470d0a1a0a` PNG гарын үсэг; зөвхөн товчны дараа browser дотор |
+| `npm test` | **140 passed**, 1 benchmark skip |
+| `npm run test:python` | **35/35 passed** |
+| `catalog:verify` | 25 мем, 26 panel/25 reference, license/attribution/preview OK; 975 gap warning |
+| `npm run test:e2e` | 25 template; demo Merkel **78/100**, mimic **81/100**, mobile OK, camera cleanup OK |
+| Fake camera live | worker, Merkel-Raute **75/100**; track live, stop → `srcObject=null` |
+| Two-person | American Gothic **70/100** (`man 78`, `woman 62`), 2 highlight, 2 хүн chip |
+| A4 daily | 3/3 tasks, summary, share link; GIF **1,497,420 байт**, `GIF89a` |
+| A5 worker | `vision=worker`, preview **15 FPS**, inference **6 FPS**, input 480px, first match 0.7 сек; `?worker=0` → main-thread |
+| PNG / WebM / GIF | PNG `89504e47`; WebM EBML `1a45dfa3`; GIF `474946383961` |
+| Live Pages | 25 template, 26 panel, 54 asset шалгасан, 0 failure (deploy дараа) |
 
-**Хүний амьд вебкамер/100 хүний сорил хийгдээгүй.** Хүний зөвшөөрөлтэй бичлэг байхгүй тул Top-1/Top-3, ангиллын үр дүнг зохиогоогүй. Бүх баталгаа нь: фото лавлах + browser extraction, fake camera видео, синтетик landmark/sequence/scene тест, file upload scene тест. Хүний дуурайлтын протоколыг тусад нь хийх шаардлагатай.
+### Held-out Dab / Gangnam / Ice confusion
+
+`data/eval/holdout-public.json` нь 9 **нийтийн, зөвшөөрөлтэй** фото; лавлах эсвэл камерын demo биш. Бүгд нэг удаагийн photo-action stress test; хүний судалгаа биш. `data/eval/holdout-result.json`-д бүрэн үр дүн.
+
+| Зорилтот | Клип | Strict Top-1 | Strict Top-3 | Гол андуурсан top-1 |
+|---|---:|---:|---:|---|
+| Dab | 3 | 0/3 | 0/3 | Batmanning, Air Quotes, Nae Nae |
+| Gangnam Style | 3 | 0/3 | 1/3 | Nae Nae, Shrug |
+| Ice Bucket Challenge | 3 | 1/3 | 1/3 | Voguing, Air Quotes |
+| **Нийт** | **9** | **1/9 (11.1%)** | **2/9 (22.2%)** | — |
+
+Энэ нь **сул үр дүн**. Gangnam-ийн 3 фотоас 2 нь улаан киноны шагналын кадр бөгөөд морь унах поз биш; Dab-ийн зарим кадрт хүн жижиг/групп байна. Харагдах үйлдэлтэй 5 фото дээр ч Top-1 1/5, Top-3 2/5. Шалтгаан: нэг агшны `armRaise/handAcrossChest/palmOpen` шинж нь Air Quotes, Nae Nae, Batmanning, Voguing-той давхцаж байна. Үүнийг 3×5 хүний сорил гэж нэрлэхгүй.
+
+**3 хүн × 5 мем хүний сорил хийгдээгүй.** `data/eval/local/`-д зөвшөөрөлтэй хүний бичлэг байхгүй; зөвхөн нийтийн holdout фото байна. Top-1/Top-3-ыг зохиогоогүй.
 
 ## GitHub Pages
 
@@ -185,11 +211,11 @@ node tests/two-person-e2e.mjs      # American Gothic scene path
 
 ## Хязгаарлалт
 
-1. **Каталог 18** — 1000 биш; яг 982 зөрүү. Шалтгааныг дээрх ба `data/report.json`-оос харна.
+1. **Каталог 25** — 1000 биш; яг 975 зөрүү. Шалтгааныг дээрх ба `data/report.json`-оос харна.
 2. **Дараалсан хоёр алхамт нийтлэгдсэн мем байхгүй** — `SequenceRecognizer` код/тест байгаа ч бодит эх ороогүй; UI hook идэвхгүй.
 3. **Хоёр хүн** — зөвхөн `American Gothic`; хоёр хүний биеийн pose биш, нүүр/толгойн шинжээр; биеийн бүтэн relational геометрийг бодит хүний хоёр хүнээр туршаагүй.
 4. **Нэг агшин** — байрлал өөрчлөгдөж байгаа эсэхийг таахгүй; хөдөлгөөний чиглэл, хурд, эргэлтийг оноодоггүй.
-5. **WebM** — зөвхөн Chrome/MediaRecorder дэмжсэн орчинд; Safari-д PNG fallback. GIF байхгүй.
+5. **GIF/WebM** — GIF нь бодит олон кадртай; WebM зөвхөн MediaRecorder дэмжсэн орчинд; Safari-д PNG/GIF fallback.
 6. **Worker** — MediaPipe worker, search/stabilizer main thread; хурд нь төхөөрөмжөөс хамаарна. Headless хэмжилт нь утасны FPS биш.
 7. **Бодит төхөөрөмж** — iPhone/Safari, Android камер, өөр гэрэл/зай/хувцасны сорил хийгдээгүй.
 8. **t-pose** — fursuit эхээс pose landmark гарсангүй тул хасагдсан. `planking` одоо бодит bookstore эхээр бэлэн.

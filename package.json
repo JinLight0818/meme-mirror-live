@@ -13,9 +13,8 @@
     "test:catalog": "python3 python/verify_catalog.py",
     "test:python": "python3 -m unittest discover -s python/tests -v",
     "test:e2e": "node tests/browser-smoke.mjs",
-    "test:e2e:all": "node tests/browser-smoke.mjs && node tests/fake-camera-e2e.mjs && node tests/runtime-e2e.mjs && node tests/two-person-e2e.mjs",
+    "test:e2e:all": "node tests/browser-smoke.mjs && node tests/fake-camera-e2e.mjs && node tests/worker-e2e.mjs && node tests/two-person-e2e.mjs && node tests/daily-gif-e2e.mjs",
     "test:e2e:camera": "node tests/fake-camera-e2e.mjs",
-    "test:e2e:runtime": "node tests/runtime-e2e.mjs",
     "test:e2e:two-person": "node tests/two-person-e2e.mjs",
     "test:pages": "node tests/live-pages-check.mjs",
     "test:load-budget": "node tests/load-budget.mjs",
@@ -27,7 +26,11 @@
     "catalog:diagnose:planking": "node scripts/planking-diagnose.mjs",
     "catalog:benchmark": "python3 python/benchmark_catalog.py",
     "assets": "node scripts/prepare-assets.mjs",
-    "eval:mimic": "node scripts/evaluate-mimic.mjs"
+    "eval:mimic": "node scripts/evaluate-mimic.mjs",
+    "catalog:breakdown": "python3 python/catalog_breakdown.py",
+    "test:e2e:daily-gif": "node tests/daily-gif-e2e.mjs",
+    "test:e2e:worker": "node tests/worker-e2e.mjs",
+    "eval:holdout": "node scripts/fetch-holdout.mjs && node scripts/evaluate-mimic.mjs --manifest data/eval/local/holdout-local.json --consent-confirmed --out data/eval/holdout-result.json"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^1.2.3"
