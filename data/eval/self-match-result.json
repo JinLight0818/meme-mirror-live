@@ -1,0 +1,419 @@
+{
+  "dataset": "catalog-self-match: reference previews through the app pipeline",
+  "consent": "Catalog's own licensed reference previews; not a human-subject test.",
+  "note": "One reference = one trial. Ranks are over templates (best score per template).",
+  "generatedAt": "2026-12-04T11:53:46.846Z",
+  "featureModel": "mediapipe-tasks-1.2.3/features-4",
+  "buildFingerprint": "c6fba5838b6d5858363ba4d87f3e2a3bf95c5d53db39bb36f8b8216641dd99e9",
+  "contentSha256": "3b78322216b31872a8e4a85c0feba6a45b222d054146de7525292c5ba5b9dc82",
+  "overall": {
+    "n": 25,
+    "top1": 10,
+    "top3": 12,
+    "top1Rate": 0.4,
+    "top3Rate": 0.48
+  },
+  "rows": [
+    {
+      "templateId": "air-quotes",
+      "referenceId": "primary",
+      "rank": 1,
+      "top1": "air-quotes",
+      "top1Score": 86,
+      "selfScore": 86,
+      "top1Hit": true,
+      "top3Hit": true,
+      "observed": {
+        "facePresent": true,
+        "bodyVisible": true,
+        "handsInFrame": 2,
+        "faceCount": 1
+      }
+    },
+    {
+      "templateId": "american-gothic",
+      "referenceId": "primary",
+      "rank": null,
+      "top1": "hide-the-pain-harold",
+      "top1Score": 56,
+      "selfScore": null,
+      "top1Hit": false,
+      "top3Hit": false,
+      "observed": {
+        "facePresent": true,
+        "bodyVisible": true,
+        "handsInFrame": 0,
+        "faceCount": 1
+      }
+    },
+    {
+      "templateId": "batmanning",
+      "referenceId": "primary",
+      "rank": 1,
+      "top1": "batmanning",
+      "top1Score": 92,
+      "selfScore": 92,
+      "top1Hit": true,
+      "top3Hit": true,
+      "observed": {
+        "facePresent": false,
+        "bodyVisible": true,
+        "handsInFrame": 0,
+        "faceCount": 0
+      }
+    },
+    {
+      "templateId": "cheek-heart",
+      "referenceId": "primary",
+      "rank": 1,
+      "top1": "cheek-heart",
+      "top1Score": 76,
+      "selfScore": 76,
+      "top1Hit": true,
+      "top3Hit": true,
+      "observed": {
+        "facePresent": true,
+        "bodyVisible": true,
+        "handsInFrame": 1,
+        "faceCount": 1
+      }
+    },
+    {
+      "templateId": "dab",
+      "referenceId": "primary",
+      "rank": 5,
+      "top1": "batmanning",
+      "top1Score": 63,
+      "selfScore": 38,
+      "top1Hit": false,
+      "top3Hit": false,
+      "observed": {
+        "facePresent": false,
+        "bodyVisible": true,
+        "handsInFrame": 0,
+        "faceCount": 0
+      }
+    },
+    {
+      "templateId": "duck-face",
+      "referenceId": "primary",
+      "rank": 1,
+      "top1": "duck-face",
+      "top1Score": 72,
+      "selfScore": 72,
+      "top1Hit": true,
+      "top3Hit": true,
+      "observed": {
+        "facePresent": true,
+        "bodyVisible": true,
+        "handsInFrame": 0,
+        "faceCount": 1
+      }
+    },
+    {
+      "templateId": "einstein-tongue",
+      "referenceId": "primary",
+      "rank": 1,
+      "top1": "einstein-tongue",
+      "top1Score": 90,
+      "selfScore": 90,
+      "top1Hit": true,
+      "top3Hit": true,
+      "observed": {
+        "facePresent": true,
+        "bodyVisible": false,
+        "handsInFrame": 0,
+        "faceCount": 2
+      }
+    },
+    {
+      "templateId": "facepalm",
+      "referenceId": "primary",
+      "rank": null,
+      "top1": "slav-squat",
+      "top1Score": 60,
+      "selfScore": null,
+      "top1Hit": false,
+      "top3Hit": false,
+      "observed": {
+        "facePresent": false,
+        "bodyVisible": true,
+        "handsInFrame": 0,
+        "faceCount": 0
+      }
+    },
+    {
+      "templateId": "finger-heart",
+      "referenceId": "primary",
+      "rank": null,
+      "top1": "shrug",
+      "top1Score": 61,
+      "selfScore": null,
+      "top1Hit": false,
+      "top3Hit": false,
+      "observed": {
+        "facePresent": true,
+        "bodyVisible": true,
+        "handsInFrame": 1,
+        "faceCount": 1
+      }
+    },
+    {
+      "templateId": "gangnam-style",
+      "referenceId": "primary",
+      "rank": 1,
+      "top1": "gangnam-style",
+      "top1Score": 67,
+      "selfScore": 67,
+      "top1Hit": true,
+      "top3Hit": true,
+      "observed": {
+        "facePresent": false,
+        "bodyVisible": true,
+        "handsInFrame": 0,
+        "faceCount": 0
+      }
+    },
+    {
+      "templateId": "heart-hands",
+      "referenceId": "primary",
+      "rank": null,
+      "top1": "einstein-tongue",
+      "top1Score": 58,
+      "selfScore": null,
+      "top1Hit": false,
+      "top3Hit": false,
+      "observed": {
+        "facePresent": true,
+        "bodyVisible": true,
+        "handsInFrame": 1,
+        "faceCount": 1
+      }
+    },
+    {
+      "templateId": "hide-the-pain-harold",
+      "referenceId": "primary",
+      "rank": 1,
+      "top1": "hide-the-pain-harold",
+      "top1Score": 98,
+      "selfScore": 98,
+      "top1Hit": true,
+      "top3Hit": true,
+      "observed": {
+        "facePresent": true,
+        "bodyVisible": true,
+        "handsInFrame": 0,
+        "faceCount": 1
+      }
+    },
+    {
+      "templateId": "ice-bucket-challenge",
+      "referenceId": "primary",
+      "rank": null,
+      "top1": "air-quotes",
+      "top1Score": 0,
+      "selfScore": null,
+      "top1Hit": false,
+      "top3Hit": false,
+      "observed": {
+        "facePresent": false,
+        "bodyVisible": false,
+        "handsInFrame": 0,
+        "faceCount": 0
+      }
+    },
+    {
+      "templateId": "jazz-hands",
+      "referenceId": "primary",
+      "rank": 5,
+      "top1": "air-quotes",
+      "top1Score": 69,
+      "selfScore": 32,
+      "top1Hit": false,
+      "top3Hit": false,
+      "observed": {
+        "facePresent": true,
+        "bodyVisible": true,
+        "handsInFrame": 0,
+        "faceCount": 1
+      }
+    },
+    {
+      "templateId": "jojo-pose",
+      "referenceId": "primary",
+      "rank": null,
+      "top1": "gangnam-style",
+      "top1Score": 63,
+      "selfScore": null,
+      "top1Hit": false,
+      "top3Hit": false,
+      "observed": {
+        "facePresent": false,
+        "bodyVisible": true,
+        "handsInFrame": 0,
+        "faceCount": 0
+      }
+    },
+    {
+      "templateId": "kamehameha",
+      "referenceId": "primary",
+      "rank": 3,
+      "top1": "dab",
+      "top1Score": 70,
+      "selfScore": 55,
+      "top1Hit": false,
+      "top3Hit": true,
+      "observed": {
+        "facePresent": false,
+        "bodyVisible": true,
+        "handsInFrame": 0,
+        "faceCount": 0
+      }
+    },
+    {
+      "templateId": "merkel-raute",
+      "referenceId": "primary",
+      "rank": 10,
+      "top1": "air-quotes",
+      "top1Score": 79,
+      "selfScore": 29,
+      "top1Hit": false,
+      "top3Hit": false,
+      "observed": {
+        "facePresent": true,
+        "bodyVisible": true,
+        "handsInFrame": 1,
+        "faceCount": 1
+      }
+    },
+    {
+      "templateId": "mic-drop",
+      "referenceId": "primary",
+      "rank": 1,
+      "top1": "mic-drop",
+      "top1Score": 65,
+      "selfScore": 65,
+      "top1Hit": true,
+      "top3Hit": true,
+      "observed": {
+        "facePresent": true,
+        "bodyVisible": true,
+        "handsInFrame": 1,
+        "faceCount": 1
+      }
+    },
+    {
+      "templateId": "nae-nae",
+      "referenceId": "primary",
+      "rank": 4,
+      "top1": "ice-bucket-challenge",
+      "top1Score": 54,
+      "selfScore": 28,
+      "top1Hit": false,
+      "top3Hit": false,
+      "observed": {
+        "facePresent": false,
+        "bodyVisible": true,
+        "handsInFrame": 0,
+        "faceCount": 0
+      }
+    },
+    {
+      "templateId": "owling",
+      "referenceId": "primary",
+      "rank": 4,
+      "top1": "slav-squat",
+      "top1Score": 60,
+      "selfScore": 23,
+      "top1Hit": false,
+      "top3Hit": false,
+      "observed": {
+        "facePresent": false,
+        "bodyVisible": true,
+        "handsInFrame": 0,
+        "faceCount": 0
+      }
+    },
+    {
+      "templateId": "planking",
+      "referenceId": "primary",
+      "rank": null,
+      "top1": "voguing",
+      "top1Score": 50,
+      "selfScore": null,
+      "top1Hit": false,
+      "top3Hit": false,
+      "observed": {
+        "facePresent": false,
+        "bodyVisible": true,
+        "handsInFrame": 0,
+        "faceCount": 0
+      }
+    },
+    {
+      "templateId": "shrug",
+      "referenceId": "primary",
+      "rank": 1,
+      "top1": "shrug",
+      "top1Score": 85,
+      "selfScore": 85,
+      "top1Hit": true,
+      "top3Hit": true,
+      "observed": {
+        "facePresent": true,
+        "bodyVisible": true,
+        "handsInFrame": 2,
+        "faceCount": 1
+      }
+    },
+    {
+      "templateId": "slav-squat",
+      "referenceId": "primary",
+      "rank": 1,
+      "top1": "slav-squat",
+      "top1Score": 77,
+      "selfScore": 77,
+      "top1Hit": true,
+      "top3Hit": true,
+      "observed": {
+        "facePresent": true,
+        "bodyVisible": true,
+        "handsInFrame": 0,
+        "faceCount": 1
+      }
+    },
+    {
+      "templateId": "tebowing",
+      "referenceId": "primary",
+      "rank": 5,
+      "top1": "owling",
+      "top1Score": 90,
+      "selfScore": 49,
+      "top1Hit": false,
+      "top3Hit": false,
+      "observed": {
+        "facePresent": false,
+        "bodyVisible": true,
+        "handsInFrame": 0,
+        "faceCount": 0
+      }
+    },
+    {
+      "templateId": "voguing",
+      "referenceId": "primary",
+      "rank": 2,
+      "top1": "dab",
+      "top1Score": 63,
+      "selfScore": 57,
+      "top1Hit": false,
+      "top3Hit": true,
+      "observed": {
+        "facePresent": false,
+        "bodyVisible": true,
+        "handsInFrame": 0,
+        "faceCount": 0
+      }
+    }
+  ],
+  "runtimeErrors": []
+}

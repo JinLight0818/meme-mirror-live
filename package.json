@@ -27,6 +27,8 @@
     "catalog:benchmark": "python3 python/benchmark_catalog.py",
     "assets": "node scripts/prepare-assets.mjs",
     "eval:mimic": "node scripts/evaluate-mimic.mjs",
+    "eval:self-match": "node scripts/self-match.mjs --out data/eval/self-match-result.json",
+    "measure:live": "node scripts/measure-live.mjs",
     "catalog:breakdown": "python3 python/catalog_breakdown.py",
     "test:e2e:daily-gif": "node tests/daily-gif-e2e.mjs",
     "test:e2e:worker": "node tests/worker-e2e.mjs",
