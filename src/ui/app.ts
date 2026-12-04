@@ -688,6 +688,9 @@ export class MemeMirrorApp {
       cameraState: this.cameraState,
       visionMode: this.runtime?.activeMode ?? null,
       backend: this.runtime?.activeDelegate ?? null,
+      // backend=CPU with gpuRequested=true means the GPU delegate failed; warnings says why.
+      gpuRequested: !window.location.search.includes("cpu=1"),
+      warnings: this.runtime?.warnings ?? [],
       handsModel: this.runtime?.hasHands ?? false,
       workerSupported: typeof Worker !== "undefined",
       sessionId: this.sessionId,
@@ -861,7 +864,6 @@ export class MemeMirrorApp {
     this.lastObservation = null;
     this.lastRenderedResultKey = "";
     this.lastStatusText = "";
-    this.inferInterval = DETECTION.intervalMs;
     this.setStatus("Камерын зөвшөөрөл асууж байна…", "loading", true);
     this.renderCameraState();
     this.updateCameraControls();
