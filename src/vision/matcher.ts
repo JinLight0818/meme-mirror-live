@@ -35,6 +35,14 @@ const HAND_ZONE_KEYS: SignalKey[] = [
   "handNose",
 ];
 
+/**
+ * E1: an upright-posture reference near zero is matched by almost any upright
+ * body, so it is not evidence. Without this, nae-nae (reference: upright) won
+ * upright holdout photos on torsoAngle, lean and handsOnHips alone.
+ */
+const NEUTRAL_POSTURE_KEYS: SignalKey[] = ["torsoAngle", "lean", "handsOnHips"];
+const NEUTRAL_POSTURE_EPS = 0.05;
+
 function toleranceOf(key: SignalKey): number {
   return SIGNALS[key]?.tolerance ?? 0.4;
 }
@@ -71,6 +79,7 @@ export function scorePanel(
     if (ignoreLowerBody && !required.has(key) && (LOWER_BODY_SIGNALS as readonly SignalKey[]).includes(key)) {
       continue;
     }
+    if (NEUTRAL_POSTURE_KEYS.includes(key) && Math.abs(reference) <= NEUTRAL_POSTURE_EPS && !required.has(key)) continue;
     totalWeight += weight;
     if (!availableSignal(observed, qualities, key)) {
       if (required.has(key)) missingRequired.push(key);
