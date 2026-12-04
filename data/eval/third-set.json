@@ -1,0 +1,1760 @@
+{
+  "dataset": "third-set-commons-2026-12 (locked image holdout; no recognition run)",
+  "note": "Public licensed photos; not a human-subject study. Compare against the frozen known references and do not use for tuning.",
+  "baselineCommit": "3b8d6c3951569b618e660e9dbff2d50d7b98732f",
+  "comparison": {
+    "algorithm": "32x32 grayscale DCT pHash, low 8x8 median excluding DC, with horizontal mirrors and 90/75/55 percent center crops and mirrored crops",
+    "threshold": 8,
+    "curated": [
+      {
+        "id": "merkel-raute",
+        "file": "File:Christine Lagarde at Albright Institute public forum.jpg",
+        "sha256": "0d56671ae28568d0be1b6ea2532c7540577aced32e188c99b103bd766d66defc",
+        "phashes": {
+          "full": "bdfa04fac12638c5",
+          "full_mirror": "0f60ae50eb8c92ef",
+          "crop90": "b54b34fe41a73845",
+          "crop90_mirror": "17e18e14eb0c92ef",
+          "crop75": "be41aad443f7380d",
+          "crop75_mirror": "14eb007ee95d92a7",
+          "crop55": "d946e1946bc7382d",
+          "crop55_mirror": "73ec493ec16c9287"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Christine_Lagarde_at_Albright_Institute_public_forum.jpg/1920px-Christine_Lagarde_at_Albright_Institute_public_forum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "ice-bucket-challenge",
+        "file": "File:Soldier takes ALS bucket challenge after deployment to honor dad’s memory 150123-A-DS387-054.jpg",
+        "sha256": "d9fe788c318d84972d2ee2e5ebbc2d8c4995c4c894aa7de4a87d49bbffc1d4b7",
+        "phashes": {
+          "full": "1e1c35b1d71ba11b",
+          "full_mirror": "34b69f0b79910bb1",
+          "crop90": "fefd15a1d30b010b",
+          "crop90_mirror": "5457bf0b79a10b31",
+          "crop75": "40d12323cb4badbf",
+          "crop75_mirror": "ee7b898961e10f15",
+          "crop55": "252b1bb7c86c945d",
+          "crop55_mirror": "8f91311d62461ef7"
+        },
+        "image": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Soldier_takes_ALS_bucket_challenge_after_deployment_to_honor_dad%E2%80%99s_memory_150123-A-DS387-054.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      {
+        "id": "planking",
+        "file": "File:Planking in a bookstore.jpg",
+        "sha256": "200efce595ff1e2ca87bac7cd6827c931dda2527f77447b7b361c945eda8d3ec",
+        "phashes": {
+          "full": "7271ece053c4e987",
+          "full_mirror": "dadb468aa96e4329",
+          "crop90": "7233c48433cce99f",
+          "crop90_mirror": "ca996e2ab9664b25",
+          "crop75": "60318ccc7bcce1db",
+          "crop75_mirror": "ea9b2666d1664b31",
+          "crop55": "8d21d94cf38e84bb",
+          "crop55_mirror": "278f73e659246e11"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Planking_in_a_bookstore.jpg/1920px-Planking_in_a_bookstore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "tebowing",
+        "file": "File:Tim Tebow Tebowing.jpg",
+        "sha256": "d7558f72393eacc0fa6fb99844396fd96bc5e5a31c3a00d1456c780d68fa27c3",
+        "phashes": {
+          "full": "cc34730ef6d85925",
+          "full_mirror": "669ed9240c72b38f",
+          "crop90": "8933738ef6d81925",
+          "crop90_mirror": "2399d9245c72b38f",
+          "crop75": "233bf34edc483925",
+          "crop75_mirror": "1991596556c3978f",
+          "crop55": "66a548cc9c21fd37",
+          "crop55_mirror": "cc0de066368b579d"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Tim_Tebow_Tebowing.jpg/1920px-Tim_Tebow_Tebowing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "owling",
+        "file": "File:Owling man RH.jpg",
+        "sha256": "3c33c411b2e0d050eff9c6d47f5cbb8396deb50d37a6b2f08ab22d71cd6fc890",
+        "phashes": {
+          "full": "c9762c4be99098eb",
+          "full_mirror": "67dc96e9433a3261",
+          "crop90": "6d773c4ba190d88b",
+          "crop90_mirror": "e7dc96e10b3a7221",
+          "crop75": "2dfbb00bc390da8b",
+          "crop75_mirror": "87d99ea16b3a7025",
+          "crop55": "2dcdca1ecd50c82f",
+          "crop55_mirror": "876760b565fa6285"
+        },
+        "image": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Owling_man_RH.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      {
+        "id": "dab",
+        "file": "File:Awesome Con DC 2018 (41261069231).jpg",
+        "sha256": "469742750ba27d2facf0326db44f4dabb008b3419741249b44d9fbdd749ace53",
+        "phashes": {
+          "full": "386382cf73329b1d",
+          "full_mirror": "d2d92065d99831f7",
+          "crop90": "58678ace73320b5d",
+          "crop90_mirror": "d0cd2464d998b1f7",
+          "crop75": "4c670e8cf1221dfd",
+          "crop75_mirror": "e64d24265b88b757",
+          "crop55": "c8c693d82172fd8d",
+          "crop55_mirror": "62ac39728bd85727"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Awesome_Con_DC_2018_%2841261069231%29.jpg/1920px-Awesome_Con_DC_2018_%2841261069231%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "gangnam-style",
+        "file": "File:Nasa gangnam style.jpg",
+        "sha256": "b2db75d790f44aeb66b75f526aec87f296b5a435c270de779a03f2ced42fa72d",
+        "phashes": {
+          "full": "1676740623b99b4f",
+          "full_mirror": "b4dd5eac891331c5",
+          "crop90": "0a67e5072399996f",
+          "crop90_mirror": "b44d5f8d89533345",
+          "crop75": "a025615d73d98dc7",
+          "crop75_mirror": "000dcbf5d9733745",
+          "crop55": "05a9abc8c9c99dc7",
+          "crop55_mirror": "af0741627163376d"
+        },
+        "image": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Nasa_gangnam_style.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      {
+        "id": "einstein-tongue",
+        "file": "File:Albert Einstein sticks his tongue.jpg",
+        "sha256": "3bf44cbf97a18ffde5ca6b1a6ea7e400e79f48c8917d3fa5a0b2ba527ac2cb01",
+        "phashes": {
+          "full": "35cb36acd01e4be1",
+          "full_mirror": "9f619c067ab4e14b",
+          "crop90": "35ce3684d07e2be1",
+          "crop90_mirror": "9f649c2e7ad4814b",
+          "crop75": "937cda3448faad81",
+          "crop75_mirror": "39eef09ee250072b",
+          "crop55": "abd06c12fd82b54b",
+          "crop55_mirror": "41fac6b857281fe1"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Albert_Einstein_sticks_his_tongue.jpg/1920px-Albert_Einstein_sticks_his_tongue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "facepalm",
+        "file": "File:Facepalm.jpg",
+        "sha256": "f01ade2d972f693e232ecea6cad22f5d259121982b6a6b9779af36f1da77487c",
+        "phashes": {
+          "full": "90d92969f953a785",
+          "full_mirror": "387383c353f80d2f",
+          "crop90": "394b6969e95286b5",
+          "crop90_mirror": "93e1c3c303f82c3f",
+          "crop75": "b6a9a5e9c3561615",
+          "crop75_mirror": "1c030f4b28f8bcbf",
+          "crop55": "0b56894608fafe3d",
+          "crop55_mirror": "e1fc27cc72505457"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Facepalm.jpg/1920px-Facepalm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "mic-drop",
+        "file": "File:Barack Obama Mic Drop 2016.jpg",
+        "sha256": "448fadda1c8d000ec44253ad7a77b112e68064e578a6702f7c1ec19315eeb9e0",
+        "phashes": {
+          "full": "59c436384d3bc38f",
+          "full_mirror": "f36c9c9267916925",
+          "crop90": "49c4a631cdf3c30f",
+          "crop90_mirror": "d36c1c93675169a5",
+          "crop75": "654696b14dc3c31f",
+          "crop75_mirror": "c1ec3c1b674169b5",
+          "crop55": "2cd2d491adcd033f",
+          "crop55_mirror": "8778763b07652995"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Barack_Obama_Mic_Drop_2016.jpg/1920px-Barack_Obama_Mic_Drop_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "t-pose",
+        "file": "File:Fursuiters in T-Pose (48499221942) (cropped).jpg",
+        "sha256": "13d0d0572a012f243db43e10ea239429f141ae1d195f6eb3a47fb63b21f3dfcc",
+        "phashes": {
+          "full": "9cb19a7a68c74731",
+          "full_mirror": "371d30d0c26d6d9b",
+          "crop90": "5db3986a29c74731",
+          "crop90_mirror": "771970c08365ed9b",
+          "crop75": "ae92aa2a2dcf4731",
+          "crop75_mirror": "26780ac28f65ed9b",
+          "crop55": "1315ab65a55e0fb1",
+          "crop55_mirror": "a1bf018e0ff4a51b"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Fursuiters_in_T-Pose_%2848499221942%29_%28cropped%29.jpg/1920px-Fursuiters_in_T-Pose_%2848499221942%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "slav-squat",
+        "file": "File:Gopnik Fré.jpg",
+        "sha256": "1d286a8fbdc3ab46e8dd596edce3ad1362a00cdab75a48075696efa21939aba1",
+        "phashes": {
+          "full": "13ebad149363b4a5",
+          "full_mirror": "b95105be39c91e0f",
+          "crop90": "9df1a41c9b637485",
+          "crop90_mirror": "35590e1631c9de2f",
+          "crop75": "5cc1a47cdba37095",
+          "crop75_mirror": "b26b8e9671098a3f",
+          "crop55": "6159877c0987749f",
+          "crop55_mirror": "0bd32d52232dde35"
+        },
+        "image": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Gopnik_Fr%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      {
+        "id": "hide-the-pain-harold",
+        "file": "File:Arató András.jpg",
+        "sha256": "2156e1bd67cccd70a1c94125a9311111ff1f27e3e368932da9afdfb214f13b59",
+        "phashes": {
+          "full": "68cd1fb8b3664859",
+          "full_mirror": "c263b51219cce2fb",
+          "crop90": "69851fb89366685b",
+          "crop90_mirror": "c22fb51239cce2f1",
+          "crop75": "78979fb05366a819",
+          "crop75_mirror": "d33d351af9cc0233",
+          "crop55": "e9969ea027663c99",
+          "crop55_mirror": "43bd350a8dcc96b3"
+        },
+        "image": "https://upload.wikimedia.org/wikipedia/commons/d/da/Arat%C3%B3_Andr%C3%A1s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      {
+        "id": "batmanning",
+        "file": "File:BatmanningStudent.jpg",
+        "sha256": "14d44153bf149c61936e221943781397ef937d8f4afb977da1e7facecdab3493",
+        "phashes": {
+          "full": "6719a7e1c3703897",
+          "full_mirror": "8db30d4a69da923d",
+          "crop90": "a7719be4c2703897",
+          "crop90_mirror": "0ddb314e68da923d",
+          "crop75": "9ce958e4caf0381f",
+          "crop75_mirror": "3643f24ee25a92b5",
+          "crop55": "3314a95605f2f07f",
+          "crop55_mirror": "59bc435cad585a55"
+        },
+        "image": "https://upload.wikimedia.org/wikipedia/commons/b/b4/BatmanningStudent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      {
+        "id": "shrug",
+        "file": "File:Shrugs.jpg",
+        "sha256": "f62efa84ee7d5e45b12b195ffa09c4126cc08dbd101ac3962188abaedc5c5ca0",
+        "phashes": {
+          "full": "7323d26c3693938d",
+          "full_mirror": "d98978c69c393927",
+          "crop90": "7360d26c36938bcd",
+          "crop90_mirror": "d9ca78c69c392167",
+          "crop75": "d22c9c6cb6938b4d",
+          "crop75_mirror": "78c676c61c3921e7",
+          "crop55": "5c68d46b931b196d",
+          "crop55_mirror": "56c65ec119b1b1c7"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Shrugs.jpg/1920px-Shrugs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "cheek-heart",
+        "file": "File:BIBI 2024 TV10 cheek heart.png",
+        "sha256": "6c11456f5ba937d8c9f8ba72a1039af9d817a65592c51490ea187eb1fde57071",
+        "phashes": {
+          "full": "e5633333c3935c0d",
+          "full_mirror": "4dc9999969297627",
+          "crop90": "e36333138383dccd",
+          "crop90_mirror": "49c999b929297667",
+          "crop75": "03333b1e0c8bfccd",
+          "crop75_mirror": "b9d991b4a6215667",
+          "crop55": "38f0fcdece0700cd",
+          "crop55_mirror": "925a563466adaa67"
+        },
+        "image": "https://upload.wikimedia.org/wikipedia/commons/2/22/BIBI_2024_TV10_cheek_heart.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      {
+        "id": "heart-hands",
+        "file": "File:151020 트와이스 - 데뷔 쇼케이스 TWICE - Debut Showcase 29.jpg",
+        "sha256": "9e5f8d8f649b949074ab6bb23b7f94a65776ae9cc7c234927d749d7ad29cf26b",
+        "phashes": {
+          "full": "6453432ce1d33cbb",
+          "full_mirror": "4ef961864f799611",
+          "crop90": "6447cb2465d3bc93",
+          "crop90_mirror": "cee14186cf791639",
+          "crop75": "94eacbb4309bb81b",
+          "crop75_mirror": "3ed0619ebab112b9",
+          "crop55": "4bc8e9d4f40b90bb",
+          "crop55_mirror": "f162437e5ea13a51"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/151020_%ED%8A%B8%EC%99%80%EC%9D%B4%EC%8A%A4_-_%EB%8D%B0%EB%B7%94_%EC%87%BC%EC%BC%80%EC%9D%B4%EC%8A%A4_TWICE_-_Debut_Showcase_29.jpg/1920px-151020_%ED%8A%B8%EC%99%80%EC%9D%B4%EC%8A%A4_-_%EB%8D%B0%EB%B7%94_%EC%87%BC%EC%BC%80%EC%9D%B4%EC%8A%A4_TWICE_-_Debut_Showcase_29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "voguing",
+        "file": "File:Festival Cuir, La Paz - Bolivia 2025 09.jpg",
+        "sha256": "2490222b7294ed5729477be64f55ffa0bb72b9fa4aaf2726e657807fa474c90a",
+        "phashes": {
+          "full": "d213dac9f82123eb",
+          "full_mirror": "f8b97063529bc949",
+          "crop90": "da0b8ec9717123ab",
+          "crop90_mirror": "70b12663ffdb8901",
+          "crop75": "3c3185e965752787",
+          "crop75_mirror": "06930f434fdf8d0d",
+          "crop55": "c7c087866172379f",
+          "crop55_mirror": "6d4e6d24c9d89535"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Festival_Cuir%2C_La_Paz_-_Bolivia_2025_09.jpg/1920px-Festival_Cuir%2C_La_Paz_-_Bolivia_2025_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "duck-face",
+        "file": "File:Duckface03.jpg",
+        "sha256": "d6a765037b942e9a55c7ae5856be5a2b2a9648ce046f6142377784f6307ed40d",
+        "phashes": {
+          "full": "93ba5101db79c16d",
+          "full_mirror": "3910db2b71534bc7",
+          "crop90": "82d8788ddb78c16d",
+          "crop90_mirror": "2872d22771d26bc7",
+          "crop75": "81c97c2ddb6885e5",
+          "crop75_mirror": "2b43c68771c22f4f",
+          "crop55": "27e9e0f75b209585",
+          "crop55_mirror": "8c434a1df18a3f2f"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Duckface03.jpg/1920px-Duckface03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "finger-heart",
+        "file": "File:Kim Soo-hyun finger heart (2024).jpg",
+        "sha256": "c245f13d999653eac94709b4a5f6cf8864adbc6463fd2659bc0a1d273867d053",
+        "phashes": {
+          "full": "6931921e3bb98d47",
+          "full_mirror": "c39b18b4911367ed",
+          "crop90": "a9b1121efba14d47",
+          "crop90_mirror": "035bb8b4510b67ed",
+          "crop75": "61d51e8ce5c14d4f",
+          "crop75_mirror": "4b7fb424424b6765",
+          "crop55": "0ed9ba7c81234d8f",
+          "crop55_mirror": "b47310d62b89f715"
+        },
+        "image": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Kim_Soo-hyun_finger_heart_%282024%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      {
+        "id": "nae-nae",
+        "file": "File:Nae Nae Dance.png",
+        "sha256": "12337dcd810c05d35524e4f19e66465a206e76d01681a5aff03951bab30e21b3",
+        "phashes": {
+          "full": "740a24ed563d3b35",
+          "full_mirror": "5ea08e03f897919f",
+          "crop90": "d00916ed4a35bbb5",
+          "crop90_mirror": "7a833c47609f511f",
+          "crop75": "2a051e558ab1f3f5",
+          "crop75_mirror": "00af957f201b595f",
+          "crop55": "de0ffa8109d1632b",
+          "crop55_mirror": "76a5502ba37bcb81"
+        },
+        "image": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Nae_Nae_Dance.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      {
+        "id": "kamehameha",
+        "file": "File:Comic World Taiwan 2007 - Goku cosplay (20070812).jpg",
+        "sha256": "c3a72e8eb41f43596bead7d2c7fa3365b06e06aa82478a8465f7e4acf7e39aef",
+        "phashes": {
+          "full": "f3a1e9e82d468395",
+          "full_mirror": "590b43e2a7ec293b",
+          "crop90": "b3034d4e3d46879d",
+          "crop90_mirror": "1909e7e487ec2d33",
+          "crop75": "c3cb6c0c3c469bd9",
+          "crop75_mirror": "6961c6a696ec3173",
+          "crop55": "9d5c6c361283cbd9",
+          "crop55_mirror": "37e2c69cb8296173"
+        },
+        "image": "https://upload.wikimedia.org/wikipedia/commons/1/19/Comic_World_Taiwan_2007_-_Goku_cosplay_%2820070812%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      {
+        "id": "jojo-pose",
+        "file": "File:Destination Tokyo 2022 (52509329187).jpg",
+        "sha256": "32f5d26e2c297f80c2f8b6967a017c46d2ead6fc2a276eddd814708aaca48bc9",
+        "phashes": {
+          "full": "1ab0f3d28f7c6883",
+          "full_mirror": "b49a59fc25d6c229",
+          "crop90": "7bf0d3068f7c208b",
+          "crop90_mirror": "d95a79aca5d68a21",
+          "crop75": "f3d2430e7c6ca09b",
+          "crop75_mirror": "5978e9a4f6c68a31",
+          "crop55": "0e5e2cbc7c64b09b",
+          "crop55_mirror": "a4f45616d6ce5a31"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Destination_Tokyo_2022_%2852509329187%29.jpg/1920px-Destination_Tokyo_2022_%2852509329187%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "id": "air-quotes",
+        "file": "File:AirQuotes.jpg",
+        "sha256": "d664a5039c88db4e18fc32ffe3fe320c32258c5c32b0b22cab01c3c182640aad",
+        "phashes": {
+          "full": "4ea5b38410f9eb27",
+          "full_mirror": "e40f1d2ebe53418d",
+          "crop90": "3ea6714c18f1ab27",
+          "crop90_mirror": "d42cdbe6b25b018d",
+          "crop75": "90dc518b9871af37",
+          "crop75_mirror": "3a74fb21325b059d",
+          "crop55": "18d9e9f144232777",
+          "crop55_mirror": "b273414be6898d9d"
+        },
+        "image": "https://upload.wikimedia.org/wikipedia/commons/3/33/AirQuotes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      {
+        "id": "jazz-hands",
+        "file": "File:JazzHands.jpg",
+        "sha256": "dbfc73b75057a908c0186d73a3299bb063b306b7b1201dffcbe8632f7f8ca9ff",
+        "phashes": {
+          "full": "cc2b1a33b1a1cbc7",
+          "full_mirror": "ee83b0991b0be16d",
+          "crop90": "2c393b33f1818bc7",
+          "crop90_mirror": "869191d95f2b616d",
+          "crop75": "31713173d1058fcf",
+          "crop75_mirror": "915b19596b2f2565",
+          "crop55": "5ccdc39e864c2d0f",
+          "crop55_mirror": "b66768342ce687a5"
+        },
+        "image": "https://upload.wikimedia.org/wikipedia/commons/7/7a/JazzHands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      {
+        "id": "american-gothic",
+        "file": "File:Grant Wood - American Gothic - Google Art Project.jpg",
+        "sha256": "fa92d1f0e6d74e2744d1ff237265e27dba99354840c14b3fd1a8d5868b2fb796",
+        "phashes": {
+          "full": "e1b02a6b6db19749",
+          "full_mirror": "4a1aa8c1c73b3de3",
+          "crop90": "21902e6f6d91d74d",
+          "crop90_mirror": "0b3a84c5433b7de5",
+          "crop75": "0d18aeafa9d1532d",
+          "crop75_mirror": "a7b20405437bfd87",
+          "crop55": "9f9ac085055aebb5",
+          "crop55_mirror": "3530782faff0411f"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg/1920px-Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    ],
+    "holdout": [
+      {
+        "id": "dab-holdout-soccer",
+        "page": "https://commons.wikimedia.org/wiki/File:High_school_soccer_player_dab_(27660674672).jpg",
+        "sha256": "5f72f29e62227ad378c940ebce07c2d10f1e14c68dafc79296305a90a777e7af",
+        "phashes": {
+          "full": "ca4e365a9319f1e1",
+          "full_mirror": "60e49cf139b35b43",
+          "crop90": "ca6232395b99f1e1",
+          "crop90_mirror": "60c89893f93b5b4b",
+          "crop75": "3b7637394d19c1c1",
+          "crop75_mirror": "80cc9993a7a36b6b",
+          "crop55": "b3e5fd194d0f01c1",
+          "crop55_mirror": "194e03b3e7a1ab2b"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/High_school_soccer_player_dab_%2827660674672%29.jpg/1280px-High_school_soccer_player_dab_%2827660674672%29.jpg"
+      },
+      {
+        "id": "dab-holdout-christian",
+        "page": "https://commons.wikimedia.org/wiki/File:Christian_dabbing.jpg",
+        "sha256": "2407615ec14b14feebebe49fed3642d75679d0ac344a50beb269097896e5a095",
+        "phashes": {
+          "full": "fb5a9d9543031317",
+          "full_mirror": "11d0372f6909b9bd",
+          "crop90": "3b3a1c1583a37337",
+          "crop90_mirror": "9990b6afa909999d",
+          "crop75": "313a9e4583373337",
+          "crop75_mirror": "999024ef299d999d",
+          "crop55": "663a8ecd83323337",
+          "crop55_mirror": "ec9224e7a998999d"
+        },
+        "image": "https://upload.wikimedia.org/wikipedia/commons/5/54/Christian_dabbing.jpg"
+      },
+      {
+        "id": "dab-holdout-fxc17",
+        "page": "https://commons.wikimedia.org/wiki/File:FXC17_dab.jpg",
+        "sha256": "6fc113bcb06b37e57a05a90be886e7473de3399beabd89d31d7e05e093f92667",
+        "phashes": {
+          "full": "544bc3e0742fb715",
+          "full_mirror": "76e16802de851d3f",
+          "crop90": "464b83d0742fb755",
+          "crop90_mirror": "ec41290ade051dff",
+          "crop75": "4e87875070bd9753",
+          "crop75_mirror": "e40925ba5a173d79",
+          "crop55": "d3db117020bddb83",
+          "crop55_mirror": "3971bb9a8a177129"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/FXC17_dab.jpg/1280px-FXC17_dab.jpg"
+      },
+      {
+        "id": "gangnam-holdout-psy07",
+        "page": "https://commons.wikimedia.org/wiki/File:PSY_EMTV_logo_07_(8198014391).jpg",
+        "sha256": "246de0a9108916689cf7598283b11f2ad9bb1d187be989d2fe5a99b04d136bc0",
+        "phashes": {
+          "full": "1ec9ad62e1321f8d",
+          "full_mirror": "b66387c84b98b527",
+          "crop90": "3ccbc566c1b21b8d",
+          "crop90_mirror": "96616fcc6918b527",
+          "crop75": "74c2c572c3b27b0d",
+          "crop75_mirror": "d6606fd86918d1a7",
+          "crop55": "65130b323913f8fd",
+          "crop55_mirror": "cfb1a19811b95357"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/PSY_EMTV_logo_07_%288198014391%29.jpg/1280px-PSY_EMTV_logo_07_%288198014391%29.jpg"
+      },
+      {
+        "id": "gangnam-holdout-psy08",
+        "page": "https://commons.wikimedia.org/wiki/File:PSY_EMTV_logo_08_(8199106694).jpg",
+        "sha256": "fd0e8b52bce2c08a1eeeac454cbd469a46edb9c029db292104c281df4edb4f32",
+        "phashes": {
+          "full": "63690b385dc3b38d",
+          "full_mirror": "c9c3a192f7691927",
+          "crop90": "4b490f384cc7b39d",
+          "crop90_mirror": "61e3a592666d1937",
+          "crop75": "691f5c98f487131d",
+          "crop75_mirror": "c1a1d6124e2db9b7",
+          "crop55": "7df85202068f13fd",
+          "crop55_mirror": "5750f8b8ac651957"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/PSY_EMTV_logo_08_%288199106694%29.jpg/1280px-PSY_EMTV_logo_08_%288199106694%29.jpg"
+      },
+      {
+        "id": "gangnam-holdout-korea",
+        "page": "https://commons.wikimedia.org/wiki/File:Gangnam_Style_South_Korea.jpg",
+        "sha256": "f675ff5349b1b965586ab7f96b78db227dea8cf4b4f6fd739e63fd3931d9f79a",
+        "phashes": {
+          "full": "e94825c96435d9bd",
+          "full_mirror": "43c28743ce9f7313",
+          "crop90": "6d40359d4437d9b9",
+          "crop90_mirror": "47429f35cc1d7313",
+          "crop75": "6d8236574ab709b9",
+          "crop75_mirror": "c76c9cf5e01d2313",
+          "crop55": "c0391a7b6ad71939",
+          "crop55_mirror": "62d3d0d1c07db393"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Gangnam_Style_South_Korea.jpg/1280px-Gangnam_Style_South_Korea.jpg"
+      },
+      {
+        "id": "ice-holdout-sister",
+        "page": "https://commons.wikimedia.org/wiki/File:Ice_bucket_challenge_with_sister_1.jpg",
+        "sha256": "5ff359522bac2447ad32ed6915f6da4edc9e8bc0cac7ad4cfa8123363897409d",
+        "phashes": {
+          "full": "163d873887ef00f3",
+          "full_mirror": "bc962d922d65aa39",
+          "crop90": "0eb0c7fa85cf04d3",
+          "crop90_mirror": "ac1a6d502f65ae39",
+          "crop75": "8f33cf4bb00fa813",
+          "crop75_mirror": "25b96de91aa502f9",
+          "crop55": "b49942ed309d6ad3",
+          "crop55_mirror": "0e33e8479ab7c869"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Ice_bucket_challenge_with_sister_1.jpg/1280px-Ice_bucket_challenge_with_sister_1.jpg"
+      },
+      {
+        "id": "ice-holdout-doing",
+        "page": "https://commons.wikimedia.org/wiki/File:Doing_the_ALS_Ice_Bucket_Challenge_(14927191426).jpg",
+        "sha256": "ef8d14b2403381d15ee0397db479fba2f533bed31a52906a8696a3d62443f720",
+        "phashes": {
+          "full": "f6c6133774bc5881",
+          "full_mirror": "0c2ca98fde16f22b",
+          "crop90": "a79e1b3574bc5881",
+          "crop90_mirror": "0d34919dde16f22b",
+          "crop75": "18fb7931e4b849c3",
+          "crop75_mirror": "b251d39b4e12e369",
+          "crop55": "d841a7b64e5c694b",
+          "crop55_mirror": "2aea8f0ce4e6c3e1"
+        },
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Doing_the_ALS_Ice_Bucket_Challenge_%2814927191426%29.jpg/1280px-Doing_the_ALS_Ice_Bucket_Challenge_%2814927191426%29.jpg"
+      },
+      {
+        "id": "ice-holdout-seth",
+        "page": "https://commons.wikimedia.org/wiki/File:Seth_Myers_takes_the_ice_bucket_challenge_at_the_66th_Primetime_Emmy_Awards.jpg",
+        "sha256": "1a34f27708ac3405b7991b10e2d0d0e39e730471f250859ee7e08497171e1ca2",
+        "phashes": {
+          "full": "993869a6cd2e3659",
+          "full_mirror": "339ac38c67849cf3",
+          "crop90": "993963664c2cb6d9",
+          "crop90_mirror": "339bc98ce6861c73",
+          "crop75": "766167c64cacb2c9",
+          "crop75_mirror": "d88bcdece6861863",
+          "crop55": "e6e4850e9cdd92c9",
+          "crop55_mirror": "4c4e27a436777863"
+        },
+        "image": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Seth_Myers_takes_the_ice_bucket_challenge_at_the_66th_Primetime_Emmy_Awards.jpg"
+      }
+    ],
+    "samples": [
+      {
+        "id": "merkel-demo",
+        "page": "https://commons.wikimedia.org/wiki/File:N3S_7413.JPG",
+        "image": "samples/merkel-demo.webp",
+        "sha256": "a4ff466368357c34ab3b4cba1a5896aca3e6a1354579d2f363b1e3b5b1146923",
+        "phashes": {
+          "full": "8433c6b772588bd9",
+          "full_mirror": "2e996c1dd8f22173",
+          "crop90": "c6b3c69469488fd9",
+          "crop90_mirror": "6c196c3ec3e22573",
+          "crop75": "8a572a4d39691fc9",
+          "crop75_mirror": "28f980e69bc3b563",
+          "crop55": "4e46e19cb1514fd9",
+          "crop55_mirror": "e4c449161bdbe173"
+        }
+      },
+      {
+        "id": "dab-demo",
+        "page": "https://commons.wikimedia.org/wiki/File:Darby_%22Dabby%22_DeCola.jpg",
+        "image": "samples/dab-demo.webp",
+        "sha256": "9b9e0fe51ff6df2be51f50aeebdd53c5955430bed3fc26cec56b8587db4661a6",
+        "phashes": {
+          "full": "1136369ec6d59535",
+          "full_mirror": "1b8c9c34646f1f87",
+          "crop90": "1136369ece81d17d",
+          "crop90_mirror": "9b9c9c34642b5357",
+          "crop75": "b5366e8ccc81c1f5",
+          "crop75_mirror": "1b9ca422a62b6b5f",
+          "crop55": "5636ae8d8d0771e1",
+          "crop55_mirror": "fc8c0427278ddb4b"
+        }
+      },
+      {
+        "id": "owling-demo",
+        "page": "https://commons.wikimedia.org/wiki/File:Owling_at_California_State_Fair.jpg",
+        "image": "samples/owling-demo.webp",
+        "sha256": "3efda3dcc03e6edf20ed5f42662e24e809d35a424bf4f510fde47e0bf25c073a",
+        "phashes": {
+          "full": "28154e9f949be369",
+          "full_mirror": "c21fe4353e314dc3",
+          "crop90": "6097469b9459e769",
+          "crop90_mirror": "ca1d64313e734dc3",
+          "crop75": "c2998e09d269c7ed",
+          "crop75_mirror": "683334e378c36d47",
+          "crop55": "78b17a6d60c1a7a5",
+          "crop55_mirror": "d21bd0c5da6b0d0f"
+        }
+      },
+      {
+        "id": "gangnam-demo",
+        "page": "https://commons.wikimedia.org/wiki/File:Gangnam_Style_South_Korea.jpg",
+        "image": "samples/gangnam-demo.webp",
+        "sha256": "e99abe09661aaead8b11720cff2b41f7a6043a7e0bda1507641a8076a5a7fa6d",
+        "phashes": {
+          "full": "e94825c96435d9bd",
+          "full_mirror": "43c28f43ce1f7313",
+          "crop90": "6d40359d4437d9b9",
+          "crop90_mirror": "47429f35cc1d7313",
+          "crop75": "6d8036574ab789b9",
+          "crop75_mirror": "c76c9cf5e01d2313",
+          "crop55": "c0691a7b6ad71939",
+          "crop55_mirror": "6ad390d1c07db393"
+        }
+      },
+      {
+        "id": "shrug-demo",
+        "page": "https://commons.wikimedia.org/wiki/File:Felicia_Day_(52112742811).jpg",
+        "image": "samples/shrug-demo.webp",
+        "sha256": "a3a0d81b8ef94202bd2337c68ff0ba1af4df62947e2e17ef6e652429f2199243",
+        "phashes": {
+          "full": "a746b4e64e3c3233",
+          "full_mirror": "cdec1e4ce4969899",
+          "crop90": "b466b4e24f3c3233",
+          "crop90_mirror": "5ecc1e48e59e9899",
+          "crop75": "a03514d16b78fa73",
+          "crop75_mirror": "0a9fbe7bc19210d9",
+          "crop55": "7c797dca0d30d223",
+          "crop55_mirror": "d6c3c760a79a7889"
+        }
+      },
+      {
+        "id": "cheek-heart-demo",
+        "page": "https://commons.wikimedia.org/wiki/File:20240809_Sana_Minatozaki_%E6%B9%8A%EF%A8%91_%E7%B4%97%E5%A4%8F_for_PRADA_2024_03.jpg",
+        "image": "samples/cheek-heart-demo.webp",
+        "sha256": "c6462b9d94bf9e9509d3d19980455c13812eabf592e0380f5ff4799024451572",
+        "phashes": {
+          "full": "7b81a14f782ba157",
+          "full_mirror": "d1330be552810ffd",
+          "crop90": "f88b815f682905bf",
+          "crop90_mirror": "52316bf5c283af15",
+          "crop75": "d83107ee6821b797",
+          "crop75_mirror": "729bad44c28b1d3d",
+          "crop55": "3f16a60e2071575f",
+          "crop55_mirror": "94bc0c848a9bfdb5"
+        }
+      }
+    ]
+  },
+  "clips": [
+    {
+      "id": "duck-face-01",
+      "person": "public-third-photo-01",
+      "category": "head",
+      "selected": "duck-face",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Amber%27sDuckFace.jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Amber%27sDuckFace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY-SA 4.0",
+        "author": "Sawilsonf1dna",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sha256": "9bd82647369c5161ae32db06d5a8321dd18faff921de9f922cb3e38a2e7c9798",
+      "phash": "c075a5dee8e25e81",
+      "phashes": {
+        "full": "c075a5dee8e25e81",
+        "full_mirror": "6bdf0d744248f42b",
+        "crop90": "e5f7279ac8037a81",
+        "crop90_mirror": "4f5d8d7062a9f02b",
+        "crop75": "c3f87618c827fa91",
+        "crop75_mirror": "eb5adcb26289503b",
+        "crop55": "c980e47e8967b25b",
+        "crop55_mirror": "632a5ed623cd18f1"
+      },
+      "width": 750,
+      "height": 736,
+      "selectionNote": "Хүн уруулаа урагш цорвойлгож duck face хувирал гаргасан."
+    },
+    {
+      "id": "duck-face-02",
+      "person": "public-third-photo-02",
+      "category": "head",
+      "selected": "duck-face",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:I_woke_up_looking_this_good.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/I_woke_up_looking_this_good.jpg/1280px-I_woke_up_looking_this_good.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 2.0",
+        "author": "Emergency Brake from Your mom's house",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "sha256": "85fbabfa0b1baf9df8f19048ea8a225115fe78d4f7a4fce302885918adeb4084",
+      "phash": "0ecc1e798374653d",
+      "phashes": {
+        "full": "0ecc1e798374653d",
+        "full_mirror": "a446b4d229d2cf97",
+        "crop90": "0ecc167983f470bd",
+        "crop90_mirror": "2446bcd3295eda17",
+        "crop75": "9c0c733383d6e0bd",
+        "crop75_mirror": "3696d999297c4a17",
+        "crop55": "396347c39f4660d5",
+        "crop55_mirror": "9341cd4935e4ca77"
+      },
+      "width": 1280,
+      "height": 851,
+      "selectionNote": "Нүдний шилтэй хүн уруулаа төвийлгөн цорвойлгожээ."
+    },
+    {
+      "id": "duck-face-03",
+      "person": "public-third-photo-03",
+      "category": "head",
+      "selected": "duck-face",
+      "acceptable": [],
+      "visibleBody": [
+        "head"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Emilie_christensen.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Emilie_christensen.jpg/1280px-Emilie_christensen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 3.0",
+        "author": "Emilie Christensen",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "sha256": "c2f4d70cbf15bb39bebb26f78082bf895f1b01815b7c9e33dafb72a85719601a",
+      "phash": "a9a96254a652d7ad",
+      "phashes": {
+        "full": "a9a96254a652d7ad",
+        "full_mirror": "030bccfe0cf87d07",
+        "crop90": "69d4225296ead72d",
+        "crop90_mirror": "c77e8cf81c407d07",
+        "crop75": "a672a6aa564a4bad",
+        "crop75_mirror": "9df81c98fce0e107",
+        "crop55": "92b44a35e96e2d95",
+        "crop55_mirror": "185ee09743c4877f"
+      },
+      "width": 1280,
+      "height": 1353,
+      "selectionNote": "Хөрөг дээр хүн уруулаа цорвойлгон урагш түрсэн байна."
+    },
+    {
+      "id": "einstein-tongue-01",
+      "person": "public-third-photo-04",
+      "category": "head",
+      "selected": "einstein-tongue",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Gangrel_2010.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Gangrel_2010.jpg/1280px-Gangrel_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 2.0",
+        "author": "Robert Bejil",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "sha256": "2363102376539c27691c2ceac41aef19e76f91c52412858baf77efe14f8ecf1f",
+      "phash": "e4650d0ed6d1613f",
+      "phashes": {
+        "full": "e4650d0ed6d1613f",
+        "full_mirror": "4a46a7247c5bcb95",
+        "crop90": "91b12d1ed2d1613f",
+        "crop90_mirror": "1a1b85b4787b4b95",
+        "crop75": "13313c5e4243e1ff",
+        "crop75_mirror": "189b16f4e8e94b55",
+        "crop55": "a0adec4e4b4315f5",
+        "crop55_mirror": "0a0646e4e0e9bf9f"
+      },
+      "width": 1280,
+      "height": 1912,
+      "selectionNote": "Хүн нүүрээ камер луу харуулан хэлээ ил гаргасан."
+    },
+    {
+      "id": "einstein-tongue-02",
+      "person": "public-third-photo-05",
+      "category": "head",
+      "selected": "einstein-tongue",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Harajuku_Fashion_Street_Snap_(November_11,_2017)_(46370496664).jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Harajuku_Fashion_Street_Snap_%28November_11%2C_2017%29_%2846370496664%29.jpg/1280px-Harajuku_Fashion_Street_Snap_%28November_11%2C_2017%29_%2846370496664%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 2.0",
+        "author": "Dick Thomas Johnson from Tokyo, Japan",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "sha256": "a70375a446606bc4fbe2a956aa6d4dbf07f59eaef62ec67e9535b096a486e0e6",
+      "phash": "85ea39c2f1dc8729",
+      "phashes": {
+        "full": "85ea39c2f1dc8729",
+        "full_mirror": "2f4093e85bf62d83",
+        "crop90": "85ea3986d19c8fa9",
+        "crop90_mirror": "2f68932c7b36a583",
+        "crop75": "9d8e319443bc5f25",
+        "crop75_mirror": "57241334e916f58f",
+        "crop55": "80b82770cff06fa5",
+        "crop55_mirror": "6b128dda655ac50f"
+      },
+      "width": 1280,
+      "height": 853,
+      "selectionNote": "Хүн толгойгоо хазайлгаж хэлээ тод гаргасан."
+    },
+    {
+      "id": "einstein-tongue-03",
+      "person": "public-third-photo-06",
+      "category": "head",
+      "selected": "einstein-tongue",
+      "acceptable": [],
+      "visibleBody": [
+        "head"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:John_Carlson_(2)_(4294906106)_(cropped).jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/2/22/John_Carlson_%282%29_%284294906106%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY 2.0",
+        "author": "Keith & Alyssa from Rochester, NY",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "sha256": "876b01b99d531adb0a1187f9774a7c88faddf80aebedc92ddd692110bff93b34",
+      "phash": "b26d9a8dda3c8271",
+      "phashes": {
+        "full": "b26d9a8dda3c8271",
+        "full_mirror": "38c7b0a7f09628db",
+        "crop90": "9aa4da9dca7482e3",
+        "crop90_mirror": "b80ef0b7e0de28c9",
+        "crop75": "9c96ed5cecf40603",
+        "crop75_mirror": "363c47f6405eaca9",
+        "crop55": "3ad3a769620693ab",
+        "crop55_mirror": "95794dc3d0bc3d11"
+      },
+      "width": 875,
+      "height": 942,
+      "selectionNote": "Хүний хэл амнаас нь ил гарсан нүүрний хувирал харагдана."
+    },
+    {
+      "id": "cheek-heart-01",
+      "person": "public-third-photo-07",
+      "category": "head",
+      "selected": "cheek-heart",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:(G)I-DLE%27s_Minnie_on_June_2023_(cropped).jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/%28G%29I-DLE%27s_Minnie_on_June_2023_%28cropped%29.jpg/1280px-%28G%29I-DLE%27s_Minnie_on_June_2023_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 3.0",
+        "author": "티비텐",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "sha256": "42a776e5d133020634b5fcb8f0d494e8a7eef9444c51846ee59d3a0b15a5d404",
+      "phash": "613393ecc7830c7d",
+      "phashes": {
+        "full": "613393ecc7830c7d",
+        "full_mirror": "c99939466d21a6d7",
+        "crop90": "43279bcc068b3c7d",
+        "crop90_mirror": "699d31662c21d6d7",
+        "crop75": "49369ecc061bfc65",
+        "crop75_mirror": "e38c3066acb156cf",
+        "crop55": "b46d5649a69be065",
+        "crop55_mirror": "0e47fce30c314acf"
+      },
+      "width": 1280,
+      "height": 1279,
+      "selectionNote": "Хүн хуруугаараа хагас зүрх үүсгэн хацартайгаа зэрэгцүүлжээ."
+    },
+    {
+      "id": "cheek-heart-02",
+      "person": "public-third-photo-08",
+      "category": "head",
+      "selected": "cheek-heart",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Chun_Woo-hee_in_July_2024.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Chun_Woo-hee_in_July_2024.jpg/1280px-Chun_Woo-hee_in_July_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 3.0",
+        "author": "티비텐",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "sha256": "495a8fa3638cbee618816ba7bbf667c9067a70b72ff3a2166c3c2d09ea9e6ea2",
+      "phash": "eb8138ada1a45f17",
+      "phashes": {
+        "full": "eb8138ada1a45f17",
+        "full_mirror": "4b2b92070b0ef5bd",
+        "crop90": "23053abca1e4de5b",
+        "crop90_mirror": "89af901e0b4e74f9",
+        "crop75": "612d58f48584dedb",
+        "crop75_mirror": "cb8772542d2e7471",
+        "crop55": "2f1e5a420707f8eb",
+        "crop55_mirror": "85f4f0e8adad5251"
+      },
+      "width": 1280,
+      "height": 1814,
+      "selectionNote": "Хүн гараараа зүрхний хагас хэлбэр үүсгэн хацар дээрээ барьжээ."
+    },
+    {
+      "id": "cheek-heart-03",
+      "person": "public-third-photo-09",
+      "category": "head",
+      "selected": "cheek-heart",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Ayaka_Miyoshi_%E4%B8%89%E5%90%89_%E5%BD%A9%E8%8A%B1_07.jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Ayaka_Miyoshi_%E4%B8%89%E5%90%89_%E5%BD%A9%E8%8A%B1_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY 3.0",
+        "author": "K-POPIT 케이팝잇",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "sha256": "921c3543b7c8285534c47ac075992df945c29951843f145275e29d9473122f4e",
+      "phash": "7334c3c71ae80d1f",
+      "phashes": {
+        "full": "7334c3c71ae80d1f",
+        "full_mirror": "d916496df042a775",
+        "crop90": "77ac814f1ea80d1f",
+        "crop90_mirror": "dd062be5b402a7b5",
+        "crop75": "7a260d4b38a03d7f",
+        "crop75_mirror": "d08cb7e1920e97d5",
+        "crop55": "ed361fc96014457b",
+        "crop55_mirror": "448c1563cabecfd1"
+      },
+      "width": 726,
+      "height": 691,
+      "selectionNote": "Хүн эрхий ба бусад хуруугаа муруйлган хацрынхаа дэргэд зүрх үүсгэжээ."
+    },
+    {
+      "id": "facepalm-01",
+      "person": "public-third-photo-10",
+      "category": "hand_face",
+      "selected": "facepalm",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Doh.jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Doh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY 2.0",
+        "author": "hobvias sudoneighm",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "sha256": "12f68b0b9eb50b546744ec78773f89b709d54d525bf9a979e08c055d00a848a6",
+      "phash": "748639193774c9d5",
+      "phashes": {
+        "full": "748639193774c9d5",
+        "full_mirror": "102c13b31dde6377",
+        "crop90": "70963119b774c9d9",
+        "crop90_mirror": "d23811931dde6373",
+        "crop75": "f19217699766c949",
+        "crop75_mirror": "4b3831c33dcc63e3",
+        "crop55": "2dd23e6566c66d09",
+        "crop55_mirror": "877894cf8c6cc783"
+      },
+      "width": 640,
+      "height": 480,
+      "selectionNote": "Хүн нэг алгаа дух болон нүүрэндээ дарсан байна."
+    },
+    {
+      "id": "facepalm-02",
+      "person": "public-third-photo-11",
+      "category": "hand_face",
+      "selected": "facepalm",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Facepalm_(8214638100).jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/4/40/Facepalm_%288214638100%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY-SA 2.0",
+        "author": "Joachim S. Müller from Darmstadt, Deutschland",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "sha256": "2747a9b2a936e4a4968c8d0b3eb23d8f1dda109aa10922bd2ab1202026538078",
+      "phash": "d4a57dc6ccc10759",
+      "phashes": {
+        "full": "d4a57dc6ccc10759",
+        "full_mirror": "6e0d974c2621adf3",
+        "crop90": "46c77fc60c091779",
+        "crop90_mirror": "646dd56ca421b5d3",
+        "crop75": "8bd6b9280e399739",
+        "crop75_mirror": "617d13a2a4937d93",
+        "crop55": "c9d270b9ae515369",
+        "crop55_mirror": "6378da1304db79c3"
+      },
+      "width": 1200,
+      "height": 1800,
+      "selectionNote": "Хүн нэг гараараа нүд болон духаа тагласан байна."
+    },
+    {
+      "id": "facepalm-03",
+      "person": "public-third-photo-12",
+      "category": "hand_face",
+      "selected": "facepalm",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Facepalm_girl.jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/0/00/Facepalm_girl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY-SA 3.0",
+        "author": "i_hate_sult",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sha256": "3340d1cf959c222e47c0deb37f083ab2070389fb179ac7afb8cac0983dd6a7fc",
+      "phash": "d909db135b70a58b",
+      "phashes": {
+        "full": "d909db135b70a58b",
+        "full_mirror": "732371b971da0f21",
+        "crop90": "d9635b5349f0258b",
+        "crop90_mirror": "734171f9e15a8f21",
+        "crop75": "d5a716f224e0a58f",
+        "crop75_mirror": "7f0d9c58ce4a0f25",
+        "crop55": "0fb4a66a6571151f",
+        "crop55_mirror": "a11e0cc0cfaabeb5"
+      },
+      "width": 1200,
+      "height": 798,
+      "selectionNote": "Хүн алгаа нүүрэндээ дарж духаа бүрхжээ."
+    },
+    {
+      "id": "finger-heart-01",
+      "person": "public-third-photo-13",
+      "category": "hand_face",
+      "selected": "finger-heart",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:180524_Suga_at_a_press_conference_for_Love_Yourself_Tear_(1).png",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/c/cc/180524_Suga_at_a_press_conference_for_Love_Yourself_Tear_%281%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY 3.0",
+        "author": "KOREA Dispatch",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "sha256": "118b3173f5200cf71859c49e833810f6742802bb00318383ae911a1015f73e3b",
+      "phash": "d63ca1da2d0d56e1",
+      "phashes": {
+        "full": "d63ca1da2d0d56e1",
+        "full_mirror": "7c160b7087a77c4b",
+        "crop90": "46f8a15b2c2dd6e1",
+        "crop90_mirror": "acd20bf186a77c0b",
+        "crop75": "7438f55bfc245a81",
+        "crop75_mirror": "da920ff1168ef02b",
+        "crop55": "01f99d8fbc346a43",
+        "crop55_mirror": "ab533725169ec0e9"
+      },
+      "width": 669,
+      "height": 937,
+      "selectionNote": "Хүн эрхий болон долоовор хуруугаа огтлуулан жижиг зүрх гаргасан."
+    },
+    {
+      "id": "finger-heart-02",
+      "person": "public-third-photo-14",
+      "category": "hand_face",
+      "selected": "finger-heart",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:180818_%EB%94%94%ED%81%AC%EB%9F%B0%EC%B9%98_%EB%A1%AF%EB%8D%B0%EB%AA%B0_%EA%B9%80%ED%8F%AC%EA%B3%B5%ED%95%AD%EC%A0%90_%ED%8C%AC%EC%8B%B8%EC%9D%B8%ED%9A%8C_%EC%98%A4%EB%B7%94_4.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/180818_%EB%94%94%ED%81%AC%EB%9F%B0%EC%B9%98_%EB%A1%AF%EB%8D%B0%EB%AA%B0_%EA%B9%80%ED%8F%AC%EA%B3%B5%ED%95%AD%EC%A0%90_%ED%8C%AC%EC%8B%B8%EC%9D%B8%ED%9A%8C_%EC%98%A4%EB%B7%94_4.jpg/1280px-180818_%EB%94%94%ED%81%AC%EB%9F%B0%EC%B9%98_%EB%A1%AF%EB%8D%B0%EB%AA%B0_%EA%B9%80%ED%8F%AC%EA%B3%B5%ED%95%AD%EC%A0%90_%ED%8C%AC%EC%8B%B8%EC%9D%B8%ED%9A%8C_%EC%98%A4%EB%B7%94_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "author": "Explicit",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sha256": "29620f7a12c85e01f4ca6d27f28518a374229c80b670048c44dcde805a39a824",
+      "phash": "3c47e199a7bcd441",
+      "phashes": {
+        "full": "3c47e199a7bcd441",
+        "full_mirror": "96ec0b030d167eeb",
+        "crop90": "74476199f6bc5609",
+        "crop90_mirror": "9aad0b331c16fca3",
+        "crop75": "226b4799febc4229",
+        "crop75_mirror": "9cc1ed735c16e883",
+        "crop55": "2cb10d189476ea7f",
+        "crop55_mirror": "075ba7b23ed440d5"
+      },
+      "width": 1280,
+      "height": 1707,
+      "selectionNote": "Хүн эрхий ба долоовор хуруугаа огтлуулж нүүрнийхээ дэргэд жижиг зүрх үүсгэжээ."
+    },
+    {
+      "id": "finger-heart-03",
+      "person": "public-third-photo-15",
+      "category": "hand_face",
+      "selected": "finger-heart",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Jeong_Jin-woon_at_an_fansign_in_June_2016_04.jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Jeong_Jin-woon_at_an_fansign_in_June_2016_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY 4.0",
+        "author": "Just2AM",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "sha256": "7865100c766ecf770f5e5e4f871bea2348c1b3510a854a1e6263f6951b04ff2a",
+      "phash": "cb4a434f94ec2d59",
+      "phashes": {
+        "full": "cb4a434f94ec2d59",
+        "full_mirror": "61e0e9e52e0687f3",
+        "crop90": "cb48430d34f4bd79",
+        "crop90_mirror": "41e0c9a71e5e17d3",
+        "crop75": "e723a7951490b579",
+        "crop75_mirror": "49880d1fbe3a1f53",
+        "crop55": "fa50fc58e88895e9",
+        "crop55_mirror": "d0fad6f242223f43"
+      },
+      "width": 1200,
+      "height": 1735,
+      "selectionNote": "Хүн гараа цээжний өмнө барьж эрхий, долоовор хуруугаар жижиг зүрх хийжээ."
+    },
+    {
+      "id": "air-quotes-01",
+      "person": "public-third-photo-16",
+      "category": "hand_face",
+      "selected": "air-quotes",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:160510_Conference_Living_well_with(out)_Dementia_(26900170656).jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/160510_Conference_Living_well_with%28out%29_Dementia_%2826900170656%29.jpg/1280px-160510_Conference_Living_well_with%28out%29_Dementia_%2826900170656%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 2.0",
+        "author": "EU2016 NL from The Netherlands",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "sha256": "2c34cca17aa70dff4043f71a62a5e1b128274984613a051019d84e7a27a64bab",
+      "phash": "7ec02764d1e7388b",
+      "phashes": {
+        "full": "7ec02764d1e7388b",
+        "full_mirror": "d46a8dce7b4d9221",
+        "crop90": "7fc8a774c087388b",
+        "crop90_mirror": "d5620dde727d9221",
+        "crop75": "3ff887764883309b",
+        "crop75_mirror": "d5522ddce2399a31",
+        "crop55": "377448bf681fb019",
+        "crop55_mirror": "8ddee214c2b51ab3"
+      },
+      "width": 1280,
+      "height": 854,
+      "selectionNote": "Хүн хоёр гараа өргөн тус бүрийн хоёр хуруугаар агаарт хашилт үзүүлжээ."
+    },
+    {
+      "id": "air-quotes-02",
+      "person": "public-third-photo-17",
+      "category": "hand_face",
+      "selected": "air-quotes",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Michelle_Obama_(30423665456).jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Michelle_Obama_%2830423665456%29.jpg/1280px-Michelle_Obama_%2830423665456%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 2.0",
+        "author": "Gage Skidmore from Peoria, AZ, United States of America",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "sha256": "8900a28ff8ceb543f0694b4d3e094dc2d7b54bd0ac6538d06d2354bc4b85a07a",
+      "phash": "9b3331246372e1f5",
+      "phashes": {
+        "full": "9b3331246372e1f5",
+        "full_mirror": "31919b8cc9d84b5f",
+        "crop90": "09333124677ae5f5",
+        "crop90_mirror": "21199b8ccdd04f5f",
+        "crop75": "67a17364276ac595",
+        "crop75_mirror": "c509d9c68d406f3f",
+        "crop55": "afc9d22ccec10b17",
+        "crop55_mirror": "25637886646ba9bd"
+      },
+      "width": 1280,
+      "height": 853,
+      "selectionNote": "Хүн нүүрнийхээ хоёр талд хоёр хуруугаа нугалан хашилтын дохио үзүүлжээ."
+    },
+    {
+      "id": "air-quotes-03",
+      "person": "public-third-photo-18",
+      "category": "hand_face",
+      "selected": "air-quotes",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Wiki-Conference_New_York_2010_portrait_15_-_Clay_Shirky.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Wiki-Conference_New_York_2010_portrait_15_-_Clay_Shirky.jpg/1280px-Wiki-Conference_New_York_2010_portrait_15_-_Clay_Shirky.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 3.0",
+        "author": "Ragesoss",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "sha256": "8397f3b81e3f54cee0937b558e7b581d67e22f5867631e7d6352905368d29852",
+      "phash": "916cda239cba21af",
+      "phashes": {
+        "full": "916cda239cba21af",
+        "full_mirror": "bbe671c936308b45",
+        "crop90": "992ed02bdc9a216f",
+        "crop90_mirror": "3b867a817e308be5",
+        "crop75": "33bc46bb7c18a345",
+        "crop75_mirror": "9916ec11d6b209ef",
+        "crop55": "8fd00ceb51b8c367",
+        "crop55_mirror": "257aa641fb1269cd"
+      },
+      "width": 1280,
+      "height": 1025,
+      "selectionNote": "Хүн хоёр гарын долоовор, дунд хуруугаа нугалан агаарт хашилт үзүүлжээ."
+    },
+    {
+      "id": "dab-01",
+      "person": "public-third-photo-19",
+      "category": "upper_body",
+      "selected": "dab",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Andrew_Scheer_at_McGill_University_-_2017_(38701651881).jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Andrew_Scheer_at_McGill_University_-_2017_%2838701651881%29.jpg/1280px-Andrew_Scheer_at_McGill_University_-_2017_%2838701651881%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC0",
+        "author": "André Forget / OLO",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "sha256": "60ec6282b03a366269398cc24c8b5941233c2b22feb04ad15874c427044661de",
+      "phash": "f8911f098753b30f",
+      "phashes": {
+        "full": "f8911f098753b30f",
+        "full_mirror": "543b95a32df91925",
+        "crop90": "4c1b0f0d07f3730f",
+        "crop90_mirror": "d63185a5ad5959a5",
+        "crop75": "5c1f172507c343af",
+        "crop75_mirror": "d6951587ed497905",
+        "crop55": "ef1317048f4343dd",
+        "crop55_mirror": "4119bd8c2569e977"
+      },
+      "width": 1280,
+      "height": 826,
+      "selectionNote": "Хоёр хүн хоёулаа нэг гараа сунгаж нөгөө гарын тохой руу толгойгоо бөхийлгөн dab хийжээ."
+    },
+    {
+      "id": "dab-02",
+      "person": "public-third-photo-20",
+      "category": "upper_body",
+      "selected": "dab",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Willie_Muse_Dabbing.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Willie_Muse_Dabbing.jpg/1280px-Willie_Muse_Dabbing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "author": "WillieMuseMemes",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sha256": "febd1a4310a00a6c1e84a1b59803f823451e215d80e726d6033fb915d676dbe3",
+      "phash": "4ff8f0040c0f63fd",
+      "phashes": {
+        "full": "4ff8f0040c0f63fd",
+        "full_mirror": "a5525aaea6a54957",
+        "crop90": "efd0d0062c1f63d9",
+        "crop90_mirror": "457a7aac8615c973",
+        "crop75": "28c0907efdbf03c9",
+        "crop75_mirror": "a26a3ad4d715a963",
+        "crop55": "182bd2f6e59b3309",
+        "crop55_mirror": "ba81785c4f3399a3"
+      },
+      "width": 1280,
+      "height": 774,
+      "selectionNote": "Хүн нэг гараа хажуу тийш сунган нөгөө тохойн дотор тал руу нүүрээ нууж dab хийжээ."
+    },
+    {
+      "id": "dab-03",
+      "person": "public-third-photo-21",
+      "category": "upper_body",
+      "selected": "dab",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Wedding_Dab.jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/8/87/Wedding_Dab.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC0",
+        "author": "LibertyMan1776",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "sha256": "ae34fb94d43604bf950fd58c51887ebfb28e330ee8f2c14a40ab5c126d1e4240",
+      "phash": "ad1d72c08f3509e7",
+      "phashes": {
+        "full": "ad1d72c08f3509e7",
+        "full_mirror": "07b7d860651fa34d",
+        "crop90": "bd1952c2cdb52947",
+        "crop90_mirror": "1733d860651f83ed",
+        "crop75": "f3092ac60db5b947",
+        "crop75_mirror": "59a3806ca71f13ed",
+        "crop55": "5f577c460c12d12f",
+        "crop55_mirror": "f534966ca6386b85"
+      },
+      "width": 1186,
+      "height": 1187,
+      "selectionNote": "Хос хоёулаа нэг гараа сунгаж нөгөө тохой руу нүүрээ ойртуулан dab хийжээ."
+    },
+    {
+      "id": "heart-hands-01",
+      "person": "public-third-photo-22",
+      "category": "upper_body",
+      "selected": "heart-hands",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Kim_Shin-rok.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Kim_Shin-rok.jpg/1280px-Kim_Shin-rok.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "author": "Republic of Korea",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sha256": "aaf077f463c52d34c2ebae7cd47ac4ada74799b9b626b47071ef2a8ffcf035ae",
+      "phash": "f9e2507b61558c1d",
+      "phashes": {
+        "full": "f9e2507b61558c1d",
+        "full_mirror": "5248dac0caff06b7",
+        "crop90": "7c606c7865549e9d",
+        "crop90_mirror": "c2ca86d08ffe2437",
+        "crop75": "0808acf9a59f9e9d",
+        "crop75_mirror": "a6a226d30f753437",
+        "crop55": "969e9761455e5859",
+        "crop55_mirror": "2c141d49cdf4f0f3"
+      },
+      "width": 1280,
+      "height": 1274,
+      "selectionNote": "Хүн хоёр гарын хуруу, эрхий хуруугаар цээжний өмнө зүрх үүсгэжээ."
+    },
+    {
+      "id": "heart-hands-02",
+      "person": "public-third-photo-23",
+      "category": "upper_body",
+      "selected": "heart-hands",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Munir_El_Haddadi_-_31_Oct_2025.jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/4/46/Munir_El_Haddadi_-_31_Oct_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY 4.0",
+        "author": "حسین ظهروند = Hossein Zohrevand",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "sha256": "7e9671ffaf4f117115b757c489164d2ca903bbb674a8fdfe7b7c9e1705e5a9d2",
+      "phash": "5c634fd6253c9a0b",
+      "phashes": {
+        "full": "5c634fd6253c9a0b",
+        "full_mirror": "f6c9e5748d9630a1",
+        "crop90": "cc62471ee4bcda0b",
+        "crop90_mirror": "66c8edb44f1e70a1",
+        "crop75": "46e8371cb4f0da2b",
+        "crop75_mirror": "e4429df65e5e7081",
+        "crop55": "f42df378008589fb",
+        "crop55_mirror": "5ea759d2aa2b2351"
+      },
+      "width": 533,
+      "height": 753,
+      "selectionNote": "Хүн хоёр гарын хуруугаа нийлүүлж цээжнийхээ өмнө зүрх гаргасан."
+    },
+    {
+      "id": "heart-hands-03",
+      "person": "public-third-photo-24",
+      "category": "upper_body",
+      "selected": "heart-hands",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Oksana_Chusovitina_Islamic_Solidarity_Games_2021.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Oksana_Chusovitina_Islamic_Solidarity_Games_2021.jpg/1280px-Oksana_Chusovitina_Islamic_Solidarity_Games_2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 4.0",
+        "author": "Anvar Ilyasov",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "sha256": "b994ad9c23c4877e21060bbd0a4f8c6d3eed1684a0e7fd0a247d7f8524905cad",
+      "phash": "6c6614db3999c565",
+      "phashes": {
+        "full": "6c6614db3999c565",
+        "full_mirror": "46cc9e7091336d8f",
+        "crop90": "6887bc993b994725",
+        "crop90_mirror": "c22d16339133ed8f",
+        "crop75": "92889a996b79c7a5",
+        "crop75_mirror": "5c333133c1d36d0f",
+        "crop55": "d919796125668e97",
+        "crop55_mirror": "73b3838a8fcc243d"
+      },
+      "width": 1280,
+      "height": 924,
+      "selectionNote": "Хүн хоёр гараа нийлүүлэн цээжний өмнө зүрх хэлбэр үүсгэсэн."
+    },
+    {
+      "id": "shrug-01",
+      "person": "public-third-photo-25",
+      "category": "upper_body",
+      "selected": "shrug",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Shrug.jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/4/42/Shrug.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "Public domain",
+        "author": "User:Dazzledog",
+        "licenseUrl": ""
+      },
+      "sha256": "b743e22ed23450dad92eae502189ec719120fba86f74fb0aa9a18148fb5bc1f7",
+      "phash": "e2464f4cad74760b",
+      "phashes": {
+        "full": "e2464f4cad74760b",
+        "full_mirror": "48cca5e607dedca1",
+        "crop90": "be2e5d088570f23b",
+        "crop90_mirror": "1c84f7a22fda58b1",
+        "crop75": "b6363d891572e21b",
+        "crop75_mirror": "1c9c9723bfd848b1",
+        "crop55": "f2fc2d890be2825b",
+        "crop55_mirror": "5c7ec763b14828f1"
+      },
+      "width": 377,
+      "height": 500,
+      "selectionNote": "Хүн хоёр алгаа дээш харуулан тохойгоо нугалж мөрөө хавчжээ."
+    },
+    {
+      "id": "shrug-02",
+      "person": "public-third-photo-26",
+      "category": "upper_body",
+      "selected": "shrug",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:WaitOctaviaMoRShrug.JPG",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/WaitOctaviaMoRShrug.JPG/1280px-WaitOctaviaMoRShrug.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 3.0",
+        "author": "Infrogmation of New Orleans",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      "sha256": "e09cc25034b652917c9123179e075541ccc4dc1ec9c75c7bb64ad99fedd36fd0",
+      "phash": "ada5cc40d47ad8a7",
+      "phashes": {
+        "full": "ada5cc40d47ad8a7",
+        "full_mirror": "070f6eea3ed0720d",
+        "crop90": "f4a55a0a563a98e7",
+        "crop90_mirror": "5e0ff2a2fc90324d",
+        "crop75": "78230a2af3b999c7",
+        "crop75_mirror": "f2eda0807953336d",
+        "crop55": "b1751f38c3811d8f",
+        "crop55_mirror": "0a57b592692bb725"
+      },
+      "width": 1280,
+      "height": 1436,
+      "selectionNote": "Хүн гараа хоёр тийш алгаа дээш харуулан дэлгэж мөрөө хавчсан байна."
+    },
+    {
+      "id": "planking-01",
+      "person": "public-third-photo-27",
+      "category": "full_body",
+      "selected": "planking",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body",
+        "legs"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Model_Emma_Hambleton_planking.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Model_Emma_Hambleton_planking.jpg/1280px-Model_Emma_Hambleton_planking.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 2.0",
+        "author": "Willis Lim",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "sha256": "5ebd6b336d9ed8244197bead5ce0dbd71a73dae644597314ddc4d22602ed9acf",
+      "phash": "48ed330fec1303f9",
+      "phashes": {
+        "full": "48ed330fec1303f9",
+        "full_mirror": "e24799a55699a953",
+        "crop90": "0aec371bec331789",
+        "crop90_mirror": "a246ddb14699bd23",
+        "crop75": "8b6c731b8c733389",
+        "crop75_mirror": "31c6d9b166d99923",
+        "crop55": "1bec269b4c23f30d",
+        "crop55_mirror": "b5468c31e6a959a7"
+      },
+      "width": 1280,
+      "height": 905,
+      "selectionNote": "Хүн гараа биеийн дагуу байрлуулан нүүрээрээ доош шулуун хэвтжээ."
+    },
+    {
+      "id": "planking-02",
+      "person": "public-third-photo-28",
+      "category": "full_body",
+      "selected": "planking",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body",
+        "legs"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Planking_Austrian_beer.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Planking_Austrian_beer.jpg/1280px-Planking_Austrian_beer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 2.0",
+        "author": "salzburger.land",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "sha256": "1c0245275bbe698aa6c8d1b1ea575ac37b7439d9f61a9b2aceca435dccdb4ad4",
+      "phash": "497ea35cabf66401",
+      "phashes": {
+        "full": "497ea35cabf66401",
+        "full_mirror": "e3d409f6015cceab",
+        "crop90": "cb7e835ea9d27401",
+        "crop90_mirror": "23d429f60378ceab",
+        "crop75": "09fa569fa953f401",
+        "crop75_mirror": "a3d0bc2103f95eab",
+        "crop55": "54a9925f3563c695",
+        "crop55_mirror": "de0328f587892c3f"
+      },
+      "width": 1280,
+      "height": 853,
+      "selectionNote": "Хүн хэвтээ тулгуур дээр нүүрээрээ доош биеэ шулуун байрлуулжээ."
+    },
+    {
+      "id": "slav-squat-01",
+      "person": "public-third-photo-29",
+      "category": "full_body",
+      "selected": "slav-squat",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body",
+        "legs"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Gopnikslav.jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Gopnikslav.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY-SA 4.0",
+        "author": "Dragosslavu",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sha256": "e2397cf3d2493c39ad58becae91b1b4ee7bbfd0dcf26ae73a9853ccaca345ee3",
+      "phash": "d6436b2fbcd44641",
+      "phashes": {
+        "full": "d6436b2fbcd44641",
+        "full_mirror": "7c69c185165e6ce3",
+        "crop90": "52432badbcd44e69",
+        "crop90_mirror": "f8e98107167ae4e3",
+        "crop75": "2e2badbc94504ee9",
+        "crop75_mirror": "848107177efaecc3",
+        "crop55": "d0d38bd84a6a6e65",
+        "crop55_mirror": "7a796372e0c0c4cf"
+      },
+      "width": 402,
+      "height": 720,
+      "selectionNote": "Хүн хоёр хөлөө газарт тулган өвдгөө нугалж гүн суугаа байрлалд байна."
+    },
+    {
+      "id": "slav-squat-02",
+      "person": "public-third-photo-30",
+      "category": "full_body",
+      "selected": "slav-squat",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body",
+        "legs"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:02024_1014_slavic_squat.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/02024_1014_slavic_squat.jpg/1280px-02024_1014_slavic_squat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "author": "Silar",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "sha256": "53034f3dc119e26baf1df5fcbf37bf8a99171dd418adfcf5727982245718384f",
+      "phash": "8d49c1b74927378d",
+      "phashes": {
+        "full": "8d49c1b74927378d",
+        "full_mirror": "27c1635de3859d25",
+        "crop90": "8d0bc1f74817378d",
+        "crop90_mirror": "2721695d53b51d27",
+        "crop75": "04872256f87f770d",
+        "crop75_mirror": "9c2d887c52555da7",
+        "crop55": "223b2b62c8ed371d",
+        "crop55_mirror": "8895d1d462479db7"
+      },
+      "width": 1280,
+      "height": 853,
+      "selectionNote": "Хүн өсгийдөө ойр гүн сууж, нэг тохойгоо өвдөг дээрээ тулжээ."
+    },
+    {
+      "id": "kamehameha-01",
+      "person": "public-third-photo-31",
+      "category": "full_body",
+      "selected": "kamehameha",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body",
+        "legs"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Animate!_Miami_2014_-_Goku_cosplay_01.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Animate%21_Miami_2014_-_Goku_cosplay_01.jpg/1280px-Animate%21_Miami_2014_-_Goku_cosplay_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 2.0",
+        "author": "Super Festivals",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "sha256": "0fc7120a30df8d318219a621802597fa49d60b2f1e9cb97f5e57cae950a4128e",
+      "phash": "4d739867a44f12b9",
+      "phashes": {
+        "full": "4d739867a44f12b9",
+        "full_mirror": "67d972cd0ee51813",
+        "crop90": "c8679867a64d92b9",
+        "crop90_mirror": "72cd32cd1ce73813",
+        "crop75": "ba653a2da60c7399",
+        "crop75_mirror": "b8cfb0870ca6d933",
+        "crop55": "968d8cdc86fc6991",
+        "crop55_mirror": "3c2726762c56c33b"
+      },
+      "width": 1280,
+      "height": 1920,
+      "selectionNote": "Косплэйчин хоёр алгаа нийлүүлэн урагш чиглүүлж Kamehameha байрлал үзүүлжээ."
+    },
+    {
+      "id": "kamehameha-02",
+      "person": "public-third-photo-32",
+      "category": "full_body",
+      "selected": "kamehameha",
+      "acceptable": [],
+      "visibleBody": [
+        "head",
+        "hands",
+        "upper_body",
+        "legs"
+      ],
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:FanimeCon_2017_-_Goku_cosplay_(34161587014).jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/FanimeCon_2017_-_Goku_cosplay_%2834161587014%29.jpg/1280px-FanimeCon_2017_-_Goku_cosplay_%2834161587014%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 2.0",
+        "author": "Michael Ocampo from United States",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "sha256": "6dee90e829ac26a0f137c1ba2c5f0d197983fbca1a4b3fcc46b06d42706b5a9d",
+      "phash": "9b3c8eae2f60c2c9",
+      "phashes": {
+        "full": "9b3c8eae2f60c2c9",
+        "full_mirror": "31d66744c7ca68e3",
+        "crop90": "9ff06e866f60c249",
+        "crop90_mirror": "275aee2887cae8a3",
+        "crop75": "1ed366072763c25d",
+        "crop75_mirror": "b469ccad85c828f7",
+        "crop55": "f21a63bc99610a7d",
+        "crop55_mirror": "58b0c9163beba0d7"
+      },
+      "width": 1280,
+      "height": 1920,
+      "selectionNote": "Косплэйчин хөлөө нугалан хоёр алгаа урагш зэрэг чиглүүлжээ."
+    }
+  ]
+}

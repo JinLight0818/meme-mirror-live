@@ -31,6 +31,7 @@
     "test:e2e:daily-gif": "node tests/daily-gif-e2e.mjs",
     "test:e2e:worker": "node tests/worker-e2e.mjs",
     "bench:hands": "node scripts/bench-hand-cadence.mjs",
+    "eval:third-set:check": "node scripts/check-third-set.mjs",
     "eval:holdout": "node scripts/fetch-holdout.mjs && node scripts/evaluate-mimic.mjs --manifest data/eval/local/holdout-local.json --consent-confirmed --out data/eval/holdout-result.json"
   },
   "dependencies": {
