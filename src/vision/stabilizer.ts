@@ -149,8 +149,11 @@ export class MatchStabilizer {
     while (streakStart > 0 && this.ticks[streakStart - 1].key === key && this.ticks[streakStart - 1].strong) streakStart--;
     const strong = this.ticks.length - streakStart >= STABILITY.strongConsecutive &&
       now - this.ticks[streakStart].t >= STABILITY.strongHoldMs;
-    // The challenger's own evidence must span holdMs, so a short burst cannot switch.
-    if (!strong && now - hits[0].t < STABILITY.holdMs) return false;
+    // Streak: the hold clock starts at the first tick of the challenger's unbroken
+    // run. Any tick where another candidate, or none, is on top ends the run.
+    let runStart = this.ticks.length - 1;
+    while (runStart > 0 && this.ticks[runStart - 1].key === key) runStart--;
+    if (!strong && now - this.ticks[runStart].t < STABILITY.holdMs) return false;
     if (this.active) {
       if (now - this.lastSwitch < (strong ? STABILITY.strongCooldownMs : STABILITY.switchCooldownMs)) return false;
       if (top.score - this.active.score < STABILITY.minMargin) return false;
