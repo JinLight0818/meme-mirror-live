@@ -1,8 +1,8 @@
 {
  "generatedAt": "2026-12-04T02:31:05+00:00",
- "featureModel": "mediapipe-tasks-1.2.3/features-4",
+ "featureModel": "mediapipe-tasks-1.2.3/features-5",
  "schemaVersion": 2,
- "buildFingerprint": "c6fba5838b6d5858363ba4d87f3e2a3bf95c5d53db39bb36f8b8216641dd99e9",
+ "buildFingerprint": "6b40a55c3591663f72bf7ac04f13c831907d717ad6485b3a0183cdcb447b428a",
  "accepted": [
   {
    "id": "air-quotes",

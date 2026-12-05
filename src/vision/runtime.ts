@@ -62,6 +62,11 @@ export function workerRuntimeSupported(): boolean {
 export class VisionRuntime {
   private mode: VisionMode = "main-thread";
   private detector: VisionDetector | null = null;
+  // IMAGE-mode detector for stills on the main thread; created on first use.
+  private stillDetector: VisionDetector | null = null;
+  private stillDetectorLoading: Promise<VisionDetector> | null = null;
+  private detectorBase = "";
+  private detectorOptions: DetectorOptions = {};
   private worker: Worker | null = null;
   private pending: PendingFrame | null = null;
   private nextId = 1;
@@ -145,6 +150,8 @@ export class VisionRuntime {
       handMaxAgeMs: this.options.handMaxAgeMs,
       search: this.options.search,
     };
+    this.detectorBase = base;
+    this.detectorOptions = detectorOptions;
     await detector.load(base, report, detectorOptions);
     this.detector = detector;
     this.mode = "main-thread";
@@ -231,16 +238,31 @@ export class VisionRuntime {
     this.worker?.postMessage({ type: "reset", sessionId });
   }
 
+  /** Lazily create the IMAGE-mode detector used for still images on the main thread. */
+  private ensureStillDetector(): Promise<VisionDetector> {
+    this.stillDetectorLoading ??= (async () => {
+      const detector = new VisionDetector("IMAGE");
+      await detector.load(this.detectorBase, () => {}, this.detectorOptions);
+      this.stillDetector = detector;
+      return detector;
+    })().catch((e: unknown) => {
+      this.stillDetectorLoading = null;
+      throw e;
+    });
+    return this.stillDetectorLoading;
+  }
+
   async detect(
     source: HTMLVideoElement | HTMLCanvasElement | HTMLImageElement | ImageBitmap,
     timestamp = performance.now(),
-    options: { runHands?: boolean; frameSeq?: number } = {},
+    options: { runHands?: boolean; frameSeq?: number; still?: boolean } = {},
   ): Promise<FrameResult> {
     if (!this.ready) throw new VisionError("Загвар бэлэн биш байна.", "detect", "VisionRuntime.load() дуудагдаагүй.");
     const frameSeq = options.frameSeq ?? 0;
     if (this.mode === "main-thread") {
-      if (!this.detector) throw new VisionError("Main thread detector байхгүй.", "detect", "");
-      const detailed = this.detector.detectDetailed(source, timestamp, { runHands: options.runHands });
+      const detector = options.still ? await this.ensureStillDetector() : this.detector;
+      if (!detector) throw new VisionError("Main thread detector байхгүй.", "detect", "");
+      const detailed = detector.detectDetailed(source, timestamp, { runHands: options.runHands });
       return {
         ...detailed,
         sessionId: this.sessionId,
@@ -276,6 +298,7 @@ export class VisionRuntime {
         width,
         height,
         runHands: options.runHands !== false,
+        still: !!options.still,
       };
       worker.onmessage = (event: MessageEvent<WorkerResponse>) => {
         const message = event.data;
@@ -380,6 +403,9 @@ export class VisionRuntime {
     }
     this.detector?.close();
     this.detector = null;
+    this.stillDetector?.close();
+    this.stillDetector = null;
+    this.stillDetectorLoading = null;
     if (typeof window !== "undefined") clearWasmFetchCache(window);
   }
 }

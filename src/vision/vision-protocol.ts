@@ -35,6 +35,11 @@ export interface FrameRequest {
   width: number;
   height: number;
   runHands: boolean;
+  /**
+   * A still image (demo upload, evaluation) instead of a live camera frame.
+   * Stills run in IMAGE mode and never read or write the camera hand cache.
+   */
+  still?: boolean;
 }
 
 export interface ResetRequest {

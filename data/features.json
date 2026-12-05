@@ -13,10 +13,10 @@
     1,
     1
    ],
-   "jobFingerprint": "c783bec7554872771146a2872dfad772848c116b8efa0c6940b979f9251bc3f3",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:11.008Z",
+   "jobFingerprint": "a3d391d2898b72f49a8a2b98ba093f2eda95f126fba5d7268ea8c143499e5951",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:22.485Z",
    "extraction": {
     "signals": {
      "smile": 0.41165571701091397,
@@ -33,7 +33,7 @@
      "handRaised": 1,
      "lean": 0,
      "torsoAngle": 0,
-     "shoulderTilt": -1,
+     "shoulderTilt": 0.119757526437104,
      "handsOnHips": 0,
      "handsTogether": 0
     },
@@ -72,7 +72,7 @@
      "2 гар илэрсэн",
      "мөр илэрсэн"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 600,
     "imageHeight": 450
    }
@@ -90,10 +90,10 @@
     0.4,
     0.42
    ],
-   "jobFingerprint": "b6b512b8bb08f0ab1a25fb0ea7b50e6b3e4911bc2b056f914efb1f387f6a3c56",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:11.176Z",
+   "jobFingerprint": "279191dc2d5098ae78aa31ce2b4f4ca8b547455fb82d8fe9127b792956b6f031",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:22.804Z",
    "extraction": {
     "signals": {
      "smile": 0.18583916604525832,
@@ -127,7 +127,7 @@
     "notes": [
      "нүүр илэрсэн"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 758,
     "imageHeight": 960
    }
@@ -145,10 +145,10 @@
     0.4,
     0.45
    ],
-   "jobFingerprint": "d9081aef13a0598651f8ba9ba20a2e726bb0f2c9705a82b12d6ba5f4f6899108",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:11.328Z",
+   "jobFingerprint": "1bb1bad49f41cead954bf53c320be2af501f0164ea40457fe52b8d065c3aa759",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:23.095Z",
    "extraction": {
     "signals": {
      "smile": 0.22514448165925965,
@@ -182,7 +182,7 @@
     "notes": [
      "нүүр илэрсэн"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 707,
     "imageHeight": 960
    }
@@ -200,10 +200,10 @@
     1,
     1
    ],
-   "jobFingerprint": "9aa25f4fda601a1ed22606a4580d6ab5d889c51138133de06a5dd84de81aae3f",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:11.448Z",
+   "jobFingerprint": "56ab192e15dee7984e2155c5f62aee342211868bbeb490fca3b0955e6d2f621e",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:23.250Z",
    "extraction": {
     "signals": {
      "armRaise": 0.5558011242869098,
@@ -241,7 +241,7 @@
      "мөр илэрсэн",
      "бүтэн бие"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 402,
     "imageHeight": 960
    }
@@ -259,10 +259,10 @@
     0.65,
     0.65
    ],
-   "jobFingerprint": "b6b70caaaa8fa6ed6215792d7712a447d20dbbeb4c416cd7e38e33ece079884c",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:11.602Z",
+   "jobFingerprint": "9987f7994534e305185af315c1bb3cf824f138090251c931cf35e170ef13124e",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:23.486Z",
    "extraction": {
     "signals": {
      "smile": 0.7143575251102448,
@@ -285,7 +285,7 @@
      "handRaised": 0,
      "lean": 0,
      "torsoAngle": 0,
-     "shoulderTilt": 1,
+     "shoulderTilt": -0.05838398608199933,
      "handsOnHips": 0
     },
     "quality": {
@@ -328,7 +328,7 @@
      "1 гар илэрсэн",
      "мөр илэрсэн"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 702,
     "imageHeight": 702
    }
@@ -346,10 +346,10 @@
     1,
     1
    ],
-   "jobFingerprint": "43232c7d58aea571a66240aff0dad1df653e88fb9574436bd9133214ed0b4eb7",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:11.763Z",
+   "jobFingerprint": "e6c3fd17fea2bb2ae0c95b7df5a09d095ceb46d5761d8ccf47e00f16528d9ed2",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:23.797Z",
    "extraction": {
     "signals": {
      "armRaise": 1,
@@ -360,7 +360,7 @@
      "kneeBend": 0.2630479855162847,
      "lean": 0.558961620810614,
      "torsoAngle": 0.24349496015063068,
-     "shoulderTilt": -1,
+     "shoulderTilt": 0.7277429777793839,
      "handsOnHips": 0,
      "legVisible": 0.9843586325645446,
      "fullBody": 1
@@ -389,7 +389,7 @@
      "мөр илэрсэн",
      "бүтэн бие"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 641,
     "imageHeight": 960
    }
@@ -407,10 +407,10 @@
     1,
     1
    ],
-   "jobFingerprint": "39097724725d9fb8fa1dc9bf07d94052fcb9777003f34cc3f9404c5d5643b356",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:11.910Z",
+   "jobFingerprint": "089057b6b39eee6ecddbac3f1a0835de5289789487e0ded865f790ec74b24c50",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:24.054Z",
    "extraction": {
     "signals": {
      "smile": 0.26184776075688526,
@@ -425,7 +425,7 @@
      "handRaised": 1,
      "lean": 0,
      "torsoAngle": 0,
-     "shoulderTilt": 1,
+     "shoulderTilt": -0.026577443141342267,
      "handsOnHips": 0
     },
     "quality": {
@@ -459,7 +459,7 @@
      "нүүр илэрсэн",
      "мөр илэрсэн"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 960,
     "imageHeight": 640
    }
@@ -477,10 +477,10 @@
     1,
     1
    ],
-   "jobFingerprint": "c878293dd9ed34680685e4a8d8854aaf066ed59fbcff62dda05d86410530656a",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:12.071Z",
+   "jobFingerprint": "7b5832b74779ecb512244ba7b7d2039b63a6153b1c44543225c59b3cb85a1614",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:24.380Z",
    "extraction": {
     "signals": {
      "smile": 0.6445822417736053,
@@ -514,7 +514,7 @@
     "notes": [
      "нүүр илэрсэн"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 751,
     "imageHeight": 960
    }
@@ -532,10 +532,10 @@
     1,
     1
    ],
-   "jobFingerprint": "94f7d226948b1938d0cdf349fc89e817647ef98d7d93fe280d180b890e474299",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:12.256Z",
+   "jobFingerprint": "53b7ccc9c446dc915267674af61ad6e58e904aa85f50d4d5083d948168f4390f",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:24.688Z",
    "extraction": {
     "signals": {
      "smile": 0.3357666430633844,
@@ -562,7 +562,7 @@
      "kneeBend": 0.38125627117837435,
      "lean": 0.057130414936505274,
      "torsoAngle": 0.02436650741561373,
-     "shoulderTilt": 1,
+     "shoulderTilt": -0.03919487194148924,
      "handsOnHips": 0,
      "legVisible": 0.2547937333583832
     },
@@ -611,7 +611,7 @@
      "1 гар илэрсэн",
      "мөр илэрсэн"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 643,
     "imageHeight": 960
    }
@@ -629,10 +629,10 @@
     1,
     1
    ],
-   "jobFingerprint": "62af84d8ba739bd58f0c37aba052ec4b06f047b3632e431a8b0f40180dec9c6a",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:12.417Z",
+   "jobFingerprint": "af9033e778f051ebd9fa737a8bd8a7e3577ab5bcdda1d802834e9922dd503eb3",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:24.898Z",
    "extraction": {
     "signals": {
      "smile": 0.6323955059051514,
@@ -650,7 +650,7 @@
      "handAcrossChest": 0.24006002784165426,
      "lean": -0.06655454164910748,
      "torsoAngle": 0.027549056568344648,
-     "shoulderTilt": 1,
+     "shoulderTilt": -0.07653976289789145,
      "handsOnHips": 0,
      "legVisible": 0.45148096084594724,
      "handsTogether": 0.9413325948645062
@@ -693,7 +693,7 @@
      "мөр илэрсэн",
      "хөл хэсэгчлэн харагдаж байна"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 624,
     "imageHeight": 960
    }
@@ -711,10 +711,10 @@
     1,
     1
    ],
-   "jobFingerprint": "a96025ff0cfede0ffb60ee34a85c9a38a59d2c805998604f4776d986e9226ede",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:12.499Z",
+   "jobFingerprint": "63dd464783dd76c0092e933be9c3e9678f5746bc7774073886c104576650c2d4",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:24.987Z",
    "extraction": {
     "signals": {
      "armRaise": 0.46646329159832267,
@@ -724,7 +724,7 @@
      "handToHead": 0.5470082384601453,
      "lean": -0.2897809504636573,
      "torsoAngle": 0.18318071902021751,
-     "shoulderTilt": 1,
+     "shoulderTilt": -0.17780683632250824,
      "handsOnHips": 0,
      "legVisible": 0.4213024199008942
     },
@@ -750,7 +750,7 @@
      "мөр илэрсэн",
      "хөл хэсэгчлэн харагдаж байна"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 568,
     "imageHeight": 580
    }
@@ -768,10 +768,10 @@
     0.64,
     0.97
    ],
-   "jobFingerprint": "81d4161f28c352e8acfcb5d8db85eec7217a75a6c46552e699fd4e394d115dd1",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:12.712Z",
+   "jobFingerprint": "3ef739dd4fbca2180fc8320c1f4d38a493be0f6b227c27dc74d6a86c1475ce14",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:25.221Z",
    "extraction": {
     "signals": {
      "smile": 0.660690039396286,
@@ -790,7 +790,7 @@
      "handToHead": 0.22434771966713007,
      "lean": 0.29044714298470387,
      "torsoAngle": 0.08150335351459345,
-     "shoulderTilt": -1,
+     "shoulderTilt": 0.04510338819800814,
      "handsOnHips": 0,
      "legVisible": 0.25314971804618835,
      "handsTogether": 0.9923204726356433
@@ -833,7 +833,7 @@
      "2 гар илэрсэн",
      "мөр илэрсэн"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 422,
     "imageHeight": 960
    }
@@ -851,10 +851,10 @@
     1,
     1
    ],
-   "jobFingerprint": "d333bb9d56c8e111b368d9d882e7dc3c82ffd1306e46d2a36f0cc1165b5e6f5f",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:12.818Z",
+   "jobFingerprint": "7fd89b99e0d75312844370be68ad7a22584f0b9d4a550816fd7c1e71e8548ff1",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:25.356Z",
    "extraction": {
     "signals": {
      "smile": 0.21224432634425808,
@@ -866,7 +866,7 @@
      "headTilt": 0.43780579775395856,
      "lean": 0,
      "torsoAngle": 0,
-     "shoulderTilt": -1,
+     "shoulderTilt": 0.1705139531870681,
      "handsOnHips": 0
     },
     "quality": {
@@ -897,7 +897,7 @@
      "нүүр илэрсэн",
      "мөр илэрсэн"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 760,
     "imageHeight": 534
    }
@@ -915,10 +915,10 @@
     1,
     1
    ],
-   "jobFingerprint": "37cc099fc282bf02744c5aa5a7b6eb3fbad8649e9db299d6217358a3c0f8a4f3",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:13.011Z",
+   "jobFingerprint": "96dd804c91f9565abc9cc39e5d5fdd0c15552b1f049fe30a0e9fa797a2441113",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:25.636Z",
    "extraction": {
     "signals": {
      "armRaise": 0.5243618673002917,
@@ -927,7 +927,7 @@
      "armExtendedSide": 0.7668066432013952,
      "lean": 0.3938812300182957,
      "torsoAngle": 0.16915166677980553,
-     "shoulderTilt": -1,
+     "shoulderTilt": 0.4251591807234967,
      "handsOnHips": 0.5449870207285612,
      "legVisible": 0.5026845097541809,
      "fullBody": 1
@@ -954,7 +954,7 @@
      "мөр илэрсэн",
      "бүтэн бие"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 640,
     "imageHeight": 960
    }
@@ -972,10 +972,10 @@
     1,
     1
    ],
-   "jobFingerprint": "ee08744173b31e6a343d827009fb741f0876c659241ecf3d81768f1ad58a01f5",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:13.159Z",
+   "jobFingerprint": "b1dc28a9415054955007d7c3b936dd53f36380bc1ec9f25329d3de0b1a85158c",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:25.842Z",
    "extraction": {
     "signals": {
      "smile": 0.8925098776817322,
@@ -992,7 +992,7 @@
      "handRaised": 1,
      "lean": 0,
      "torsoAngle": 0,
-     "shoulderTilt": 1,
+     "shoulderTilt": -0.3665387411497343,
      "handsOnHips": 0,
      "handsTogether": 0
     },
@@ -1031,7 +1031,7 @@
      "2 гар илэрсэн",
      "мөр илэрсэн"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 800,
     "imageHeight": 533
    }
@@ -1049,10 +1049,10 @@
     0.55,
     0.65
    ],
-   "jobFingerprint": "ed861be6047425e291b39d48e22e3d5951bd7a069f38c8f982d10ec2f32ddfe7",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:13.331Z",
+   "jobFingerprint": "2525569663814b09620ee3dc4cb8181766025e0dab68fcb58bdf2d29ada14f52",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:26.140Z",
    "extraction": {
     "signals": {
      "smile": 0.06942070459233585,
@@ -1107,7 +1107,7 @@
      "нүүр илэрсэн",
      "1 гар илэрсэн"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 960,
     "imageHeight": 852
    }
@@ -1125,10 +1125,10 @@
     1,
     1
    ],
-   "jobFingerprint": "f096c8ee589b03211c01fbf53037e288a250b83332360d16f6aeaa12f73139d4",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:13.522Z",
+   "jobFingerprint": "89a466d4f4ac0fb9a4666038f10d3f6ef633da8951ef7f181abb639ec6ce26d9",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:26.418Z",
    "extraction": {
     "signals": {
      "armRaise": 0.19309587735412018,
@@ -1138,7 +1138,7 @@
      "handAcrossChest": 0.3583804224072831,
      "lean": -0.4874089824255742,
      "torsoAngle": 0.21068776498952577,
-     "shoulderTilt": 1,
+     "shoulderTilt": -0.3081600700854297,
      "handsOnHips": 0.021284361229338966,
      "legVisible": 0.9870438098907471,
      "fullBody": 1
@@ -1166,7 +1166,7 @@
      "мөр илэрсэн",
      "бүтэн бие"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 640,
     "imageHeight": 960
    }
@@ -1184,10 +1184,10 @@
     1,
     1
    ],
-   "jobFingerprint": "33ff03cdc31a6df8d3548a76e789bc1583b820c98f6b1d4b7c053a3bc4a66140",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:13.718Z",
+   "jobFingerprint": "9a889fb97983bef59982cb8ab7f39eed874fb564b7f0d5fec47a5d202bc24baf",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:26.629Z",
    "extraction": {
     "signals": {
      "smile": 0.2792142189795024,
@@ -1210,7 +1210,7 @@
      "handRaised": 0,
      "lean": 0,
      "torsoAngle": 0,
-     "shoulderTilt": 1,
+     "shoulderTilt": -0.01478542181964399,
      "handsOnHips": 0,
      "handsTogether": 0.9825759389944448
     },
@@ -1255,7 +1255,7 @@
      "2 гар илэрсэн",
      "мөр илэрсэн"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 960,
     "imageHeight": 640
    }
@@ -1273,10 +1273,10 @@
     1,
     1
    ],
-   "jobFingerprint": "b665ae00d6490b7996ecfa6bfbbca1e2506360eec7ed4f9b12700c456f2308a9",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:13.884Z",
+   "jobFingerprint": "195df03642ec97c857bea10f8c41299a6857ebbaa5c23bb9f6700cd02b1fa43b",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:26.837Z",
    "extraction": {
     "signals": {
      "smile": 0.23519106558208833,
@@ -1301,7 +1301,7 @@
      "handToHead": 0.31922149604268635,
      "lean": -0.02019422036340154,
      "torsoAngle": 0.02303076648685062,
-     "shoulderTilt": 1,
+     "shoulderTilt": -0.16225360275107828,
      "handsOnHips": 0
     },
     "quality": {
@@ -1346,7 +1346,7 @@
      "2 гар илэрсэн",
      "мөр илэрсэн"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 960,
     "imageHeight": 536
    }
@@ -1364,10 +1364,10 @@
     0.35,
     0.85
    ],
-   "jobFingerprint": "d18f31ed461b5988fead342239b4c6892b00c4f77c4fb8f2a655ce7df6a3dfc9",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:14.135Z",
+   "jobFingerprint": "7c647402ea77b153aca4980de68649d74137e202f24c0bed7654fd91a295fefd",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:27.370Z",
    "extraction": {
     "signals": {
      "armRaise": 0.41231932694239687,
@@ -1377,7 +1377,7 @@
      "kneeBend": 0.24232639373367615,
      "lean": 0.032237109421927534,
      "torsoAngle": 0.014294272085009482,
-     "shoulderTilt": -1,
+     "shoulderTilt": 0.06960122432069528,
      "handsOnHips": 0,
      "legVisible": 0.9924266457557678,
      "fullBody": 1
@@ -1405,7 +1405,7 @@
      "мөр илэрсэн",
      "бүтэн бие"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 608,
     "imageHeight": 873
    }
@@ -1423,10 +1423,10 @@
     1,
     1
    ],
-   "jobFingerprint": "d4d1b84b78a30317a14ccad0d637ef0d293fb66ce21c441b6ef4cc2eabf90c0d",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:14.264Z",
+   "jobFingerprint": "0eb554aa82c0946982d2604a2cb93ec3d9708134caedbe239d9c6d21a0b2b41d",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:27.589Z",
    "extraction": {
     "signals": {
      "armRaise": 0,
@@ -1436,7 +1436,7 @@
      "kneeBend": 0.9428245939224189,
      "lean": -0.047702968377958226,
      "torsoAngle": 0.02024918278063931,
-     "shoulderTilt": 1,
+     "shoulderTilt": -0.1514902617483504,
      "handsOnHips": 0.08342081207741958,
      "legVisible": 0.9699761509895325,
      "fullBody": 1
@@ -1464,7 +1464,7 @@
      "мөр илэрсэн",
      "бүтэн бие"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 640,
     "imageHeight": 960
    }
@@ -1482,10 +1482,10 @@
     1,
     1
    ],
-   "jobFingerprint": "ca684fb519bcf086e90c35b7d99337dc3f9c7a9be568c7512dbdcd209a3cabfe",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:14.428Z",
+   "jobFingerprint": "4681a3f5f2379775cac248a7acc3b38f925da6403d747f205b2e00e8f90840d9",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:27.835Z",
    "extraction": {
     "signals": {
      "armRaise": 0.9119837637941098,
@@ -1495,7 +1495,7 @@
      "kneeBend": 0.2471759076152925,
      "lean": 0.16096555265097673,
      "torsoAngle": 0.9999847241535467,
-     "shoulderTilt": 1,
+     "shoulderTilt": -0.1654059018944954,
      "handsOnHips": 0.3669188920552312,
      "legVisible": 0.6126401424407959,
      "fullBody": 1
@@ -1523,7 +1523,7 @@
      "мөр илэрсэн",
      "бүтэн бие"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 960,
     "imageHeight": 721
    }
@@ -1541,10 +1541,10 @@
     1,
     1
    ],
-   "jobFingerprint": "1bf79c298a67e11f5e8e4f225b1421683aae5df943e78786f84a375edb39dc61",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:14.618Z",
+   "jobFingerprint": "cf32eb082ce51ef520f5f041b14bf58b42ce09bb5dd6a18c6bf49b49245b2f2f",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:28.046Z",
    "extraction": {
     "signals": {
      "smile": 0.5534805953502655,
@@ -1561,7 +1561,7 @@
      "handRaised": 0,
      "lean": -0.011742798419733125,
      "torsoAngle": 0.011214126418776057,
-     "shoulderTilt": 1,
+     "shoulderTilt": -0.017880081768774276,
      "handsOnHips": 0
     },
     "quality": {
@@ -1598,7 +1598,7 @@
      "2 гар илэрсэн",
      "мөр илэрсэн"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 960,
     "imageHeight": 640
    }
@@ -1616,10 +1616,10 @@
     1,
     1
    ],
-   "jobFingerprint": "2f2e9fd83cd5318e446e01c09afb05508f8cbebafbb7500be886f945d945ab38",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:14.793Z",
+   "jobFingerprint": "3cbf72969ae85c0016776f5d68e2338b3895674c99593c974df8ea2bf77fe12c",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:28.250Z",
    "extraction": {
     "signals": {
      "smile": 0.2712798563281572,
@@ -1638,7 +1638,7 @@
      "kneeBend": 0.4735042097728599,
      "lean": -0.005984747452667923,
      "torsoAngle": 0.004303101259080385,
-     "shoulderTilt": -1,
+     "shoulderTilt": 0.03271478268318263,
      "handsOnHips": 0.2682922572584828,
      "legVisible": 0.3372228145599365,
      "handsTogether": 0.6167332168638164
@@ -1682,7 +1682,7 @@
      "мөр илэрсэн",
      "хөл хэсэгчлэн харагдаж байна"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 960,
     "imageHeight": 850
    }
@@ -1700,10 +1700,10 @@
     1,
     1
    ],
-   "jobFingerprint": "ad1697f0c11d749a89af50a82f654964db9e6800c65f33f47e393b4403f558c1",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:14.994Z",
+   "jobFingerprint": "12c1ab5298f9f8a0d655326a2e6b12cebc1f3b2e9c3aef45369c5ae0df4d8dd5",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:28.474Z",
    "extraction": {
     "signals": {},
     "quality": {},
@@ -1714,7 +1714,7 @@
     "bodyVisible": false,
     "handsInFrame": 0,
     "notes": [],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 924,
     "imageHeight": 960
    }
@@ -1732,10 +1732,10 @@
     1,
     1
    ],
-   "jobFingerprint": "da47fe623641c215249ff6fe30a561baed4ada6dade75e5d0bd7dfdb5391dbd5",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:15.226Z",
+   "jobFingerprint": "41304daa80ddab5c5bec664035fffa1499c71accb8c85048ee22d691be93ae20",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:28.708Z",
    "extraction": {
     "signals": {
      "armRaise": 0,
@@ -1746,7 +1746,7 @@
      "kneeBend": 0.5029718730467465,
      "lean": -0.7220893399257546,
      "torsoAngle": 0.31864580746691495,
-     "shoulderTilt": 1,
+     "shoulderTilt": -0.224528369728272,
      "handsOnHips": 0,
      "legVisible": 0.9872917652130127,
      "fullBody": 1
@@ -1775,7 +1775,7 @@
      "мөр илэрсэн",
      "бүтэн бие"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 638,
     "imageHeight": 960
    }
@@ -1793,10 +1793,10 @@
     0.24,
     0.32
    ],
-   "jobFingerprint": "f57e8c4d351de03e7bb89552f656c435f42442e88fc9c2e3ede07d7f69701985",
-   "extractorVersion": "browser-features-4",
-   "featureModel": "mediapipe-tasks-1.2.3/features-4",
-   "extractedAt": "2026-12-04T02:57:15.382Z",
+   "jobFingerprint": "364aeeb046372b10396f4753dfa57f1f0b0cb39fc674a76348ce301311d2d656",
+   "extractorVersion": "browser-features-5",
+   "featureModel": "mediapipe-tasks-1.2.3/features-5",
+   "extractedAt": "2026-12-04T12:24:28.934Z",
    "extraction": {
     "signals": {
      "armRaise": 0.7182171336115308,
@@ -1805,7 +1805,7 @@
      "handToHead": 0.6256352617136878,
      "lean": -0.0893588670529085,
      "torsoAngle": 0.032034510589105565,
-     "shoulderTilt": -1,
+     "shoulderTilt": 0.22096757756021462,
      "handsOnHips": 0,
      "legVisible": 0.44713377952575684
     },
@@ -1830,12 +1830,12 @@
      "мөр илэрсэн",
      "хөл хэсэгчлэн харагдаж байна"
     ],
-    "featureModel": "mediapipe-tasks-1.2.3/features-4",
+    "featureModel": "mediapipe-tasks-1.2.3/features-5",
     "imageWidth": 461,
     "imageHeight": 819
    }
   }
  ],
- "featureModel": "mediapipe-tasks-1.2.3/features-4",
- "generatedAt": "2026-12-04T02:57:15.382Z"
+ "featureModel": "mediapipe-tasks-1.2.3/features-5",
+ "generatedAt": "2026-12-04T12:24:28.935Z"
 }
