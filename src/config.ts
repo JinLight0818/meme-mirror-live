@@ -104,6 +104,15 @@ export const DETECTION = {
   backoffCooldownMs: 2500,
 } as const;
 
+/**
+ * Preview images of the current top candidates are requested before they are
+ * shown, so a switch paints from the cache instead of waiting for the network.
+ */
+export const PRELOAD = {
+  topN: 3,
+  maxCached: 12,
+} as const;
+
 export function signalLabel(key: SignalKey): string {
   return SIGNALS[key]?.label ?? key;
 }

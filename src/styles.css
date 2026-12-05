@@ -2493,3 +2493,46 @@ body.is-full-body .mimic-result .snapshot figcaption {
     max-height: 21vh;
   }
 }
+
+/* Simple page (default). `?full=1` restores the full page; markup is unchanged, only display is. */
+body.simple-mode .topbar,
+body.simple-mode .hero,
+body.simple-mode .how,
+body.simple-mode footer,
+body.simple-mode .examples,
+body.simple-mode .daily-bar,
+body.simple-mode .mode-tabs,
+body.simple-mode .privacy-line,
+body.simple-mode #demoBtn,
+body.simple-mode #cameraDemoBtn,
+body.simple-mode #resultContent,
+body.simple-mode .camera-empty p,
+body.simple-mode .full-body-guide,
+body.simple-mode .framing-badge,
+body.simple-mode .result-visual .placeholder strong,
+body.simple-mode .result-visual .placeholder span:not(.glyph) {
+  display: none !important;
+}
+
+body.simple-mode .meme-body {
+  justify-content: center;
+}
+
+body.simple-mode .simple-credit {
+  display: block;
+  width: 100%;
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8rem;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+body.simple-mode .simple-credit[hidden] {
+  display: none;
+}

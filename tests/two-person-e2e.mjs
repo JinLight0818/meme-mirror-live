@@ -31,7 +31,8 @@ try {
   await page.setViewport({ width: 1280, height: 900 });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto(server.url, { waitUntil: "networkidle2" });
+  // The demo button lives on the full page only (?full=1); the default page is the simple mirror.
+  await page.goto(`${server.url}?full=1`, { waitUntil: "networkidle2" });
   await page.waitForFunction(() => document.querySelector("#heroCount")?.textContent !== "—");
   await page.click("#demoBtn");
   await page.waitForSelector("#demoDialog[open]");

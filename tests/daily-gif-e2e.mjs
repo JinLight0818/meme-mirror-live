@@ -19,7 +19,8 @@ const failures = [];
 try {
   const page = await browser.newPage(); await page.setViewport({ width: 1200, height: 900 });
   const client = await page.createCDPSession(); await client.send("Page.setDownloadBehavior", { behavior: "allow", downloadPath: downloadDir });
-  await page.goto(server.url, { waitUntil: "networkidle2", timeout: 120000 });
+  // Daily challenge and mimic controls exist on the full page only (?full=1).
+  await page.goto(`${server.url}?full=1`, { waitUntil: "networkidle2", timeout: 120000 });
   await page.waitForFunction(() => document.querySelector("#heroCount")?.textContent !== "—");
   await page.click("#startBtn");
   await page.waitForFunction(() => document.querySelector("#cameraBadgeText")?.textContent?.includes("асаалттай"), { timeout: 120000 });
