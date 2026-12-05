@@ -2525,12 +2525,22 @@ body.simple-mode .simple-credit {
   padding: 0;
   border: 0;
   background: none;
-  color: inherit;
+  color: var(--muted-2);
   font: inherit;
-  font-size: 0.8rem;
-  text-align: left;
-  text-decoration: underline;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
+}
+
+body.simple-mode .simple-credit:hover,
+body.simple-mode .simple-credit:focus-visible {
+  color: var(--muted);
+  text-decoration: underline;
 }
 
 body.simple-mode .simple-credit[hidden] {
