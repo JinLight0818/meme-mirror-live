@@ -50,9 +50,10 @@ export const STABILITY = {
   minChallengerHits: 3,
   /** The lowest share the p=0.30 acceptance case needs. 0.6 would make p=0.40 unreachable. */
   minChallengerShare: 0.3,
-  holdMs: 650,
+  /** Chosen as V2 in docs/simple-mirror.md §4 (measured with swap log, fake camera). */
+  holdMs: 250,
   minMargin: 5,
-  switchCooldownMs: 800,
+  switchCooldownMs: 500,
   strongMargin: 12,
   strongConsecutive: 3,
   strongHoldMs: 240,
