@@ -23,6 +23,12 @@ export interface InitRequest {
   type: "init";
   base: string;
   options: DetectorOptions;
+  /**
+   * Pack worker: load only the IMAGE-mode still landmarkers, which are created on the
+   * first still. The camera VIDEO models are skipped, so a pack worker never shares
+   * a frame queue with the camera.
+   */
+  stillOnly?: boolean;
 }
 
 export interface FrameRequest {

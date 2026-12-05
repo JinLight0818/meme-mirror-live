@@ -135,6 +135,21 @@ async function load(request: InitRequest): Promise<void> {
   modelsRoot = models;
   const useGpu = chooseGpu();
   stillUseGpu = useGpu;
+  if (request.stillOnly) {
+    // Pack worker: no camera models. The still landmarkers load on the first still.
+    const stillReadyMessage: ReadyResponse = {
+      type: "ready",
+      loadMs: performance.now() - started,
+      delegate: useGpu ? "GPU" : "CPU",
+      warnings: [],
+      hand: false,
+      resources: resources(),
+      offscreenCanvas: typeof OffscreenCanvas !== "undefined",
+    };
+    scope.postMessage(stillReadyMessage);
+    progress("ready", "Зургийн загвар бэлэн.", true);
+    return;
+  }
   const create = async <T>(label: string, factory: (delegate: "GPU" | "CPU") => Promise<T>): Promise<T> => {
     if (useGpu) {
       try {

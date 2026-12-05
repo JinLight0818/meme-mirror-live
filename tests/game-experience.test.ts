@@ -9,7 +9,8 @@ import {
 } from "../src/ui/daily-challenge";
 import { buildReferenceGuide, mapReferenceGuide, projectPoint } from "../src/ui/reference-guide";
 import { duoPair, duoReady, splitDuoFrame } from "../src/ui/duo";
-import { privateFeatures, privateNameFromFile, privateTemplateFromObservation } from "../src/ui/private-pack";
+import { packTemplateFromMeta, privateNameFromFile } from "../src/ui/private-pack";
+import { FEATURE_MODEL } from "../src/vision/features";
 import { encodeGif, type GifFrame } from "../src/export/gif";
 import type {
   CameraCategory,
@@ -295,29 +296,40 @@ describe("two-person split", () => {
 });
 
 describe("private pack", () => {
-  it("builds signals only from the detected photo, with a separate private count", () => {
-    const observation = observationFromRaw(rawTwoPeople());
-    observation.facePresent = true;
-    observation.bodyVisible = true;
-    observation.signals = { smile: 0.8, handToHead: 0.6, armRaise: 0.7 };
-    observation.quality = { smile: 0.9, handToHead: 0.7, armRaise: 0.8 };
-    const features = privateFeatures(observation);
-    expect(features.required.length).toBeGreaterThan(0);
-    expect(Object.keys(features.signals).length).toBeGreaterThan(0);
-    const t = privateTemplateFromObservation({
-      id: "private-1",
-      name: "Найзын зураг",
-      objectUrl: "blob:local/1",
-      width: 720,
-      height: 480,
-      observation,
-    });
-    expect(t.id).toBe("private-1");
+  it("names files in title case and builds a device-only, find-only template", () => {
+    expect(privateNameFromFile("sad-obama.jpg", 0)).toBe("Sad Obama");
+    const t = packTemplateFromMeta(
+      {
+        sha: "abc123",
+        status: "meme",
+        name: "Sad Obama",
+        createdAt: 0,
+        featureModel: FEATURE_MODEL,
+        extractorVersion: "private-pack-1",
+        width: 720,
+        height: 480,
+        hash: [1, 2],
+        mirror: [3, 4],
+        categories: ["head"],
+        features: {
+          signals: { smile: 0.8, eyeOpen: 0.6 },
+          weights: { smile: 1.2, eyeOpen: 0.6 },
+          required: ["smile", "eyeOpen"],
+          coverageMin: 0.5,
+          similarityMin: 0.56,
+          quality: 0.9,
+        },
+        thumbType: "image/webp",
+        bytes: 1,
+      },
+      "Sad Obama",
+    );
+    expect(t.id).toBe("private-abc123");
     expect(t.attribution.license).toContain("энэ төхөөрөмж");
     expect(t.rightsBasis).toBe("own-work-permission");
-    expect(t.image.sha256).toBe("private-session");
-    expect(t.panels[0].features.required.length).toBeGreaterThan(0);
-    expect(privateNameFromFile("my photo.png", 0)).toBe("my photo");
+    expect(t.modes).toEqual(["find"]);
+    expect(t.image.preview).toBe("private:abc123");
+    expect(t.panels[0].features.required).toEqual(["smile", "eyeOpen"]);
   });
 });
 

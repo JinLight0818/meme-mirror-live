@@ -1,137 +1,95 @@
-import { SIGNALS } from "../config";
-import type { CameraCategory, MemeTemplate, Observation, SignalKey, TemplateSignalSet } from "../types";
+import type { PackMeta } from "../private-pack/store";
+import type { MemeTemplate } from "../types";
+import { FEATURE_MODEL } from "../vision/features";
 
-export interface PrivatePackItem {
-  id: string;
-  name: string;
-  objectUrl: string;
-  width: number;
-  height: number;
-  createdAt: number;
-  template: MemeTemplate;
+/** Template IDs and image references for memes in the personal pack. */
+export const PACK_TEMPLATE_PREFIX = "private-";
+export const PACK_REF_PREFIX = "private:";
+/** Longest display name. Longer names are cut so the result card stays on one line. */
+export const PACK_NAME_MAX = 48;
+/** Shown until a pack thumbnail is loaded from IndexedDB, so no broken-image icon flashes. */
+export const PACK_BLANK_IMAGE = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
+export function isPackTemplate(template: Pick<MemeTemplate, "id">): boolean {
+  return template.id.startsWith(PACK_TEMPLATE_PREFIX);
 }
 
-function inferCategories(observation: Observation): CameraCategory[] {
-  if ((observation.signals.fullBody ?? 0) > 0.45 || (observation.signals.legVisible ?? 0) > 0.7) {
-    return ["full_body"];
-  }
-  if (observation.facePresent && observation.handsInFrame > 0) return ["head", "hand_face"];
-  if (observation.facePresent) return ["head"];
-  if (observation.bodyVisible) return ["upper_body"];
-  return ["head"];
+/** Image reference of a pack meme. The UI resolves it to a blob URL from IndexedDB. */
+export function packRef(sha: string): string {
+  return `${PACK_REF_PREFIX}${sha}`;
 }
 
-export function privateFeatures(observation: Observation): TemplateSignalSet {
-  const entries = (Object.keys(observation.signals) as SignalKey[])
-    .filter((key) => {
-      const value = observation.signals[key];
-      const quality = observation.quality[key] ?? 0;
-      return value !== undefined && Number.isFinite(value) && quality >= 0.42;
-    })
-    .map((key) => {
-      const value = observation.signals[key] as number;
-      const definition = SIGNALS[key];
-      return {
-        key,
-        value,
-        weight: definition?.weight ?? 1,
-        characteristic: definition?.characteristic ?? 0.4,
-        score: Math.abs(value) * (definition?.weight ?? 1),
-      };
-    })
-    .sort((a, b) => b.score - a.score);
+export function isPackRef(ref: string): boolean {
+  return ref.startsWith(PACK_REF_PREFIX);
+}
 
-  const signals: TemplateSignalSet["signals"] = {};
-  const weights: TemplateSignalSet["weights"] = {};
-  for (const entry of entries) {
-    signals[entry.key] = entry.value;
-    weights[entry.key] = entry.weight;
-  }
+export function packShaFromRef(ref: string): string {
+  return ref.slice(PACK_REF_PREFIX.length);
+}
 
-  const required = entries
-    .filter((entry) => entry.value >= entry.characteristic)
-    .slice(0, 2)
-    .map((entry) => entry.key);
-  for (const entry of entries) {
-    if (required.length >= 2) break;
-    if (!required.includes(entry.key)) required.push(entry.key);
-  }
+/**
+ * "sad-obama.jpg" → "Sad Obama". Separators become spaces and each word starts
+ * with a capital letter. Falls back to a numbered name when nothing is left.
+ */
+export function privateNameFromFile(fileName: string, index = 0): string {
+  const base = fileName
+    .replace(/\.[^.]+$/, "")
+    .replace(/[_\-.]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const words = base
+    .split(" ")
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toLocaleUpperCase() + word.slice(1));
+  const name = Array.from(words.join(" ")).slice(0, PACK_NAME_MAX).join("").trim();
+  return name || `Миний мем ${index + 1}`;
+}
 
-  const qualityValues = Object.values(observation.quality).filter((v): v is number => typeof v === "number");
-  const quality = qualityValues.length
-    ? qualityValues.reduce((sum, value) => sum + value, 0) / qualityValues.length
-    : 0.5;
-
+/**
+ * A pack meme as a search template. It has one panel with the catalog-equivalent
+ * features and is only usable in find mode: the mimic flow needs published
+ * reference images, which a personal meme does not have.
+ */
+export function packTemplateFromMeta(meta: PackMeta, name: string): MemeTemplate {
+  if (!meta.features) throw new Error("Хувийн мемд шинжийн мэдээлэл байхгүй байна.");
+  const id = `${PACK_TEMPLATE_PREFIX}${meta.sha}`;
+  const categories = meta.categories.length ? meta.categories : (["head"] as MemeTemplate["categories"]);
+  const checkedAt = new Date(meta.createdAt).toISOString().slice(0, 10);
   return {
-    signals,
-    weights,
-    required,
-    coverageMin: 0.4,
-    similarityMin: 0.55,
-    quality: Math.max(0.35, Math.min(1, quality)),
-  };
-}
-
-export function privateTemplateFromObservation(input: {
-  id: string;
-  name: string;
-  objectUrl: string;
-  width: number;
-  height: number;
-  observation: Observation;
-  now?: Date;
-}): MemeTemplate {
-  const { observation } = input;
-  const categories = inferCategories(observation);
-  const features = privateFeatures(observation);
-  const checkedAt = (input.now ?? new Date()).toISOString().slice(0, 10);
-  return {
-    id: input.id,
-    name: input.name,
+    id,
+    name,
     aliases: [],
-    family: input.id,
+    family: id,
     source: "curated-free",
     sourcePage: "",
     image: {
-      preview: input.objectUrl,
-      thumb: input.objectUrl,
-      width: Math.max(1, Math.round(input.width)),
-      height: Math.max(1, Math.round(input.height)),
-      aspect: input.width / Math.max(1, input.height),
-      sha256: "private-session",
+      preview: packRef(meta.sha),
+      thumb: packRef(meta.sha),
+      width: meta.width,
+      height: meta.height,
+      aspect: meta.width / Math.max(1, meta.height),
+      sha256: meta.sha,
     },
     attribution: {
-      author: "Хувийн хэрэглэгч",
+      author: "Таны зураг",
       license: "Зөвхөн энэ төхөөрөмж",
       licenseUrl: "",
       sourceUrl: "",
-      creditLine: "Хувийн зураг · зөвхөн энэ browser session · нийтлэхгүй",
+      creditLine: "Таны зураг · зөвхөн энэ төхөөрөмж · нийтлэхгүй",
       checkedAt,
     },
     rightsBasis: "own-work-permission",
     rightsStatus: "cleared",
     categories,
-    modes: ["mimic"],
-    panels: [
-      {
-        box: [0, 0, 1, 1],
-        label: "хувийн зураг",
-        features,
-      },
-    ],
+    modes: ["find"],
+    panels: [{ box: [0, 0, 1, 1], label: "хувийн зураг", features: meta.features }],
     tags: ["private", ...categories],
-    notes:
-      "Энэ зураг зөвхөн таны браузерт боловсруулагдсан. Сервер рүү илгээгдээгүй, нийтийн каталогийн тоонд ороогүй.",
-    featureModel: "private-session",
-    referenceQuality: Math.max(0.35, Math.min(1, observation.faceQuality || 0.5)),
+    notes: "Энэ зураг зөвхөн таны браузерт боловсруулагдсан. Сервер рүү илгээгдээгүй, нийтийн каталогид орохгүй.",
+    featureModel: FEATURE_MODEL,
+    referenceQuality: meta.features.quality,
     reviewedBy: "none",
-    reviewNotes: "Хэрэглэгчийн зөвшөөрөлтэй, түр хувийн багц. Хүний гараар поз нэмээгүй, текст санал ашиглаагүй.",
+    reviewNotes: "Хэрэглэгчийн өөрийн зураг. Нийтийн каталогийн лиценз, зохиогчийн мэдээлэл хамаарахгүй.",
     manualAdjustments: [],
     sequenceMode: "none",
   };
-}
-
-export function privateNameFromFile(name: string, index: number): string {
-  const cleaned = name.replace(/\.[^.]+$/, "").trim().slice(0, 48);
-  return cleaned || `Миний зураг ${index + 1}`;
 }

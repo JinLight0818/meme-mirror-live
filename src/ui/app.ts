@@ -10,6 +10,9 @@ import {
 import { CATEGORY_LABELS, DETECTION, FIRST_LOAD_MB, MIMIC, PRELOAD, SIGNALS } from "../config";
 import type { FrameTracking, MemeTemplate, Observation, SearchIndex, SearchResult } from "../types";
 import { extractObservation, FEATURE_MODEL } from "../vision/features";
+import { PrivatePack } from "../private-pack/manager";
+import { PACK_BLANK_IMAGE, isPackRef, isPackTemplate, packShaFromRef } from "./private-pack";
+import { mountPackPanel, packButtonHtml, type PackPanelHandle } from "./private-pack-panel";
 import { bestFrame, mimicAdvice, scoreTemplate, searchCatalog, debugCandidates, type MimicFraming } from "../vision/matcher";
 import { MatchStabilizer, SequenceRecognizer } from "../vision/stabilizer";
 import { SceneTracker, sceneTemplateFromMeme, searchScene } from "../vision/scene";
@@ -144,6 +147,9 @@ export class MemeMirrorApp {
   /** Default page: camera and the closest meme only. `?full=1` restores the full page. */
   private readonly simple = new URLSearchParams(location.search).get("full") !== "1";
   private readonly preloaded = new Map<string, HTMLImageElement>();
+  /** The personal meme pack. Its memes are searched in place of, or next to, the public catalog. */
+  private readonly pack = PrivatePack.inBrowser();
+  private packPanel: PackPanelHandle | null = null;
   private demoImage: HTMLCanvasElement | null = null;
   private demoBusy = false;
   private modelProgress: LoadProgress | null = null;
@@ -168,6 +174,8 @@ export class MemeMirrorApp {
   async init(): Promise<void> {
     this.renderShell();
     this.bindShell();
+    this.packPanel = mountPackPanel(this.root, this.pack, import.meta.env.BASE_URL);
+    void this.pack.load();
     this.renderCameraState();
     this.updateCameraControls();
     await this.loadCatalogAndShots();
@@ -243,6 +251,7 @@ export class MemeMirrorApp {
                   <button class="danger-btn" id="stopBtn" type="button" hidden>Камер унтраах</button>
                   <select id="cameraSelect" aria-label="Камер сонгох" hidden></select>
                   <button class="secondary-btn" id="demoBtn" type="button">Камергүй турших</button>
+                  ${packButtonHtml()}
                 </div>
               </div>
               <p class="privacy-line">${LOCK_ICON}<span>Камерын дүрс таны төхөөрөмж дээр боловсруулагдана. Видео, зураг сервер рүү илгээгдэхгүй. Микрофон ашиглахгүй.</span></p>
@@ -716,6 +725,16 @@ export class MemeMirrorApp {
       handsAgeMs: this.handsAgeMs,
       templates: this.index?.counts.templates ?? 0,
       cameraReady: this.index?.counts.cameraReady ?? 0,
+      packMemes: this.pack.usableCount(),
+      packPersonalOnly: this.pack.personalOnly(),
+      packMix: this.pack.mix,
+      packMs: {
+        prepare: this.pack.timings.prepare.summary(),
+        analyse: this.pack.timings.analyse.summary(),
+        thumbnail: this.pack.timings.thumbnail.summary(),
+        save: this.pack.timings.save.summary(),
+      },
+      packThumbs: { cached: this.pack.thumbs.size, loads: this.pack.thumbs.loads },
       personCount: this.lastObservation?.people?.length ?? 0,
     };
   }
@@ -1116,8 +1135,10 @@ export class MemeMirrorApp {
     if (!this.index) return;
     if (this.mode === "find") {
       const searchStarted = performance.now();
-      const single = searchCatalog(this.index, observation, 3);
-      const scene = this.sceneCandidate(observation, now);
+      // Personal memes are searched alone unless the mix setting adds the public catalog.
+      const index = this.pack.searchIndex(this.index) ?? this.index;
+      const single = searchCatalog(index, observation, 3);
+      const scene = this.pack.personalOnly() ? null : this.sceneCandidate(observation, now);
       const candidates = scene ? [scene, ...single].sort((a, b) => b.score - a.score) : single;
       this.preloadTop(candidates);
       this.searchStats.push(performance.now() - searchStarted);
@@ -1839,9 +1860,34 @@ export class MemeMirrorApp {
     this.updateWebmControl();
   }
 
+  /** An image for a template. Pack images are filled in from IndexedDB by fillPackImages(). */
+  private imageTag(ref: string, alt: string, attrs = ""): string {
+    if (isPackRef(ref)) {
+      return `<img data-pack-sha="${esc(packShaFromRef(ref))}" src="${PACK_BLANK_IMAGE}" alt="${esc(alt)}" ${attrs} />`;
+    }
+    return `<img src="${esc(assetUrl(ref))}" alt="${esc(alt)}" ${attrs} />`;
+  }
+
+  /** Sets the source of pack images under `root` from their thumbnails. A failed read keeps the blank image. */
+  private fillPackImages(root: ParentNode): void {
+    root.querySelectorAll<HTMLImageElement>("img[data-pack-sha]").forEach((img) => {
+      const sha = img.dataset.packSha ?? "";
+      this.pack.thumbs
+        .url(sha)
+        .then((url) => {
+          if (url && img.isConnected) img.src = url;
+        })
+        .catch(() => undefined);
+    });
+  }
+
   /** Start fetching the top candidates' previews so a switch paints from cache. */
   private preloadTop(results: SearchResult[]): void {
     for (const r of results.slice(0, PRELOAD.topN)) {
+      if (isPackTemplate(r.template)) {
+        this.pack.thumbs.url(packShaFromRef(r.template.image.preview)).catch(() => undefined);
+        continue;
+      }
       const url = assetUrl(r.template.image.preview);
       if (this.preloaded.has(url)) continue;
       const img = new Image();
@@ -1862,9 +1908,18 @@ export class MemeMirrorApp {
     if (!t) {
       credit.hidden = true;
       credit.onclick = null;
+      credit.disabled = false;
       return;
     }
     credit.hidden = !this.simple;
+    if (isPackTemplate(t)) {
+      // The user's own photo has no published licence to show, so the line is plain text.
+      credit.textContent = "Таны зураг · зөвхөн энэ төхөөрөмж";
+      credit.onclick = null;
+      credit.disabled = true;
+      return;
+    }
+    credit.disabled = false;
     credit.textContent = `${t.attribution.license} · ${t.attribution.author} · эх сурвалж`;
     credit.onclick = () => this.openAttribution(t);
   }
@@ -1883,7 +1938,7 @@ export class MemeMirrorApp {
           .filter((box): box is [number, number, number, number] => !!box)
       : [panel.box];
     visual.innerHTML = `
-      <img src="${esc(assetUrl(t.image.preview))}" alt="${esc(t.name)} мем" />
+      ${this.imageTag(t.image.preview, `${t.name} мем`)}
       ${highlightBoxes
         .filter((box) => box[2] < 0.99 || box[3] < 0.99)
         .map(
@@ -1913,15 +1968,17 @@ export class MemeMirrorApp {
       </div>
       ${others.length ? `<details class="next-matches"><summary><span>Дараагийн ${others.length} тохирол</span><span>нээх ▾</span></summary><div class="next-list">${others
         .map(
-          (o) => `<div class="next-item"><img src="${esc(assetUrl(o.template.image.thumb))}" alt="" loading="lazy" /><div><strong>${esc(o.template.name)}</strong><span>${esc(o.reason)}</span></div><span class="next-score">${o.score}</span></div>`,
+          (o) => `<div class="next-item">${this.imageTag(o.template.image.thumb, "", 'loading="lazy"')}<div><strong>${esc(o.template.name)}</strong><span>${esc(o.reason)}</span></div><span class="next-score">${o.score}</span></div>`,
         )
         .join("")}</div></details>` : ""}
-      <div class="result-actions">
+      ${isPackTemplate(t) ? "" : `<div class="result-actions">
         <button class="secondary-btn small-btn" id="resultAttr" type="button">Эх сурвалж ба лиценз</button>
         <a class="secondary-btn small-btn" href="${esc(attributionHref(t.id))}" target="_blank" rel="noopener">Бүх attribution</a>
         ${this.mode === "find" && t.modes.includes("mimic") ? `<button class="secondary-btn small-btn" id="mimicFromResult" type="button">Энийг дуурайх</button>` : ""}
-      </div>
+      </div>`}
     `;
+    this.fillPackImages(visual);
+    this.fillPackImages(content);
     $("#resultAttr", this.root)?.addEventListener("click", () => this.openAttribution(t));
     $("#mimicFromResult", this.root)?.addEventListener("click", () => this.openMimicFor(t));
     this.updateSimpleCredit(t);
@@ -2531,6 +2588,7 @@ export class MemeMirrorApp {
 
   private dispose(): void {
     this.destroyed = true;
+    this.packPanel?.destroy();
     this.cameraToken++;
     if (this.stream) for (const track of this.stream.getTracks()) track.stop();
     this.stream = null;
