@@ -36,7 +36,9 @@ function chromePath() {
 const base = process.env.TEST_BASE || "/meme-mirror-live/";
 const port = Number(process.env.E2E_PORT || process.env.FAKE_E2E_PORT || 4181);
 const dist = resolve(process.env.E2E_DIST || resolve(root, "dist"));
-const server = await startPagesServer({ dist, base, port });
+// LIVE_BASE=<url> runs the same checks against a deployed site instead of the local build.
+const liveBase = process.env.LIVE_BASE ? process.env.LIVE_BASE.replace(/\/?$/, "/") : "";
+const server = liveBase ? { url: liveBase, close: async () => {} } : await startPagesServer({ dist, base, port });
 // The functional checks below use the full page (?full=1); the default page is the simple mirror, checked at the end.
 const url = `${server.url}?full=1`;
 const failures = [];
