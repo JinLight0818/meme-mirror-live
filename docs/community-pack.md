@@ -2,7 +2,7 @@
 
 Status: the owner approved option D (Imgflip hotlink; no community image is hosted here), the 698-meme list, and verified-first ordering (option A) on 2026-12-05. Branch `feat/imgflip-pack`. Not merged; the owner merges.
 
-This site does not host any community meme image. `public/data/pack.json` holds each meme's signals and its Imgflip image URL. The browser loads that image from Imgflip when the meme is shown, and every shown meme links to `https://imgflip.com`. The copyright question is not settled. The Imgflip terms, as summarised when the decision was made, permit embedding when the page links back to imgflip.com, describe other content as "subject to removal", and require the owner's permission for general use. The owner accepted that risk.
+This site does not host any community meme image. `public/data/pack.json` holds each meme's signals and its Imgflip image URL. The browser loads that image from Imgflip when the meme is shown, and every shown meme links to `https://imgflip.com`. The copyright question is not settled. The Imgflip terms (checked 2026-12-05) allow embedding an Imgflip-hosted image only with a hyperlink back to imgflip.com; hotlinked images without that link are "subject to removal". The general clause says content may not be used without the owner's permission unless otherwise permitted by law. Each shown meme links back, as the terms require. The owner accepted the copyright risk.
 
 ## What the camera searches
 
