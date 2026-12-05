@@ -10,6 +10,7 @@ import {
 import { CATEGORY_LABELS, DETECTION, FIRST_LOAD_MB, MIMIC, PRELOAD, SIGNALS } from "../config";
 import type { FrameTracking, MemeTemplate, Observation, SearchIndex, SearchResult } from "../types";
 import { extractObservation, FEATURE_MODEL } from "../vision/features";
+import { communityIndexWith, COMMUNITY_SOURCE_URL, isCommunityTemplate, loadCommunityPack, type CommunityLoad } from "../community-pack";
 import { PrivatePack } from "../private-pack/manager";
 import { PACK_BLANK_IMAGE, isPackRef, isPackTemplate, packShaFromRef } from "./private-pack";
 import { mountPackPanel, packButtonHtml, type PackPanelHandle } from "./private-pack-panel";
@@ -149,6 +150,16 @@ export class MemeMirrorApp {
   private readonly preloaded = new Map<string, HTMLImageElement>();
   /** The personal meme pack. Its memes are searched in place of, or next to, the public catalog. */
   private readonly pack = PrivatePack.inBrowser();
+  /** Community memes (Imgflip hotlink), searched by the camera only. See src/community-pack.ts. */
+  private community: MemeTemplate[] = [];
+  private communityReason = "unavailable";
+  private communityByUrl = new Map<string, string>();
+  /** Community memes whose image failed to load this session. They leave the camera search. */
+  private readonly communityUnavailable = new Set<string>();
+  private communityVersion = 0;
+  private communityIndexCache: { base: SearchIndex; version: number; index: SearchIndex } | null = null;
+  /** Camera search counts for the community share measurement (see metrics()). */
+  private readonly searchCounts = { frames: 0, communityTier: 0, communityShown: 0, communityScoreSum: 0 };
   private packPanel: PackPanelHandle | null = null;
   private demoImage: HTMLCanvasElement | null = null;
   private demoBusy = false;
@@ -276,6 +287,7 @@ export class MemeMirrorApp {
                   </div>
                   <div id="resultContent"></div>
                   <button class="simple-credit" id="simpleCredit" type="button" hidden></button>
+                  <a class="simple-credit" id="simpleSource" href="https://imgflip.com" target="_blank" rel="noopener" hidden>imgflip.com</a>
                 </div>
               </div>
             </div>
@@ -340,6 +352,15 @@ export class MemeMirrorApp {
       }
     });
     $("#demoBtn", this.root)?.addEventListener("click", () => void this.openDemo());
+    // Image errors do not bubble, so this listens in the capture phase. Only community images carry an id.
+    this.root.addEventListener(
+      "error",
+      (event) => {
+        const target = event.target;
+        if (target instanceof HTMLImageElement && target.dataset.communityId) this.markCommunityUnavailable(target.dataset.communityId);
+      },
+      true,
+    );
     $("#cameraRetryBtn", this.root)?.addEventListener("click", () => void this.startCamera());
     $("#cameraDemoBtn", this.root)?.addEventListener("click", () => void this.openDemo());
     $("#findTab", this.root)?.addEventListener("click", () => this.setMode("find"));
@@ -398,6 +419,8 @@ export class MemeMirrorApp {
   }
 
   private async loadCatalogAndShots(): Promise<void> {
+    // Started first so it loads alongside the catalog. It never rejects: any failure means the verified catalog alone.
+    const community = loadCommunityPack();
     try {
       this.index = await loadCatalog();
       document.title = `Meme Mirror — ${this.index.counts.cameraReady} мем`;
@@ -406,6 +429,7 @@ export class MemeMirrorApp {
       this.renderCatalogError(this.indexError);
     }
     this.demoShots = await loadDemoShots();
+    this.setCommunity(await community);
     this.initDailyFromUrl();
   }
 
@@ -725,6 +749,18 @@ export class MemeMirrorApp {
       handsAgeMs: this.handsAgeMs,
       templates: this.index?.counts.templates ?? 0,
       cameraReady: this.index?.counts.cameraReady ?? 0,
+      communityLoaded: this.community.length,
+      communityReason: this.communityReason,
+      communityUnavailable: this.communityUnavailable.size,
+      communityUnavailableIds: [...this.communityUnavailable],
+      communitySearchable: this.communityIndex()?.templates.length ?? 0,
+      searchFrames: this.searchCounts.frames,
+      communityTierFrames: this.searchCounts.communityTier,
+      communityShownFrames: this.searchCounts.communityShown,
+      communityScoreMean: this.searchCounts.communityShown
+        ? Math.round((this.searchCounts.communityScoreSum / this.searchCounts.communityShown) * 10) / 10
+        : null,
+      resultId: this.activeResult?.template.id ?? null,
       packMemes: this.pack.usableCount(),
       packPersonalOnly: this.pack.personalOnly(),
       packMix: this.pack.mix,
@@ -1136,9 +1172,21 @@ export class MemeMirrorApp {
     if (this.mode === "find") {
       const searchStarted = performance.now();
       // Personal memes are searched alone unless the mix setting adds the public catalog.
-      const index = this.pack.searchIndex(this.index) ?? this.index;
-      const single = searchCatalog(index, observation, 3);
-      const scene = this.pack.personalOnly() ? null : this.sceneCandidate(observation, now);
+      // Verified memes come first. Community memes (Imgflip) are searched only when no verified or
+      // personal meme is eligible for this frame, and never while the personal pack is searched alone.
+      const personalOnly = this.pack.personalOnly();
+      const verifiedIndex = this.pack.searchIndex(this.index) ?? this.index;
+      let single = searchCatalog(verifiedIndex, observation, 3);
+      const scene = personalOnly ? null : this.sceneCandidate(observation, now);
+      this.searchCounts.frames++;
+      if (!single.length && !scene && !personalOnly) {
+        const community = this.communityIndex();
+        const fallback = community ? searchCatalog(community, observation, 3) : [];
+        if (fallback.length) {
+          single = fallback;
+          this.searchCounts.communityTier++;
+        }
+      }
       const candidates = scene ? [scene, ...single].sort((a, b) => b.score - a.score) : single;
       this.preloadTop(candidates);
       this.searchStats.push(performance.now() - searchStarted);
@@ -1154,6 +1202,10 @@ export class MemeMirrorApp {
           this.lastRenderedResultKey = key;
         }
         this.activeResult = out.result;
+        if (isCommunityTemplate(out.result.template)) {
+          this.searchCounts.communityShown++;
+          this.searchCounts.communityScoreSum += out.result.score;
+        }
         this.updateLiveStatus("match", observation, candidates, out.pending);
       } else {
         this.activeResult = null;
@@ -1865,7 +1917,37 @@ export class MemeMirrorApp {
     if (isPackRef(ref)) {
       return `<img data-pack-sha="${esc(packShaFromRef(ref))}" src="${PACK_BLANK_IMAGE}" alt="${esc(alt)}" ${attrs} />`;
     }
-    return `<img src="${esc(assetUrl(ref))}" alt="${esc(alt)}" ${attrs} />`;
+    const communityId = this.communityByUrl.get(ref);
+    const id = communityId ? ` data-community-id="${esc(communityId)}"` : "";
+    return `<img src="${esc(assetUrl(ref))}" alt="${esc(alt)}"${id} ${attrs} />`;
+  }
+
+  /** The community memes that have not failed to load this session, as a search index. Cached per version. */
+  private communityIndex(): SearchIndex | null {
+    if (!this.index) return null;
+    const cached = this.communityIndexCache;
+    if (cached && cached.base === this.index && cached.version === this.communityVersion) return cached.index;
+    const index = communityIndexWith(this.index, this.community, this.communityUnavailable);
+    this.communityIndexCache = { base: this.index, version: this.communityVersion, index };
+    return index;
+  }
+
+  private setCommunity(load: CommunityLoad): void {
+    this.community = load.templates;
+    this.communityReason = load.reason;
+    this.communityByUrl = new Map(load.templates.map((t): [string, string] => [t.image.preview, t.id]));
+    this.communityVersion++;
+  }
+
+  /** A community image that fails to load leaves the camera search for the rest of this session. */
+  private markCommunityUnavailable(id: string): void {
+    if (this.communityUnavailable.has(id)) return;
+    this.communityUnavailable.add(id);
+    this.communityVersion++;
+  }
+
+  private communitySourceLink(): string {
+    return `<a class="secondary-btn small-btn" href="${esc(COMMUNITY_SOURCE_URL)}" target="_blank" rel="noopener">imgflip.com</a>`;
   }
 
   /** Sets the source of pack images under `root` from their thumbnails. A failed read keeps the blank image. */
@@ -1892,6 +1974,7 @@ export class MemeMirrorApp {
       if (this.preloaded.has(url)) continue;
       const img = new Image();
       img.decoding = "async";
+      if (isCommunityTemplate(r.template)) img.onerror = () => this.markCommunityUnavailable(r.template.id);
       img.src = url;
       this.preloaded.set(url, img);
       if (this.preloaded.size > PRELOAD.maxCached) {
@@ -1904,8 +1987,12 @@ export class MemeMirrorApp {
   /** Simple page: one credit line under the meme (licence is required), opens the full attribution. */
   private updateSimpleCredit(t: MemeTemplate | null): void {
     const credit = $("#simpleCredit", this.root) as HTMLButtonElement | null;
+    const source = $("#simpleSource", this.root) as HTMLAnchorElement | null;
+    const community = !!t && isCommunityTemplate(t);
+    // A community meme shows the imgflip.com link in place of the licence button.
+    if (source) source.hidden = !community || !this.simple;
     if (!credit) return;
-    if (!t) {
+    if (!t || community) {
       credit.hidden = true;
       credit.onclick = null;
       credit.disabled = false;
@@ -1968,10 +2055,10 @@ export class MemeMirrorApp {
       </div>
       ${others.length ? `<details class="next-matches"><summary><span>Дараагийн ${others.length} тохирол</span><span>нээх ▾</span></summary><div class="next-list">${others
         .map(
-          (o) => `<div class="next-item">${this.imageTag(o.template.image.thumb, "", 'loading="lazy"')}<div><strong>${esc(o.template.name)}</strong><span>${esc(o.reason)}</span></div><span class="next-score">${o.score}</span></div>`,
+          (o) => `<div class="next-item">${this.imageTag(o.template.image.thumb, "", 'loading="lazy"')}<div><strong>${esc(o.template.name)}</strong><span>${esc(o.reason)}</span>${isCommunityTemplate(o.template) ? `<a class="community-link" href="${esc(COMMUNITY_SOURCE_URL)}" target="_blank" rel="noopener">imgflip.com</a>` : ""}</div><span class="next-score">${o.score}</span></div>`,
         )
         .join("")}</div></details>` : ""}
-      ${isPackTemplate(t) ? "" : `<div class="result-actions">
+      ${isPackTemplate(t) ? "" : isCommunityTemplate(t) ? `<div class="result-actions">${this.communitySourceLink()}</div>` : `<div class="result-actions">
         <button class="secondary-btn small-btn" id="resultAttr" type="button">Эх сурвалж ба лиценз</button>
         <a class="secondary-btn small-btn" href="${esc(attributionHref(t.id))}" target="_blank" rel="noopener">Бүх attribution</a>
         ${this.mode === "find" && t.modes.includes("mimic") ? `<button class="secondary-btn small-btn" id="mimicFromResult" type="button">Энийг дуурайх</button>` : ""}

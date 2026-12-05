@@ -195,6 +195,7 @@ export type RightsBasis =
   | "cc-by"
   | "cc-by-sa"
   | "own-work-permission"
+  | "imgflip-hotlink"
   | "blocked";
 
 export type CameraCategory = "head" | "hand_face" | "upper_body" | "full_body";

@@ -2547,6 +2547,21 @@ body.simple-mode .simple-credit[hidden] {
   display: none;
 }
 
+/* Community memes: a small imgflip.com link beside each meme in the next-matches list. */
+.community-link {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  color: var(--muted-2);
+  text-decoration: none;
+}
+
+.community-link:hover,
+.community-link:focus-visible {
+  color: var(--muted);
+  text-decoration: underline;
+}
+
 /* Personal meme pack: the camera-side button and its dialog. */
 .pack-body {
   display: grid;

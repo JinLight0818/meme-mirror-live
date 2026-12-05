@@ -133,7 +133,9 @@ export type PackPanelResult =
  * give a usable panel (for example a hand-face photo without a visible hand), the
  * simpler framings are tried in order before the photo is rejected.
  */
-export function buildPackPanel(observation: Observation): PackPanelResult {
+export function buildPackPanel(
+  observation: Pick<Observation, "facePresent" | "bodyVisible" | "handsInFrame" | "signals" | "quality">,
+): PackPanelResult {
   const base = inferPackCategories(observation);
   const attempts: CameraCategory[][] = [base];
   if (base.includes("hand_face")) attempts.push(base.filter((c) => c !== "hand_face"));
