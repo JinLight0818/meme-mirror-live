@@ -634,6 +634,7 @@ export class MemeMirrorApp {
       const result = await runtime.detect(canvas, capturedAt, {
         runHands: true,
         frameSeq: ++this.demoSeq,
+        still: true,
       });
       const observation = extractObservation(result.raw, canvas.width / canvas.height, result.capturedAt);
       observation.tracking = {
@@ -693,6 +694,9 @@ export class MemeMirrorApp {
       cameraState: this.cameraState,
       visionMode: this.runtime?.activeMode ?? null,
       backend: this.runtime?.activeDelegate ?? null,
+      // backend=CPU with gpuRequested=true means the GPU delegate failed; warnings says why.
+      gpuRequested: !window.location.search.includes("cpu=1"),
+      warnings: this.runtime?.warnings ?? [],
       handsModel: this.runtime?.hasHands ?? false,
       workerSupported: typeof Worker !== "undefined",
       sessionId: this.sessionId,
@@ -739,7 +743,11 @@ export class MemeMirrorApp {
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
     const demoSession = ++this.sessionId;
     runtime.setSession(demoSession);
-    const result = await runtime.detect(canvas, performance.now(), { runHands: true, frameSeq: ++this.demoSeq });
+    const result = await runtime.detect(canvas, performance.now(), {
+      runHands: true,
+      frameSeq: ++this.demoSeq,
+      still: true,
+    });
     const observation = extractObservation(result.raw, canvas.width / canvas.height, result.capturedAt);
     const candidates = searchCatalog(this.index, observation, 5).map((r) => ({
       id: r.template.id,
@@ -866,7 +874,6 @@ export class MemeMirrorApp {
     this.lastObservation = null;
     this.lastRenderedResultKey = "";
     this.lastStatusText = "";
-    this.inferInterval = DETECTION.intervalMs;
     this.setStatus("Камерын зөвшөөрөл асууж байна…", "loading", true);
     this.renderCameraState();
     this.updateCameraControls();

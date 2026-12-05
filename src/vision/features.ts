@@ -23,7 +23,7 @@ import type {
  * - hands and poses are associated with the correct face before signals are
  *   merged, so a second person's hand cannot modify the largest face.
  */
-export const FEATURE_MODEL = "mediapipe-tasks-1.2.3/features-4";
+export const FEATURE_MODEL = "mediapipe-tasks-1.2.3/features-5";
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 const dist2 = (a: Point3, b: Point3, aspect: number) => {
@@ -400,7 +400,13 @@ function poseSignals(pose: RawPose, aspect: number, signals: SignalMap, qualitie
   signals.torsoAngle = clamp(Math.abs(Math.atan2(torsoDx, Math.max(1e-6, -torsoDy))) / (Math.PI / 2));
   qualities.torsoAngle = poseQuality;
 
-  const shoulderAngle = Math.atan2(rShoulder.y - lShoulder.y, (rShoulder.x - lShoulder.x) * aspect);
+  // Orient the shoulder line from the image-left shoulder to the image-right one.
+  // Landmark 12 (the person's right shoulder) sits on the image-left side for a
+  // camera-facing person, so the raw atan2 wraps to ±180° and a level pose
+  // saturates at ±1 (B2). Mirroring the frame negates the angle, which is what
+  // mirrorSignalMap assumes.
+  const [imageLeft, imageRight] = rShoulder.x < lShoulder.x ? [rShoulder, lShoulder] : [lShoulder, rShoulder];
+  const shoulderAngle = Math.atan2(imageRight.y - imageLeft.y, (imageRight.x - imageLeft.x) * aspect);
   signals.shoulderTilt = clamp(shoulderAngle / (Math.PI / 3), -1, 1);
   qualities.shoulderTilt = poseQuality;
 
