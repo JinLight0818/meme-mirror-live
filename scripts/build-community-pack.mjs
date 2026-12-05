@@ -7,13 +7,17 @@
  *
  * Usage:
  *   node scripts/build-community-pack.mjs --manifest <manifest.csv> --images <dir> \
- *     --features <features.json> --verified <dir> --out public/data/pack.json [--report <report.json>]
+ *     --features <features.json> --verified <dir> --out public/data/pack.json \
+ *     [--removals public/data/removals.json] [--report <report.json>]
  *
  * Rules, applied in order. Each skipped meme is counted in the report:
  *   1. kept rows whose source_url is https on an Imgflip host (the list in src/community-pack.ts)
- *   2. the extraction found a face or a body, otherwise the camera can never match the meme
- *   3. pHash within DUPLICATE_MAX_DISTANCE of a verified source image, either orientation
- *   4. pHash duplicate of an earlier meme in the pack (slug order keeps the first)
+ *   2. not listed in removals.json (a source_url that returns 404 is recorded there)
+ *   3. the extraction found a face or a body, otherwise the camera can never match the meme
+ *   4. specificity: at least SPECIFICITY_MIN_SIGNALS reference signals at or above their
+ *      characteristic (src/signals.json). Fewer makes the meme a magnet for near-zero poses.
+ *   5. pHash within DUPLICATE_MAX_DISTANCE of a verified source image, either orientation
+ *   6. pHash duplicate of an earlier meme in the pack (slug order keeps the first)
  * The hash and the distance rule are src/private-pack/hash.ts, the code the personal pack uses.
  * A sha256 that differs from the manifest stops the build: it means the copies or the features are stale.
  */
@@ -33,6 +37,11 @@ const FEATURE_MODEL = "mediapipe-tasks-1.2.3/features-5";
 const PACK_SOURCE_MANIFEST_SHA256 = "8b124fac260a8328fe9b9b2565f8c0fa84d13a02adbe3b2f5f6d8bd94a556720";
 const ALLOWED_HOSTS = new Set(["i.imgflip.com", "imgflip.com"]);
 const TERMS_URL = "https://imgflip.com/terms";
+/**
+ * A reference needs this many signals at or above their characteristic (src/signals.json). This is
+ * a build rule, not a scoring change. Measured on the still crop in docs/community-pack.md.
+ */
+const SPECIFICITY_MIN_SIGNALS = 2;
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const args = process.argv.slice(2);
@@ -106,6 +115,9 @@ async function main() {
   const verifiedDir = need("--verified");
   const outPath = need("--out");
   const reportPath = arg("--report") ? resolve(root, arg("--report")) : null;
+  const removalsPath = resolve(root, arg("--removals") ?? "public/data/removals.json");
+  const signals = JSON.parse(readFileSync(resolve(root, "src/signals.json"), "utf8"));
+  const removedIds = new Set(JSON.parse(readFileSync(removalsPath, "utf8")).removed.map((r) => r.id));
 
   const manifestBytes = readFileSync(manifestPath);
   const manifest = parseCsv(manifestBytes.toString("utf8"));
@@ -133,7 +145,8 @@ async function main() {
     manifestMatchesRecorded: manifestSha256 === PACK_SOURCE_MANIFEST_SHA256,
     manifestRows: manifest.length,
     verifiedSources: verified.length,
-    skipped: { host: 0, noFeatureRow: 0, noFaceOrBody: 0, verifiedDuplicate: 0, packDuplicate: 0 },
+    specificityMinSignals: SPECIFICITY_MIN_SIGNALS,
+    skipped: { host: 0, removed: 0, noFeatureRow: 0, noFaceOrBody: 0, specificity: 0, verifiedDuplicate: 0, packDuplicate: 0 },
     skippedBySource: {},
     verifiedDuplicates: {},
     packDuplicates: [],
@@ -161,6 +174,10 @@ async function main() {
       skip("host", row);
       continue;
     }
+    if (removedIds.has(`imgflip-${row.slug}`)) {
+      skip("removed", row);
+      continue;
+    }
     const featureRow = rowsByKey.get(`imgflip-${row.slug}`);
     if (!featureRow) {
       skip("noFeatureRow", row);
@@ -174,6 +191,10 @@ async function main() {
     const ex = featureRow.extraction;
     if (!ex.facePresent && !ex.bodyVisible) {
       skip("noFaceOrBody", row);
+      continue;
+    }
+    if (specificityCount(roundValues(ex.signals), signals) < SPECIFICITY_MIN_SIGNALS) {
+      skip("specificity", row);
       continue;
     }
     const hashes = await hashesOf(file);
@@ -221,6 +242,16 @@ async function main() {
     JSON.stringify({ kept: report.kept, skipped: report.skipped, verifiedSources: report.verifiedSources, packBytes: report.packBytes }, null, 1),
   );
   console.log(`Wrote ${items.length} items to ${outPath}`);
+}
+
+/** How many of the reference's signals are at or above their characteristic (default 0.5, as build_catalog.py). */
+function specificityCount(values, signals) {
+  let n = 0;
+  for (const [key, def] of Object.entries(signals)) {
+    const value = values[key];
+    if (typeof value === "number" && value >= (def.characteristic ?? 0.5)) n++;
+  }
+  return n;
 }
 
 /** Four decimals, as derive_features() rounds, so the stored values equal the derived ones. */

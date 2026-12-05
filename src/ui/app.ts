@@ -288,6 +288,7 @@ export class MemeMirrorApp {
                   <div id="resultContent"></div>
                   <button class="simple-credit" id="simpleCredit" type="button" hidden></button>
                   <a class="simple-credit" id="simpleSource" href="https://imgflip.com" target="_blank" rel="noopener" hidden>imgflip.com</a>
+                  <span class="simple-note" id="simpleSourceNote" hidden>Зарим мем imgflip.com-оос ачаалагдана</span>
                 </div>
               </div>
             </div>
@@ -1947,7 +1948,7 @@ export class MemeMirrorApp {
   }
 
   private communitySourceLink(): string {
-    return `<a class="secondary-btn small-btn" href="${esc(COMMUNITY_SOURCE_URL)}" target="_blank" rel="noopener">imgflip.com</a>`;
+    return `<a class="secondary-btn small-btn" href="${esc(COMMUNITY_SOURCE_URL)}" target="_blank" rel="noopener">imgflip.com</a><span class="community-note">Зарим мем imgflip.com-оос ачаалагдана</span>`;
   }
 
   /** Sets the source of pack images under `root` from their thumbnails. A failed read keeps the blank image. */
@@ -1988,9 +1989,11 @@ export class MemeMirrorApp {
   private updateSimpleCredit(t: MemeTemplate | null): void {
     const credit = $("#simpleCredit", this.root) as HTMLButtonElement | null;
     const source = $("#simpleSource", this.root) as HTMLAnchorElement | null;
+    const note = $("#simpleSourceNote", this.root) as HTMLElement | null;
     const community = !!t && isCommunityTemplate(t);
-    // A community meme shows the imgflip.com link in place of the licence button.
+    // A community meme shows the imgflip.com link in place of the licence button, with one line on where the image loads from.
     if (source) source.hidden = !community || !this.simple;
+    if (note) note.hidden = !community || !this.simple;
     if (!credit) return;
     if (!t || community) {
       credit.hidden = true;

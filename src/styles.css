@@ -2562,6 +2562,25 @@ body.simple-mode .simple-credit[hidden] {
   text-decoration: underline;
 }
 
+/* Community memes: one line saying the image loads from imgflip.com (shown with the link). */
+.simple-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  color: var(--muted-2);
+}
+
+.simple-note[hidden] {
+  display: none;
+}
+
+.community-note {
+  margin-left: 8px;
+  font-size: 0.72rem;
+  color: var(--muted-2);
+  align-self: center;
+}
+
 /* Personal meme pack: the camera-side button and its dialog. */
 .pack-body {
   display: grid;

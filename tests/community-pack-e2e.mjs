@@ -111,6 +111,7 @@ const readDisplay = (page) =>
       creditHidden: document.querySelector("#simpleCredit")?.hidden ?? null,
       sourceHidden: document.querySelector("#simpleSource")?.hidden ?? null,
       sourceHref: document.querySelector("#simpleSource")?.getAttribute("href") ?? "",
+      noteHidden: document.querySelector("#simpleSourceNote")?.hidden ?? null,
     };
   });
 
@@ -210,6 +211,7 @@ try {
       if (!d.imgOk) failures.push("community meme image did not load on screen");
       if (d.creditHidden !== true) failures.push("licence button is shown for a community meme");
       if (d.sourceHidden !== false || d.sourceHref !== "https://imgflip.com") failures.push(`imgflip.com link missing: ${JSON.stringify(d)}`);
+      if (d.noteHidden !== false) failures.push("the imgflip loading line is not shown next to the link");
       notes.stillPose = {
         frames: m.searchFrames,
         communityTierShare: +(m.communityTierFrames / m.searchFrames).toFixed(3),
