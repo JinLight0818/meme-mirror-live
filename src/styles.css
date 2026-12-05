@@ -2546,3 +2546,86 @@ body.simple-mode .simple-credit:focus-visible {
 body.simple-mode .simple-credit[hidden] {
   display: none;
 }
+
+/* Personal meme pack: the camera-side button and its dialog. */
+.pack-body {
+  display: grid;
+  gap: 12px;
+  min-width: min(540px, calc(100vw - 48px));
+}
+
+.pack-privacy {
+  margin: 0;
+  color: var(--text) !important;
+  font-size: 13px;
+}
+
+.pack-size,
+.pack-status,
+.pack-counts {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pack-counts {
+  font-size: 12px;
+}
+
+.pack-status:empty {
+  display: none;
+}
+
+.pack-progress {
+  display: grid;
+  gap: 6px;
+}
+
+.pack-progress[hidden] {
+  display: none;
+}
+
+.pack-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+
+.pack-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.2s linear;
+}
+
+.pack-count {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.pack-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pack-pick {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.pack-mix {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pack-danger {
+  display: flex;
+  justify-content: flex-end;
+}

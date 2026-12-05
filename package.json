@@ -13,8 +13,9 @@
     "test:catalog": "python3 python/verify_catalog.py",
     "test:python": "python3 -m unittest discover -s python/tests -v",
     "test:e2e": "node tests/browser-smoke.mjs",
-    "test:e2e:all": "node tests/browser-smoke.mjs && node tests/fake-camera-e2e.mjs && node tests/worker-e2e.mjs && node tests/two-person-e2e.mjs && node tests/daily-gif-e2e.mjs && node tests/still-isolation-e2e.mjs && node tests/vision-fallback-e2e.mjs",
+    "test:e2e:all": "node tests/browser-smoke.mjs && node tests/fake-camera-e2e.mjs && node tests/worker-e2e.mjs && node tests/two-person-e2e.mjs && node tests/daily-gif-e2e.mjs && node tests/still-isolation-e2e.mjs && node tests/vision-fallback-e2e.mjs && node tests/private-pack-e2e.mjs",
     "test:e2e:camera": "node tests/fake-camera-e2e.mjs",
+    "test:e2e:private-pack": "node tests/private-pack-e2e.mjs",
     "test:e2e:two-person": "node tests/two-person-e2e.mjs",
     "test:e2e:still": "node tests/still-isolation-e2e.mjs",
     "test:pages": "node tests/live-pages-check.mjs",
@@ -41,6 +42,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "fake-indexeddb": "^6.2.9",
     "puppeteer-core": "^26.0.0",
     "sharp": "^0.35.6",
     "typescript": "^7.0.2",

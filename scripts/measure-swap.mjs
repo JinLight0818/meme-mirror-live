@@ -37,6 +37,8 @@ const port = Number(opts.port ?? 4186);
 const MEDIA_DELAY_MS = Number(opts.mediaDelayMs ?? 0);
 /** `--catalog N` serves an in-memory index with N entries (clones of the real ones); nothing is written to disk. */
 const CATALOG_N = Number(opts.catalog ?? 0);
+/** `--pack N`: a personal pack of N memes (the catalog previews imported through the pack dialog, then copied to N). */
+const PACK_N = Number(opts.pack ?? 0);
 const base = "/meme-mirror-live/";
 const scratch = process.env.CLAUDE_JOB_DIR ? join(process.env.CLAUDE_JOB_DIR, "tmp", "swap") : join(tmpdir(), "meme-mirror-swap");
 
@@ -122,12 +124,16 @@ function installProbe() {
     new MutationObserver(() => {
       const img = visual.querySelector("img");
       if (!img) return;
-      const rec = { t: performance.now(), vis: null, src: img.getAttribute("src") };
+      const src = img.getAttribute("src");
+      // A pack meme shows a blank placeholder until its thumbnail is loaded: that is not a swap.
+      if (src && src.startsWith("data:")) return;
+      // Pack memes use blob URLs, which differ per load: identify them by their alt text.
+      const rec = { t: performance.now(), vis: null, src: src && src.startsWith("blob:") ? `pack:${img.getAttribute("alt")}` : src };
       P.swaps.push(rec);
       const mark = () => requestAnimationFrame(() => (rec.vis = performance.now()));
       if (img.complete && img.naturalWidth > 0) mark();
       else img.addEventListener("load", mark, { once: true });
-    }).observe(visual, { childList: true, subtree: true });
+    }).observe(visual, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
   };
   const setup = setInterval(() => {
     const video = document.getElementById("video");
@@ -205,6 +211,77 @@ function scaledMediaBytes(url) {
   return mediaCache.get(rel);
 }
 
+/** Empties this origin's IndexedDB and localStorage, so a pack run starts from an empty pack. */
+async function clearOrigin(page, url) {
+  const client = await page.createCDPSession();
+  await client.send("Storage.clearDataForOrigin", { origin: new URL(url).origin, storageTypes: "indexeddb,local_storage" });
+}
+
+/** Imports the catalog's own previews through the pack dialog, then copies the records to PACK_N in IndexedDB. */
+async function seedPack(page, server) {
+  const previews = realIndex.templates.map((t) => ({
+    url: new URL(t.image.preview.replace(/^\//, ""), server.url).href,
+    fileName: `${t.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.${t.image.preview.split(".").pop()}`,
+  }));
+  await page.evaluate(async (list) => {
+    const out = [];
+    for (const item of list) {
+      const blob = await (await fetch(item.url)).blob();
+      out.push(new File([blob], item.fileName, { type: blob.type }));
+    }
+    window.__seedFiles = out;
+  }, previews);
+  await page.click("#packBtn");
+  await page.waitForSelector("#packDialog[open]", { timeout: 10_000 });
+  await page.evaluate(() => {
+    const input = document.querySelector("#packFiles");
+    const dt = new DataTransfer();
+    for (const f of window.__seedFiles) dt.items.add(f);
+    input.files = dt.files;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await page.waitForFunction(() => /^Бэлэн\./.test(document.querySelector("#packStatus")?.textContent ?? ""), { timeout: 300_000, polling: 250 });
+  if (PACK_N > previews.length) {
+    await page.evaluate(async (target) => {
+      const db = await new Promise((resolve, reject) => {
+        const req = indexedDB.open("meme-mirror-private-pack", 1);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      const read = (store) =>
+        new Promise((resolve, reject) => {
+          const req = db.transaction(store, "readonly").objectStore(store).getAll();
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      const items = (await read("items")).filter((m) => m.status === "meme");
+      const thumbs = new Map((await read("thumbs")).map((t) => [t.sha, t]));
+      const tx = db.transaction(["items", "thumbs"], "readwrite");
+      let count = items.length;
+      for (let k = 1; count < target; k++) {
+        for (const meta of items) {
+          if (count >= target) break;
+          tx.objectStore("items").put({ ...meta, sha: `${meta.sha}-copy${k}`, name: `${meta.name} ${k + 1}`, createdAt: meta.createdAt + k });
+          const thumb = thumbs.get(meta.sha);
+          if (thumb) tx.objectStore("thumbs").put({ sha: `${meta.sha}-copy${k}`, type: thumb.type, data: thumb.data });
+          count++;
+        }
+      }
+      await new Promise((resolve, reject) => {
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error);
+      });
+      db.close();
+    }, PACK_N);
+    await page.reload({ waitUntil: "networkidle2", timeout: 180_000 });
+    await page.waitForSelector("#startBtn", { timeout: 60_000 });
+  }
+  // The import dialog would cover the start button. A reload has already closed it.
+  if (await page.$eval("#packDialog", (d) => d.open)) await page.click("#packClose");
+  await page.waitForFunction((n) => window.__memeMirror?.metrics().packMemes === n, { timeout: 120_000 }, PACK_N);
+}
+
 async function runOnce(browser, server, fixture) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 900, deviceScaleFactor: 1 });
@@ -239,8 +316,10 @@ async function runOnce(browser, server, fixture) {
       else send();
     });
   }
+  if (PACK_N > 0) await clearOrigin(page, server.url);
   await page.goto(server.url, { waitUntil: "networkidle2", timeout: 180_000 });
   await page.waitForSelector("#startBtn", { timeout: 60_000 });
+  if (PACK_N > 0) await seedPack(page, server);
   await page.evaluate(installProbe);
   await page.click("#startBtn");
   try {
@@ -576,7 +655,7 @@ const emit = () => {
   writeFileSync(
     out,
     JSON.stringify(
-      { label, scenario: SCENARIO, dist, mediaDelayMs: MEDIA_DELAY_MS, catalogEntries: CATALOG_N || realIndex.templates.length, generatedAt: new Date().toISOString(), segments: SEGMENTS, changeThreshold: CHANGE_THRESHOLD, summary, runs: results },
+      { label, scenario: SCENARIO, dist, mediaDelayMs: MEDIA_DELAY_MS, catalogEntries: CATALOG_N || realIndex.templates.length, pack: PACK_N, generatedAt: new Date().toISOString(), segments: SEGMENTS, changeThreshold: CHANGE_THRESHOLD, summary, runs: results },
       null,
       1,
     ),
