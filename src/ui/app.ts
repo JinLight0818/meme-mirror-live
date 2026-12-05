@@ -7,7 +7,7 @@ import {
   loadDemoShots,
   type DemoShot,
 } from "../catalog";
-import { CATEGORY_LABELS, DETECTION, FIRST_LOAD_MB, MIMIC, SIGNALS } from "../config";
+import { CATEGORY_LABELS, DETECTION, FIRST_LOAD_MB, MIMIC, PRELOAD, SIGNALS } from "../config";
 import type { FrameTracking, MemeTemplate, Observation, SearchIndex, SearchResult } from "../types";
 import { extractObservation, FEATURE_MODEL } from "../vision/features";
 import { bestFrame, mimicAdvice, scoreTemplate, searchCatalog, debugCandidates, type MimicFraming } from "../vision/matcher";
@@ -141,6 +141,9 @@ export class MemeMirrorApp {
   private lastStatusText = "";
   private lastCountdownAnnouncement = "";
   private debug = new URLSearchParams(location.search).has("debug");
+  /** Default page: camera and the closest meme only. `?full=1` restores the full page. */
+  private readonly simple = new URLSearchParams(location.search).get("full") !== "1";
+  private readonly preloaded = new Map<string, HTMLImageElement>();
   private demoImage: HTMLCanvasElement | null = null;
   private demoBusy = false;
   private modelProgress: LoadProgress | null = null;
@@ -175,6 +178,7 @@ export class MemeMirrorApp {
   }
 
   private renderShell(): void {
+    document.body.classList.toggle("simple-mode", this.simple);
     this.root.innerHTML = `
       <div class="shell">
         <header class="topbar">
@@ -262,6 +266,7 @@ export class MemeMirrorApp {
                     <div class="placeholder"><span class="glyph" aria-hidden="true">☺</span><strong>Таны мем энд гарна</strong><span>«Мемээ ол» горимд хамгийн ойр тохирол харагдана.</span></div>
                   </div>
                   <div id="resultContent"></div>
+                  <button class="simple-credit" id="simpleCredit" type="button" hidden></button>
                 </div>
               </div>
             </div>
@@ -501,6 +506,7 @@ export class MemeMirrorApp {
   }
 
   private renderDailySummary(): void {
+    this.updateSimpleCredit(null);
     const d = this.daily;
     if (!d) return;
     const visual = $("#resultVisual", this.root);
@@ -1113,6 +1119,7 @@ export class MemeMirrorApp {
       const single = searchCatalog(this.index, observation, 3);
       const scene = this.sceneCandidate(observation, now);
       const candidates = scene ? [scene, ...single].sort((a, b) => b.score - a.score) : single;
+      this.preloadTop(candidates);
       this.searchStats.push(performance.now() - searchStarted);
       this.latestCandidates = candidates;
       const person = observation.facePresent || observation.bodyVisible;
@@ -1511,6 +1518,7 @@ export class MemeMirrorApp {
   }
 
   private renderMimicReady(): void {
+    this.updateSimpleCredit(null);
     if (!this.mimic || !this.index) return;
     document.body.classList.add("has-result");
     const t = this.mimic.target;
@@ -1591,6 +1599,7 @@ export class MemeMirrorApp {
   }
 
   private renderMimicDone(m: MimicState, best: { observation: Observation; score: number; advice: string } | null): void {
+    this.updateSimpleCredit(null);
     const t = m.target;
     const content = $("#resultContent", this.root);
     const visual = $("#resultVisual", this.root);
@@ -1830,6 +1839,36 @@ export class MemeMirrorApp {
     this.updateWebmControl();
   }
 
+  /** Start fetching the top candidates' previews so a switch paints from cache. */
+  private preloadTop(results: SearchResult[]): void {
+    for (const r of results.slice(0, PRELOAD.topN)) {
+      const url = assetUrl(r.template.image.preview);
+      if (this.preloaded.has(url)) continue;
+      const img = new Image();
+      img.decoding = "async";
+      img.src = url;
+      this.preloaded.set(url, img);
+      if (this.preloaded.size > PRELOAD.maxCached) {
+        const oldest = this.preloaded.keys().next().value;
+        if (oldest !== undefined) this.preloaded.delete(oldest);
+      }
+    }
+  }
+
+  /** Simple page: one credit line under the meme (licence is required), opens the full attribution. */
+  private updateSimpleCredit(t: MemeTemplate | null): void {
+    const credit = $("#simpleCredit", this.root) as HTMLButtonElement | null;
+    if (!credit) return;
+    if (!t) {
+      credit.hidden = true;
+      credit.onclick = null;
+      return;
+    }
+    credit.hidden = !this.simple;
+    credit.textContent = `${t.attribution.license} · ${t.attribution.author} · эх сурвалж`;
+    credit.onclick = () => this.openAttribution(t);
+  }
+
   private showResult(result: SearchResult, statusReason: string): void {
     document.body.classList.add("has-result");
     this.lastNoMatchKey = "";
@@ -1885,6 +1924,7 @@ export class MemeMirrorApp {
     `;
     $("#resultAttr", this.root)?.addEventListener("click", () => this.openAttribution(t));
     $("#mimicFromResult", this.root)?.addEventListener("click", () => this.openMimicFor(t));
+    this.updateSimpleCredit(t);
     this.lastMatchAt = performance.now();
     const announce = $("#resultAnnounce", this.root);
     if (announce) announce.textContent = `${t.name}. Төстэй байдлын оноо ${result.score} зуугаас. ${statusReason || result.reason}`;
@@ -1929,6 +1969,7 @@ export class MemeMirrorApp {
   }
 
   private renderNoMatch(observation: Observation | null, candidates: SearchResult[]): void {
+    this.updateSimpleCredit(null);
     document.body.classList.remove("has-result");
     const visual = $("#resultVisual", this.root);
     const content = $("#resultContent", this.root);
@@ -1952,6 +1993,7 @@ export class MemeMirrorApp {
   }
 
   private renderInitialPanel(): void {
+    this.updateSimpleCredit(null);
     if (this.mode !== "find") return;
     document.body.classList.remove("has-result");
     this.lastNoMatchKey = "";
@@ -2441,6 +2483,7 @@ export class MemeMirrorApp {
   }
 
   private renderCatalogError(error: CatalogError): void {
+    this.updateSimpleCredit(null);
     const content = $("#resultContent", this.root);
     const visual = $("#resultVisual", this.root);
     if (visual) {

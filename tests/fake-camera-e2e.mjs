@@ -60,7 +60,9 @@ if (!existsSync(fixture)) {
 }
 
 const dist = resolve(process.env.E2E_DIST || resolve(root, "dist"));
-const server = await startPagesServer({ dist, base, port });
+// LIVE_BASE=<url> runs the same checks against a deployed site instead of the local build.
+const liveBase = process.env.LIVE_BASE ? process.env.LIVE_BASE.replace(/\/?$/, "/") : "";
+const server = liveBase ? { url: liveBase, close: async () => {} } : await startPagesServer({ dist, base, port });
 let browser;
 try {
   browser = await puppeteer.launch({
@@ -122,6 +124,28 @@ try {
   if (result.title !== "Merkel-Raute") failures.push(`expected Merkel-Raute, got ${result.title || "(none)"}`);
   if (!/\/100/.test(result.score)) failures.push(`score missing /100: ${result.score}`);
   if (!result.live) failures.push("body is not in live layout after camera start");
+  // The meme must be on screen, not only in the DOM: the simple page hides the result panel's text.
+  await page.waitForFunction(
+    () => {
+      const img = document.querySelector("#resultVisual img");
+      return !!img && img.complete && img.naturalWidth > 0;
+    },
+    { timeout: 60_000 },
+  );
+  const memeBox = await page.evaluate(() => {
+    const img = document.querySelector("#resultVisual img");
+    const r = img?.getBoundingClientRect();
+    const s = img ? getComputedStyle(img) : null;
+    return {
+      width: Math.round(r?.width ?? 0),
+      height: Math.round(r?.height ?? 0),
+      display: s?.display ?? "none",
+      visibility: s?.visibility ?? "hidden",
+    };
+  });
+  if (memeBox.width <= 0 || memeBox.height <= 0 || memeBox.display === "none" || memeBox.visibility === "hidden") {
+    failures.push(`meme image is not visible: ${JSON.stringify(memeBox)}`);
+  }
   await page.screenshot({ path: "/tmp/meme-mirror-fake-camera.png" });
 
   await page.click("#stopBtn");

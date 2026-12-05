@@ -50,9 +50,10 @@ export const STABILITY = {
   minChallengerHits: 3,
   /** The lowest share the p=0.30 acceptance case needs. 0.6 would make p=0.40 unreachable. */
   minChallengerShare: 0.3,
-  holdMs: 650,
+  /** Chosen as V2 in docs/simple-mirror.md §4 (measured with swap log, fake camera). */
+  holdMs: 250,
   minMargin: 5,
-  switchCooldownMs: 800,
+  switchCooldownMs: 500,
   strongMargin: 12,
   strongConsecutive: 3,
   strongHoldMs: 240,
@@ -102,6 +103,15 @@ export const DETECTION = {
   slowFramesBeforeBackoff: 6,
   fastFramesBeforeRecovery: 16,
   backoffCooldownMs: 2500,
+} as const;
+
+/**
+ * Preview images of the current top candidates are requested before they are
+ * shown, so a switch paints from the cache instead of waiting for the network.
+ */
+export const PRELOAD = {
+  topN: 3,
+  maxCached: 12,
 } as const;
 
 export function signalLabel(key: SignalKey): string {

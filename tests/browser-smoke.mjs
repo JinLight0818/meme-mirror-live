@@ -36,8 +36,11 @@ function chromePath() {
 const base = process.env.TEST_BASE || "/meme-mirror-live/";
 const port = Number(process.env.E2E_PORT || process.env.FAKE_E2E_PORT || 4181);
 const dist = resolve(process.env.E2E_DIST || resolve(root, "dist"));
-const server = await startPagesServer({ dist, base, port });
-const url = server.url;
+// LIVE_BASE=<url> runs the same checks against a deployed site instead of the local build.
+const liveBase = process.env.LIVE_BASE ? process.env.LIVE_BASE.replace(/\/?$/, "/") : "";
+const server = liveBase ? { url: liveBase, close: async () => {} } : await startPagesServer({ dist, base, port });
+// The functional checks below use the full page (?full=1); the default page is the simple mirror, checked at the end.
+const url = `${server.url}?full=1`;
 const failures = [];
 const warnings = [];
 let browser;
@@ -218,6 +221,75 @@ try {
   await page.reload({ waitUntil: "networkidle2" });
   await page.waitForFunction(() => document.querySelector("#heroCount")?.textContent !== "—", { timeout: 30_000 });
   await page.screenshot({ path: "/tmp/meme-mirror-desktop.png", fullPage: false });
+
+  // Default page: the simple mirror. Only the camera and the closest meme are shown.
+  await page.goto(server.url, { waitUntil: "networkidle2", timeout: 120_000 });
+  await page.waitForFunction(() => document.querySelector("#heroCount")?.textContent !== "—", { timeout: 30_000 });
+  const simpleControls = await page.evaluate(() => {
+    const state = (sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return "missing";
+      const s = getComputedStyle(el);
+      return s.display !== "none" && s.visibility !== "hidden" ? "shown" : "hidden";
+    };
+    const mustHide = [".topbar", ".hero", ".examples", ".mode-tabs", ".daily-bar", "#demoBtn", "#resultContent"];
+    return {
+      simpleClass: document.body.classList.contains("simple-mode"),
+      start: state("#startBtn"),
+      stop: state("#stopBtn"),
+      hidden: Object.fromEntries(mustHide.map((sel) => [sel, state(sel)])),
+    };
+  });
+  check(simpleControls.simpleClass, "default page is not in simple mode");
+  check(simpleControls.start === "shown", `simple page: camera start button is ${simpleControls.start}`);
+  const exposed = Object.entries(simpleControls.hidden).filter(([, v]) => v !== "hidden").map(([k, v]) => `${k}=${v}`);
+  check(exposed.length === 0, `simple page: these must be hidden (or exist) but are not: ${exposed.join(", ")}`);
+
+  await page.click("#startBtn");
+  await page.waitForFunction(
+    () =>
+      (document.querySelector("#cameraBadgeText")?.textContent ?? "").includes("асаалттай") ||
+      !!document.querySelector("#statusLine")?.classList.contains("is-error"),
+    { timeout: 120_000 },
+  );
+  const simpleBadge = await page.$eval("#cameraBadgeText", (el) => el.textContent);
+  check(simpleBadge.includes("асаалттай"), `simple page: camera did not start (${simpleBadge})`);
+  if (simpleBadge.includes("асаалттай")) {
+    await page.click("#stopBtn");
+    await page.waitForFunction(() => document.querySelector("#cameraBadgeText")?.textContent?.includes("унтарсан"), {
+      timeout: 10_000,
+    });
+  }
+
+  await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
+  await page.reload({ waitUntil: "networkidle2" });
+  await page.waitForFunction(() => document.querySelector("#heroCount")?.textContent !== "—", { timeout: 30_000 });
+  const simpleMobile = await page.evaluate(() => {
+    const camera = document.querySelector("#cameraFrame")?.getBoundingClientRect();
+    const meme = document.querySelector(".meme-card")?.getBoundingClientRect();
+    return {
+      cameraTop: camera?.top ?? 9999,
+      memeTop: meme?.top ?? 9999,
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    };
+  });
+  check(simpleMobile.scrollWidth <= simpleMobile.innerWidth + 2, `simple page overflows on mobile: ${simpleMobile.scrollWidth} > ${simpleMobile.innerWidth}`);
+  check(simpleMobile.memeTop > simpleMobile.cameraTop && simpleMobile.memeTop < 844, "simple page on mobile: meme is not stacked below the camera");
+
+  await page.setViewport({ width: 1280, height: 900, deviceScaleFactor: 1 });
+  await page.reload({ waitUntil: "networkidle2" });
+  await page.waitForFunction(() => document.querySelector("#heroCount")?.textContent !== "—", { timeout: 30_000 });
+  const simpleDesktop = await page.evaluate(() => {
+    const camera = document.querySelector("#cameraFrame")?.getBoundingClientRect();
+    const meme = document.querySelector(".meme-card")?.getBoundingClientRect();
+    return { cameraRight: camera?.right ?? null, memeLeft: meme?.left ?? null };
+  });
+  check(
+    simpleDesktop.cameraRight !== null && simpleDesktop.memeLeft !== null && simpleDesktop.memeLeft >= simpleDesktop.cameraRight - 2,
+    "simple page on desktop: meme is not beside the camera",
+  );
+  console.log("Simple page:", { simpleControls, simpleBadge, simpleMobile, simpleDesktop });
 
   check(runtimeErrors.length === 0, `runtime errors: ${runtimeErrors.slice(0, 5).join(" | ")}`);
   console.log(JSON.stringify({ failures, warnings, hero, examples, demoStatus, demoScore, mimicScore, cameraBadge }, null, 2));
