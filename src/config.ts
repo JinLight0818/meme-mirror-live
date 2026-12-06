@@ -70,10 +70,12 @@ export const STABILITY = {
  */
 export const RANKING = {
   /**
-   * Chosen by measurement, see docs/blended-ranking.md. VITE_RANKING_VERIFIED_BONUS is a
-   * build-time override used only to build the measurement variants.
+   * Chosen by measurement, see docs/blended-ranking.md and docs/engine-v2.md. 20 is the smallest
+   * grid value at which Merkel-Raute is in the v2 top three on the Merkel video (2 of 2 runs), and v1
+   * keeps Merkel-Raute at top-1 there. VITE_RANKING_VERIFIED_BONUS is a build-time override used only
+   * to build the measurement variants.
    */
-  verifiedBonus: parseEnvInteger(import.meta.env.VITE_RANKING_VERIFIED_BONUS, "VITE_RANKING_VERIFIED_BONUS", 13, 0, 20),
+  verifiedBonus: parseEnvInteger(import.meta.env.VITE_RANKING_VERIFIED_BONUS, "VITE_RANKING_VERIFIED_BONUS", 20, 0, 20),
   /** Candidates within this many ranking points of the top are interchangeable. */
   diversityBand: 3,
   /**

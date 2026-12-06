@@ -1,0 +1,88 @@
+{
+ "label": "grid-b13-merkel-r1",
+ "appQuery": "?engine=v2",
+ "engine": "v2",
+ "vectorCatalogReady": true,
+ "fixture": "merkel.y4m",
+ "seconds": 60,
+ "frames": 601,
+ "communityPoolShare": 1,
+ "communityShownShare": 0.9983,
+ "sampledCommunityShare": 1,
+ "diversifiedShare": 0,
+ "communityScoreMean": 76,
+ "distinctCommunityResults": 1,
+ "distinctResults": 1,
+ "sampledCounts": [
+  {
+   "id": "imgflip-kid-and-map",
+   "name": "Kid and map",
+   "count": 60
+  }
+ ],
+ "topMeme": {
+  "id": "imgflip-kid-and-map",
+  "name": "Kid and map",
+  "count": 60,
+  "share": 1
+ },
+ "merkelRaute": {
+  "count": 0,
+  "share": 0
+ },
+ "merkelTop3Share": 0,
+ "topCommunity": {
+  "id": "imgflip-kid-and-map",
+  "name": "Kid and map",
+  "count": 60,
+  "share": 1,
+  "signals": [
+   {
+    "key": "palmOpen",
+    "value": 1
+   },
+   {
+    "key": "eyeOpen",
+    "value": 0.98
+   },
+   {
+    "key": "smile",
+    "value": 0.19
+   },
+   {
+    "key": "pucker",
+    "value": 0.15
+   }
+  ]
+ },
+ "communityRequests": 2,
+ "communityLoaded": 573,
+ "communitySearchable": 573,
+ "communityUnavailable": 0,
+ "communityReason": "ok",
+ "searchMs": {
+  "n": 300,
+  "mean": 0.88,
+  "p95": 1.5
+ },
+ "latestRanking": [
+  {
+   "id": "imgflip-kid-and-map",
+   "score": 76,
+   "rank": 76,
+   "signals": []
+  },
+  {
+   "id": "hide-the-pain-harold",
+   "score": 59,
+   "rank": 72,
+   "signals": []
+  },
+  {
+   "id": "memegen-hipster-barista",
+   "score": 71,
+   "rank": 71,
+   "signals": []
+  }
+ ]
+}

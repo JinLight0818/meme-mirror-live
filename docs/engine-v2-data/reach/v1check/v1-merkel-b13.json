@@ -1,0 +1,128 @@
+{
+ "label": "v1-b13-merkel",
+ "appQuery": "",
+ "engine": "v1",
+ "vectorCatalogReady": false,
+ "fixture": "merkel.y4m",
+ "seconds": 60,
+ "frames": 577,
+ "communityPoolShare": 1,
+ "communityShownShare": 0,
+ "sampledCommunityShare": 0,
+ "diversifiedShare": 0.9775,
+ "communityScoreMean": null,
+ "distinctCommunityResults": 0,
+ "distinctResults": 1,
+ "sampledCounts": [
+  {
+   "id": "merkel-raute",
+   "name": "Merkel-Raute",
+   "count": 60
+  }
+ ],
+ "topMeme": {
+  "id": "merkel-raute",
+  "name": "Merkel-Raute",
+  "count": 60,
+  "share": 1
+ },
+ "merkelRaute": {
+  "count": 60,
+  "share": 1
+ },
+ "merkelTop3Share": 1,
+ "topCommunity": null,
+ "communityRequests": 1,
+ "communityLoaded": 573,
+ "communitySearchable": 573,
+ "communityUnavailable": 0,
+ "communityReason": "ok",
+ "searchMs": {
+  "n": 300,
+  "mean": 2.74,
+  "p95": 3.6
+ },
+ "latestRanking": [
+  {
+   "id": "imgflip-big-bird-and-mitt-romney",
+   "score": 91,
+   "rank": 91,
+   "signals": [
+    {
+     "key": "handsOnHips",
+     "contribution": 1.086,
+     "similarity": 0.99
+    },
+    {
+     "key": "torsoAngle",
+     "contribution": 1.045,
+     "similarity": 0.95
+    },
+    {
+     "key": "armRaise",
+     "contribution": 0.98,
+     "similarity": 0.98
+    },
+    {
+     "key": "lean",
+     "contribution": 0.635,
+     "similarity": 0.91
+    }
+   ]
+  },
+  {
+   "id": "merkel-raute",
+   "score": 78,
+   "rank": 91,
+   "signals": [
+    {
+     "key": "handsTogether",
+     "contribution": 3.645,
+     "similarity": 0.93
+    },
+    {
+     "key": "mouthOpen",
+     "contribution": 0.817,
+     "similarity": 0.99
+    },
+    {
+     "key": "pucker",
+     "contribution": 0.738,
+     "similarity": 1
+    },
+    {
+     "key": "frown",
+     "contribution": 0.653,
+     "similarity": 0.99
+    }
+   ]
+  },
+  {
+   "id": "memegen-joseph-ducreux",
+   "score": 86,
+   "rank": 86,
+   "signals": [
+    {
+     "key": "armRaise",
+     "contribution": 0.98,
+     "similarity": 0.98
+    },
+    {
+     "key": "torsoAngle",
+     "contribution": 0.946,
+     "similarity": 0.86
+    },
+    {
+     "key": "handsOnHips",
+     "contribution": 0.938,
+     "similarity": 0.85
+    },
+    {
+     "key": "handAcrossChest",
+     "contribution": 0.747,
+     "similarity": 0.75
+    }
+   ]
+  }
+ ]
+}

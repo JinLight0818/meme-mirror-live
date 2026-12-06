@@ -1,0 +1,59 @@
+reachFloor=0.3; catalog rows 591; no face dims 124; body <= 4 dims 242; no hand dims 336
+7:15:51 PM [vite] (client) [console.error] INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+7:15:51 PM [vite] (client) [console.error] INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+7:15:51 PM [vite] (client) [console.error] INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+
+=== ~/.claude/jobs/c76d6d80/tmp/diag/frames/merkel-2.png
+query measured dims: face 54/54, body 14/24, hands 26/26; camera weight 0.8542
+top (VectorIndex.search):
+  imgflip-kid-and-map ref=- score=74.75 reach=0.844 mirrored=false
+  memegen-hipster-barista ref=- score=70.54 reach=0.912 mirrored=false
+  memegen-skeptical-third-world-kid ref=- score=65.50 reach=0.912 mirrored=true
+  imgflip-you-the-real-mvp ref=- score=65.47 reach=0.844 mirrored=false
+  imgflip-brooklyn-99-set-the-bar-too-low ref=- score=64.88 reach=0.722 mirrored=false
+  imgflip-mike-tyson ref=- score=64.45 reach=0.844 mirrored=false
+- imgflip-kid-and-map ref=- variant=direct score=74.75 (official 74.75, match)
+    similarity=0.839 coverage=1.000 penalty=0.000 reach=0.844 factor=0.891 visibleW=0.721 missingW=0.000
+    face  shared=54 absent= 0 sim=0.915 dot=0.831 |q|²=1.000 |r|²=1.000
+    body  shared=10 absent= 0 sim=0.695 dot=3.669 |q|²=3.882 |r|²=3.787
+    hands shared=13 absent= 0 sim=0.612 dot=2.805 |q|²=3.253 |r|²=3.143
+- memegen-hipster-barista ref=- variant=direct score=70.54 (official 70.54, match)
+    similarity=0.752 coverage=1.000 penalty=0.000 reach=0.912 factor=0.939 visibleW=0.779 missingW=0.000
+    face  shared=54 absent= 0 sim=0.873 dot=0.747 |q|²=1.000 |r|²=1.000
+    body  shared=14 absent= 0 sim=0.552 dot=5.425 |q|²=5.882 |r|²=6.206
+    hands shared=13 absent= 0 sim=0.483 dot=2.292 |q|²=3.253 |r|²=3.049
+- memegen-skeptical-third-world-kid ref=- variant=mirror score=65.50 (official 65.50, match)
+    similarity=0.702 coverage=0.964 penalty=0.004 reach=0.912 factor=0.939 visibleW=0.779 missingW=0.029
+    face  shared=54 absent= 0 sim=0.752 dot=0.504 |q|²=1.000 |r|²=1.000
+    body  shared=14 absent= 2 sim=0.636 dot=5.589 |q|²=5.882 |r|²=6.011
+    hands shared=13 absent= 0 sim=0.551 dot=2.512 |q|²=3.253 |r|²=2.930
+- imgflip-you-the-real-mvp ref=- variant=direct score=65.47 (official 65.47, match)
+    similarity=0.735 coverage=1.000 penalty=0.000 reach=0.844 factor=0.891 visibleW=0.721 missingW=0.000
+    face  shared=54 absent= 0 sim=0.767 dot=0.533 |q|²=1.000 |r|²=1.000
+    body  shared=10 absent= 0 sim=0.805 dot=4.309 |q|²=4.447 |r|²=4.289
+    hands shared=13 absent= 0 sim=0.388 dot=1.642 |q|²=3.274 |r|²=2.924
+- imgflip-brooklyn-99-set-the-bar-too-low ref=- variant=direct score=64.88 (official 64.88, match)
+    similarity=0.811 coverage=0.955 penalty=0.005 reach=0.722 factor=0.805 visibleW=0.617 missingW=0.029
+    face  shared=54 absent= 0 sim=0.840 dot=0.680 |q|²=1.000 |r|²=1.000
+    body  shared= 8 absent= 2 sim=0.687 dot=3.145 |q|²=3.447 |r|²=3.125
+    hands shared= 0 absent= 0 sim=- dot=0.000 |q|²=0.000 |r|²=0.000
+- imgflip-mike-tyson ref=- variant=direct score=64.45 (official 64.45, match)
+    similarity=0.724 coverage=1.000 penalty=0.000 reach=0.844 factor=0.891 visibleW=0.721 missingW=0.000
+    face  shared=54 absent= 0 sim=0.754 dot=0.508 |q|²=1.000 |r|²=1.000
+    body  shared=10 absent= 0 sim=0.703 dot=4.168 |q|²=4.447 |r|²=4.199
+    hands shared=13 absent= 0 sim=0.560 dot=2.958 |q|²=3.253 |r|²=3.756
+- imgflip-we-have-a-hulk ref=- variant=mirror score=32.01 (official 32.01, match)
+    similarity=0.920 coverage=1.000 penalty=0.000 reach=0.068 factor=0.348 visibleW=0.058 missingW=0.000
+    face  shared= 0 absent= 0 sim=- dot=0.000 |q|²=0.000 |r|²=0.000
+    body  shared= 4 absent= 0 sim=0.920 dot=1.997 |q|²=2.000 |r|²=2.000
+    hands shared= 0 absent= 0 sim=- dot=0.000 |q|²=0.000 |r|²=0.000
+- Merkel-Raute ref=primary variant=direct score=56.60 (official 56.60, match)
+    similarity=0.566 coverage=1.000 penalty=0.000 reach=1.000 factor=1.000 visibleW=0.854 missingW=0.000
+    face  shared=54 absent= 0 sim=0.607 dot=0.214 |q|²=1.000 |r|²=1.000
+    body  shared=14 absent= 0 sim=0.528 dot=4.843 |q|²=5.882 |r|²=5.229
+    hands shared=26 absent= 0 sim=0.481 dot=4.540 |q|²=6.527 |r|²=6.030
+- imgflip-big-bird-and-mitt-romney ref=- variant=direct score=17.42 (official 17.42, match)
+    similarity=0.418 coverage=0.755 penalty=0.029 reach=0.211 factor=0.448 visibleW=0.180 missingW=0.058
+    face  shared= 0 absent= 0 sim=- dot=0.000 |q|²=0.000 |r|²=0.000
+    body  shared= 8 absent= 4 sim=0.300 dot=2.667 |q|²=3.435 |r|²=4.798
+    hands shared=11 absent= 0 sim=0.636 dot=1.735 |q|²=2.004 |r|²=2.027

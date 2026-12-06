@@ -1,69 +1,207 @@
 # Meme Mirror хөдөлгүүр v2
 
-Туршилтын хөдөлгүүрийг `?engine=v2`-оор сонгоно. `?engine=v1` нь 598 мемтэй `main`-ийн `65c16b4` commit дахь эрэмбэлэлтийг хэрэглэнэ. Ажлын явцад энэ commit нэгтгэгдэж, v1 verified bonus 13 болсон. `features-6` багц болон камерын шалгалтууд хүлээгдэж байгаа тул анхдагч нь v1. Энэ ажлыг `feat/engine-v2` салбарын тусдаа checkout-д хийсэн.
+`?engine=v2` нь туршилтын хөдөлгүүр хэвээр. **Анхдагч нь v1.** Энэ баримт нь 2026-12-06-ны эцсийн шийдвэр, түүнийг гаргасан хэмжилт, нээлттэй асуултыг бичнэ. Түүхий үр дүн: [engine-v2-data/reach/](engine-v2-data/reach/).
 
-## Хэмжилт
+## Нэгтгэл (v1 ба v2, эцсийн build)
 
-| Хэмжүүр | Даалгаварт өгсөн өмнөх дүн | Энэ build дээр v1 → v2 | Зорилт |
+| Хэмжүүр | v1 | v2 | Тайлбар |
 | --- | --- | --- | --- |
-| Инференц, headless CPU | ~8–15 FPS | Хэмжигдээгүй | ≥ 2× |
-| Кадрын inference p95 | ~92 мс | Хэмжигдээгүй | ≤ 45 мс |
-| Поз солигдсоноос мем харагдах хүртэл | ~500 мс | Хэмжигдээгүй | ≤ 300 мс |
-| Тогтвортой позын flicker / 10 с | 0–2 | Хэмжигдээгүй | ≤ 0.5 |
-| Augmented self-match top-1 | — | Хэмжигдээгүй | ≥ 90% |
-| Төвийг сахисан зогсолтын хамгийн их top-1 хувь | 50–100% | Хэмжигдээгүй | ≤ 25% |
-| Holdout MRR | 0.14 | Хэмжигдээгүй | Муудахгүй |
-| Third-set top-1 | 4/31 | Энэ удаа ажиллуулаагүй | Муудахгүй |
-| Self-match top-1 | 22/25 | Хэмжигдээгүй | Муудахгүй |
+| Inference FPS (profile, headless CPU) | 8.62 | 11.93 | 1.38×; зорилт ≥ 1.5× эсвэл p95-ийн нөхцөл |
+| Inference p95 (profile) | 94.6 мс | 88.3 мс | 0.93×; зорилт ≤ 70% |
+| Inference FPS (swap, steady) | 10.1 | 11.9 | 1.18×; ачаалал хэмжилт бүрт өөр |
+| Солилтын хоцрогдол: дундаж / p50 / p90 | 843 / 950 / 1632 мс | 683 / 765 / 1032 мс | 3 ажиллуулалт × 6 солилт, `cpu=1` |
+| Flicker / 10 с | 2.4 | 2.0 | Тогтвортой поз дээр мем солигдсон тоо |
+| Augmented self-match top-1 | 40.8% | 78.6% (дундаж 77.9%) | 598 лавлах × 6 хувилбар |
+| Holdout MRR / top-1 / top-3 | 0.143 / 0 / 2 | 0.236 / 2 / 2 | 9 клип |
+| Self-match top-1 | 22/25 | 25/25 | |
+| Third-set (нэг удаа, эцсийн build) | 4/31, MRR 0.340 | 6/31, MRR 0.395 | Тайлагнасан; [доор](#third-set) |
+| Соронз (lower-body, нэг мем эзэлсэн хувь) | Adios 47% (bonus 20) | Kamehameha 100% (bonus 20) | Зорилт ≤ 35%; хоёулаа хангаагүй |
+| Төвийг сахисан зогсолт | Хэмжигдээгүй | Хэмжигдээгүй | Зураг байхгүй; [доор](#нээлттэй-асуудал) |
 
-Өмнөх 50–100% нь тус бүрдээ өөр позтой түүхэн туршилтаас гарсан. Төвийг сахисан таван кадрын суурь хэмжилт тусад нь шаардлагатай. Өмнөх holdout болон self-match-ийн мөрүүд локал JSON-д байна. [Blended ranking](blended-ranking.md), [holdout](../data/eval/holdout-result.json), [self-match](../data/eval/self-match-result.json).
+## Шийдвэр
 
-Суурь профайлын туршилт локал сервер нээхэд `listen EPERM` алдаагаар дууссан. Chrome-г сервергүй pipe горимоор шалгахад `setsockopt EPERM` гарсан. `test:e2e:all` болон `catalog:features:v2` мөн сервер асаах үед зогссон. [Суурь профайлын оролдлогын JSON](engine-v2-data/baseline-attempt.json).
+| Зүйл | Утга | Шалтгаан |
+| --- | --- | --- |
+| Анхдагч хөдөлгүүр | **v1** | v2 нь хурд (FPS 1.38×, p95 0.93×) болон соронзын нөхцөлд хүрээгүй. Төвийг сахисан зогсолт хэмжигдээгүй тул үүнийг шалгах боломж ч байхгүй. |
+| Reach floor | **0.3** (`VITE_VECTOR_REACH_FLOOR`, 1 = унтраасан) | Урьдчилан бичсэн дүрмээр augmented top-1 хамгийн өндөр (0.779 дундаж), holdout MRR ≥ v1, self-match ≥ v1 − 1. 0.4 ба 0.3 нь holdout дээр ижил, augmented дээр 0.3 илүү. [Дүрэм](engine-v2-data/reach/selection-rule.md). |
+| Verified bonus | **20** (`VITE_RANKING_VERIFIED_BONUS`), 13-аас өөрчлөгдсөн | Bonus grid-д Merkel-Raute top-3 зөвхөн 20-д биелсэн (дүрмийн fallback). Энэ утга v1-ийн live зан төлөвт нөлөөлдөг. Доор v1-ээр хэмжсэн. |
+| Хайлтын pool | v2 бүх template-ээс хайж, bonus-ийн дараа л `poolSize`-д таслана | Өмнө нь raw top-6-д таслагдсан verified мем bonus-ийг авч чаддаггүй байв. Засварыг `tests/vector-catalog.test.ts` баталгаажуулдаг. |
 
-Тусгаарласан хайлтын тест 1,000 нийлэг 104 хэмжээст вектор дээр 500 хайлт хийв. Хайлтын дундаж 0.470 мс, p95 0.578 мс, дээд утга 1.102 мс. Орчин нь Node 24.23.0, Linux, Intel Core 5 120U CPU. 1/5/15 минутын машины ачаалал эхлэл ба төгсгөлд 1.24/1.68/1.44 байв. Хөтчийн FPS болон бодит каталогийн хайлтын хугацааг тусад нь хэмжинэ. [Хайлт бүрийн түүхий JSON](engine-v2-data/search-node.json).
+### Verified bonus 13 → 20: v1 дээр хэмжсэн нөлөө
 
-Эх зургийн checksum шалгалт 25 verified, 573 community зураг дээр амжилттай. Шинэ `public/data/vectors.json`-ийг IMAGE горимын MediaPipe-аар үүсгэх алхам хүлээгдэж байна. `tsc`, Vitest, production build, одоогийн `catalog:verify` амжилттай. [Зургийн эхийн JSON](engine-v2-data/source-inventory.json).
+Bonus нь `RANKING.verifiedBonus` гэдэг нэг тогтмол тул v1 ба v2 хоёулаа ашигладаг. v1-ийг 13 ба 20-оор хэмжсэн ([v1check](engine-v2-data/reach/v1check/)):
 
-## Хэрэгжүүлэлт
+| Хэмжүүр (v1) | Bonus 13 | Bonus 20 |
+| --- | --- | --- |
+| Merkel видео: Merkel-Raute top-1 | 60/60 түүвэр | 60/60 түүвэр |
+| Fake-camera gate (Merkel-Raute top-1, v1) | exit 0 | exit 0 |
+| Lower-body: ялгаатай мем | 7 | 8 |
+| Lower-body: community харагдсан хувь | 0.99 | 0.93 |
+| Lower-body: хамгийн их давтагдсан | Adios 33/60 (55%) | Adios 28/60 (47%) |
+| Holdout MRR / top-1 | 0.143 / 0 | 0.143 / 0 (өөрчлөлтгүй) |
+| Self-match top-1 | 22/25 | 22/25 (өөрчлөлтгүй) |
 
-- `features-6` нүүрний төвлөрүүлсэн blendshape ба толгойн өнцөг, мөрөөр нормчилсон бие, хуруу болон бугуйн байрлал ашиглана. Хоёуланд нь ажиглагдсан хэмжээсийг маскаар сонгож, хэвийн ба толин чиглэлийн илүү оноог авна. Лавлахад харагдсан, камерт харагдаагүй хэмжээсийн хувьд бага торгуультай.
-- Live v2 нь One Euro filter ба хугацаатай hysteresis хэрэглэнэ. Ойролцоо оноотой шинэ мемүүдэд 30 секундийн давталтын түүх ашиглана. Жин 0.50/0.35/0.15, зөрүү 3 оноо, барих хугацаа 110 мс нь туршилтын эх утгууд. Эдгээрийг dev болон flicker хэмжилтээр баталгаажуулна.
-- v2 видео callback-аар шинэ кадр авах ба нэг bitmap эсвэл worker хүсэлт дуусаагүй үед дараагийн кадрыг алгасна. Өргөн, gating, cadence-ийн туршилтыг URL параметрээр ажиллуулна. Шууд bitmap resize болон бэлэн болсон зургийг decode хийж кэшлэх замыг тусад нь хэмжинэ.
-- `?engine=v2` камерын public санг шинэ вектороор хайна. Багц дутуу үед live хайлт v1 эрэмбэлэлтээр үргэлжилж, `vectorCatalogReady` төлөв `false` гарна. Түүхэн regression-д зориулсан `?eval=1` v2 багцгүй бол алдаа өгнө. Хувийн мем, ordered mimic, тусгай хоёр хүний scene онооны хуучин замыг ашиглана.
-- Holistic-ийн туршилт локал `public/models/holistic_landmarker.task` файлтай worker дээр ажиллана. Суусан API нь blendshape өгч чаддаг ч v2 нүүрний өнцөгт хэрэгтэй матрицын гаралт байхгүй. `glCopies=1` нь WebGL-ийн texture upload болон readback API дуудлагыг бүртгэнэ. Бодит GPU дамжуулалт, утас, Safari, бодит хүний сорил хүлээгдэж байна. [MediaPipe Holistic API](https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/holistic_landmarker/holistic_landmarker.ts), [Google-ийн загварын жишээ](https://github.com/google-ai-edge/mediapipe-samples-web/blob/main/src/tasks/holistic-landmarker.ts).
+Холдаут ба self-match v1-д өөрчлөгдөөгүй. Буцаах бол `src/config.ts`-ийн `verifiedBonus`-ийн 20-ийг 13 болгох, эсвэл build дээр `VITE_RANKING_VERIFIED_BONUS=13`.
 
-Камерын кадр болон хувийн зураг хөтөч дотроо боловсруулагдана. Профайл JSON-д хугацаа, нэргүй runtime тоолуур, мемийн ID хадгалагдана. Шинэ pack зөвхөн нийтэд ил байсан лавлах зургаас үүснэ.
+## Reach factor
+
+Томьёо: `score = 100 · max(0, similarity − 0.12·(1 − coverage)) · (floor + (1 − floor)·reach)`, `reach = visibleW / cameraMeasuredW`. `visibleW` нь лавлах ба камер хоёулаа хэмжсэн хэмжээсийн жин; `cameraMeasuredW` нь камерт хэмжигдсэн бүх хэмжээсийн жин.
+
+Асуудал: «We Have A Hulk»-ийн лавлах нь 4 body хэмжээстэй (`visibleW` 0.058, камерын 0.854-ийн 7%). Харьцаа учраас `similarity` 0.920 байхад оноо 92 гарч, magnet болдог байв. Coverage-ийн A4 торгууль (лавлахад харагдаж камерт харагдахгүй → торгууль) зөвхөн тэр чиглэлийг хамардаг тул нимгэн лавлахыг торгодоггүй. Reach нь энэ цоорхойг хаадаг.
+
+### Augmented self-match top-1 (floor бүр)
+
+| Floor | original | 256 | 320 | 384 | дундаж |
+| --- | --- | --- | --- | --- | --- |
+| 1 (унтраасан) | 0.588 | 0.527 | 0.561 | 0.579 | 0.564 |
+| 0.6 | 0.778 | 0.743 | 0.764 | 0.775 | 0.765 |
+| 0.5 | 0.783 | 0.754 | 0.775 | 0.787 | 0.775 |
+| 0.4 | 0.785 | 0.760 | 0.780 | 0.789 | 0.778 |
+| **0.3** | **0.786** | **0.762** | **0.778** | **0.790** | **0.779** |
+| v1 (original) | 0.408 | — | — | — | — |
+
+Тоо: 598 лавлах × 6 хувилбар = 3,588 түүвэр. Бүх утга [summary.json](engine-v2-data/reach/summary.json) дотор (`augmented_top1`). Түүхий файл (41 МБ, түүвэр бүрийн мөр) repo-д оруулаагүй.
+
+### Holdout (9 клип) ба self-match (25)
+
+| Floor | Holdout MRR | Holdout top-1 | Holdout top-3 | Self-match top-1 |
+| --- | --- | --- | --- | --- |
+| 1 (унтраасан) | 0.102 | 0 | 2 | 25/25 |
+| 0.6 | 0.104 | 0 | 2 | 25/25 |
+| 0.5 | 0.181 | 1 | 2 | 25/25 |
+| 0.4 | 0.236 | 2 | 2 | 25/25 |
+| **0.3** | **0.236** | **2** | **2** | **25/25** |
+| v1 | 0.143 | 0 | 2 | 22/25 |
+
+Клип тус бүрээр, floor 1 → 0.3 (v2):
+- Сайжирсан: `dab-holdout-soccer` (жагсаалтад байхгүй → 8), `dab-holdout-fxc17` (3 → 1), `ice-holdout-doing` (3 → 1).
+- **Муудсан:** `gangnam-holdout-psy07` (8 → жагсаалтад байхгүй), `gangnam-holdout-psy08` (8 → жагсаалтад байхгүй). v1 psy07-г 10-д гаргадаг.
+- Өөрчлөгдөөгүй: `dab-holdout-christian`, `gangnam-holdout-korea`, `ice-holdout-sister`, `ice-holdout-seth`.
+
+Холдаутын MRR, top-1 нь бүхэлдээ сайжирсан. Гэвч эзэмшигчийн holdout non-regression дүрмийн дагуу дээрх 2 клипийн муудалт нь **таны шийдвэр**. v2 анхдагч биш тул v1-ийн live холдаут өөрчлөгдөөгүй.
+
+Анхнаас v2 holdout MRR (0.102) нь v1 (0.143)-ээс доогуур байсан. Энэ нь reach-ийн өмнөх асуудал.
+
+## Merkel-Raute ба Hulk: задаргаа (өмнө / дараа)
+
+| Лавлах | Floor 1 | Floor 0.3 | Задаргаа (floor 0.3, хэмжсэн хэмжээс, sim) |
+| --- | --- | --- | --- |
+| We Have A Hulk | 92.02 | 32.01 | body 4, sim 0.920; reach 0.068 → factor 0.348 |
+| Kid and Map | 83.93 | 74.75 | face 54, sim 0.915; body 10, sim 0.695; hands 13, sim 0.612; reach 0.844 → factor 0.891 |
+| Merkel-Raute | 56.60 | 56.60 | face 54, sim 0.607; body 14, sim 0.528; hands 26, sim 0.481; reach 1.000 → factor 1.000 |
+| Big Bird And Mitt Romney | 38.91 | 17.42 | body 8 (4 алга), sim 0.300; hands 11, sim 0.636; reach 0.211 → factor 0.448 |
+
+Бүрэн задаргаа: [floor 1](engine-v2-data/reach/diag-floor1.txt), [floor 0.3](engine-v2-data/reach/diag-floor0.3.txt). Диагностик бүх лавлахад official `VectorIndex.score`-той тохирсон (MISMATCH 0).
+
+**Дүгнэлт:** reach factor Hulk-ийг буулгасан ч Merkel-Raute-ийг дээшлүүлээгүй. Kid and Map-ийн reach 0.844 тул factor хамгийн багадаа 0.844 → оноо ≥ 70.8, Merkel-Raute 56.6. Merkel-Raute-ийн face sim 0.607 нь fixture зураг лавлахтай өөр фото байдагтай холбоотой. Merkel-Raute top-1 нь floor-оор биш bonus-оор л боломжтой байсан, мөн bonus 20-д ч top-1 болоогүй.
+
+## Verified bonus grid (v2, floor 0.3, pool засварын дараа)
+
+Дүрэм (эзэмшигчийн): Merkel видеон дээр Merkel-Raute top-1 (2/2 run), lower-body дээр ялгаатай мем ≥ 5, хамгийн бага bonus. Аль нь ч биелэхгүй бол Merkel top-3-ыг хүлээн авна.
+
+| Bonus | Merkel видео (2 run) | Merkel-Raute top-3 | Lower-body: хамгийн их мем, ялгаатай мем |
+| --- | --- | --- | --- |
+| 0 | Kid and Map 100% | 0% | Spider Man Triple 98%, 2 |
+| 4 | Kid and Map 100% | 0% | Spider Man Triple 100%, 1 |
+| 8 | Kid and Map 100% | 0% | Spider Man Triple 90%, 4 |
+| 13 | Kid and Map 100% | 0% | Kamehameha 100%, 1 |
+| 16 | Kid and Map 100% | 0% | Kamehameha 97%, 3 |
+| **20** | Hide the Pain Harold 100% | **100% (2/2)** | Kamehameha 100%, 1 |
+
+Top-1 шаардлага ба ялгаатай мем ≥ 5 шаардлага **аль ч утгаар биелээгүй**. Top-3 шаардлагыг зөвхөн 20 хангасан тул **bonus 20** сонгосон. Merkel-Raute top-1 биш, top-3.
+
+Lower-body видео нь 60 секундийн нэг ажиллуулалт. Merkel видео 2 ажиллуулалт. [Grid-ийн түүхий JSON](engine-v2-data/reach/grid/).
+
+## Хурд ба солилт (эцсийн build)
+
+| Хэмжүүр | v1 | v2 | Харьцаа | Зорилт |
+| --- | --- | --- | --- | --- |
+| Inference FPS (profile) | 8.62 | 11.93 | 1.38× | ≥ 2× |
+| Inference p95 (profile) | 94.6 мс | 88.3 мс | 0.93× | ≤ 45 мс |
+| Хайлтын дундаж | 3.01 мс | 0.84 мс | — | — |
+| Солилтын хоцрогдол (дундаж) | 843 мс | 683 мс | 0.81× | ≤ 300 мс |
+| Flicker / 10 с | 2.4 | 2.0 | — | ≤ 0.5 |
+
+Профайл: [speed-profile-final.json](engine-v2-data/reach/speed-profile-final.json). Солилт: [swap-v1-v2.json](engine-v2-data/reach/swap-v1-v2.json), 3 ажиллуулалт тус бүр; `missed` 0, `falseSwitches` 0 хоёулаа.
+
+Өмнөх чөлөөтэй үеийн профайл: v1 9.77 FPS / p95 77.8 мс, v2 12.43 FPS / p95 78.0 мс (1.27×, 1.00×). Машины ачаалал хэмжилт бүрт өөр байна, тиймээс тоонууд зөвхөн нэг ажиллуулалт дотор харьцуулах утгатай. Inference нь MediaPipe face/pose/hand-д (v2: 15.4 + 20.3 + 43.9 мс) дийлэнх хугацаа авдаг тул хайлтын засвар хурдыг бараг өөрчлөхгүй.
+
+## Анхдагч болгох нөхцөл
+
+Дүрмийн 4 дэх зүйл: бүгд биелэх ёстой. v1 → v2 шилжихэд:
+
+| Нөхцөл | v2 | Биелсэн эсэх |
+| --- | --- | --- |
+| FPS ≥ v1 × 1.5 эсвэл inference p95 ≤ v1 × 70% | 1.38×, 0.93× | **Үгүй** |
+| Augmented self-match top-1 ≥ v1 | 0.786 ≥ 0.408 | Тийм |
+| Holdout MRR ≥ v1 | 0.236 ≥ 0.143 | Тийм |
+| Self-match top-1 ≥ v1 − 1 | 25 ≥ 21 | Тийм |
+| Соронз ≤ 35% (neutral ба lower-body) | Neutral хэмжигдээгүй; lower-body Kamehameha 100% | **Үгүй** |
+| Бүх тест ногоон | Тийм | Тийм |
+
+**Үр дүн: v1 анхдагч хэвээр.** v2 нь `?engine=v2`-оор туршилтад үлдэнэ. Хурдны засвар (gating, жижиг оролт, latest-frame) v1-д ашигтай эсэхийг тусад нь шалгаагүй.
+
+Солилтын хоцрогдлын зорилт (≤ 300 мс) v1 ба v2 хоёулаа хангаагүй. Flicker-ийн зорилт (≤ 0.5) мөн хоёулаа хангаагүй. Эдгээр нь default шийдвэрт нөлөөлөөгүй, харин энэ хөдөлгүүрийн ажлын зорилт хэвээр.
+
+## Тестийн төлөв (эцсийн build: floor 0.3, bonus 20)
+
+`tsc` ✓; `vitest` 275 тэнцсэн, 4 алгасагдсан (BENCH-gated); `build` ✓; `test:e2e:all` ✓ (smoke, fake-camera, worker, two-person, daily-gif, still isolation, hand fallback, private-pack, community); `test:e2e:engine-v2` ✓ (v2-д Merkel-Raute top-3, 3-р байр); `test:python` 35 ✓; `catalog:verify` ✓ (`target not met: 25 camera-ready, 975 short` тайлагнасан, exit 0); `test:load-budget` ✓.
+
+A4 дүрэм (лавлахад харагдаж, камерт харагдахгүй бол торгууль): `coverage` гишүүнээр хэрэгжсэн, тест `tests/vector-engine.test.ts`.
+
+## Third-set
+
+<a id="third-set"></a>
+
+Нэг удаагийн ажиллуулалт (эцсийн build, тайлагнах зорилгоор):
+
+| | Top-1 | Top-3 | MRR |
+| --- | --- | --- | --- |
+| v1 | 4/31 | 13 | 0.340 |
+| v2 | 6/31 | 16 | 0.395 |
+
+[third-final.json](engine-v2-data/reach/third-final.json).
+
+**Нэмэлт, ил тод байлгах зүйл:** reach ба pool засвараас өмнө, өөр build дээр third-set-ийг нэг удаа ажиллуулсан (baseline). Тэр үед v2: 6/31, top-3 10, MRR 0.324. Энэ нь эзэмшигчийн «нэг удаа, эцсийн дараа» дүрмээс өмнө хийгдсэн. Reach floor, bonus, default шийдвэр энэ тоонд тулгуурлаагүй (augmented, holdout, self-match, Merkel болон lower-body видеон дээр).
+
+## Нээлттэй асуудал ба шалгаагүй зүйлс
+
+- **Төвийг сахисан зогсолт (neutral) хэмжигдээгүй.** `~/meme-neutral/` хавтас одоогоор алга. Одоо байгаа лицензтэй fixture-ийн кадрууд (Merkel-Raute поз, dab-crop) болон public sample-ууд тайван зогсолт биш тул тайван 5 кадр гаргаж болохгүй. `test:e2e:engine-v2 --neutral` ажиллуулаагүй. Шийдвэрт нөлөөлөхгүй: v2 FPS ба p95 нөхцөлд биш тул default v1 хэвээр байх нь хамаагүй.
+- **Соронз (magnet):** v2 lower-body дээр Kamehameha 100% (bonus 13–20). v1 дээр ч Adios 47–55%, энэ нь 35%-ийн босгоос дээш. Соронзын асуудал v1-д ч байгаа, v2 үүнийг шийдээгүй.
+- **Холдаутын 2 клип** (`gangnam-holdout-psy07`, `gangnam-holdout-psy08`) v2 floor 0.3-т буурсан. (клип тус бүрийн жагсаалт дээр).
+- **Bonus 20 v1-д** зөвхөн 60 секундийн хэмжилттэй. Live-д урт хугацааны нөлөө баталгаагүй.
+- **Augmented top-1** 78.6% (дундаж 77.9%) < 90% зорилт.
+- **Хурдны зорилт** (≥ 2× FPS, p95 ≤ 45 мс) хангагдаагүй. Солилтын ≤ 300 мс, flicker ≤ 0.5 мөн хангагдаагүй.
+- **Merkel-Raute v2-д top-1 биш.** Bonus 20-д top-3, гэхдээ «Hide the Pain Harold» түрүүлдэг.
+- **Олон лавлах** (multi-reference): хийгээгүй.
+- **Бодит утас, Safari/Firefox, бодит хүний сорил:** хийгээгүй. Бүх хэмжилт headless Chrome, fake camera дээр.
+- **Commit `07ba54d`-ийн мессежид `results/reach/` гэж бичсэн.** Тэр зам байхгүй; үнэн зам нь `docs/engine-v2-data/reach/`. Түүхийг дахин бичээгүй.
+- Data файлуудад байсан бүтэн гэрийн замыг `~/` болгож товчилсон. Тоон утга өөрчлөгдөөгүй.
 
 ## Дахин ажиллуулах
 
-Chrome болон локал сервер ажиллах машин дээр нэг удаад нэг хэмжилт ажиллуулна. Эхний профайлаар загвар бүрийн хугацааг харж, дараа нь баталгаажсан өргөн ба gating-ийн хувилбаруудыг харьцуулна. Holistic загваргүй build үндсэн загваруудаар үргэлжилнэ. Тестийн тайлангаас `modelPipeline`, `backend` болон `vectorCatalogReady`-г шалгана.
-
 ```sh
-npm run build
-node scripts/bench-engine-profile.mjs --case 'engine=v1' --out data/eval/engine-baseline.json
+# Floor ба bonus нь build-д түгжигдэнэ
+VITE_VECTOR_REACH_FLOOR=0.3 VITE_RANKING_VERIFIED_BONUS=20 npm run build
 
-npm run catalog:features:v2 -- --manifest ../meme-pack/manifest.csv --report data/eval/vector-pack.json
-node scripts/evaluate-augmented-vectors.mjs --manifest ../meme-pack/manifest.csv --widths 256,320,384 --out data/eval/engine-augmented.json
-npm run build
+# Augmented: нэг давталтаар бүх floor (extraction нэг удаа)
+node scripts/evaluate-augmented-vectors.mjs --manifest <manifest.csv> \
+  --widths 256,320,384 --floors 1,0.6,0.5,0.4,0.3 --out <augmented.json>
 
-node scripts/bench-engine-profile.mjs --out data/eval/engine-profile.json \
-  --case 'engine=v1' --case 'engine=v2' \
-  --case 'engine=v2&width=256' --case 'engine=v2&width=320' --case 'engine=v2&width=384' \
-  --case 'engine=v2&modelGating=visibility' --case 'engine=v2&modelGating=alternate' \
-  --case 'engine=v2&capture=legacy' --case 'engine=v2&decode=0'
-node scripts/measure-swap.mjs --cases 'engine=v1&cpu=1,engine=v2&cpu=1' --out data/eval/engine-swaps.json
-node scripts/evaluate-engines.mjs --self-match \
-  --manifest ../meme-mirror-live/data/eval/local/holdout-local.json --consent-confirmed \
-  --out data/eval/engine-regressions.json
+# Holdout ба self-match (v1, v2 хоёулаа)
+node scripts/evaluate-engines.mjs --dist dist --self-match --out <self.json>
+node scripts/evaluate-engines.mjs --dist dist --manifest <holdout-local.json> \
+  --consent-confirmed --out <holdout.json>
+
+# Камерийн хэмжилт: APP_QUERY-ээр engine сонгоно; үр дүнд engine бичигдэнэ
+APP_QUERY='?engine=v2' node scripts/measure-community-share.mjs --dist dist \
+  --fixture <merkel.y4m> --seconds 60 --label check --out <check.json>
+
+# Хурд: машин чөлөөтэй үед
+node scripts/bench-engine-profile.mjs --dist dist --out <profile.json> \
+  --case 'engine=v1' --case 'engine=v2'
+
+# Солилт ба flicker (3 ажиллуулалт тус бүр)
+node scripts/measure-swap.mjs --dist dist --cases 'engine=v1&cpu=1,engine=v2&cpu=1' \
+  --runs 3 --out <swap.json>
 ```
-
-Neutral manifest-ийн `frames` массивд урьдчилан тогтоосон таван өөр, тайван зогсолтын локал зургийн зам өгнө. Эдгээр жишээ зураг одоогийн ажлын хавтсанд алга. `width`, `modelGating`, `holdMs`, `margin`-ийн туршилтыг third-set-ээс өмнө дуусгаж, сонгосон тохиргоог build-д түгжинэ. `margin` ба `holdMs` URL тохиргоог swap script-ийн `--cases` аргумент дотор `profile=1`-тэй ажиллуулна.
-
-```sh
-npm run test:e2e:engine-v2 -- --neutral data/eval/local/neutral.json --out data/eval/engine-camera.json
-node scripts/evaluate-engines.mjs \
-  --manifest ../meme-mirror-third-set/data/eval/local/third-local.json --consent-confirmed \
-  --out data/eval/engine-third-set.json
-```
-
-Одоо commit болон PR байхгүй. Камерын бүх gate ногоон болсны дараа commit хийнэ.

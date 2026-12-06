@@ -1,0 +1,93 @@
+{
+ "label": "grid-b0-lower",
+ "appQuery": "?engine=v2",
+ "engine": "v2",
+ "vectorCatalogReady": true,
+ "fixture": "still.y4m",
+ "seconds": 60,
+ "frames": 851,
+ "communityPoolShare": 0.9812,
+ "communityShownShare": 0.9953,
+ "sampledCommunityShare": 1,
+ "diversifiedShare": 0,
+ "communityScoreMean": 64.6,
+ "distinctCommunityResults": 2,
+ "distinctResults": 2,
+ "sampledCounts": [
+  {
+   "id": "imgflip-spider-man-triple",
+   "name": "Spider Man Triple",
+   "count": 59
+  },
+  {
+   "id": "memegen-mini-keanu-reeves",
+   "name": "Mini Keanu Reeves",
+   "count": 1
+  }
+ ],
+ "topMeme": {
+  "id": "imgflip-spider-man-triple",
+  "name": "Spider Man Triple",
+  "count": 59,
+  "share": 0.983
+ },
+ "merkelRaute": {
+  "count": 0,
+  "share": 0
+ },
+ "merkelTop3Share": 0,
+ "topCommunity": {
+  "id": "imgflip-spider-man-triple",
+  "name": "Spider Man Triple",
+  "count": 59,
+  "share": 0.983,
+  "signals": [
+   {
+    "key": "fullBody",
+    "value": 1
+   },
+   {
+    "key": "legVisible",
+    "value": 0.99
+   },
+   {
+    "key": "handAcrossChest",
+    "value": 0.52
+   },
+   {
+    "key": "armRaise",
+    "value": 0.16
+   }
+  ]
+ },
+ "communityRequests": 28,
+ "communityLoaded": 573,
+ "communitySearchable": 573,
+ "communityUnavailable": 0,
+ "communityReason": "ok",
+ "searchMs": {
+  "n": 300,
+  "mean": 0.73,
+  "p95": 1
+ },
+ "latestRanking": [
+  {
+   "id": "memegen-mini-keanu-reeves",
+   "score": 76,
+   "rank": 76,
+   "signals": []
+  },
+  {
+   "id": "imgflip-spider-man-triple",
+   "score": 67,
+   "rank": 67,
+   "signals": []
+  },
+  {
+   "id": "imgflip-borat-i-go-to-america",
+   "score": 62,
+   "rank": 62,
+   "signals": []
+  }
+ ]
+}

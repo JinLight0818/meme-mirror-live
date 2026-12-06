@@ -1,0 +1,88 @@
+{
+ "label": "grid-b4-lower",
+ "appQuery": "?engine=v2",
+ "engine": "v2",
+ "vectorCatalogReady": true,
+ "fixture": "still.y4m",
+ "seconds": 60,
+ "frames": 895,
+ "communityPoolShare": 0.981,
+ "communityShownShare": 0.9955,
+ "sampledCommunityShare": 1,
+ "diversifiedShare": 0,
+ "communityScoreMean": 64.6,
+ "distinctCommunityResults": 1,
+ "distinctResults": 1,
+ "sampledCounts": [
+  {
+   "id": "imgflip-spider-man-triple",
+   "name": "Spider Man Triple",
+   "count": 60
+  }
+ ],
+ "topMeme": {
+  "id": "imgflip-spider-man-triple",
+  "name": "Spider Man Triple",
+  "count": 60,
+  "share": 1
+ },
+ "merkelRaute": {
+  "count": 0,
+  "share": 0
+ },
+ "merkelTop3Share": 0,
+ "topCommunity": {
+  "id": "imgflip-spider-man-triple",
+  "name": "Spider Man Triple",
+  "count": 60,
+  "share": 1,
+  "signals": [
+   {
+    "key": "fullBody",
+    "value": 1
+   },
+   {
+    "key": "legVisible",
+    "value": 0.99
+   },
+   {
+    "key": "handAcrossChest",
+    "value": 0.52
+   },
+   {
+    "key": "armRaise",
+    "value": 0.16
+   }
+  ]
+ },
+ "communityRequests": 19,
+ "communityLoaded": 573,
+ "communitySearchable": 573,
+ "communityUnavailable": 0,
+ "communityReason": "ok",
+ "searchMs": {
+  "n": 300,
+  "mean": 0.68,
+  "p95": 0.9
+ },
+ "latestRanking": [
+  {
+   "id": "imgflip-spider-man-triple",
+   "score": 76,
+   "rank": 76,
+   "signals": []
+  },
+  {
+   "id": "memegen-mini-keanu-reeves",
+   "score": 71,
+   "rank": 71,
+   "signals": []
+  },
+  {
+   "id": "kamehameha",
+   "score": 65,
+   "rank": 69,
+   "signals": []
+  }
+ ]
+}

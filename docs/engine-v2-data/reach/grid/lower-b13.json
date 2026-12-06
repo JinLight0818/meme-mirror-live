@@ -1,0 +1,65 @@
+{
+ "label": "grid-b13-lower",
+ "appQuery": "?engine=v2",
+ "engine": "v2",
+ "vectorCatalogReady": true,
+ "fixture": "still.y4m",
+ "seconds": 60,
+ "frames": 888,
+ "communityPoolShare": 0.9809,
+ "communityShownShare": 0,
+ "sampledCommunityShare": 0,
+ "diversifiedShare": 0,
+ "communityScoreMean": null,
+ "distinctCommunityResults": 0,
+ "distinctResults": 1,
+ "sampledCounts": [
+  {
+   "id": "kamehameha",
+   "name": "Kamehameha",
+   "count": 60
+  }
+ ],
+ "topMeme": {
+  "id": "kamehameha",
+  "name": "Kamehameha",
+  "count": 60,
+  "share": 1
+ },
+ "merkelRaute": {
+  "count": 0,
+  "share": 0
+ },
+ "merkelTop3Share": 0,
+ "topCommunity": null,
+ "communityRequests": 16,
+ "communityLoaded": 573,
+ "communitySearchable": 573,
+ "communityUnavailable": 0,
+ "communityReason": "ok",
+ "searchMs": {
+  "n": 300,
+  "mean": 0.68,
+  "p95": 1
+ },
+ "latestRanking": [
+  {
+   "id": "imgflip-adios",
+   "score": 68,
+   "rank": 68,
+   "signals": []
+  },
+  {
+   "id": "imgflip-girl-putting-tuba-on-girl-s-head",
+   "score": 66,
+   "rank": 66,
+   "signals": []
+  },
+  {
+   "id": "imgflip-pink-guy-vs-bane",
+   "score": 65,
+   "rank": 65,
+   "signals": []
+  }
+ ]
+}

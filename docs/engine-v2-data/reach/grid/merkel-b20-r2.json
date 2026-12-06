@@ -1,0 +1,65 @@
+{
+ "label": "grid-b20-merkel-r2",
+ "appQuery": "?engine=v2",
+ "engine": "v2",
+ "vectorCatalogReady": true,
+ "fixture": "merkel.y4m",
+ "seconds": 60,
+ "frames": 600,
+ "communityPoolShare": 1,
+ "communityShownShare": 0,
+ "sampledCommunityShare": 0,
+ "diversifiedShare": 0,
+ "communityScoreMean": null,
+ "distinctCommunityResults": 0,
+ "distinctResults": 1,
+ "sampledCounts": [
+  {
+   "id": "hide-the-pain-harold",
+   "name": "Hide the Pain Harold",
+   "count": 60
+  }
+ ],
+ "topMeme": {
+  "id": "hide-the-pain-harold",
+  "name": "Hide the Pain Harold",
+  "count": 60,
+  "share": 1
+ },
+ "merkelRaute": {
+  "count": 0,
+  "share": 0
+ },
+ "merkelTop3Share": 1,
+ "topCommunity": null,
+ "communityRequests": 1,
+ "communityLoaded": 573,
+ "communitySearchable": 573,
+ "communityUnavailable": 0,
+ "communityReason": "ok",
+ "searchMs": {
+  "n": 300,
+  "mean": 0.93,
+  "p95": 1.6
+ },
+ "latestRanking": [
+  {
+   "id": "hide-the-pain-harold",
+   "score": 59,
+   "rank": 79,
+   "signals": []
+  },
+  {
+   "id": "air-quotes",
+   "score": 58,
+   "rank": 78,
+   "signals": []
+  },
+  {
+   "id": "merkel-raute",
+   "score": 57,
+   "rank": 77,
+   "signals": []
+  }
+ ]
+}
