@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 /**
- * Community pack (Imgflip hotlink) on the built site, with fake-camera video.
+ * Community pack (hotlink from Imgflip and memegen.link) on the built site, with fake-camera video.
  *
  *  1. Verified first: on the Merkel fixture (a verified pose) no community meme is shown.
  *  2. A pose with no eligible verified meme (still lower-body crop of a demo photo) shows
- *     community memes, the image comes from Imgflip, and the imgflip.com link is shown.
+ *     community memes, the image comes from its site, and the link back to that site is shown.
  *  3. pack.json missing: fail closed to the verified catalog, and the camera still runs.
  *  4. removals.json missing: fail closed, no community memes.
  *  5. removals.json lists one id: that meme is not searched.
- *  6. An Imgflip image that fails (404) leaves the session search, and it does not come back.
- *  7. Privacy: every request in these runs is a GET to this site or to Imgflip, with no body.
+ *  6. A community image that fails (404) leaves the session search, and it does not come back.
+ *  7. Privacy: every request in these runs is a GET to this site or to a community host, with no body.
  *
- * The Imgflip images are answered by the test itself (a local demo photo, or a 404), so the
+ * The community images are answered by the test itself (a local demo photo, or a 404), so the
  * run does not depend on network access to Imgflip. The still fixture is built from
  * public/samples/dab-demo.webp (CC BY-SA 4.0), with its face cropped out.
  */
@@ -29,14 +29,19 @@ const base = process.env.TEST_BASE || "/meme-mirror-live/";
 const port = Number(process.env.COMMUNITY_E2E_PORT || 4251);
 const merkelVideo = process.env.FAKE_VIDEO || "/tmp/meme-mirror-fake-camera.y4m";
 const stillVideo = process.env.COMMUNITY_STILL_VIDEO || join(tmpdir(), "meme-mirror-community-still.y4m");
-const IMGFLIP_HOSTS = new Set(["i.imgflip.com", "imgflip.com"]);
+const COMMUNITY_HOSTS = new Set(["i.imgflip.com", "imgflip.com", "api.memegen.link"]);
+/**
+ * On the verified Merkel pose, the largest share of camera frames that may show a community meme.
+ * Chosen with the verified bonus of 13 (docs/blended-ranking.md): 0% shown in 120 samples there.
+ */
+const VERIFIED_POSE_MAX_COMMUNITY_SHARE = 0.05;
 const failures = [];
 const notes = {};
 
 const expectedPack = JSON.parse(readFileSync(resolve(root, "public/data/pack.json"), "utf8"));
 const expectedCount = expectedPack.items.length;
 const firstId = expectedPack.items[0].id;
-const imgflipBytes = readFileSync(resolve(root, "public/samples/dab-demo.webp"));
+const communityBytes = readFileSync(resolve(root, "public/samples/dab-demo.webp"));
 
 function chromePath() {
   const candidates = [
@@ -89,7 +94,7 @@ const readMetrics = (page) =>
     if (!m) return null;
     return {
       searchFrames: m.searchFrames,
-      communityTierFrames: m.communityTierFrames,
+      communityPoolFrames: m.communityPoolFrames,
       communityShownFrames: m.communityShownFrames,
       communityScoreMean: m.communityScoreMean,
       communityLoaded: m.communityLoaded,
@@ -115,7 +120,7 @@ const readDisplay = (page) =>
     };
   });
 
-/** One page with the camera started. `scenario` decides how the Imgflip and pack files are answered. */
+/** One page with the camera started. `scenario` decides how the community and pack files are answered. */
 async function openCamera(browser, server, scenario, served) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 900, deviceScaleFactor: 1 });
@@ -141,11 +146,11 @@ async function route(req, scenario, served, server) {
   const url = new URL(req.url());
   const method = req.method();
   const hasBody = !!req.postData();
-  if (IMGFLIP_HOSTS.has(url.hostname)) {
-    served.imgflip.push(url.href);
+  if (COMMUNITY_HOSTS.has(url.hostname)) {
+    served.community.push(url.href);
     if (method !== "GET" || hasBody) served.bad.push(`${method} ${url.href}`);
-    if (scenario.imgflip === "fail") return req.respond({ status: 404, contentType: "text/plain", body: "not found" });
-    return req.respond({ status: 200, contentType: "image/webp", body: imgflipBytes });
+    if (scenario.community === "fail") return req.respond({ status: 404, contentType: "text/plain", body: "not found" });
+    return req.respond({ status: 200, contentType: "image/webp", body: communityBytes });
   }
   if (url.origin !== server.origin) {
     served.other.push(`${method} ${url.href}`);
@@ -171,24 +176,34 @@ async function route(req, scenario, served, server) {
 ensureVideos();
 const server = await startPagesServer({ dist, base, port });
 server.origin = new URL(server.url).origin;
-const served = { imgflip: [], other: [], bad: [] };
+const served = { community: [], other: [], bad: [] };
 
 try {
   // 1. Verified first, on the verified Merkel pose.
   {
     const browser = await puppeteer.launch({ executablePath: chromePath(), headless: true, args: fakeCameraArgs(merkelVideo) });
     try {
-      const page = await openCamera(browser, server, { pack: "ok", removals: "ok", imgflip: "ok" }, served);
+      const page = await openCamera(browser, server, { pack: "ok", removals: "ok", community: "ok" }, served);
       const m = await until(() => readMetrics(page), (x) => x && x.searchFrames >= 40, 120_000, "40 camera frames");
       if (m.communityReason !== "ok") failures.push(`pack not loaded: ${m.communityReason}`);
       if (m.communityLoaded !== expectedCount) failures.push(`community loaded ${m.communityLoaded}, pack has ${expectedCount}`);
       if (m.communitySearchable !== expectedCount) failures.push(`community searchable ${m.communitySearchable}, expected ${expectedCount}`);
-      if (m.communityTierFrames !== 0 || m.communityShownFrames !== 0) {
-        failures.push(`community shown on a verified pose: tier ${m.communityTierFrames}, shown ${m.communityShownFrames}`);
+      // Community candidates are always ranked (the pool is not empty); what must stay rare is what is shown.
+      const shownShare = m.searchFrames ? m.communityShownFrames / m.searchFrames : 1;
+      if (shownShare > VERIFIED_POSE_MAX_COMMUNITY_SHARE) {
+        failures.push(
+          `community shown on a verified pose: ${m.communityShownFrames} of ${m.searchFrames} frames (limit ${VERIFIED_POSE_MAX_COMMUNITY_SHARE * 100}%)`,
+        );
       }
       const d = await readDisplay(page);
       if (d.title !== "Merkel-Raute") failures.push(`verified Merkel should win, got ${d.title || "(none)"}`);
-      notes.verifiedPose = { frames: m.searchFrames, communityTierFrames: m.communityTierFrames, title: d.title };
+      notes.verifiedPose = {
+        frames: m.searchFrames,
+        communityPoolFrames: m.communityPoolFrames,
+        communityShownFrames: m.communityShownFrames,
+        limit: VERIFIED_POSE_MAX_COMMUNITY_SHARE,
+        title: d.title,
+      };
       await page.close();
     } finally {
       await browser.close();
@@ -199,30 +214,32 @@ try {
   {
     const browser = await puppeteer.launch({ executablePath: chromePath(), headless: true, args: fakeCameraArgs(stillVideo) });
     try {
-      // 2. Community memes are shown, from Imgflip, with the link.
-      const page = await openCamera(browser, server, { pack: "ok", removals: "ok", imgflip: "ok" }, served);
+      // 2. Community memes are shown, from their site, with the link.
+      const page = await openCamera(browser, server, { pack: "ok", removals: "ok", community: "ok" }, served);
       const m = await until(() => readMetrics(page), (x) => x && x.communityShownFrames >= 20, 180_000, "20 community frames");
       const d = await until(
         () => readDisplay(page),
-        (x) => x.imgSrc.startsWith("https://i.imgflip.com/") || x.imgSrc.startsWith("https://imgflip.com/"),
+        (x) => /^https:\/\/(i\.imgflip\.com|imgflip\.com|api\.memegen\.link)\//.test(x.imgSrc),
         30_000,
         "a community meme on screen",
       );
+      // The link goes to the site the image came from, so the imgflip and memegen memes each link back correctly.
+      const siteUrl = d.imgSrc.startsWith("https://api.memegen.link/") ? "https://memegen.link" : "https://imgflip.com";
       if (!d.imgOk) failures.push("community meme image did not load on screen");
       if (d.creditHidden !== true) failures.push("licence button is shown for a community meme");
-      if (d.sourceHidden !== false || d.sourceHref !== "https://imgflip.com") failures.push(`imgflip.com link missing: ${JSON.stringify(d)}`);
-      if (d.noteHidden !== false) failures.push("the imgflip loading line is not shown next to the link");
+      if (d.sourceHidden !== false || d.sourceHref !== siteUrl) failures.push(`link back to ${siteUrl} missing: ${JSON.stringify(d)}`);
+      if (d.noteHidden !== false) failures.push("the community loading note is not shown next to the link");
       notes.stillPose = {
         frames: m.searchFrames,
-        communityTierShare: +(m.communityTierFrames / m.searchFrames).toFixed(3),
+        communityPoolShare: +(m.communityPoolFrames / m.searchFrames).toFixed(3),
         communityShownShare: +(m.communityShownFrames / m.searchFrames).toFixed(3),
         communityScoreMean: m.communityScoreMean,
         title: d.title,
       };
       await page.close();
 
-      // 6. An Imgflip image that fails leaves the session search, and does not come back.
-      const failPage = await openCamera(browser, server, { pack: "ok", removals: "ok", imgflip: "fail" }, served);
+      // 6. A community image that fails leaves the session search, and does not come back.
+      const failPage = await openCamera(browser, server, { pack: "ok", removals: "ok", community: "fail" }, served);
       const failed = await until(() => readMetrics(failPage), (x) => x && x.communityUnavailable >= 1, 180_000, "a failed community image");
       const failedAt = failed.searchFrames;
       const seen = [];
@@ -246,16 +263,16 @@ try {
       await failPage.close();
 
       // 3. pack.json missing: verified catalog alone, the camera still runs.
-      const packPage = await openCamera(browser, server, { pack: "missing", removals: "ok", imgflip: "ok" }, served);
+      const packPage = await openCamera(browser, server, { pack: "missing", removals: "ok", community: "ok" }, served);
       const p = await until(() => readMetrics(packPage), (x) => x && x.searchFrames >= 20, 120_000, "20 frames without a pack");
       if (p.communityReason !== "unavailable") failures.push(`pack missing: reason ${p.communityReason}`);
       if (p.communityLoaded !== 0 || p.communitySearchable !== 0) failures.push(`pack missing: loaded ${p.communityLoaded}`);
-      if (p.communityTierFrames !== 0) failures.push(`pack missing: community tier ran ${p.communityTierFrames} times`);
+      if (p.communityPoolFrames !== 0) failures.push(`pack missing: community pool ran ${p.communityPoolFrames} times`);
       notes.packMissing = { frames: p.searchFrames, reason: p.communityReason };
       await packPage.close();
 
       // 4. removals.json missing: fail closed.
-      const remPage = await openCamera(browser, server, { pack: "ok", removals: "missing", imgflip: "ok" }, served);
+      const remPage = await openCamera(browser, server, { pack: "ok", removals: "missing", community: "ok" }, served);
       const r = await until(() => readMetrics(remPage), (x) => x && x.searchFrames >= 20, 120_000, "20 frames without removals");
       if (r.communityReason !== "removals-unavailable") failures.push(`removals missing: reason ${r.communityReason}`);
       if (r.communityLoaded !== 0) failures.push(`removals missing: loaded ${r.communityLoaded}`);
@@ -263,7 +280,7 @@ try {
       await remPage.close();
 
       // 5. One id listed in removals.json is not searched.
-      const oneRemoved = await openCamera(browser, server, { pack: "ok", removals: "ok", removeId: firstId, imgflip: "ok" }, served);
+      const oneRemoved = await openCamera(browser, server, { pack: "ok", removals: "ok", removeId: firstId, community: "ok" }, served);
       const o = await until(() => readMetrics(oneRemoved), (x) => x && x.searchFrames >= 40, 180_000, "40 frames with one removal");
       if (o.communityLoaded !== expectedCount - 1) failures.push(`one removal: loaded ${o.communityLoaded}, expected ${expectedCount - 1}`);
       const shownIds = [];
@@ -280,11 +297,11 @@ try {
     }
   }
 
-  // 7. Privacy: only GETs to this site or to Imgflip, no request bodies.
+  // 7. Privacy: only GETs to this site or to a community host, no request bodies.
   if (served.other.length) failures.push(`requests to other hosts: ${served.other.slice(0, 5).join(", ")}`);
   if (served.bad.length) failures.push(`non-GET or request body: ${served.bad.slice(0, 5).join(", ")}`);
-  notes.privacy = { imgflipRequests: served.imgflip.length, otherRequests: served.other.length, nonGetOrBody: served.bad.length };
-  if (!served.imgflip.length) failures.push("no Imgflip image was requested: the community path did not run");
+  notes.privacy = { communityRequests: served.community.length, otherRequests: served.other.length, nonGetOrBody: served.bad.length };
+  if (!served.community.length) failures.push("no community image was requested: the community path did not run");
 } finally {
   await server.close();
 }

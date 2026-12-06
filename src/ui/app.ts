@@ -10,12 +10,13 @@ import {
 import { CATEGORY_LABELS, DETECTION, FIRST_LOAD_MB, MIMIC, PRELOAD, SIGNALS } from "../config";
 import type { FrameTracking, MemeTemplate, Observation, SearchIndex, SearchResult } from "../types";
 import { extractObservation, FEATURE_MODEL } from "../vision/features";
-import { communityIndexWith, COMMUNITY_SOURCE_URL, isCommunityTemplate, loadCommunityPack, type CommunityLoad } from "../community-pack";
+import { communityIndexWith, COMMUNITY_NOTE, isCommunityTemplate, loadCommunityPack, type CommunityLoad } from "../community-pack";
 import { PrivatePack } from "../private-pack/manager";
 import { PACK_BLANK_IMAGE, isPackRef, isPackTemplate, packShaFromRef } from "./private-pack";
 import { mountPackPanel, packButtonHtml, type PackPanelHandle } from "./private-pack-panel";
 import { bestFrame, mimicAdvice, scoreTemplate, searchCatalog, debugCandidates, type MimicFraming } from "../vision/matcher";
 import { MatchStabilizer, SequenceRecognizer } from "../vision/stabilizer";
+import { diversify, markShown, rankCandidates, rankPoints } from "../vision/ranking";
 import { SceneTracker, sceneTemplateFromMeme, searchScene } from "../vision/scene";
 import { VisionError, type LoadProgress } from "../vision/detector";
 import { VisionCancelledError, VisionRuntime } from "../vision/runtime";
@@ -159,7 +160,9 @@ export class MemeMirrorApp {
   private communityVersion = 0;
   private communityIndexCache: { base: SearchIndex; version: number; index: SearchIndex } | null = null;
   /** Camera search counts for the community share measurement (see metrics()). */
-  private readonly searchCounts = { frames: 0, communityTier: 0, communityShown: 0, communityScoreSum: 0 };
+  private readonly searchCounts = { frames: 0, communityPool: 0, communityShown: 0, communityScoreSum: 0, diversified: 0 };
+  /** When each meme was last on screen, for the 30-second diversity rule. Cleared with the stabilizer. */
+  private readonly shownAt = new Map<string, number>();
   private packPanel: PackPanelHandle | null = null;
   private demoImage: HTMLCanvasElement | null = null;
   private demoBusy = false;
@@ -288,7 +291,7 @@ export class MemeMirrorApp {
                   <div id="resultContent"></div>
                   <button class="simple-credit" id="simpleCredit" type="button" hidden></button>
                   <a class="simple-credit" id="simpleSource" href="https://imgflip.com" target="_blank" rel="noopener" hidden>imgflip.com</a>
-                  <span class="simple-note" id="simpleSourceNote" hidden>Зарим мем imgflip.com-оос ачаалагдана</span>
+                  <span class="simple-note" id="simpleSourceNote" hidden>${COMMUNITY_NOTE}</span>
                 </div>
               </div>
             </div>
@@ -756,7 +759,14 @@ export class MemeMirrorApp {
       communityUnavailableIds: [...this.communityUnavailable],
       communitySearchable: this.communityIndex()?.templates.length ?? 0,
       searchFrames: this.searchCounts.frames,
-      communityTierFrames: this.searchCounts.communityTier,
+      communityPoolFrames: this.searchCounts.communityPool,
+      diversifiedFrames: this.searchCounts.diversified,
+      latestRanking: this.latestCandidates.slice(0, 3).map((r) => ({
+        id: r.template.id,
+        score: r.score,
+        rank: rankPoints(r),
+        signals: r.topSignals.slice(0, 4).map((s) => ({ key: s.key, contribution: +s.contribution.toFixed(3), similarity: +s.similarity.toFixed(2) })),
+      })),
       communityShownFrames: this.searchCounts.communityShown,
       communityScoreMean: this.searchCounts.communityShown
         ? Math.round((this.searchCounts.communityScoreSum / this.searchCounts.communityShown) * 10) / 10
@@ -924,7 +934,7 @@ export class MemeMirrorApp {
     this.visionError = null;
     this.modelProgress = null;
     this.firstMatchLatency = 0;
-    this.stabilizer.reset();
+    this.resetStabilizer();
     this.activeResult = null;
     this.latestCandidates = [];
     this.lastObservation = null;
@@ -1172,29 +1182,26 @@ export class MemeMirrorApp {
     if (!this.index) return;
     if (this.mode === "find") {
       const searchStarted = performance.now();
-      // Personal memes are searched alone unless the mix setting adds the public catalog.
-      // Verified memes come first. Community memes (Imgflip) are searched only when no verified or
-      // personal meme is eligible for this frame, and never while the personal pack is searched alone.
+      // One ranking for all candidates: the verified catalog (personal memes included) and the community
+      // pack (Imgflip) compete. A verified meme gets RANKING.verifiedBonus ranking points, a community meme
+      // none; the screen shows the true score. A personal-only search has no community candidates.
       const personalOnly = this.pack.personalOnly();
       const verifiedIndex = this.pack.searchIndex(this.index) ?? this.index;
-      let single = searchCatalog(verifiedIndex, observation, 3);
+      const verified = searchCatalog(verifiedIndex, observation, 3);
       const scene = personalOnly ? null : this.sceneCandidate(observation, now);
+      const community = personalOnly ? [] : this.communityResults(observation);
       this.searchCounts.frames++;
-      if (!single.length && !scene && !personalOnly) {
-        const community = this.communityIndex();
-        const fallback = community ? searchCatalog(community, observation, 3) : [];
-        if (fallback.length) {
-          single = fallback;
-          this.searchCounts.communityTier++;
-        }
-      }
-      const candidates = scene ? [scene, ...single].sort((a, b) => b.score - a.score) : single;
+      if (community.length) this.searchCounts.communityPool++;
+      const ranked = rankCandidates([scene ? [scene] : [], verified, community]);
+      const candidates = diversify(ranked, this.shownAt, now);
+      if (candidates[0] !== ranked[0]) this.searchCounts.diversified++;
       this.preloadTop(candidates);
       this.searchStats.push(performance.now() - searchStarted);
       this.latestCandidates = candidates;
       const person = observation.facePresent || observation.bodyVisible;
       const stabilizeStarted = performance.now();
       const out = this.stabilizer.update(candidates, now, person, this.activeScoreOf(observation));
+      markShown(this.shownAt, out.result, now);
       this.stabilizeStats.push(performance.now() - stabilizeStarted);
       if (out.result) {
         const key = `${out.result.template.id}:${out.result.panelIndex}`;
@@ -1326,7 +1333,7 @@ export class MemeMirrorApp {
     this.mode = mode;
     document.body.classList.toggle("is-mimic", mode === "mimic");
     this.activeResult = null;
-    this.stabilizer.reset();
+    this.resetStabilizer();
     this.lastRenderedResultKey = "";
     this.lastStatusText = "";
     this.updateModeTabs();
@@ -1933,6 +1940,18 @@ export class MemeMirrorApp {
     return index;
   }
 
+  /** Top community candidates for this frame. None while the pack is missing (or the personal pack is searched alone). */
+  private communityResults(observation: Observation): SearchResult[] {
+    const community = this.communityIndex();
+    return community ? searchCatalog(community, observation, 3) : [];
+  }
+
+  /** Clears the stabilizer and the diversity record together. */
+  private resetStabilizer(): void {
+    this.stabilizer.reset();
+    this.shownAt.clear();
+  }
+
   private setCommunity(load: CommunityLoad): void {
     this.community = load.templates;
     this.communityReason = load.reason;
@@ -1947,8 +1966,9 @@ export class MemeMirrorApp {
     this.communityVersion++;
   }
 
-  private communitySourceLink(): string {
-    return `<a class="secondary-btn small-btn" href="${esc(COMMUNITY_SOURCE_URL)}" target="_blank" rel="noopener">imgflip.com</a><span class="community-note">Зарим мем imgflip.com-оос ачаалагдана</span>`;
+  /** The link back to the meme's own site, and the one-line note about where images load from. */
+  private communitySourceLink(t: MemeTemplate): string {
+    return `<a class="secondary-btn small-btn" href="${esc(t.sourcePage)}" target="_blank" rel="noopener">${esc(t.attribution.creditLine)}</a><span class="community-note">${esc(COMMUNITY_NOTE)}</span>`;
   }
 
   /** Sets the source of pack images under `root` from their thumbnails. A failed read keeps the blank image. */
@@ -1966,7 +1986,9 @@ export class MemeMirrorApp {
 
   /** Start fetching the top candidates' previews so a switch paints from cache. */
   private preloadTop(results: SearchResult[]): void {
-    for (const r of results.slice(0, PRELOAD.topN)) {
+    for (const [rank, r] of results.slice(0, PRELOAD.topN).entries()) {
+      // Imgflip is asked for a community image only for the top-ranked candidate, not for every near-top one.
+      if (rank > 0 && isCommunityTemplate(r.template)) continue;
       if (isPackTemplate(r.template)) {
         this.pack.thumbs.url(packShaFromRef(r.template.image.preview)).catch(() => undefined);
         continue;
@@ -1991,9 +2013,13 @@ export class MemeMirrorApp {
     const source = $("#simpleSource", this.root) as HTMLAnchorElement | null;
     const note = $("#simpleSourceNote", this.root) as HTMLElement | null;
     const community = !!t && isCommunityTemplate(t);
-    // A community meme shows the imgflip.com link in place of the licence button, with one line on where the image loads from.
+    // A community meme shows a link back to its own site in place of the licence button, with one line on where the image loads from.
     if (source) source.hidden = !community || !this.simple;
     if (note) note.hidden = !community || !this.simple;
+    if (source && t && community) {
+      source.href = t.sourcePage;
+      source.textContent = t.attribution.creditLine;
+    }
     if (!credit) return;
     if (!t || community) {
       credit.hidden = true;
@@ -2058,10 +2084,10 @@ export class MemeMirrorApp {
       </div>
       ${others.length ? `<details class="next-matches"><summary><span>Дараагийн ${others.length} тохирол</span><span>нээх ▾</span></summary><div class="next-list">${others
         .map(
-          (o) => `<div class="next-item">${this.imageTag(o.template.image.thumb, "", 'loading="lazy"')}<div><strong>${esc(o.template.name)}</strong><span>${esc(o.reason)}</span>${isCommunityTemplate(o.template) ? `<a class="community-link" href="${esc(COMMUNITY_SOURCE_URL)}" target="_blank" rel="noopener">imgflip.com</a>` : ""}</div><span class="next-score">${o.score}</span></div>`,
+          (o) => `<div class="next-item">${this.imageTag(o.template.image.thumb, "", 'loading="lazy"')}<div><strong>${esc(o.template.name)}</strong><span>${esc(o.reason)}</span>${isCommunityTemplate(o.template) ? `<a class="community-link" href="${esc(o.template.sourcePage)}" target="_blank" rel="noopener">${esc(o.template.attribution.creditLine)}</a>` : ""}</div><span class="next-score">${o.score}</span></div>`,
         )
         .join("")}</div></details>` : ""}
-      ${isPackTemplate(t) ? "" : isCommunityTemplate(t) ? `<div class="result-actions">${this.communitySourceLink()}</div>` : `<div class="result-actions">
+      ${isPackTemplate(t) ? "" : isCommunityTemplate(t) ? `<div class="result-actions">${this.communitySourceLink(t)}</div>` : `<div class="result-actions">
         <button class="secondary-btn small-btn" id="resultAttr" type="button">Эх сурвалж ба лиценз</button>
         <a class="secondary-btn small-btn" href="${esc(attributionHref(t.id))}" target="_blank" rel="noopener">Бүх attribution</a>
         ${this.mode === "find" && t.modes.includes("mimic") ? `<button class="secondary-btn small-btn" id="mimicFromResult" type="button">Энийг дуурайх</button>` : ""}
@@ -2083,7 +2109,7 @@ export class MemeMirrorApp {
       this.mode = "mimic";
       document.body.classList.add("is-mimic");
       this.activeResult = null;
-      this.stabilizer.reset();
+      this.resetStabilizer();
       this.lastRenderedResultKey = "";
       this.updateModeTabs();
     }
@@ -2319,7 +2345,7 @@ export class MemeMirrorApp {
     this.lastObservation = null;
     this.activeResult = null;
     this.latestCandidates = [];
-    this.stabilizer.reset();
+    this.resetStabilizer();
     if (this.detectionCanvas) {
       this.detectionCanvas.getContext("2d")?.clearRect(0, 0, this.detectionCanvas.width, this.detectionCanvas.height);
       this.detectionCanvas = null;

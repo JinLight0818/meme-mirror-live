@@ -11,7 +11,7 @@
  *     [--removals public/data/removals.json] [--report <report.json>]
  *
  * Rules, applied in order. Each skipped meme is counted in the report:
- *   1. kept rows whose source_url is https on an Imgflip host (the list in src/community-pack.ts)
+ *   1. kept rows whose source_url is https on a community host (COMMUNITY_SITES in src/community-pack.ts)
  *   2. not listed in removals.json (a source_url that returns 404 is recorded there)
  *   3. the extraction found a face or a body, otherwise the camera can never match the meme
  *   4. specificity: at least SPECIFICITY_MIN_SIGNALS reference signals at or above their
@@ -35,8 +35,15 @@ const FEATURE_MODEL = "mediapipe-tasks-1.2.3/features-5";
  * re-check the rows and update this value and the docs together.
  */
 const PACK_SOURCE_MANIFEST_SHA256 = "8b124fac260a8328fe9b9b2565f8c0fa84d13a02adbe3b2f5f6d8bd94a556720";
-const ALLOWED_HOSTS = new Set(["i.imgflip.com", "imgflip.com"]);
+/** The community hosts (COMMUNITY_SITES in src/community-pack.ts). */
+const ALLOWED_HOSTS = new Set(["i.imgflip.com", "imgflip.com", "api.memegen.link"]);
 const TERMS_URL = "https://imgflip.com/terms";
+
+/** Pack id of a manifest row: the prefix of its image host (memegen-, or imgflip- for the Imgflip hosts). */
+function packIdOf(row) {
+  const host = new URL(row.source_url).hostname;
+  return `${host === "api.memegen.link" ? "memegen" : "imgflip"}-${row.slug}`;
+}
 /**
  * A reference needs this many signals at or above their characteristic (src/signals.json). This is
  * a build rule, not a scoring change. Measured on the still crop in docs/community-pack.md.
@@ -174,11 +181,11 @@ async function main() {
       skip("host", row);
       continue;
     }
-    if (removedIds.has(`imgflip-${row.slug}`)) {
+    if (removedIds.has(packIdOf(row))) {
       skip("removed", row);
       continue;
     }
-    const featureRow = rowsByKey.get(`imgflip-${row.slug}`);
+    const featureRow = rowsByKey.get(packIdOf(row));
     if (!featureRow) {
       skip("noFeatureRow", row);
       continue;
@@ -212,7 +219,7 @@ async function main() {
     }
     kept.push({ slug: row.slug, hashes });
     items.push({
-      id: `imgflip-${row.slug}`,
+      id: packIdOf(row),
       name: row.name,
       source_url: row.source_url,
       width: ex.imageWidth,

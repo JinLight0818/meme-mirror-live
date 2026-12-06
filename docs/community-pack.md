@@ -1,16 +1,19 @@
-# Community pack: Imgflip hotlink (option D)
+# Community pack: hotlink from Imgflip and memegen.link (option D)
 
-Status: the owner approved option D (Imgflip hotlink; no community image is hosted here), the 698-meme list, and verified-first ordering (option A), all on 2026-12-05. The same day the owner asked for a specificity rule (at least 2 reference signals at or above their characteristic). With threshold 2 it leaves 513 of the 698 in the pack. The owner accepted the 50% concentration on one meme for now (open question under Limits). Branch `feat/imgflip-pack`, PR #5. The owner approved merging PR #5, once, on 2026-12-05.
+Status, 2026-12-06: the owner decided that 88 memes from memegen.link (`api.memegen.link`) join the pack by hotlink. This reverses the 2026-12-05 note that memegen was dropped. The same day the owner chose one ranking for verified and community memes. The verified bonus is 13 (set by a rule the owner fixed; see `docs/blended-ranking.md`). memegen.link was hotlinked by owner decision; its terms and the rights of its images were not checked for this change. Each memegen meme links back to memegen.link, and the note reads "Зарим мем imgflip.com, memegen.link-ээс ачаалагдана".
+
+Earlier status: the owner approved option D (Imgflip hotlink; no community image is hosted here), the 698-meme list, and verified-first ordering (option A), all on 2026-12-05. The same day the owner asked for a specificity rule (at least 2 reference signals at or above their characteristic). With threshold 2 it leaves 513 of the 698 in the pack. The owner accepted the 50% concentration on one meme for now (open question under Limits). Branch `feat/imgflip-pack`, PR #5. The owner approved merging PR #5, once, on 2026-12-05.
 
 This site does not host any community meme image. `public/data/pack.json` holds each meme's signals and its Imgflip image URL. The browser loads that image from Imgflip when the meme is shown, and every shown meme links to `https://imgflip.com`. The copyright question is not settled. The Imgflip terms (checked 2026-12-05) allow embedding an Imgflip-hosted image only with a hyperlink back to imgflip.com; hotlinked images without that link are "subject to removal". The general clause says content may not be used without the owner's permission unless otherwise permitted by law. Each shown meme links back, as the terms require. The owner accepted the copyright risk.
 
 ## What the camera searches
 
-Verified memes come first. A community meme is searched only for a frame where no verified meme (or personal meme, in the mix setting) is eligible and no scene candidate applies.
+On `main` (PR #5), verified memes come first: a community meme is searched only for a frame where no verified meme (or personal meme, in the mix setting) is eligible and no scene candidate applies. Real use showed this hides the community pack, so `feat/blended-ranking` replaces it with one ranking: verified memes get a small bonus in ranking points, community memes none, and the shown score is unchanged. See `docs/blended-ranking.md`.
 
 | Path | Searches | Community meme? |
 |---|---|---|
-| Live camera, find mode | verified (plus personal, if mixed); community only when nothing above is eligible | yes, as above |
+| Live camera, find mode (`main`) | verified (plus personal, if mixed); community only when nothing above is eligible | yes, as above |
+| Live camera, find mode (`feat/blended-ranking`) | verified, personal (if mixed), scene and community in one ranking | yes, by ranking |
 | Live camera, personal pack alone | personal memes only | never |
 | Daily challenge and mimic mode | the target meme only | never |
 | Sample-picture test and demo search | verified catalog | never |
@@ -19,8 +22,8 @@ Community memes are never written into the verified index, `index.json`, `catalo
 
 ## Files
 
-- `public/data/pack.json`: 513 items (698 before the specificity rule), schema 1, feature model `mediapipe-tasks-1.2.3/features-5`. Each item: `id`, `name`, `source_url` (the Imgflip image URL), `width`, `height`, and `features` (`facePresent`, `bodyVisible`, `handsInFrame`, `signals`, `quality`). No hash, no sha256, no collector style, and no personal data.
-- `public/data/removals.json`: `{"schemaVersion":1,"removed":[]}`. A listed id is never searched. If this file cannot be read, no community meme is searched (fail closed). It is empty: no source_url returned 404 in the link check (see below).
+- `public/data/pack.json`: 573 items (513 Imgflip, 60 memegen; 698 Imgflip before the specificity rule), schema 1, feature model `mediapipe-tasks-1.2.3/features-5`. Each item: `id`, `name`, `source_url` (its site's image URL), `width`, `height`, and `features` (`facePresent`, `bodyVisible`, `handsInFrame`, `signals`, `quality`). No hash, no sha256, no collector style, and no personal data.
+- `public/data/removals.json`: `{"schemaVersion":1,"removed":[]}`. A listed id is never searched. If this file cannot be read, no community meme is searched (fail closed). It is empty: no source_url returned 404 in either link check.
 - `src/community-pack.ts`: loader and parser. Any failure (missing or invalid pack, another feature model, unreadable removals) leaves the verified catalog alone.
 - `scripts/build-community-pack.mjs`: builds `pack.json` from the collector manifest snapshot, the frozen copies, the extracted features and the verified source images. It also reads `src/signals.json` (the specificity rule) and `public/data/removals.json`. Warns when the manifest's sha256 differs from the recorded one.
 - `src/ui/app.ts` and `src/styles.css`: the imgflip.com link and the one-line note beside it, on the simple page and in the full result panel.
@@ -31,9 +34,10 @@ Community memes are never written into the verified index, `index.json`, `catalo
 
 ## Source and how it was built
 
-- Source manifest: `~/meme-pack/manifest.csv`, sha256 `8b124fac260a8328fe9b9b2565f8c0fa84d13a02adbe3b2f5f6d8bd94a556720`. The build used a snapshot copy of this file (848 kept rows, 760 on Imgflip hosts). `scripts/build-community-pack.mjs` prints a warning when the manifest's sha256 differs.
-- Images: the build read 760 frozen copies, each checked against the manifest's sha256. They were copied out of `~/meme-pack/images`, which was not changed. No image is in the repository.
-- Features: `scripts/extract-features.mjs` in IMAGE mode, one job per meme (`key` = `imgflip-<slug>`, box `[0,0,1,1]`), feature model features-5. 760 rows; 62 have no face and no body.
+- Source manifest: `~/meme-pack/manifest.csv`, sha256 `8b124fac260a8328fe9b9b2565f8c0fa84d13a02adbe3b2f5f6d8bd94a556720`. The build used a snapshot copy of this file (848 kept rows: 760 on Imgflip hosts, 88 on `api.memegen.link`). `scripts/build-community-pack.mjs` prints a warning when the manifest's sha256 differs.
+- Images: the build read 848 frozen copies (760 Imgflip, 88 memegen), each checked against the manifest's sha256. They were copied out of `~/meme-pack/images`, which was not changed. No image is in the repository. No slug occurs in both sets.
+- Features: `scripts/extract-features.mjs` in IMAGE mode, one job per meme (`key` = `imgflip-<slug>` or `memegen-<slug>`, box `[0,0,1,1]`), feature model features-5. 760 Imgflip rows (62 have no face and no body) and 88 memegen rows (8 have no face and no body). The two sets were extracted separately and merged into one features file for the build.
+- Link check (2026-12-06): a HEAD request to each memegen `source_url`, one per second, with an identifying User-Agent. All 88 returned 200, so none is in `removals.json`.
 
 Rebuild from the frozen inputs (the build also reads `src/signals.json` and `public/data/removals.json` from the repository):
 
@@ -144,10 +148,10 @@ Not run: `npm run test:pages` (it checks the deployed site, which does not have 
 - The swap fixture (`measure-swap.mjs`: merkel pose, then dab-demo pose) expects Merkel-Raute and Voguing, both verified, so it does not exercise the community tier. Its numbers show whether loading the pack slows the verified path, not community swap speed.
 - Offline evaluations (`eval:mimic`, `eval:self-match`, `eval:holdout`) do not reference the community code and use the verified matcher, which this change does not modify. They were not re-run.
 - A community image that fails to load is dropped for the rest of the session, with no retry.
-- The link check was run once, on 2026-12-05. Imgflip may change or remove images later; no test checks the links again.
+- The link checks were run once: Imgflip on 2026-12-05, memegen on 2026-12-06. The sites may change or remove images later; no test checks the links again.
 
 ## Privacy
 
-- The camera image stays on the device. The e2e test records every request during the camera runs and fails on anything other than a GET to this site or to Imgflip, or on any request with a body. The final run: 116 Imgflip GET requests, 0 other hosts, 0 non-GET or body requests.
-- Showing a community meme makes the browser request its image from Imgflip. Imgflip receives the visitor's IP address and the Referer header that the browser's default policy sends (the site origin, in current browsers). The owner chose the default policy.
-- For a community meme the page shows one line, "Зарим мем imgflip.com-оос ачаалагдана" ("Some memes load from imgflip.com"), beside the imgflip.com link. On the simple page it sits under the link; in the full result panel, beside it. The personal-pack line "only on your device" is unchanged.
+- The camera image stays on the device. The e2e test records every request during the camera runs and fails on anything other than a GET to this site or to a community host (`i.imgflip.com`, `imgflip.com`, `api.memegen.link`), or on any request with a body. The private-pack e2e applies the same rule to requests made during an import: a community meme can be on the camera while an import runs, so a GET image load from a community host is allowed there too (counted separately), and any other host still fails. The final run: 116 Imgflip GET requests, 0 other hosts, 0 non-GET or body requests.
+- Showing a community meme makes the browser request its image from its site: Imgflip for the Imgflip memes, `api.memegen.link` for the memegen memes. Each receives the visitor's IP address and the Referer header that the browser's default policy sends (the site origin, in current browsers). The owner chose the default policy for both.
+- For a community meme the page shows one line, "Зарим мем imgflip.com, memegen.link-ээс ачаалагдана" ("Some memes load from imgflip.com and memegen.link"), beside a link back to the meme's own site. On the simple page it sits under the link; in the full result panel, beside it. The personal-pack line "only on your device" is unchanged.

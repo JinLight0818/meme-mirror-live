@@ -196,6 +196,7 @@ export type RightsBasis =
   | "cc-by-sa"
   | "own-work-permission"
   | "imgflip-hotlink"
+  | "memegen-hotlink"
   | "blocked";
 
 export type CameraCategory = "head" | "hand_face" | "upper_body" | "full_body";
@@ -207,7 +208,7 @@ export interface MemeTemplate {
   /** Historical template IDs. Deep links resolve through these. */
   formerIds?: string[];
   family: string;
-  source: "wikimedia-commons" | "curated-free" | "imgflip-candidate";
+  source: "wikimedia-commons" | "curated-free" | "imgflip-candidate" | "memegen-candidate";
   sourcePage: string;
   image: {
     preview: string;
@@ -335,6 +336,11 @@ export interface SearchResult {
   evidence?: SignalEvidence[];
   /** Two-person role/panel assignment chosen by the scene matcher. */
   sceneAssignments?: { roleId: string; personId: string; panelIndex: number; score: number }[];
+  /**
+   * Ranking points used by the camera: the score plus any verified bonus. `score`
+   * stays the true score that is shown. Unset outside the camera ranking.
+   */
+  rankScore?: number;
 }
 
 /** Short-lived, frame-visible evidence between two people. */

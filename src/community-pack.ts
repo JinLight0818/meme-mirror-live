@@ -4,15 +4,18 @@ import { FEATURE_MODEL } from "./vision/features";
 import type { MemeTemplate, QualityMap, SearchIndex, SignalMap } from "./types";
 
 /**
- * Community pack: memes from Imgflip, shown by hotlink (option D). This site does not
- * host any of their images. public/data/pack.json holds each meme's signals and the
- * Imgflip image URL, and the browser loads the image from Imgflip when it is shown.
+ * Community pack: memes from other sites, shown by hotlink. This site does not host any of
+ * their images. public/data/pack.json holds each meme's signals and its image URL, and the
+ * browser loads the image from that host when the meme is shown. The sites are listed in
+ * COMMUNITY_SITES; a shown meme links back to its own site.
  *
  * The verified catalog is separate: its index, its licence rules and catalog:verify are
- * not changed by anything in this file. Community memes are searched only by the camera.
+ * not changed by anything in this file. Community memes are searched only by the camera,
+ * in the same ranking as the verified memes (see docs/blended-ranking.md).
  *
  * Imgflip's terms allow an Imgflip-hosted image to be embedded on another site when the
- * page links back to imgflip.com (see COMMUNITY_SOURCE_URL, shown on each meme).
+ * page links back to imgflip.com. memegen.link is hotlinked by owner decision (2026-12-06);
+ * its terms were not re-checked for this change.
  *
  * Fail closed: if pack.json or removals.json cannot be read, or removals.json is missing,
  * or pack.json was built for another feature model, no community meme is searched and the
@@ -20,15 +23,66 @@ import type { MemeTemplate, QualityMap, SearchIndex, SignalMap } from "./types";
  */
 
 export const COMMUNITY_PACK_SCHEMA = 1;
-export const COMMUNITY_TEMPLATE_PREFIX = "imgflip-";
-export const COMMUNITY_SOURCE_URL = "https://imgflip.com";
 export const COMMUNITY_TERMS_URL = "https://imgflip.com/terms";
-const COMMUNITY_CHECKED_AT = "2026-12-05";
+/** Shown once under a community meme, next to its link back to the site. */
+export const COMMUNITY_NOTE = "Зарим мем imgflip.com, memegen.link-ээс ачаалагдана";
+
+interface CommunitySite {
+  /** The site a shown meme links back to (MemeTemplate.sourcePage). */
+  url: string;
+  /** The link text (MemeTemplate.attribution.creditLine). */
+  label: string;
+  /** Prefix of the pack ids from this site. */
+  idPrefix: string;
+  /** Image hosts this site's pack items may use. */
+  hosts: readonly string[];
+  source: MemeTemplate["source"];
+  rightsBasis: MemeTemplate["rightsBasis"];
+  author: string;
+  license: string;
+  licenseUrl: string;
+  checkedAt: string;
+}
+
+/** scripts/build-community-pack.mjs uses the same hosts and prefixes. */
+export const COMMUNITY_SITES: readonly CommunitySite[] = [
+  {
+    url: "https://imgflip.com",
+    label: "imgflip.com",
+    idPrefix: "imgflip-",
+    hosts: ["i.imgflip.com", "imgflip.com"],
+    source: "imgflip-candidate",
+    rightsBasis: "imgflip-hotlink",
+    author: "Imgflip",
+    license: "imgflip.com",
+    licenseUrl: COMMUNITY_TERMS_URL,
+    checkedAt: "2026-12-05",
+  },
+  {
+    url: "https://memegen.link",
+    label: "memegen.link",
+    idPrefix: "memegen-",
+    hosts: ["api.memegen.link"],
+    source: "memegen-candidate",
+    rightsBasis: "memegen-hotlink",
+    author: "not recorded",
+    license: "not checked (owner decision, 2026-12-06)",
+    licenseUrl: "https://memegen.link",
+    checkedAt: "2026-12-06",
+  },
+];
+
+export const COMMUNITY_TEMPLATE_PREFIXES: readonly string[] = COMMUNITY_SITES.map((site) => site.idPrefix);
+
+/** The site for an image host, or null when the host is not a community host. */
+function siteOfHost(hostname: string): CommunitySite | null {
+  return COMMUNITY_SITES.find((site) => site.hosts.includes(hostname)) ?? null;
+}
 /**
  * Hosts a community image URL may use. scripts/build-community-pack.mjs uses the same list.
  * Anything else is dropped, so pack.json cannot point the page at another site.
  */
-const ALLOWED_IMAGE_HOSTS: ReadonlySet<string> = new Set(["i.imgflip.com", "imgflip.com"]);
+const ALLOWED_IMAGE_HOSTS: ReadonlySet<string> = new Set(COMMUNITY_SITES.flatMap((site) => site.hosts));
 
 export interface CommunityPackItem {
   id: string;
@@ -69,7 +123,7 @@ const isObject = (value: unknown): value is Record<string, unknown> => typeof va
 const isFiniteNumber = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
 
 export function isCommunityTemplate(template: Pick<MemeTemplate, "id">): boolean {
-  return template.id.startsWith(COMMUNITY_TEMPLATE_PREFIX);
+  return COMMUNITY_TEMPLATE_PREFIXES.some((prefix) => template.id.startsWith(prefix));
 }
 
 /** True for an https URL on an allowed Imgflip host. */
@@ -83,14 +137,19 @@ export function imageUrlAllowed(raw: unknown): boolean {
   }
 }
 
-function communityTemplate(item: CommunityPackItem, categories: MemeTemplate["categories"], features: MemeTemplate["panels"][number]["features"]): MemeTemplate {
+function communityTemplate(
+  item: CommunityPackItem,
+  site: CommunitySite,
+  categories: MemeTemplate["categories"],
+  features: MemeTemplate["panels"][number]["features"],
+): MemeTemplate {
   return {
     id: item.id,
     name: item.name,
     aliases: [],
     family: item.id,
-    source: "imgflip-candidate",
-    sourcePage: COMMUNITY_SOURCE_URL,
+    source: site.source,
+    sourcePage: site.url,
     image: {
       preview: item.source_url,
       thumb: item.source_url,
@@ -100,32 +159,50 @@ function communityTemplate(item: CommunityPackItem, categories: MemeTemplate["ca
       sha256: "",
     },
     attribution: {
-      author: "Imgflip",
-      license: "imgflip.com",
-      licenseUrl: COMMUNITY_TERMS_URL,
-      sourceUrl: COMMUNITY_SOURCE_URL,
-      creditLine: "imgflip.com",
-      checkedAt: COMMUNITY_CHECKED_AT,
+      author: site.author,
+      license: site.license,
+      licenseUrl: site.licenseUrl,
+      sourceUrl: site.url,
+      creditLine: site.label,
+      checkedAt: site.checkedAt,
     },
-    rightsBasis: "imgflip-hotlink",
+    rightsBasis: site.rightsBasis,
     rightsStatus: "review-needed",
     categories,
     modes: ["find"],
-    panels: [{ box: [0, 0, 1, 1], label: "imgflip", features }],
-    tags: ["imgflip", ...categories],
+    panels: [{ box: [0, 0, 1, 1], label: site.label, features }],
+    tags: [site.label, ...categories],
     notes: "",
     featureModel: FEATURE_MODEL,
     referenceQuality: features.quality,
     reviewedBy: "none",
-    reviewNotes: "Imgflip-д хостлогдсон зураг холбоосоор харагдана. Зургийг энэ сайт хадгалахгүй.",
+    reviewNotes: `${site.label} дээр хостлогдсон зураг холбоосоор харагдана. Зургийг энэ сайт хадгалахгүй.`,
     manualAdjustments: [],
     sequenceMode: "none",
   };
 }
 
+/**
+ * The site a pack item belongs to: its image host must be a community host, and its id must
+ * carry that site's prefix, so an item cannot pair one site's id with another site's image.
+ */
+function siteOfItem(id: string, sourceUrl: unknown): CommunitySite | null {
+  if (typeof sourceUrl !== "string") return null;
+  let host: string;
+  try {
+    host = new URL(sourceUrl).hostname;
+  } catch {
+    return null;
+  }
+  const site = siteOfHost(host);
+  return site && id.startsWith(site.idPrefix) ? site : null;
+}
+
 /** One pack item as a search template, or null when its shape or features are unusable. */
 function itemTemplate(raw: unknown): MemeTemplate | null {
-  if (!isObject(raw) || typeof raw.id !== "string" || !raw.id.startsWith(COMMUNITY_TEMPLATE_PREFIX)) return null;
+  if (!isObject(raw) || typeof raw.id !== "string") return null;
+  const site = siteOfItem(raw.id, raw.source_url);
+  if (!site) return null;
   if (typeof raw.name !== "string" || !raw.name.trim() || !imageUrlAllowed(raw.source_url)) return null;
   if (!isFiniteNumber(raw.width) || !isFiniteNumber(raw.height) || raw.width <= 0 || raw.height <= 0) return null;
   const f = raw.features;
@@ -142,7 +219,7 @@ function itemTemplate(raw: unknown): MemeTemplate | null {
     quality: f.quality as QualityMap,
   });
   if (!derived.ok) return null;
-  return communityTemplate(item, derived.categories, derived.features);
+  return communityTemplate(item, site, derived.categories, derived.features);
 }
 
 /**
@@ -197,8 +274,8 @@ export async function loadCommunityPack(fetcher: typeof fetch = fetch): Promise<
 
 /**
  * The community memes that have not failed to load this session, as a search index with the
- * verified index's other fields. The camera searches it only when no verified or personal meme
- * is eligible for the frame (see handleObservation in src/ui/app.ts). The verified index is not changed.
+ * verified index's other fields. The camera ranks them together with the verified memes (see
+ * handleObservation in src/ui/app.ts). The verified index is not changed.
  */
 export function communityIndexWith(
   base: SearchIndex,
