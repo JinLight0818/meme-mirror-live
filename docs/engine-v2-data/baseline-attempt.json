@@ -1,0 +1,26 @@
+{
+  "startedAt": "2026-12-06T03:31:52.865Z",
+  "chrome": "/usr/bin/google-chrome",
+  "headless": true,
+  "delegateRequested": "CPU with SwiftShader browser GL",
+  "machine": {
+    "platform": "linux",
+    "kernel": "7.0.0-44-generic",
+    "cpu": "Intel(R) Core(TM) 5 120U",
+    "availableParallelism": 12
+  },
+  "fixture": {
+    "name": "/tmp/meme-mirror-fake-camera.y4m",
+    "sha256": "b0231878001f9c7f5ea99c42719b0c8307f5d71da2b0b0b23fe1a245fdf82648"
+  },
+  "build": {
+    "index.html": "6d16ad5869a98e10994bb5fbbff742c60598cc83753da83e64018014747deea2",
+    "assets/index-BomXUMut.js": "5f118408cd292981fb71f2bf1ab0a1813905fd83f9758df516452200c02b622c",
+    "assets/vision-worker-Boq7LJpz.js": "64936100716f8fe8e7343707130b7728a26fae0a18b76787f28da97e007eb9b1"
+  },
+  "warmupFrames": 25,
+  "sampleFrames": 100,
+  "runs": [],
+  "error": "listen EPERM: operation not permitted 127.0.0.1",
+  "finishedAt": "2026-12-06T03:31:52.944Z"
+}

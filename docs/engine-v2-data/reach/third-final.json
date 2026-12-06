@@ -1,0 +1,1563 @@
+{
+  "machine": {
+    "os": "linux 7.0.0-44-generic x64",
+    "cpu": "Intel(R) Core(TM) 5 120U",
+    "logicalCpus": 12
+  },
+  "browser": "Chrome/158.0.8127.107",
+  "headless": true,
+  "graphics": "SwiftShader",
+  "build": {
+    "indexSha256": "2532acc93b8623d395a17d5f00458400e5764924db3f0d94753c7757b0601e79",
+    "appHtmlSha256": "91d88d7bc8ed4133c0e62ca13f2d7a08f9b2f0c1479171e3d854cab1609ff08f",
+    "packSha256": "2d84876cd0ec326249cf0eee336600cfb3cfdddaebde54b348a9243b2bb0cff2",
+    "vectorPackSha256": "75d4c99d533edf5905fff59a6f93aff75f3e4bad87d6e727e5940931040144d7"
+  },
+  "engines": {
+    "v1": {
+      "runningMode": "IMAGE",
+      "delegate": "CPU",
+      "featureModel": "mediapipe-tasks-1.2.3/features-5",
+      "load": {
+        "start": {
+          "at": "2026-12-06T11:16:40.181Z",
+          "loadAverage": [
+            1.21,
+            1.74,
+            1.59
+          ]
+        },
+        "end": {
+          "at": "2026-12-06T11:16:46.213Z",
+          "loadAverage": [
+            1.1,
+            1.7,
+            1.58
+          ]
+        }
+      },
+      "results": {
+        "mimic": {
+          "id": "mimic",
+          "dataset": "third-set-commons-2026-12 (locked image holdout; no recognition run)",
+          "scope": "verified",
+          "manifestSha256": "3227e42329123d87fe3c77c0cd421f513766866147ded4deb6b6b3c5ee717349",
+          "rows": [
+            {
+              "id": "duck-face-01",
+              "category": "head",
+              "selected": "duck-face",
+              "acceptable": [
+                "duck-face"
+              ],
+              "rank": 2,
+              "top3": [
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 70
+                },
+                {
+                  "id": "duck-face",
+                  "score": 55
+                },
+                {
+                  "id": "air-quotes",
+                  "score": 54
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "duck-face-02",
+              "category": "head",
+              "selected": "duck-face",
+              "acceptable": [
+                "duck-face"
+              ],
+              "rank": 2,
+              "top3": [
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 80
+                },
+                {
+                  "id": "duck-face",
+                  "score": 57
+                },
+                {
+                  "id": "einstein-tongue",
+                  "score": 49
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "duck-face-03",
+              "category": "head",
+              "selected": "duck-face",
+              "acceptable": [
+                "duck-face"
+              ],
+              "rank": 2,
+              "top3": [
+                {
+                  "id": "mic-drop",
+                  "score": 60
+                },
+                {
+                  "id": "duck-face",
+                  "score": 57
+                },
+                {
+                  "id": "air-quotes",
+                  "score": 56
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "einstein-tongue-01",
+              "category": "head",
+              "selected": "einstein-tongue",
+              "acceptable": [
+                "einstein-tongue"
+              ],
+              "rank": 3,
+              "top3": [
+                {
+                  "id": "air-quotes",
+                  "score": 59
+                },
+                {
+                  "id": "shrug",
+                  "score": 54
+                },
+                {
+                  "id": "einstein-tongue",
+                  "score": 52
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "einstein-tongue-02",
+              "category": "head",
+              "selected": "einstein-tongue",
+              "acceptable": [
+                "einstein-tongue"
+              ],
+              "rank": 1,
+              "top3": [
+                {
+                  "id": "einstein-tongue",
+                  "score": 58
+                },
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 38
+                },
+                {
+                  "id": "duck-face",
+                  "score": 29
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "einstein-tongue-03",
+              "category": "head",
+              "selected": "einstein-tongue",
+              "acceptable": [
+                "einstein-tongue"
+              ],
+              "rank": 1,
+              "top3": [
+                {
+                  "id": "einstein-tongue",
+                  "score": 68
+                },
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 59
+                },
+                {
+                  "id": "duck-face",
+                  "score": 40
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "cheek-heart-01",
+              "category": "head",
+              "selected": "cheek-heart",
+              "acceptable": [
+                "cheek-heart"
+              ],
+              "rank": 5,
+              "top3": [
+                {
+                  "id": "air-quotes",
+                  "score": 62
+                },
+                {
+                  "id": "shrug",
+                  "score": 61
+                },
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 59
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "cheek-heart-02",
+              "category": "head",
+              "selected": "cheek-heart",
+              "acceptable": [
+                "cheek-heart"
+              ],
+              "rank": 4,
+              "top3": [
+                {
+                  "id": "jazz-hands",
+                  "score": 70
+                },
+                {
+                  "id": "air-quotes",
+                  "score": 66
+                },
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 62
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "cheek-heart-03",
+              "category": "head",
+              "selected": "cheek-heart",
+              "acceptable": [
+                "cheek-heart"
+              ],
+              "rank": 8,
+              "top3": [
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 71
+                },
+                {
+                  "id": "air-quotes",
+                  "score": 66
+                },
+                {
+                  "id": "jojo-pose",
+                  "score": 62
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "facepalm-01",
+              "category": "hand_face",
+              "selected": "facepalm",
+              "acceptable": [
+                "facepalm"
+              ],
+              "rank": 10,
+              "top3": [
+                {
+                  "id": "jazz-hands",
+                  "score": 70
+                },
+                {
+                  "id": "voguing",
+                  "score": 67
+                },
+                {
+                  "id": "air-quotes",
+                  "score": 67
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "facepalm-02",
+              "category": "hand_face",
+              "selected": "facepalm",
+              "acceptable": [
+                "facepalm"
+              ],
+              "rank": null,
+              "top3": [
+                {
+                  "id": "nae-nae",
+                  "score": 53
+                },
+                {
+                  "id": "owling",
+                  "score": 52
+                },
+                {
+                  "id": "tebowing",
+                  "score": 41
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "facepalm-03",
+              "category": "hand_face",
+              "selected": "facepalm",
+              "acceptable": [
+                "facepalm"
+              ],
+              "rank": 7,
+              "top3": [
+                {
+                  "id": "air-quotes",
+                  "score": 0
+                },
+                {
+                  "id": "batmanning",
+                  "score": 0
+                },
+                {
+                  "id": "cheek-heart",
+                  "score": 0
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "finger-heart-01",
+              "category": "hand_face",
+              "selected": "finger-heart",
+              "acceptable": [
+                "finger-heart"
+              ],
+              "rank": 10,
+              "top3": [
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 86
+                },
+                {
+                  "id": "shrug",
+                  "score": 58
+                },
+                {
+                  "id": "duck-face",
+                  "score": 57
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "finger-heart-02",
+              "category": "hand_face",
+              "selected": "finger-heart",
+              "acceptable": [
+                "finger-heart"
+              ],
+              "rank": null,
+              "top3": [
+                {
+                  "id": "mic-drop",
+                  "score": 67
+                },
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 56
+                },
+                {
+                  "id": "air-quotes",
+                  "score": 49
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "finger-heart-03",
+              "category": "hand_face",
+              "selected": "finger-heart",
+              "acceptable": [
+                "finger-heart"
+              ],
+              "rank": 8,
+              "top3": [
+                {
+                  "id": "shrug",
+                  "score": 62
+                },
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 59
+                },
+                {
+                  "id": "jazz-hands",
+                  "score": 56
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "air-quotes-01",
+              "category": "hand_face",
+              "selected": "air-quotes",
+              "acceptable": [
+                "air-quotes"
+              ],
+              "rank": 5,
+              "top3": [
+                {
+                  "id": "ice-bucket-challenge",
+                  "score": 56
+                },
+                {
+                  "id": "jazz-hands",
+                  "score": 47
+                },
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 47
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "air-quotes-02",
+              "category": "hand_face",
+              "selected": "air-quotes",
+              "acceptable": [
+                "air-quotes"
+              ],
+              "rank": 5,
+              "top3": [
+                {
+                  "id": "einstein-tongue",
+                  "score": 60
+                },
+                {
+                  "id": "jazz-hands",
+                  "score": 57
+                },
+                {
+                  "id": "shrug",
+                  "score": 56
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "air-quotes-03",
+              "category": "hand_face",
+              "selected": "air-quotes",
+              "acceptable": [
+                "air-quotes"
+              ],
+              "rank": 4,
+              "top3": [
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 70
+                },
+                {
+                  "id": "shrug",
+                  "score": 61
+                },
+                {
+                  "id": "finger-heart",
+                  "score": 53
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "dab-01",
+              "category": "upper_body",
+              "selected": "dab",
+              "acceptable": [
+                "dab"
+              ],
+              "rank": 3,
+              "top3": [
+                {
+                  "id": "voguing",
+                  "score": 76
+                },
+                {
+                  "id": "gangnam-style",
+                  "score": 70
+                },
+                {
+                  "id": "dab",
+                  "score": 69
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "dab-02",
+              "category": "upper_body",
+              "selected": "dab",
+              "acceptable": [
+                "dab"
+              ],
+              "rank": 4,
+              "top3": [
+                {
+                  "id": "air-quotes",
+                  "score": 0
+                },
+                {
+                  "id": "batmanning",
+                  "score": 0
+                },
+                {
+                  "id": "cheek-heart",
+                  "score": 0
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "heart-hands-01",
+              "category": "upper_body",
+              "selected": "heart-hands",
+              "acceptable": [
+                "heart-hands"
+              ],
+              "rank": 3,
+              "top3": [
+                {
+                  "id": "finger-heart",
+                  "score": 73
+                },
+                {
+                  "id": "merkel-raute",
+                  "score": 68
+                },
+                {
+                  "id": "heart-hands",
+                  "score": 62
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "heart-hands-02",
+              "category": "upper_body",
+              "selected": "heart-hands",
+              "acceptable": [
+                "heart-hands"
+              ],
+              "rank": 3,
+              "top3": [
+                {
+                  "id": "finger-heart",
+                  "score": 81
+                },
+                {
+                  "id": "merkel-raute",
+                  "score": 71
+                },
+                {
+                  "id": "heart-hands",
+                  "score": 67
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "heart-hands-03",
+              "category": "upper_body",
+              "selected": "heart-hands",
+              "acceptable": [
+                "heart-hands"
+              ],
+              "rank": 4,
+              "top3": [
+                {
+                  "id": "merkel-raute",
+                  "score": 81
+                },
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 68
+                },
+                {
+                  "id": "finger-heart",
+                  "score": 68
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "shrug-01",
+              "category": "upper_body",
+              "selected": "shrug",
+              "acceptable": [
+                "shrug"
+              ],
+              "rank": 1,
+              "top3": [
+                {
+                  "id": "shrug",
+                  "score": 66
+                },
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 63
+                },
+                {
+                  "id": "einstein-tongue",
+                  "score": 58
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "shrug-02",
+              "category": "upper_body",
+              "selected": "shrug",
+              "acceptable": [
+                "shrug"
+              ],
+              "rank": 1,
+              "top3": [
+                {
+                  "id": "shrug",
+                  "score": 72
+                },
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 64
+                },
+                {
+                  "id": "jazz-hands",
+                  "score": 53
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "planking-01",
+              "category": "full_body",
+              "selected": "planking",
+              "acceptable": [
+                "planking"
+              ],
+              "rank": 4,
+              "top3": [
+                {
+                  "id": "batmanning",
+                  "score": 41
+                },
+                {
+                  "id": "ice-bucket-challenge",
+                  "score": 37
+                },
+                {
+                  "id": "nae-nae",
+                  "score": 36
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "planking-02",
+              "category": "full_body",
+              "selected": "planking",
+              "acceptable": [
+                "planking"
+              ],
+              "rank": 4,
+              "top3": [
+                {
+                  "id": "ice-bucket-challenge",
+                  "score": 41
+                },
+                {
+                  "id": "nae-nae",
+                  "score": 39
+                },
+                {
+                  "id": "batmanning",
+                  "score": 39
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "slav-squat-01",
+              "category": "full_body",
+              "selected": "slav-squat",
+              "acceptable": [
+                "slav-squat"
+              ],
+              "rank": 3,
+              "top3": [
+                {
+                  "id": "tebowing",
+                  "score": 60
+                },
+                {
+                  "id": "owling",
+                  "score": 48
+                },
+                {
+                  "id": "slav-squat",
+                  "score": 30
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "slav-squat-02",
+              "category": "full_body",
+              "selected": "slav-squat",
+              "acceptable": [
+                "slav-squat"
+              ],
+              "rank": 10,
+              "top3": [
+                {
+                  "id": "gangnam-style",
+                  "score": 64
+                },
+                {
+                  "id": "kamehameha",
+                  "score": 62
+                },
+                {
+                  "id": "owling",
+                  "score": 61
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "kamehameha-01",
+              "category": "full_body",
+              "selected": "kamehameha",
+              "acceptable": [
+                "kamehameha"
+              ],
+              "rank": 4,
+              "top3": [
+                {
+                  "id": "nae-nae",
+                  "score": 70
+                },
+                {
+                  "id": "gangnam-style",
+                  "score": 64
+                },
+                {
+                  "id": "batmanning",
+                  "score": 64
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "kamehameha-02",
+              "category": "full_body",
+              "selected": "kamehameha",
+              "acceptable": [
+                "kamehameha"
+              ],
+              "rank": 3,
+              "top3": [
+                {
+                  "id": "gangnam-style",
+                  "score": 74
+                },
+                {
+                  "id": "nae-nae",
+                  "score": 61
+                },
+                {
+                  "id": "kamehameha",
+                  "score": 61
+                }
+              ],
+              "frames": 1
+            }
+          ],
+          "overall": {
+            "trials": 31,
+            "top1": 4,
+            "top3": 13,
+            "acceptableTop1": 4,
+            "acceptableTop3": 13,
+            "mrr": 0.3400921658986175
+          }
+        }
+      }
+    },
+    "v2": {
+      "runningMode": "IMAGE",
+      "delegate": "CPU",
+      "featureModel": "mediapipe-tasks-1.2.3/features-6",
+      "load": {
+        "start": {
+          "at": "2026-12-06T11:16:46.213Z",
+          "loadAverage": [
+            1.1,
+            1.7,
+            1.58
+          ]
+        },
+        "end": {
+          "at": "2026-12-06T11:16:51.912Z",
+          "loadAverage": [
+            1.26,
+            1.72,
+            1.58
+          ]
+        }
+      },
+      "results": {
+        "mimic": {
+          "id": "mimic",
+          "dataset": "third-set-commons-2026-12 (locked image holdout; no recognition run)",
+          "scope": "verified",
+          "manifestSha256": "3227e42329123d87fe3c77c0cd421f513766866147ded4deb6b6b3c5ee717349",
+          "rows": [
+            {
+              "id": "duck-face-01",
+              "category": "head",
+              "selected": "duck-face",
+              "acceptable": [
+                "duck-face"
+              ],
+              "rank": 1,
+              "top3": [
+                {
+                  "id": "duck-face",
+                  "score": 75.8623805337416
+                },
+                {
+                  "id": "mic-drop",
+                  "score": 69.42343955512584
+                },
+                {
+                  "id": "facepalm",
+                  "score": 63.139078026856644
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "duck-face-02",
+              "category": "head",
+              "selected": "duck-face",
+              "acceptable": [
+                "duck-face"
+              ],
+              "rank": 5,
+              "top3": [
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 77.33923495556233
+                },
+                {
+                  "id": "air-quotes",
+                  "score": 67.64499748357345
+                },
+                {
+                  "id": "shrug",
+                  "score": 67.47471073329226
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "duck-face-03",
+              "category": "head",
+              "selected": "duck-face",
+              "acceptable": [
+                "duck-face"
+              ],
+              "rank": 4,
+              "top3": [
+                {
+                  "id": "einstein-tongue",
+                  "score": 64.42108581731462
+                },
+                {
+                  "id": "shrug",
+                  "score": 54.708814923837295
+                },
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 54.01501345487409
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "einstein-tongue-01",
+              "category": "head",
+              "selected": "einstein-tongue",
+              "acceptable": [
+                "einstein-tongue"
+              ],
+              "rank": 2,
+              "top3": [
+                {
+                  "id": "heart-hands",
+                  "score": 58.54927121156448
+                },
+                {
+                  "id": "einstein-tongue",
+                  "score": 55.18762869356691
+                },
+                {
+                  "id": "jazz-hands",
+                  "score": 52.84369257195891
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "einstein-tongue-02",
+              "category": "head",
+              "selected": "einstein-tongue",
+              "acceptable": [
+                "einstein-tongue"
+              ],
+              "rank": 2,
+              "top3": [
+                {
+                  "id": "cheek-heart",
+                  "score": 77.54160892345828
+                },
+                {
+                  "id": "einstein-tongue",
+                  "score": 71.86851902510924
+                },
+                {
+                  "id": "jazz-hands",
+                  "score": 64.13754103619517
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "einstein-tongue-03",
+              "category": "head",
+              "selected": "einstein-tongue",
+              "acceptable": [
+                "einstein-tongue"
+              ],
+              "rank": 3,
+              "top3": [
+                {
+                  "id": "heart-hands",
+                  "score": 79.53692491014715
+                },
+                {
+                  "id": "jazz-hands",
+                  "score": 79.025206031424
+                },
+                {
+                  "id": "einstein-tongue",
+                  "score": 63.28249188591085
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "cheek-heart-01",
+              "category": "head",
+              "selected": "cheek-heart",
+              "acceptable": [
+                "cheek-heart"
+              ],
+              "rank": 2,
+              "top3": [
+                {
+                  "id": "finger-heart",
+                  "score": 74.04651151421956
+                },
+                {
+                  "id": "cheek-heart",
+                  "score": 69.81454875113492
+                },
+                {
+                  "id": "heart-hands",
+                  "score": 60.57946567894836
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "cheek-heart-02",
+              "category": "head",
+              "selected": "cheek-heart",
+              "acceptable": [
+                "cheek-heart"
+              ],
+              "rank": 2,
+              "top3": [
+                {
+                  "id": "jazz-hands",
+                  "score": 75.54135900060224
+                },
+                {
+                  "id": "cheek-heart",
+                  "score": 72.21129547144494
+                },
+                {
+                  "id": "heart-hands",
+                  "score": 71.77134376960974
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "cheek-heart-03",
+              "category": "head",
+              "selected": "cheek-heart",
+              "acceptable": [
+                "cheek-heart"
+              ],
+              "rank": 10,
+              "top3": [
+                {
+                  "id": "merkel-raute",
+                  "score": 71.2049141825713
+                },
+                {
+                  "id": "air-quotes",
+                  "score": 70.3938109754699
+                },
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 67.76715340341887
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "facepalm-01",
+              "category": "hand_face",
+              "selected": "facepalm",
+              "acceptable": [
+                "facepalm"
+              ],
+              "rank": 5,
+              "top3": [
+                {
+                  "id": "duck-face",
+                  "score": 70.34949786180064
+                },
+                {
+                  "id": "mic-drop",
+                  "score": 67.7545543450242
+                },
+                {
+                  "id": "american-gothic",
+                  "score": 65.84311217677096
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "facepalm-02",
+              "category": "hand_face",
+              "selected": "facepalm",
+              "acceptable": [
+                "facepalm"
+              ],
+              "rank": 1,
+              "top3": [
+                {
+                  "id": "facepalm",
+                  "score": 43.579924522979994
+                },
+                {
+                  "id": "slav-squat",
+                  "score": 42.688825462882605
+                },
+                {
+                  "id": "kamehameha",
+                  "score": 30.847262339252197
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "facepalm-03",
+              "category": "hand_face",
+              "selected": "facepalm",
+              "acceptable": [
+                "facepalm"
+              ],
+              "rank": null,
+              "top3": [],
+              "frames": 1
+            },
+            {
+              "id": "finger-heart-01",
+              "category": "hand_face",
+              "selected": "finger-heart",
+              "acceptable": [
+                "finger-heart"
+              ],
+              "rank": 10,
+              "top3": [
+                {
+                  "id": "merkel-raute",
+                  "score": 81.27209254114798
+                },
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 80.83836111331016
+                },
+                {
+                  "id": "air-quotes",
+                  "score": 72.75206026847388
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "finger-heart-02",
+              "category": "hand_face",
+              "selected": "finger-heart",
+              "acceptable": [
+                "finger-heart"
+              ],
+              "rank": 10,
+              "top3": [
+                {
+                  "id": "duck-face",
+                  "score": 76.36027086761719
+                },
+                {
+                  "id": "mic-drop",
+                  "score": 66.38886164540158
+                },
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 62.98655304252509
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "finger-heart-03",
+              "category": "hand_face",
+              "selected": "finger-heart",
+              "acceptable": [
+                "finger-heart"
+              ],
+              "rank": 4,
+              "top3": [
+                {
+                  "id": "cheek-heart",
+                  "score": 74.1466439042392
+                },
+                {
+                  "id": "jazz-hands",
+                  "score": 69.1782631811472
+                },
+                {
+                  "id": "heart-hands",
+                  "score": 66.95979470126707
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "air-quotes-01",
+              "category": "hand_face",
+              "selected": "air-quotes",
+              "acceptable": [
+                "air-quotes"
+              ],
+              "rank": 1,
+              "top3": [
+                {
+                  "id": "air-quotes",
+                  "score": 63.2797948171447
+                },
+                {
+                  "id": "heart-hands",
+                  "score": 61.86984093485526
+                },
+                {
+                  "id": "cheek-heart",
+                  "score": 59.25939337445461
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "air-quotes-02",
+              "category": "hand_face",
+              "selected": "air-quotes",
+              "acceptable": [
+                "air-quotes"
+              ],
+              "rank": 5,
+              "top3": [
+                {
+                  "id": "heart-hands",
+                  "score": 70.14801068681288
+                },
+                {
+                  "id": "jazz-hands",
+                  "score": 67.33124097369995
+                },
+                {
+                  "id": "cheek-heart",
+                  "score": 65.67595782028678
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "air-quotes-03",
+              "category": "hand_face",
+              "selected": "air-quotes",
+              "acceptable": [
+                "air-quotes"
+              ],
+              "rank": 2,
+              "top3": [
+                {
+                  "id": "merkel-raute",
+                  "score": 71.73698192584234
+                },
+                {
+                  "id": "air-quotes",
+                  "score": 67.9384348019958
+                },
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 66.09157499922777
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "dab-01",
+              "category": "upper_body",
+              "selected": "dab",
+              "acceptable": [
+                "dab"
+              ],
+              "rank": 2,
+              "top3": [
+                {
+                  "id": "mic-drop",
+                  "score": 32.3739368940656
+                },
+                {
+                  "id": "dab",
+                  "score": 31.730425801767762
+                },
+                {
+                  "id": "nae-nae",
+                  "score": 31.285434631854653
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "dab-02",
+              "category": "upper_body",
+              "selected": "dab",
+              "acceptable": [
+                "dab"
+              ],
+              "rank": null,
+              "top3": [],
+              "frames": 1
+            },
+            {
+              "id": "heart-hands-01",
+              "category": "upper_body",
+              "selected": "heart-hands",
+              "acceptable": [
+                "heart-hands"
+              ],
+              "rank": 1,
+              "top3": [
+                {
+                  "id": "heart-hands",
+                  "score": 70.85549873304993
+                },
+                {
+                  "id": "finger-heart",
+                  "score": 67.22974638535742
+                },
+                {
+                  "id": "jazz-hands",
+                  "score": 60.49185845009165
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "heart-hands-02",
+              "category": "upper_body",
+              "selected": "heart-hands",
+              "acceptable": [
+                "heart-hands"
+              ],
+              "rank": 1,
+              "top3": [
+                {
+                  "id": "heart-hands",
+                  "score": 71.93955064429547
+                },
+                {
+                  "id": "jazz-hands",
+                  "score": 67.53389224171195
+                },
+                {
+                  "id": "finger-heart",
+                  "score": 67.52456157008062
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "heart-hands-03",
+              "category": "upper_body",
+              "selected": "heart-hands",
+              "acceptable": [
+                "heart-hands"
+              ],
+              "rank": 9,
+              "top3": [
+                {
+                  "id": "merkel-raute",
+                  "score": 73.12726673086128
+                },
+                {
+                  "id": "slav-squat",
+                  "score": 55.48177653236779
+                },
+                {
+                  "id": "finger-heart",
+                  "score": 54.6958166608846
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "shrug-01",
+              "category": "upper_body",
+              "selected": "shrug",
+              "acceptable": [
+                "shrug"
+              ],
+              "rank": 10,
+              "top3": [
+                {
+                  "id": "air-quotes",
+                  "score": 62.60503227702642
+                },
+                {
+                  "id": "einstein-tongue",
+                  "score": 60.90150481563575
+                },
+                {
+                  "id": "merkel-raute",
+                  "score": 53.39088394229769
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "shrug-02",
+              "category": "upper_body",
+              "selected": "shrug",
+              "acceptable": [
+                "shrug"
+              ],
+              "rank": 3,
+              "top3": [
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 53.626668047514016
+                },
+                {
+                  "id": "american-gothic",
+                  "score": 51.78422496898323
+                },
+                {
+                  "id": "shrug",
+                  "score": 51.6856086789348
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "planking-01",
+              "category": "full_body",
+              "selected": "planking",
+              "acceptable": [
+                "planking"
+              ],
+              "rank": 8,
+              "top3": [
+                {
+                  "id": "jojo-pose",
+                  "score": 25.24856827117145
+                },
+                {
+                  "id": "nae-nae",
+                  "score": 20.44802347007133
+                },
+                {
+                  "id": "kamehameha",
+                  "score": 20.109248151475732
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "planking-02",
+              "category": "full_body",
+              "selected": "planking",
+              "acceptable": [
+                "planking"
+              ],
+              "rank": null,
+              "top3": [
+                {
+                  "id": "kamehameha",
+                  "score": 23.825978434249556
+                },
+                {
+                  "id": "jojo-pose",
+                  "score": 20.965564180358456
+                },
+                {
+                  "id": "shrug",
+                  "score": 19.881284664521147
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "slav-squat-01",
+              "category": "full_body",
+              "selected": "slav-squat",
+              "acceptable": [
+                "slav-squat"
+              ],
+              "rank": 3,
+              "top3": [
+                {
+                  "id": "owling",
+                  "score": 45.92172985522248
+                },
+                {
+                  "id": "shrug",
+                  "score": 31.431949216668787
+                },
+                {
+                  "id": "slav-squat",
+                  "score": 29.561864427558472
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "slav-squat-02",
+              "category": "full_body",
+              "selected": "slav-squat",
+              "acceptable": [
+                "slav-squat"
+              ],
+              "rank": null,
+              "top3": [
+                {
+                  "id": "mic-drop",
+                  "score": 28.496490395185287
+                },
+                {
+                  "id": "tebowing",
+                  "score": 27.868600856585566
+                },
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 25.36311848468396
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "kamehameha-01",
+              "category": "full_body",
+              "selected": "kamehameha",
+              "acceptable": [
+                "kamehameha"
+              ],
+              "rank": 1,
+              "top3": [
+                {
+                  "id": "kamehameha",
+                  "score": 38.64268667156402
+                },
+                {
+                  "id": "slav-squat",
+                  "score": 32.28952431592448
+                },
+                {
+                  "id": "duck-face",
+                  "score": 29.89348961482713
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "kamehameha-02",
+              "category": "full_body",
+              "selected": "kamehameha",
+              "acceptable": [
+                "kamehameha"
+              ],
+              "rank": 2,
+              "top3": [
+                {
+                  "id": "finger-heart",
+                  "score": 36.06377373254975
+                },
+                {
+                  "id": "kamehameha",
+                  "score": 31.495831075272008
+                },
+                {
+                  "id": "tebowing",
+                  "score": 31.14668209896324
+                }
+              ],
+              "frames": 1
+            }
+          ],
+          "overall": {
+            "trials": 31,
+            "top1": 6,
+            "top3": 16,
+            "acceptableTop1": 6,
+            "acceptableTop3": 16,
+            "mrr": 0.39471326164874554
+          }
+        }
+      }
+    }
+  },
+  "runtimeErrors": []
+}

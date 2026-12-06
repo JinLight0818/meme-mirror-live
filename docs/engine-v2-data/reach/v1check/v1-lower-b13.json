@@ -1,0 +1,181 @@
+{
+ "label": "v1-b13-lower",
+ "appQuery": "",
+ "engine": "v1",
+ "vectorCatalogReady": false,
+ "fixture": "still.y4m",
+ "seconds": 60,
+ "frames": 598,
+ "communityPoolShare": 0.9816,
+ "communityShownShare": 0.99,
+ "sampledCommunityShare": 1,
+ "diversifiedShare": 0.2324,
+ "communityScoreMean": 70,
+ "distinctCommunityResults": 7,
+ "distinctResults": 7,
+ "sampledCounts": [
+  {
+   "id": "imgflip-adios",
+   "name": "Adios",
+   "count": 33
+  },
+  {
+   "id": "imgflip-run",
+   "name": "Run!",
+   "count": 13
+  },
+  {
+   "id": "imgflip-scooby-doo-mask-reveal",
+   "name": "Scooby doo mask reveal",
+   "count": 6
+  },
+  {
+   "id": "imgflip-he-was-a-boy-she-was-a-girl",
+   "name": "He was a boy, she was a girl",
+   "count": 3
+  },
+  {
+   "id": "imgflip-bill-murray-golf",
+   "name": "Bill Murray Golf",
+   "count": 2
+  },
+  {
+   "id": "imgflip-spider-man-triple",
+   "name": "Spider Man Triple",
+   "count": 2
+  },
+  {
+   "id": "imgflip-geordi-drake",
+   "name": "Geordi Drake",
+   "count": 1
+  }
+ ],
+ "topMeme": {
+  "id": "imgflip-adios",
+  "name": "Adios",
+  "count": 33,
+  "share": 0.55
+ },
+ "merkelRaute": {
+  "count": 0,
+  "share": 0
+ },
+ "merkelTop3Share": 0,
+ "topCommunity": {
+  "id": "imgflip-adios",
+  "name": "Adios",
+  "count": 33,
+  "share": 0.55,
+  "signals": [
+   {
+    "key": "fullBody",
+    "value": 1
+   },
+   {
+    "key": "handsOnHips",
+    "value": 0.6
+   },
+   {
+    "key": "legVisible",
+    "value": 0.51
+   },
+   {
+    "key": "shoulderTilt",
+    "value": 0.18
+   }
+  ]
+ },
+ "communityRequests": 17,
+ "communityLoaded": 573,
+ "communitySearchable": 573,
+ "communityUnavailable": 0,
+ "communityReason": "ok",
+ "searchMs": {
+  "n": 300,
+  "mean": 1.93,
+  "p95": 2.7
+ },
+ "latestRanking": [
+  {
+   "id": "imgflip-children-scared-of-rabbit",
+   "score": 84,
+   "rank": 84,
+   "signals": [
+    {
+     "key": "handsOnHips",
+     "contribution": 1.096,
+     "similarity": 1
+    },
+    {
+     "key": "torsoAngle",
+     "contribution": 1.078,
+     "similarity": 0.98
+    },
+    {
+     "key": "shoulderTilt",
+     "contribution": 0.589,
+     "similarity": 0.98
+    },
+    {
+     "key": "lean",
+     "contribution": 0.58,
+     "similarity": 0.83
+    }
+   ]
+  },
+  {
+   "id": "imgflip-stop-cop",
+   "score": 81,
+   "rank": 81,
+   "signals": [
+    {
+     "key": "handsOnHips",
+     "contribution": 1.096,
+     "similarity": 1
+    },
+    {
+     "key": "torsoAngle",
+     "contribution": 0.928,
+     "similarity": 0.84
+    },
+    {
+     "key": "lean",
+     "contribution": 0.677,
+     "similarity": 0.97
+    },
+    {
+     "key": "fullBody",
+     "contribution": 0.492,
+     "similarity": 1
+    }
+   ]
+  },
+  {
+   "id": "imgflip-bubba-and-barack",
+   "score": 80,
+   "rank": 80,
+   "signals": [
+    {
+     "key": "handsOnHips",
+     "contribution": 1.096,
+     "similarity": 1
+    },
+    {
+     "key": "torsoAngle",
+     "contribution": 1.061,
+     "similarity": 0.96
+    },
+    {
+     "key": "lean",
+     "contribution": 0.697,
+     "similarity": 1
+    },
+    {
+     "key": "shoulderTilt",
+     "contribution": 0.558,
+     "similarity": 0.93
+    }
+   ]
+  }
+ ]
+}

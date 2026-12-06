@@ -20,8 +20,9 @@
  *   node scripts/measure-swap.mjs --dist <built-dir> --out <result.json> [--runs 3] [--label name] [--port 4186]
  */
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { cpus, loadavg, platform, release, tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
@@ -32,6 +33,7 @@ const opts = parseArgs(process.argv.slice(2));
 const dist = resolve(opts.dist ?? resolve(root, "dist"));
 const out = resolve(opts.out ?? "swap-result.json");
 const runs = Number(opts.runs ?? 3);
+const cases = opts.cases ? opts.cases.split(",") : [""];
 const label = opts.label ?? basename(dist);
 const port = Number(opts.port ?? 4186);
 const MEDIA_DELAY_MS = Number(opts.mediaDelayMs ?? 0);
@@ -282,7 +284,7 @@ async function seedPack(page, server) {
   await page.waitForFunction((n) => window.__memeMirror?.metrics().packMemes === n, { timeout: 120_000 }, PACK_N);
 }
 
-async function runOnce(browser, server, fixture) {
+async function runOnce(browser, server, fixture, query) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 900, deviceScaleFactor: 1 });
   const errors = [];
@@ -317,7 +319,9 @@ async function runOnce(browser, server, fixture) {
     });
   }
   if (PACK_N > 0) await clearOrigin(page, server.url);
-  await page.goto(server.url, { waitUntil: "networkidle2", timeout: 180_000 });
+  const target = new URL(server.url);
+  target.search = query;
+  await page.goto(target.href, { waitUntil: "networkidle2", timeout: 180_000 });
   await page.waitForSelector("#startBtn", { timeout: 60_000 });
   if (PACK_N > 0) await seedPack(page, server);
   await page.evaluate(installProbe);
@@ -338,7 +342,7 @@ async function runOnce(browser, server, fixture) {
   const data = await page.evaluate(() => ({ frames: window.__probe.frames, swaps: window.__probe.swaps, samples: window.__probe.samples }));
   const finalMetrics = await page.evaluate(() => {
     const m = window.__memeMirror.metrics();
-    return { cameraState: m.cameraState, visionMode: m.visionMode, templates: m.templates, cameraReady: m.cameraReady, loadMs: m.loadMs };
+    return { cameraState: m.cameraState, visionMode: m.visionMode, delegate: m.backend, templates: m.templates, cameraReady: m.cameraReady, loadMs: m.loadMs, vectorCatalogReady: m.vectorCatalogReady };
   });
   await page.close();
   const mediaRequests = {
@@ -647,15 +651,27 @@ const fixture = buildFixture(scratch);
 const server = await startPagesServer({ dist, base, port });
 const nameOf = templateNames(dist);
 let browser;
+let browserVersion = null;
 const results = [];
+const environment = {
+  headless: true,
+  graphics: "SwiftShader",
+  cpu: cpus()[0]?.model ?? null,
+  logicalCpus: cpus().length,
+  os: `${platform()} ${release()}`,
+  fixtureSha256: createHash("sha256").update(readFileSync(fixture)).digest("hex"),
+  indexHtmlSha256: createHash("sha256").update(readFileSync(join(dist, "index.html"))).digest("hex"),
+};
 /** Writes the JSON after every run, so a crash later in the sequence cannot lose finished runs. */
 const emit = () => {
-  const summary = SCENARIO === "damping" ? summarizeDamping(results) : summarize(results);
+  const summarizeRuns = SCENARIO === "damping" ? summarizeDamping : summarize;
+  const byCase = Object.fromEntries(cases.map((query) => [query, summarizeRuns(results.filter((r) => r.query === query))]));
+  const summary = opts.cases ? byCase : byCase[""];
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(
     out,
     JSON.stringify(
-      { label, scenario: SCENARIO, dist, mediaDelayMs: MEDIA_DELAY_MS, catalogEntries: CATALOG_N || realIndex.templates.length, pack: PACK_N, generatedAt: new Date().toISOString(), segments: SEGMENTS, changeThreshold: CHANGE_THRESHOLD, summary, runs: results },
+      { label, scenario: SCENARIO, dist, environment: { ...environment, browserVersion }, mediaDelayMs: MEDIA_DELAY_MS, catalogEntries: CATALOG_N || realIndex.templates.length, pack: PACK_N, generatedAt: new Date().toISOString(), segments: SEGMENTS, changeThreshold: CHANGE_THRESHOLD, summary, runs: results },
       null,
       1,
     ),
@@ -678,14 +694,16 @@ try {
       "--mute-audio",
     ],
   });
-  for (let r = 0; r < runs; r++) {
+  browserVersion = await browser.version();
+  for (const query of cases) for (let r = 0; r < runs; r++) {
+    const before = loadavg();
     let raw = null;
     let failure = null;
     // One retry: a page can lose its frame mid-run. Pages left by a failed attempt are closed first,
     // so they cannot load the CPU of the next run.
     for (let attempt = 1; attempt <= 2 && !raw; attempt++) {
       try {
-        raw = await runOnce(browser, server, fixture);
+        raw = await runOnce(browser, server, fixture, query);
       } catch (e) {
         failure = `attempt ${attempt}: ${String(e?.message ?? e).split("\n")[0]}`;
         process.stdout.write(`run ${r + 1} failed (${failure})\n`);
@@ -697,7 +715,7 @@ try {
         ? analyzeDamping(raw, nameOf)
         : analyzeRun(raw, nameOf)
       : { valid: false, notes: [`run failed: ${failure}`] };
-    results.push(analyzed);
+    results.push({ query, ...analyzed, machineLoad: { before, after: loadavg() }, ...(opts.cases && raw ? { raw } : {}) });
     process.stdout.write(
       `run ${r + 1}: valid=${analyzed.valid} latency=${JSON.stringify(analyzed.latencyMs ?? null)} flicker/10s=${analyzed.flicker?.per10s ?? "-"} falseSwitches=${analyzed.glitch?.falseSwitches ?? "-"} jitter=${analyzed.jitter?.changes ?? "-"}\n`,
     );

@@ -1,0 +1,128 @@
+{
+ "label": "v1-b20-merkel",
+ "appQuery": "",
+ "engine": "v1",
+ "vectorCatalogReady": false,
+ "fixture": "merkel.y4m",
+ "seconds": 60,
+ "frames": 582,
+ "communityPoolShare": 1,
+ "communityShownShare": 0,
+ "sampledCommunityShare": 0,
+ "diversifiedShare": 0,
+ "communityScoreMean": null,
+ "distinctCommunityResults": 0,
+ "distinctResults": 1,
+ "sampledCounts": [
+  {
+   "id": "merkel-raute",
+   "name": "Merkel-Raute",
+   "count": 60
+  }
+ ],
+ "topMeme": {
+  "id": "merkel-raute",
+  "name": "Merkel-Raute",
+  "count": 60,
+  "share": 1
+ },
+ "merkelRaute": {
+  "count": 60,
+  "share": 1
+ },
+ "merkelTop3Share": 1,
+ "topCommunity": null,
+ "communityRequests": 0,
+ "communityLoaded": 573,
+ "communitySearchable": 573,
+ "communityUnavailable": 0,
+ "communityReason": "ok",
+ "searchMs": {
+  "n": 300,
+  "mean": 2.61,
+  "p95": 3.4
+ },
+ "latestRanking": [
+  {
+   "id": "merkel-raute",
+   "score": 78,
+   "rank": 98,
+   "signals": [
+    {
+     "key": "handsTogether",
+     "contribution": 3.645,
+     "similarity": 0.93
+    },
+    {
+     "key": "mouthOpen",
+     "contribution": 0.817,
+     "similarity": 0.99
+    },
+    {
+     "key": "pucker",
+     "contribution": 0.738,
+     "similarity": 1
+    },
+    {
+     "key": "frown",
+     "contribution": 0.653,
+     "similarity": 0.99
+    }
+   ]
+  },
+  {
+   "id": "shrug",
+   "score": 72,
+   "rank": 92,
+   "signals": [
+    {
+     "key": "palmOpen",
+     "contribution": 1.997,
+     "similarity": 1
+    },
+    {
+     "key": "torsoAngle",
+     "contribution": 1.077,
+     "similarity": 0.98
+    },
+    {
+     "key": "mouthOpen",
+     "contribution": 0.809,
+     "similarity": 0.98
+    },
+    {
+     "key": "armRaise",
+     "contribution": 0.79,
+     "similarity": 0.99
+    }
+   ]
+  },
+  {
+   "id": "imgflip-big-bird-and-mitt-romney",
+   "score": 91,
+   "rank": 91,
+   "signals": [
+    {
+     "key": "handsOnHips",
+     "contribution": 1.084,
+     "similarity": 0.99
+    },
+    {
+     "key": "torsoAngle",
+     "contribution": 1.035,
+     "similarity": 0.94
+    },
+    {
+     "key": "armRaise",
+     "contribution": 0.987,
+     "similarity": 0.99
+    },
+    {
+     "key": "lean",
+     "contribution": 0.629,
+     "similarity": 0.9
+    }
+   ]
+  }
+ ]
+}

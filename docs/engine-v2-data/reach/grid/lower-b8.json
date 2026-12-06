@@ -1,0 +1,103 @@
+{
+ "label": "grid-b8-lower",
+ "appQuery": "?engine=v2",
+ "engine": "v2",
+ "vectorCatalogReady": true,
+ "fixture": "still.y4m",
+ "seconds": 60,
+ "frames": 865,
+ "communityPoolShare": 0.9815,
+ "communityShownShare": 0.9491,
+ "sampledCommunityShare": 0.95,
+ "diversifiedShare": 0,
+ "communityScoreMean": 64,
+ "distinctCommunityResults": 3,
+ "distinctResults": 4,
+ "sampledCounts": [
+  {
+   "id": "imgflip-spider-man-triple",
+   "name": "Spider Man Triple",
+   "count": 54
+  },
+  {
+   "id": "kamehameha",
+   "name": "Kamehameha",
+   "count": 3
+  },
+  {
+   "id": "memegen-mini-keanu-reeves",
+   "name": "Mini Keanu Reeves",
+   "count": 2
+  },
+  {
+   "id": "imgflip-adios",
+   "name": "Adios",
+   "count": 1
+  }
+ ],
+ "topMeme": {
+  "id": "imgflip-spider-man-triple",
+  "name": "Spider Man Triple",
+  "count": 54,
+  "share": 0.9
+ },
+ "merkelRaute": {
+  "count": 0,
+  "share": 0
+ },
+ "merkelTop3Share": 0,
+ "topCommunity": {
+  "id": "imgflip-spider-man-triple",
+  "name": "Spider Man Triple",
+  "count": 54,
+  "share": 0.9,
+  "signals": [
+   {
+    "key": "fullBody",
+    "value": 1
+   },
+   {
+    "key": "legVisible",
+    "value": 0.99
+   },
+   {
+    "key": "handAcrossChest",
+    "value": 0.52
+   },
+   {
+    "key": "armRaise",
+    "value": 0.16
+   }
+  ]
+ },
+ "communityRequests": 15,
+ "communityLoaded": 573,
+ "communitySearchable": 573,
+ "communityUnavailable": 0,
+ "communityReason": "ok",
+ "searchMs": {
+  "n": 300,
+  "mean": 0.77,
+  "p95": 1
+ },
+ "latestRanking": [
+  {
+   "id": "kamehameha",
+   "score": 66,
+   "rank": 74,
+   "signals": []
+  },
+  {
+   "id": "imgflip-spider-man-triple",
+   "score": 73,
+   "rank": 73,
+   "signals": []
+  },
+  {
+   "id": "memegen-mini-keanu-reeves",
+   "score": 72,
+   "rank": 72,
+   "signals": []
+  }
+ ]
+}

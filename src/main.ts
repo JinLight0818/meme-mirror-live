@@ -8,7 +8,7 @@ declare global {
       metrics: () => Record<string, unknown>;
     };
     __memeMirrorEval?: {
-      evaluate: (dataUrl: string) => Promise<unknown>;
+      evaluate: MemeMirrorApp["evaluateImage"];
     };
   }
 }
@@ -22,7 +22,7 @@ window.__memeMirror = {
 };
 if (new URLSearchParams(location.search).has("eval")) {
   window.__memeMirrorEval = {
-    evaluate: (dataUrl: string) => app.evaluateImage(dataUrl),
+    evaluate: (dataUrl, options) => app.evaluateImage(dataUrl, options),
   };
 }
 void app.init();

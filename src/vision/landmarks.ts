@@ -14,7 +14,13 @@ export function faceResult(result: FaceLandmarkerResult): RawFace[] {
     for (const c of result.faceBlendshapes?.[i]?.categories ?? []) {
       if (c.categoryName) blendshapes[c.categoryName] = c.score;
     }
-    return { points: points.map(toPoint), blendshapes };
+    const transform = result.facialTransformationMatrixes?.[i];
+    if (transform?.rows !== 4 || transform.columns !== 4 || transform.data.length !== 16) {
+      return { points: points.map(toPoint), blendshapes };
+    }
+    // Web returns the packed column-major MatrixData proto data.
+    const matrix = Array.from({ length: 16 }, (_, index) => transform.data[(index % 4) * 4 + Math.floor(index / 4)]);
+    return { points: points.map(toPoint), blendshapes, matrix };
   });
 }
 

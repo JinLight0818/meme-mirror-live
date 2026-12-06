@@ -10,6 +10,8 @@ export interface Point3 {
 export interface RawFace {
   points: Point3[];
   blendshapes: Record<string, number>;
+  /** Row-major MediaPipe facial transformation, when the detector requests it. */
+  matrix?: number[];
 }
 
 export interface RawHand {

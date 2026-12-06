@@ -1,0 +1,186 @@
+{
+ "label": "v1-b20-lower",
+ "appQuery": "",
+ "engine": "v1",
+ "vectorCatalogReady": false,
+ "fixture": "still.y4m",
+ "seconds": 60,
+ "frames": 599,
+ "communityPoolShare": 0.9816,
+ "communityShownShare": 0.9265,
+ "sampledCommunityShare": 0.933,
+ "diversifiedShare": 0.2421,
+ "communityScoreMean": 69.8,
+ "distinctCommunityResults": 7,
+ "distinctResults": 8,
+ "sampledCounts": [
+  {
+   "id": "imgflip-adios",
+   "name": "Adios",
+   "count": 28
+  },
+  {
+   "id": "imgflip-run",
+   "name": "Run!",
+   "count": 11
+  },
+  {
+   "id": "imgflip-scooby-doo-mask-reveal",
+   "name": "Scooby doo mask reveal",
+   "count": 6
+  },
+  {
+   "id": "imgflip-bill-murray-golf",
+   "name": "Bill Murray Golf",
+   "count": 4
+  },
+  {
+   "id": "kamehameha",
+   "name": "Kamehameha",
+   "count": 4
+  },
+  {
+   "id": "imgflip-he-was-a-boy-she-was-a-girl",
+   "name": "He was a boy, she was a girl",
+   "count": 3
+  },
+  {
+   "id": "imgflip-geordi-drake",
+   "name": "Geordi Drake",
+   "count": 2
+  },
+  {
+   "id": "imgflip-spider-man-triple",
+   "name": "Spider Man Triple",
+   "count": 2
+  }
+ ],
+ "topMeme": {
+  "id": "imgflip-adios",
+  "name": "Adios",
+  "count": 28,
+  "share": 0.467
+ },
+ "merkelRaute": {
+  "count": 0,
+  "share": 0
+ },
+ "merkelTop3Share": 0,
+ "topCommunity": {
+  "id": "imgflip-adios",
+  "name": "Adios",
+  "count": 28,
+  "share": 0.467,
+  "signals": [
+   {
+    "key": "fullBody",
+    "value": 1
+   },
+   {
+    "key": "handsOnHips",
+    "value": 0.6
+   },
+   {
+    "key": "legVisible",
+    "value": 0.51
+   },
+   {
+    "key": "shoulderTilt",
+    "value": 0.18
+   }
+  ]
+ },
+ "communityRequests": 17,
+ "communityLoaded": 573,
+ "communitySearchable": 573,
+ "communityUnavailable": 0,
+ "communityReason": "ok",
+ "searchMs": {
+  "n": 300,
+  "mean": 2.33,
+  "p95": 3.3
+ },
+ "latestRanking": [
+  {
+   "id": "imgflip-scooby-doo-mask-reveal",
+   "score": 79,
+   "rank": 79,
+   "signals": [
+    {
+     "key": "torsoAngle",
+     "contribution": 1.015,
+     "similarity": 0.92
+    },
+    {
+     "key": "handsOnHips",
+     "contribution": 0.945,
+     "similarity": 0.86
+    },
+    {
+     "key": "lean",
+     "contribution": 0.668,
+     "similarity": 0.95
+    },
+    {
+     "key": "shoulderTilt",
+     "contribution": 0.576,
+     "similarity": 0.96
+    }
+   ]
+  },
+  {
+   "id": "imgflip-run",
+   "score": 77,
+   "rank": 77,
+   "signals": [
+    {
+     "key": "torsoAngle",
+     "contribution": 1.085,
+     "similarity": 0.99
+    },
+    {
+     "key": "handsOnHips",
+     "contribution": 0.717,
+     "similarity": 0.65
+    },
+    {
+     "key": "lean",
+     "contribution": 0.671,
+     "similarity": 0.96
+    },
+    {
+     "key": "fullBody",
+     "contribution": 0.492,
+     "similarity": 1
+    }
+   ]
+  },
+  {
+   "id": "imgflip-he-was-a-boy-she-was-a-girl",
+   "score": 76,
+   "rank": 76,
+   "signals": [
+    {
+     "key": "torsoAngle",
+     "contribution": 1.069,
+     "similarity": 0.97
+    },
+    {
+     "key": "lean",
+     "contribution": 0.692,
+     "similarity": 0.99
+    },
+    {
+     "key": "handsOnHips",
+     "contribution": 0.609,
+     "similarity": 0.55
+    },
+    {
+     "key": "shoulderTilt",
+     "contribution": 0.517,
+     "similarity": 0.86
+    }
+   ]
+  }
+ ]
+}

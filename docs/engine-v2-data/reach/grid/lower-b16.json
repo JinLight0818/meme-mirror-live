@@ -1,0 +1,98 @@
+{
+ "label": "grid-b16-lower",
+ "appQuery": "?engine=v2",
+ "engine": "v2",
+ "vectorCatalogReady": true,
+ "fixture": "still.y4m",
+ "seconds": 60,
+ "frames": 898,
+ "communityPoolShare": 0.9811,
+ "communityShownShare": 0.0089,
+ "sampledCommunityShare": 0.017,
+ "diversifiedShare": 0,
+ "communityScoreMean": 31.2,
+ "distinctCommunityResults": 1,
+ "distinctResults": 3,
+ "sampledCounts": [
+  {
+   "id": "kamehameha",
+   "name": "Kamehameha",
+   "count": 58
+  },
+  {
+   "id": "imgflip-adios",
+   "name": "Adios",
+   "count": 1
+  },
+  {
+   "id": "nae-nae",
+   "name": "Nae Nae",
+   "count": 1
+  }
+ ],
+ "topMeme": {
+  "id": "kamehameha",
+  "name": "Kamehameha",
+  "count": 58,
+  "share": 0.967
+ },
+ "merkelRaute": {
+  "count": 0,
+  "share": 0
+ },
+ "merkelTop3Share": 0,
+ "topCommunity": {
+  "id": "imgflip-adios",
+  "name": "Adios",
+  "count": 1,
+  "share": 0.017,
+  "signals": [
+   {
+    "key": "fullBody",
+    "value": 1
+   },
+   {
+    "key": "handsOnHips",
+    "value": 0.6
+   },
+   {
+    "key": "legVisible",
+    "value": 0.51
+   },
+   {
+    "key": "shoulderTilt",
+    "value": 0.18
+   }
+  ]
+ },
+ "communityRequests": 13,
+ "communityLoaded": 573,
+ "communitySearchable": 573,
+ "communityUnavailable": 0,
+ "communityReason": "ok",
+ "searchMs": {
+  "n": 300,
+  "mean": 0.72,
+  "p95": 1
+ },
+ "latestRanking": [
+  {
+   "id": "imgflip-gotta-be-one-of-my-favorite-genders",
+   "score": 80,
+   "rank": 80,
+   "signals": []
+  },
+  {
+   "id": "nae-nae",
+   "score": 63,
+   "rank": 79,
+   "signals": []
+  },
+  {
+   "id": "imgflip-fernanfloo-dresses-up",
+   "score": 77,
+   "rank": 77,
+   "signals": []
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+reachFloor=1; catalog rows 591; no face dims 124; body <= 4 dims 242; no hand dims 336
+5:47:31 PM [vite] (client) [console.error] INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+5:47:31 PM [vite] (client) [console.error] INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+5:47:31 PM [vite] (client) [console.error] INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+
+=== ~/.claude/jobs/c76d6d80/tmp/diag/frames/merkel-2.png
+query measured dims: face 54/54, body 14/24, hands 26/26; camera weight 0.8542
+top (VectorIndex.search):
+  imgflip-we-have-a-hulk ref=- score=92.02 reach=0.068 mirrored=true
+  imgflip-kid-and-map ref=- score=83.93 reach=0.844 mirrored=false
+  imgflip-people-who-don-t-know-vs-people-who-know ref=- score=81.50 reach=0.585 mirrored=false
+  imgflip-i-know-kung-fu ref=- score=80.63 reach=0.585 mirrored=false
+  imgflip-brooklyn-99-set-the-bar-too-low ref=- score=80.56 reach=0.722 mirrored=false
+  imgflip-beavis-butthead ref=- score=80.23 reach=0.585 mirrored=false
+- imgflip-we-have-a-hulk ref=- variant=mirror score=92.02 (official 92.02, match)
+    similarity=0.920 coverage=1.000 penalty=0.000 reach=0.068 factor=1.000 visibleW=0.058 missingW=0.000
+    face  shared= 0 absent= 0 sim=- dot=0.000 |q|²=0.000 |r|²=0.000
+    body  shared= 4 absent= 0 sim=0.920 dot=1.997 |q|²=2.000 |r|²=2.000
+    hands shared= 0 absent= 0 sim=- dot=0.000 |q|²=0.000 |r|²=0.000
+- imgflip-kid-and-map ref=- variant=direct score=83.93 (official 83.93, match)
+    similarity=0.839 coverage=1.000 penalty=0.000 reach=0.844 factor=1.000 visibleW=0.721 missingW=0.000
+    face  shared=54 absent= 0 sim=0.915 dot=0.831 |q|²=1.000 |r|²=1.000
+    body  shared=10 absent= 0 sim=0.695 dot=3.669 |q|²=3.882 |r|²=3.787
+    hands shared=13 absent= 0 sim=0.612 dot=2.805 |q|²=3.253 |r|²=3.143
+- imgflip-people-who-don-t-know-vs-people-who-know ref=- variant=direct score=81.50 (official 81.50, match)
+    similarity=0.815 coverage=1.000 penalty=0.000 reach=0.585 factor=1.000 visibleW=0.500 missingW=0.000
+    face  shared=54 absent= 0 sim=0.815 dot=0.630 |q|²=1.000 |r|²=1.000
+    body  shared= 0 absent= 0 sim=- dot=0.000 |q|²=0.000 |r|²=0.000
+    hands shared= 0 absent= 0 sim=- dot=0.000 |q|²=0.000 |r|²=0.000
+- imgflip-i-know-kung-fu ref=- variant=direct score=80.63 (official 80.63, match)
+    similarity=0.806 coverage=1.000 penalty=0.000 reach=0.585 factor=1.000 visibleW=0.500 missingW=0.000
+    face  shared=54 absent= 0 sim=0.806 dot=0.613 |q|²=1.000 |r|²=1.000
+    body  shared= 0 absent= 0 sim=- dot=0.000 |q|²=0.000 |r|²=0.000
+    hands shared= 0 absent= 0 sim=- dot=0.000 |q|²=0.000 |r|²=0.000
+- imgflip-brooklyn-99-set-the-bar-too-low ref=- variant=direct score=80.56 (official 80.56, match)
+    similarity=0.811 coverage=0.955 penalty=0.005 reach=0.722 factor=1.000 visibleW=0.617 missingW=0.029
+    face  shared=54 absent= 0 sim=0.840 dot=0.680 |q|²=1.000 |r|²=1.000
+    body  shared= 8 absent= 2 sim=0.687 dot=3.145 |q|²=3.447 |r|²=3.125
+    hands shared= 0 absent= 0 sim=- dot=0.000 |q|²=0.000 |r|²=0.000
+- imgflip-beavis-butthead ref=- variant=direct score=80.23 (official 80.23, match)
+    similarity=0.802 coverage=1.000 penalty=0.000 reach=0.585 factor=1.000 visibleW=0.500 missingW=0.000
+    face  shared=54 absent= 0 sim=0.802 dot=0.605 |q|²=1.000 |r|²=1.000
+    body  shared= 0 absent= 0 sim=- dot=0.000 |q|²=0.000 |r|²=0.000
+    hands shared= 0 absent= 0 sim=- dot=0.000 |q|²=0.000 |r|²=0.000
+- Merkel-Raute ref=primary variant=direct score=56.60 (official 56.60, match)
+    similarity=0.566 coverage=1.000 penalty=0.000 reach=1.000 factor=1.000 visibleW=0.854 missingW=0.000
+    face  shared=54 absent= 0 sim=0.607 dot=0.214 |q|²=1.000 |r|²=1.000
+    body  shared=14 absent= 0 sim=0.528 dot=4.843 |q|²=5.882 |r|²=5.229
+    hands shared=26 absent= 0 sim=0.481 dot=4.540 |q|²=6.527 |r|²=6.030
+- imgflip-big-bird-and-mitt-romney ref=- variant=direct score=38.91 (official 38.91, match)
+    similarity=0.418 coverage=0.755 penalty=0.029 reach=0.211 factor=1.000 visibleW=0.180 missingW=0.058
+    face  shared= 0 absent= 0 sim=- dot=0.000 |q|²=0.000 |r|²=0.000
+    body  shared= 8 absent= 4 sim=0.300 dot=2.667 |q|²=3.435 |r|²=4.798
+    hands shared=11 absent= 0 sim=0.636 dot=1.735 |q|²=2.004 |r|²=2.027

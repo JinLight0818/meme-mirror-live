@@ -7,6 +7,8 @@
  * Usage:
  *   node scripts/measure-community-share.mjs --fixture <video.y4m> [--dist dist] [--seconds 60]
  *     [--label name] [--out result.json] [--port 4241]
+ *   APP_QUERY sets the page query, e.g. APP_QUERY='?engine=v2'; the result records the query and the
+ *   engine the app reports (vectorCatalogReady is only meaningful for engine=v2).
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -67,7 +69,9 @@ try {
     const host = new URL(req.url()).host;
     if (COMMUNITY_HOSTS.has(host)) communityRequests++;
   });
-  await page.goto(server.url, { waitUntil: "networkidle2", timeout: 120_000 });
+  const target = new URL(server.url);
+  target.search = process.env.APP_QUERY ?? "";
+  await page.goto(target.href, { waitUntil: "networkidle2", timeout: 120_000 });
   await page.waitForFunction(() => document.querySelector("#heroCount")?.textContent !== "—", { timeout: 60_000 });
   await page.click("#startBtn");
   await page.waitForFunction(
@@ -91,6 +95,9 @@ try {
   const m = await page.evaluate(() => {
     const x = window.__memeMirror.metrics();
     return {
+      appQuery: location.search,
+      engine: x.engine ?? null,
+      vectorCatalogReady: x.vectorCatalogReady ?? null,
       searchFrames: x.searchFrames,
       communityPoolFrames: x.communityPoolFrames,
       communityShownFrames: x.communityShownFrames,
@@ -128,6 +135,9 @@ try {
   const share = (n) => (frames ? +(n / frames).toFixed(4) : null);
   result = {
     label,
+    appQuery: m.appQuery,
+    engine: m.engine,
+    vectorCatalogReady: m.vectorCatalogReady,
     fixture: fixture.split("/").pop(),
     seconds,
     frames,

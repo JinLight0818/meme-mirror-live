@@ -36,6 +36,16 @@ describe("rankCandidates", () => {
     expect(ranked[1].rankScore).toBe(80);
   });
 
+  it("gives the bonus to vector results even though their rankScore was set to the raw score", () => {
+    // The vector catalog sets rankScore to the unrounded score; without the bonus the community meme wins.
+    const verified = withRank(result("merkel-raute", 78), 78.4);
+    const community = withRank(result("imgflip-adios", 80), 80.2);
+    const ranked = rankCandidates([[verified], [community]], 13);
+    expect(ranked.map((r) => r.template.id)).toEqual(["merkel-raute", "imgflip-adios"]);
+    expect(ranked[0].rankScore).toBe(91);
+    expect(ranked[1].rankScore).toBe(80);
+  });
+
   it("does not move a community meme that leads by more than the bonus", () => {
     const ranked = rankCandidates([[result("merkel-raute", 78)], [result("imgflip-adios", 80)]], 1);
     expect(ranked[0].template.id).toBe("imgflip-adios");

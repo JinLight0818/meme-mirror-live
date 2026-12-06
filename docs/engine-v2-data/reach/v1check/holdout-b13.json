@@ -1,0 +1,520 @@
+{
+  "machine": {
+    "os": "linux 7.0.0-44-generic x64",
+    "cpu": "Intel(R) Core(TM) 5 120U",
+    "logicalCpus": 12
+  },
+  "browser": "Chrome/158.0.8127.107",
+  "headless": true,
+  "graphics": "SwiftShader",
+  "build": {
+    "indexSha256": "2532acc93b8623d395a17d5f00458400e5764924db3f0d94753c7757b0601e79",
+    "appHtmlSha256": "0533e56928885bbb5c6a1dee4495648fd19117e816c614bb3a651845becf750f",
+    "packSha256": "2d84876cd0ec326249cf0eee336600cfb3cfdddaebde54b348a9243b2bb0cff2",
+    "vectorPackSha256": "75d4c99d533edf5905fff59a6f93aff75f3e4bad87d6e727e5940931040144d7"
+  },
+  "engines": {
+    "v1": {
+      "runningMode": "IMAGE",
+      "delegate": "CPU",
+      "featureModel": "mediapipe-tasks-1.2.3/features-5",
+      "load": {
+        "start": {
+          "at": "2026-12-06T11:08:32.274Z",
+          "loadAverage": [
+            1.35,
+            1.32,
+            1.31
+          ]
+        },
+        "end": {
+          "at": "2026-12-06T11:08:35.573Z",
+          "loadAverage": [
+            1.35,
+            1.32,
+            1.31
+          ]
+        }
+      },
+      "results": {
+        "mimic": {
+          "id": "mimic",
+          "dataset": "public-photo-holdout-2026-12 (NOT a human imitation study)",
+          "scope": "verified",
+          "manifestSha256": "9b6053eb76a82307b71367eae19ff718f81c5b8a58ef6054af756407464a4b1d",
+          "rows": [
+            {
+              "id": "dab-holdout-soccer",
+              "category": "upper_body",
+              "selected": "dab",
+              "acceptable": [
+                "dab"
+              ],
+              "rank": null,
+              "top3": [
+                {
+                  "id": "batmanning",
+                  "score": 70
+                },
+                {
+                  "id": "tebowing",
+                  "score": 54
+                },
+                {
+                  "id": "nae-nae",
+                  "score": 52
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "dab-holdout-christian",
+              "category": "upper_body",
+              "selected": "dab",
+              "acceptable": [
+                "dab"
+              ],
+              "rank": 4,
+              "top3": [
+                {
+                  "id": "air-quotes",
+                  "score": 0
+                },
+                {
+                  "id": "batmanning",
+                  "score": 0
+                },
+                {
+                  "id": "cheek-heart",
+                  "score": 0
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "dab-holdout-fxc17",
+              "category": "upper_body",
+              "selected": "dab",
+              "acceptable": [
+                "dab"
+              ],
+              "rank": null,
+              "top3": [
+                {
+                  "id": "nae-nae",
+                  "score": 53
+                },
+                {
+                  "id": "air-quotes",
+                  "score": 44
+                },
+                {
+                  "id": "ice-bucket-challenge",
+                  "score": 43
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "gangnam-holdout-psy07",
+              "category": "upper_body",
+              "selected": "gangnam-style",
+              "acceptable": [
+                "gangnam-style"
+              ],
+              "rank": 10,
+              "top3": [
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 48
+                },
+                {
+                  "id": "kamehameha",
+                  "score": 47
+                },
+                {
+                  "id": "nae-nae",
+                  "score": 46
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "gangnam-holdout-psy08",
+              "category": "upper_body",
+              "selected": "gangnam-style",
+              "acceptable": [
+                "gangnam-style"
+              ],
+              "rank": null,
+              "top3": [
+                {
+                  "id": "shrug",
+                  "score": 71
+                },
+                {
+                  "id": "einstein-tongue",
+                  "score": 56
+                },
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 50
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "gangnam-holdout-korea",
+              "category": "upper_body",
+              "selected": "gangnam-style",
+              "acceptable": [
+                "gangnam-style"
+              ],
+              "rank": null,
+              "top3": [
+                {
+                  "id": "nae-nae",
+                  "score": 74
+                },
+                {
+                  "id": "voguing",
+                  "score": 70
+                },
+                {
+                  "id": "batmanning",
+                  "score": 57
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "ice-holdout-sister",
+              "category": "upper_body",
+              "selected": "ice-bucket-challenge",
+              "acceptable": [
+                "ice-bucket-challenge"
+              ],
+              "rank": 3,
+              "top3": [
+                {
+                  "id": "nae-nae",
+                  "score": 45
+                },
+                {
+                  "id": "kamehameha",
+                  "score": 44
+                },
+                {
+                  "id": "ice-bucket-challenge",
+                  "score": 28
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "ice-holdout-doing",
+              "category": "upper_body",
+              "selected": "ice-bucket-challenge",
+              "acceptable": [
+                "ice-bucket-challenge"
+              ],
+              "rank": 10,
+              "top3": [
+                {
+                  "id": "air-quotes",
+                  "score": 68
+                },
+                {
+                  "id": "voguing",
+                  "score": 63
+                },
+                {
+                  "id": "duck-face",
+                  "score": 24
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "ice-holdout-seth",
+              "category": "upper_body",
+              "selected": "ice-bucket-challenge",
+              "acceptable": [
+                "ice-bucket-challenge"
+              ],
+              "rank": 2,
+              "top3": [
+                {
+                  "id": "slav-squat",
+                  "score": 41
+                },
+                {
+                  "id": "ice-bucket-challenge",
+                  "score": 27
+                },
+                {
+                  "id": "owling",
+                  "score": 26
+                }
+              ],
+              "frames": 1
+            }
+          ],
+          "overall": {
+            "trials": 9,
+            "top1": 0,
+            "top3": 2,
+            "acceptableTop1": 0,
+            "acceptableTop3": 2,
+            "mrr": 0.14259259259259258
+          }
+        }
+      }
+    },
+    "v2": {
+      "runningMode": "IMAGE",
+      "delegate": "CPU",
+      "featureModel": "mediapipe-tasks-1.2.3/features-6",
+      "load": {
+        "start": {
+          "at": "2026-12-06T11:08:35.573Z",
+          "loadAverage": [
+            1.35,
+            1.32,
+            1.31
+          ]
+        },
+        "end": {
+          "at": "2026-12-06T11:08:38.600Z",
+          "loadAverage": [
+            1.4,
+            1.33,
+            1.32
+          ]
+        }
+      },
+      "results": {
+        "mimic": {
+          "id": "mimic",
+          "dataset": "public-photo-holdout-2026-12 (NOT a human imitation study)",
+          "scope": "verified",
+          "manifestSha256": "9b6053eb76a82307b71367eae19ff718f81c5b8a58ef6054af756407464a4b1d",
+          "rows": [
+            {
+              "id": "dab-holdout-soccer",
+              "category": "upper_body",
+              "selected": "dab",
+              "acceptable": [
+                "dab"
+              ],
+              "rank": 8,
+              "top3": [
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 29.49795369526747
+                },
+                {
+                  "id": "duck-face",
+                  "score": 24.781158922891453
+                },
+                {
+                  "id": "american-gothic",
+                  "score": 23.25172137259058
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "dab-holdout-christian",
+              "category": "upper_body",
+              "selected": "dab",
+              "acceptable": [
+                "dab"
+              ],
+              "rank": null,
+              "top3": [],
+              "frames": 1
+            },
+            {
+              "id": "dab-holdout-fxc17",
+              "category": "upper_body",
+              "selected": "dab",
+              "acceptable": [
+                "dab"
+              ],
+              "rank": 1,
+              "top3": [
+                {
+                  "id": "dab",
+                  "score": 37.46609540003393
+                },
+                {
+                  "id": "nae-nae",
+                  "score": 31.630225132112336
+                },
+                {
+                  "id": "voguing",
+                  "score": 29.560982096367738
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "gangnam-holdout-psy07",
+              "category": "upper_body",
+              "selected": "gangnam-style",
+              "acceptable": [
+                "gangnam-style"
+              ],
+              "rank": null,
+              "top3": [
+                {
+                  "id": "shrug",
+                  "score": 53.135751407009316
+                },
+                {
+                  "id": "slav-squat",
+                  "score": 51.09086008748848
+                },
+                {
+                  "id": "finger-heart",
+                  "score": 48.84229882256257
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "gangnam-holdout-psy08",
+              "category": "upper_body",
+              "selected": "gangnam-style",
+              "acceptable": [
+                "gangnam-style"
+              ],
+              "rank": null,
+              "top3": [
+                {
+                  "id": "hide-the-pain-harold",
+                  "score": 64.14797562403429
+                },
+                {
+                  "id": "cheek-heart",
+                  "score": 60.27345966747522
+                },
+                {
+                  "id": "finger-heart",
+                  "score": 58.32010329600619
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "gangnam-holdout-korea",
+              "category": "upper_body",
+              "selected": "gangnam-style",
+              "acceptable": [
+                "gangnam-style"
+              ],
+              "rank": null,
+              "top3": [
+                {
+                  "id": "nae-nae",
+                  "score": 51.12349444443584
+                },
+                {
+                  "id": "voguing",
+                  "score": 38.95742152437099
+                },
+                {
+                  "id": "dab",
+                  "score": 33.42899384996335
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "ice-holdout-sister",
+              "category": "upper_body",
+              "selected": "ice-bucket-challenge",
+              "acceptable": [
+                "ice-bucket-challenge"
+              ],
+              "rank": null,
+              "top3": [
+                {
+                  "id": "slav-squat",
+                  "score": 50.22253333117333
+                },
+                {
+                  "id": "kamehameha",
+                  "score": 30.24657248687812
+                },
+                {
+                  "id": "american-gothic",
+                  "score": 29.9933211839549
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "ice-holdout-doing",
+              "category": "upper_body",
+              "selected": "ice-bucket-challenge",
+              "acceptable": [
+                "ice-bucket-challenge"
+              ],
+              "rank": 1,
+              "top3": [
+                {
+                  "id": "ice-bucket-challenge",
+                  "score": 38.788137748575714
+                },
+                {
+                  "id": "duck-face",
+                  "score": 30.529052504691133
+                },
+                {
+                  "id": "nae-nae",
+                  "score": 29.696084896477412
+                }
+              ],
+              "frames": 1
+            },
+            {
+              "id": "ice-holdout-seth",
+              "category": "upper_body",
+              "selected": "ice-bucket-challenge",
+              "acceptable": [
+                "ice-bucket-challenge"
+              ],
+              "rank": null,
+              "top3": [
+                {
+                  "id": "owling",
+                  "score": 45.86865909471577
+                },
+                {
+                  "id": "american-gothic",
+                  "score": 39.87036782536326
+                },
+                {
+                  "id": "slav-squat",
+                  "score": 37.5997381609546
+                }
+              ],
+              "frames": 1
+            }
+          ],
+          "overall": {
+            "trials": 9,
+            "top1": 2,
+            "top3": 2,
+            "acceptableTop1": 2,
+            "acceptableTop3": 2,
+            "mrr": 0.2361111111111111
+          }
+        }
+      }
+    }
+  },
+  "runtimeErrors": []
+}

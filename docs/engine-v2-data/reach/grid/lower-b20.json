@@ -1,0 +1,65 @@
+{
+ "label": "grid-b20-lower",
+ "appQuery": "?engine=v2",
+ "engine": "v2",
+ "vectorCatalogReady": true,
+ "fixture": "still.y4m",
+ "seconds": 60,
+ "frames": 895,
+ "communityPoolShare": 0.981,
+ "communityShownShare": 0,
+ "sampledCommunityShare": 0,
+ "diversifiedShare": 0,
+ "communityScoreMean": null,
+ "distinctCommunityResults": 0,
+ "distinctResults": 1,
+ "sampledCounts": [
+  {
+   "id": "kamehameha",
+   "name": "Kamehameha",
+   "count": 60
+  }
+ ],
+ "topMeme": {
+  "id": "kamehameha",
+  "name": "Kamehameha",
+  "count": 60,
+  "share": 1
+ },
+ "merkelRaute": {
+  "count": 0,
+  "share": 0
+ },
+ "merkelTop3Share": 0,
+ "topCommunity": null,
+ "communityRequests": 12,
+ "communityLoaded": 573,
+ "communitySearchable": 573,
+ "communityUnavailable": 0,
+ "communityReason": "ok",
+ "searchMs": {
+  "n": 300,
+  "mean": 0.66,
+  "p95": 0.9
+ },
+ "latestRanking": [
+  {
+   "id": "kamehameha",
+   "score": 65,
+   "rank": 85,
+   "signals": []
+  },
+  {
+   "id": "slav-squat",
+   "score": 57,
+   "rank": 77,
+   "signals": []
+  },
+  {
+   "id": "imgflip-spider-man-triple",
+   "score": 76,
+   "rank": 76,
+   "signals": []
+  }
+ ]
+}

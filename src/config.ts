@@ -70,10 +70,12 @@ export const STABILITY = {
  */
 export const RANKING = {
   /**
-   * Chosen by measurement, see docs/blended-ranking.md. VITE_RANKING_VERIFIED_BONUS is a
-   * build-time override used only to build the measurement variants.
+   * Chosen by measurement, see docs/blended-ranking.md and docs/engine-v2.md. 20 is the smallest
+   * grid value at which Merkel-Raute is in the v2 top three on the Merkel video (2 of 2 runs), and v1
+   * keeps Merkel-Raute at top-1 there. VITE_RANKING_VERIFIED_BONUS is a build-time override used only
+   * to build the measurement variants.
    */
-  verifiedBonus: parseEnvInteger(import.meta.env.VITE_RANKING_VERIFIED_BONUS, "VITE_RANKING_VERIFIED_BONUS", 13, 0, 20),
+  verifiedBonus: parseEnvInteger(import.meta.env.VITE_RANKING_VERIFIED_BONUS, "VITE_RANKING_VERIFIED_BONUS", 20, 0, 20),
   /** Candidates within this many ranking points of the top are interchangeable. */
   diversityBand: 3,
   /**
@@ -85,12 +87,32 @@ export const RANKING = {
   poolSize: 6,
 } as const;
 
+/**
+ * Vector matching. reachFloor is the lowest factor a reference keeps when it shares none of the camera's
+ * measured dimensions: score is scaled by reachFloor + (1 - reachFloor) * reach, where reach is the
+ * reference's shared weight over the camera's measured weight. 1 turns the factor off.
+ * VITE_VECTOR_REACH_FLOOR is a build-time measurement setting.
+ */
+export const VECTOR_MATCH = {
+  reachFloor: parseEnvNumber(import.meta.env.VITE_VECTOR_REACH_FLOOR, "VITE_VECTOR_REACH_FLOOR", 0.3, 0, 1),
+} as const;
+
 /** A build-time setting: the fallback when unset, otherwise an integer in [min, max] or a build error. */
 function parseEnvInteger(raw: string | undefined, name: string, fallback: number, min: number, max: number): number {
   if (raw === undefined || raw === "") return fallback;
   const value = Number(raw);
   if (!Number.isInteger(value) || value < min || value > max) {
     throw new Error(`${name} must be an integer from ${min} to ${max}, got "${raw}"`);
+  }
+  return value;
+}
+
+/** A build-time setting: the fallback when unset, otherwise a finite number in [min, max] or a build error. */
+function parseEnvNumber(raw: string | undefined, name: string, fallback: number, min: number, max: number): number {
+  if (raw === undefined || raw === "") return fallback;
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value < min || value > max) {
+    throw new Error(`${name} must be a number from ${min} to ${max}, got "${raw}"`);
   }
   return value;
 }
@@ -146,6 +168,27 @@ export const PRELOAD = {
   topN: 3,
   maxCached: 12,
 } as const;
+
+export type CameraEngineVersion = "v1" | "v2";
+
+/** Promote v2 after the paired accuracy and camera gates have run. */
+export const DEFAULT_CAMERA_ENGINE: CameraEngineVersion = "v1";
+
+export function cameraEngine(search: string): CameraEngineVersion {
+  const requested = new URLSearchParams(search).get("engine");
+  return requested === "v2" || requested === "v1" ? requested : DEFAULT_CAMERA_ENGINE;
+}
+
+export function cameraStabilityOptions(search: string): { margin?: number; holdMs?: number } {
+  const params = new URLSearchParams(search);
+  if (!params.has("profile")) return {};
+  const read = (key: string, min: number, max: number) => {
+    const raw = params.get(key);
+    const value = Number(raw);
+    return raw && Number.isFinite(value) && value >= min && value <= max ? value : undefined;
+  };
+  return { margin: read("margin", 0, 20), holdMs: read("holdMs", 0, 500) };
+}
 
 export function signalLabel(key: SignalKey): string {
   return SIGNALS[key]?.label ?? key;
