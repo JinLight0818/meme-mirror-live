@@ -12,7 +12,7 @@ import { sha256, sourceBytes, vectorSources } from "./lib/vector-catalog.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const { values: args } = parseArgs({ options: {
   manifest: { type: "string" }, images: { type: "string" }, pack: { type: "string" },
-  widths: { type: "string" }, weights: { type: "string" }, out: { type: "string" },
+  widths: { type: "string" }, weights: { type: "string" }, floors: { type: "string" }, out: { type: "string" },
   "legacy-only": { type: "boolean" },
 } });
 if (!args.manifest || !args.out) throw new Error("Supply --manifest /path/to/meme-pack/manifest.csv and --out <results.json>");
@@ -25,7 +25,9 @@ if (pack && ["indexSha256", "packSha256", "sourceManifestSha256"].some((key) => 
 }
 const widths = [...new Set([0, ...(args.widths ?? "original").split(",").map((width) => width === "original" ? 0 : Number(width))])];
 if (widths.some((width) => !Number.isInteger(width) || (width !== 0 && width < 32))) throw new Error("Invalid --widths");
-if (!pack && (widths.length > 1 || args.weights)) throw new Error("Width and weight candidates require a vector pack");
+if (!pack && (widths.length > 1 || args.weights || args.floors)) throw new Error("Width, weight and floor candidates require a vector pack");
+const reachFloors = args.floors ? args.floors.split(",").map(Number) : [];
+if (reachFloors.some((floor) => !(floor >= 0 && floor <= 1))) throw new Error("Invalid --floors (expected values from 0 to 1)");
 const weightCandidates = args.weights ? JSON.parse(readFileSync(resolve(args.weights), "utf8")) : {};
 for (const [name, weights] of Object.entries(weightCandidates)) {
   if (name === "default" || [weights.face, weights.body, weights.hands].some((x) => !Number.isFinite(x) || x <= 0)) {
@@ -85,7 +87,7 @@ try {
   if (pack) {
     if (pack.featureModel !== metadata.featureModel) throw new Error(`Expected vectors ${metadata.featureModel}, got ${pack.featureModel}`);
     if (!Array.isArray(pack.rows) || !pack.rows.length) throw new Error("Vector pack has no references");
-    await page.evaluate((rows, weights) => window.__MM__.setVectorIndex(rows, weights), pack.rows, weightCandidates);
+    await page.evaluate((rows, weights, floors) => window.__MM__.setVectorIndex(rows, weights, floors), pack.rows, weightCandidates, reachFloors);
   }
   const rows = [];
   const overall = {};
@@ -116,6 +118,7 @@ try {
     vectorPackSha256: pack ? sha256(packBytes) : null,
     vectorReferences: pack?.rows.length ?? 0,
     weightCandidates,
+    reachFloors,
     overall,
     rows,
   };

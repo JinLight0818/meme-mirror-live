@@ -1295,8 +1295,10 @@ export class MemeMirrorApp {
       const scene = personalOnly ? null : this.sceneCandidate(observation, now);
       const catalog = personalOnly ? null : this.publicVectorCatalog();
       const vectorMode = !!catalog?.size;
+      // Every template is searched before ranking: a raw top-N cut would drop a verified meme before its
+      // bonus could lift it. rankCandidates keeps RANKING.poolSize after the bonus.
       const publicResults = catalog && vector
-        ? catalog.search(vector, RANKING.poolSize).filter((r) => r.template.id !== scene?.template.id)
+        ? catalog.search(vector, catalog.size).filter((r) => r.template.id !== scene?.template.id)
         : [];
       const community = !vectorMode && !personalOnly ? this.communityResults(observation) : [];
       const verified = vectorMode

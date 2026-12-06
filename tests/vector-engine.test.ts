@@ -102,6 +102,40 @@ describe("engine v2 vectors", () => {
     raw.hands = [];
     expect(extractVector(raw, 1)!.subarray(HANDS_START).every(Number.isNaN)).toBe(true);
   });
+
+  it("scales a reference that shares little of the camera's frame toward the reach floor", () => {
+    const full = extractVector(frame({ mouthSmileLeft: 0.8, mouthSmileRight: 0.1, jawOpen: 0.2 }), 1)!;
+    // Four body dimensions only, as in a sparse catalog reference: its similarity is perfect on those four.
+    const thin = new Float32Array(VECTOR_SIZE).fill(NaN);
+    thin.set(full.subarray(BODY_START, BODY_START + 4), BODY_START);
+    const rows = [{ item: "full", vector: full }, { item: "thin", vector: thin }];
+    const off = new VectorIndex(rows, { reachFloor: 1 });
+    const on = new VectorIndex(rows, { reachFloor: 0.6 });
+    const thinOff = off.score(full, 1)!;
+    const thinOn = on.score(full, 1)!;
+    expect(thinOff.score).toBeCloseTo(100, 6);
+    expect(thinOn.similarity).toBeCloseTo(thinOff.similarity, 9);
+    // Reach is the shared weight over the camera's measured weight, computed here from the query's own mask.
+    const perDim = [0.5 / BODY_START, 0.35 / (HANDS_START - BODY_START), 0.15 / (VECTOR_SIZE - HANDS_START)];
+    const groups = [[0, BODY_START], [BODY_START, HANDS_START], [HANDS_START, VECTOR_SIZE]];
+    const cameraWeight = groups.reduce((total, [start, end], g) => {
+      let count = 0;
+      for (let i = start; i < end; i++) if (!Number.isNaN(full[i])) count++;
+      return total + count * perDim[g];
+    }, 0);
+    expect(thinOn.reach).toBeCloseTo((4 * perDim[1]) / cameraWeight, 9);
+    expect(thinOn.reach).toBeLessThan(1);
+    expect(thinOn.score).toBeLessThan(thinOff.score);
+    expect(thinOn.score).toBeCloseTo(100 * (0.6 + 0.4 * thinOn.reach), 6);
+    // A reference that shares everything the camera measured keeps its score.
+    expect(on.score(full, 0)!.reach).toBeCloseTo(1, 9);
+    expect(on.score(full, 0)!.score).toBeCloseTo(off.score(full, 0)!.score, 9);
+  });
+
+  it("rejects a reach floor outside 0..1", () => {
+    expect(() => new VectorIndex([], { reachFloor: 1.5 })).toThrow(/reachFloor/);
+    expect(() => new VectorIndex([], { reachFloor: -0.1 })).toThrow(/reachFloor/);
+  });
 });
 
 describe("engine v2 temporal stability", () => {

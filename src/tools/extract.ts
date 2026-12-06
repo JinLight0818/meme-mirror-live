@@ -39,7 +39,7 @@ declare global {
       vectorFeatureModel: string;
       activeDelegate: string;
       extractVector: (dataUrl: string, width?: number) => Promise<SerializedVector | null>;
-      setVectorIndex: (rows: VectorRow[], weights?: Record<string, VectorWeights>) => void;
+      setVectorIndex: (rows: VectorRow[], weights?: Record<string, VectorWeights>, reachFloors?: number[]) => void;
       compareAugmentation: (dataUrl: string, widths: number[]) => Promise<Record<string, Ranking>>;
     };
     __MM_READY__?: boolean;
@@ -141,7 +141,7 @@ async function boot() {
         const vector = extractVector(raw, aspect);
         return vector ? serializeVector(vector) : null;
       },
-      setVectorIndex(rows, weights) {
+      setVectorIndex(rows, weights, reachFloors) {
         const references = rows.map((row): { item: string; vector: FeatureVector } => {
           const vector = deserializeVector(row.vector);
           if (!vector) throw new Error(`Invalid vector for ${row.id}`);
@@ -152,6 +152,9 @@ async function boot() {
         vectorIndexes.set("default", new VectorIndex(references, { groupKey }));
         for (const [id, weight] of Object.entries(weights ?? {})) {
           vectorIndexes.set(id, new VectorIndex(references, { weights: weight, groupKey }));
+        }
+        for (const floor of reachFloors ?? []) {
+          vectorIndexes.set(`floor-${floor}`, new VectorIndex(references, { reachFloor: floor, groupKey }));
         }
       },
       async compareAugmentation(dataUrl, widths) {

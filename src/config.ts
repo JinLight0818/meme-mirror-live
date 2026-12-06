@@ -85,12 +85,32 @@ export const RANKING = {
   poolSize: 6,
 } as const;
 
+/**
+ * Vector matching. reachFloor is the lowest factor a reference keeps when it shares none of the camera's
+ * measured dimensions: score is scaled by reachFloor + (1 - reachFloor) * reach, where reach is the
+ * reference's shared weight over the camera's measured weight. 1 turns the factor off.
+ * VITE_VECTOR_REACH_FLOOR is a build-time measurement setting.
+ */
+export const VECTOR_MATCH = {
+  reachFloor: parseEnvNumber(import.meta.env.VITE_VECTOR_REACH_FLOOR, "VITE_VECTOR_REACH_FLOOR", 0.3, 0, 1),
+} as const;
+
 /** A build-time setting: the fallback when unset, otherwise an integer in [min, max] or a build error. */
 function parseEnvInteger(raw: string | undefined, name: string, fallback: number, min: number, max: number): number {
   if (raw === undefined || raw === "") return fallback;
   const value = Number(raw);
   if (!Number.isInteger(value) || value < min || value > max) {
     throw new Error(`${name} must be an integer from ${min} to ${max}, got "${raw}"`);
+  }
+  return value;
+}
+
+/** A build-time setting: the fallback when unset, otherwise a finite number in [min, max] or a build error. */
+function parseEnvNumber(raw: string | undefined, name: string, fallback: number, min: number, max: number): number {
+  if (raw === undefined || raw === "") return fallback;
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value < min || value > max) {
+    throw new Error(`${name} must be a number from ${min} to ${max}, got "${raw}"`);
   }
   return value;
 }
