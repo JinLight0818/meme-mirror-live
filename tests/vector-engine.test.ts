@@ -90,6 +90,18 @@ describe("engine v2 vectors", () => {
     expect(vector.subarray(BODY_START, HANDS_START).some(Number.isFinite)).toBe(true);
   });
 
+  it("keeps hands whose landmarks report zero visibility, as MediaPipe hand landmarks do", () => {
+    const raw = frame({ mouthSmileLeft: 0.8, jawOpen: 0.1 });
+    raw.hands = [{
+      score: 0.9,
+      points: Array.from({ length: 21 }, (_, i) => ({ x: 0.7 + (i % 5) * 0.01, y: 0.6 + Math.floor(i / 5) * 0.01, z: 0, visibility: 0 })),
+    }];
+    const vector = extractVector(raw, 1)!;
+    expect(vector.subarray(HANDS_START).some(Number.isFinite)).toBe(true);
+    // Without a hand the same frame has no hand dimensions.
+    raw.hands = [];
+    expect(extractVector(raw, 1)!.subarray(HANDS_START).every(Number.isNaN)).toBe(true);
+  });
 });
 
 describe("engine v2 temporal stability", () => {

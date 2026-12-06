@@ -39,6 +39,11 @@ const visiblePoint = (point: Point3 | undefined): point is Point3 =>
   finitePoint(point) && (point.visibility ?? 1) >= 0.5 &&
   point.x >= 0 && point.x <= 1 && point.y >= 0 && point.y <= 1;
 
+// MediaPipe hand landmarks report visibility 0, so a visibility gate drops every hand.
+// For hands only the coordinates decide.
+const handPoint = (point: Point3 | undefined): point is Point3 =>
+  finitePoint(point) && point.x >= 0 && point.x <= 1 && point.y >= 0 && point.y <= 1;
+
 function bounds(points: Point3[], requireVisible = false): FaceBox | null {
   let minX = Infinity;
   let minY = Infinity;
@@ -207,7 +212,7 @@ function writeDirection(vector: FeatureVector, offset: number, a: Point3, b: Poi
 function writeHand(vector: FeatureVector, offset: number, hand: RawHand, face: FaceBox | null, aspect: number): void {
   const points = hand.points;
   const wrist = points[0];
-  if (!visiblePoint(wrist)) return;
+  if (!handPoint(wrist)) return;
   if (face && face.h > 1e-6) {
     vector[offset] = Math.tanh(((wrist.x - face.x - face.w / 2) * aspect) / face.h);
     vector[offset + 1] = Math.tanh((wrist.y - face.y - face.h / 2) / face.h);
@@ -228,7 +233,7 @@ function handSlots(hands: RawHand[], face: FaceBox | null, pose: RawPose | undef
   const slots: (RawHand | undefined)[] = [undefined, undefined];
   const unresolved: RawHand[] = [];
   for (const hand of hands) {
-    if (hand.points.length < 21 || !visiblePoint(hand.points[0])) continue;
+    if (hand.points.length < 21 || !handPoint(hand.points[0])) continue;
     const wrist = hand.points[0];
     const left = pose?.points[15];
     const right = pose?.points[16];

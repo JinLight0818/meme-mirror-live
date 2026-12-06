@@ -1305,9 +1305,11 @@ export class MemeMirrorApp {
       this.searchCounts.frames++;
       if (community.length || publicResults.some((r) => isCommunityTemplate(r.template))) this.searchCounts.communityPool++;
       const sceneResults = scene ? [scene] : [];
-      const ranked = vectorMode
-        ? [...sceneResults, ...verified, ...publicResults].sort((a, b) => rankPoints(b) - rankPoints(a)).slice(0, RANKING.poolSize)
-        : rankCandidates([sceneResults, verified, community]);
+      // Vector results carry the raw score as rankScore, so they must go through rankCandidates
+      // to receive the verified bonus. Community memes stay bonus-free inside rankCandidates.
+      const ranked = rankCandidates(vectorMode
+        ? [sceneResults, verified, publicResults]
+        : [sceneResults, verified, community]);
       const candidates = vectorMode ? ranked : diversify(ranked, this.shownAt, now);
       if (candidates[0] !== ranked[0]) this.searchCounts.diversified++;
       const searchMs = performance.now() - searchStarted;
