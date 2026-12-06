@@ -147,6 +147,27 @@ export const PRELOAD = {
   maxCached: 12,
 } as const;
 
+export type CameraEngineVersion = "v1" | "v2";
+
+/** Promote v2 after the paired accuracy and camera gates have run. */
+export const DEFAULT_CAMERA_ENGINE: CameraEngineVersion = "v1";
+
+export function cameraEngine(search: string): CameraEngineVersion {
+  const requested = new URLSearchParams(search).get("engine");
+  return requested === "v2" || requested === "v1" ? requested : DEFAULT_CAMERA_ENGINE;
+}
+
+export function cameraStabilityOptions(search: string): { margin?: number; holdMs?: number } {
+  const params = new URLSearchParams(search);
+  if (!params.has("profile")) return {};
+  const read = (key: string, min: number, max: number) => {
+    const raw = params.get(key);
+    const value = Number(raw);
+    return raw && Number.isFinite(value) && value >= min && value <= max ? value : undefined;
+  };
+  return { margin: read("margin", 0, 20), holdMs: read("holdMs", 0, 500) };
+}
+
 export function signalLabel(key: SignalKey): string {
   return SIGNALS[key]?.label ?? key;
 }

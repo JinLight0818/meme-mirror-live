@@ -3,6 +3,7 @@ import {
   FaceLandmarker,
   FilesetResolver,
   HandLandmarker,
+  HolisticLandmarker,
   PoseLandmarker,
 } from "@mediapipe/tasks-vision";
 import type { RawHand, RawObservation } from "../types";
@@ -10,11 +11,15 @@ import { installWasmFetchCache, prefetchWasm, startModelFetches } from "./fetch-
 import { summarizeDelegates } from "./delegate";
 import { HandCache } from "./hand-cache";
 import { poseCount } from "./landmarker-counts";
-import { faceResult, handResult, hardwareWebglAvailable, poseResult } from "./landmarks";
+import { faceResult, handResult, hardwareWebglAvailable, poseResult, toPoint } from "./landmarks";
+import { GatedVideoModels } from "./model-gating";
+import { monitorWebglTransfers } from "./webgl-transfers";
+import { epochNow } from "./vision-protocol";
 import type {
   DetectorOptions,
   FrameRequest,
   InitRequest,
+  ModelTimings,
   ProgressResponse,
   ReadyResponse,
   ResourceEntry,
@@ -65,12 +70,15 @@ installImportScriptsShim();
 let face: FaceLandmarker | null = null;
 let hand: HandLandmarker | null = null;
 let pose: PoseLandmarker | null = null;
+let holistic: HolisticLandmarker | null = null;
 let options: DetectorOptions = { maxPeople: 1, useGpu: true, handMaxAgeMs: 1200 };
 const delegates = new Set<"GPU" | "CPU">();
 let lastTimestamp = 0;
 const handCache = new HandCache<RawHand>();
+const gatedModels = new GatedVideoModels();
 let currentSession = 0;
 const warnings: string[] = [];
+let readWebglTransfers: ReturnType<typeof monitorWebglTransfers> = null;
 
 // Still images (demo uploads, evaluation) use IMAGE-mode landmarkers. VIDEO mode
 // keeps tracking state between calls, so a still would start from the previous
@@ -115,10 +123,11 @@ async function load(request: InitRequest): Promise<void> {
   installWasmFetchCache(self as unknown as { fetch: typeof fetch });
   const started = performance.now();
   options = request.options;
+  if (options.profileWebgl) readWebglTransfers = monitorWebglTransfers();
   const root = request.base.replace(/\/?$/, "/");
   const wasmPath = `${root}wasm`;
   const models = `${root}models`;
-  const modelBytes = startModelFetches(root);
+  const modelBytes = options.holistic ? undefined : startModelFetches(root);
   progress("wasm", "MediaPipe WASM ачаалж байна…");
   let fileset;
   try {
@@ -166,6 +175,28 @@ async function load(request: InitRequest): Promise<void> {
     return instance;
   };
 
+  if (!modelBytes) {
+    progress("face", "Нүүрний загвар ачаалж байна…");
+    const modelAssetPath = `${models}/holistic_landmarker.task`;
+    holistic = await create("holistic", (delegate) => HolisticLandmarker.createFromOptions(fileset, {
+      baseOptions: { modelAssetPath, delegate },
+      runningMode: "VIDEO",
+      outputFaceBlendshapes: true,
+    }));
+    scope.postMessage({
+      type: "ready",
+      loadMs: performance.now() - started,
+      delegate: summarizeDelegates(delegates),
+      warnings: warnings.slice(),
+      hand: true,
+      resources: resources(),
+      offscreenCanvas: typeof OffscreenCanvas !== "undefined",
+      pipeline: "holistic",
+    });
+    progress("ready", "Загвар бэлэн.", true);
+    return;
+  }
+
   // Downloads overlap; graph construction stays sequential because MediaPipe
   // shares ModuleFactory state inside this worker.
   progress("face", "Нүүрний загвар ачаалж байна…");
@@ -177,6 +208,7 @@ async function load(request: InitRequest): Promise<void> {
         runningMode: "VIDEO",
         numFaces: options.maxPeople,
         outputFaceBlendshapes: true,
+        outputFacialTransformationMatrixes: options.engine === "v2",
       }),
     );
   } catch (e) {
@@ -232,29 +264,77 @@ async function load(request: InitRequest): Promise<void> {
   progress("ready", "Загварууд бэлэн.", true);
 }
 
-function detect(request: FrameRequest): { observation: RawObservation; handsRan: boolean; handsAgeMs: number } {
-  if (!face || !pose) throw new Error("Загвар бэлэн биш байна.");
+interface DetectedFrame {
+  observation: RawObservation;
+  handsRan: boolean;
+  handsAgeMs: number;
+  timings: ModelTimings;
+}
+
+function detect(request: FrameRequest): DetectedFrame {
   const ts = Math.max(lastTimestamp + 1, Math.round(request.capturedAt));
   lastTimestamp = ts;
-  let handsRan = false;
-  if (hand && request.runHands) {
+  if (holistic) {
+    const result = holistic.detectForVideo(request.bitmap, ts);
+    const hands: RawHand[] = [];
+    for (const points of result.leftHandLandmarks) hands.push({ points: points.map(toPoint), score: 1, handedness: "Left" });
+    for (const points of result.rightHandLandmarks) hands.push({ points: points.map(toPoint), score: 1, handedness: "Right" });
+    return {
+      observation: {
+        faces: faceResult({ faceLandmarks: result.faceLandmarks, faceBlendshapes: result.faceBlendshapes, facialTransformationMatrixes: [] }),
+        hands,
+        poses: result.poseLandmarks.map((points) => ({ points: points.map(toPoint) })),
+      },
+      handsRan: true,
+      handsAgeMs: 0,
+      timings: { faceMs: 0, poseMs: 0, handMs: 0, faceRan: false, poseRan: false, combined: true },
+    };
+  }
+  if (!face || !pose) throw new Error("Загвар бэлэн биш байна.");
+  const faceModel = face;
+  const poseModel = pose;
+  const handModel = hand;
+  const detectHands = () => {
+    if (!handModel) return null;
     try {
-      handCache.store(handResult(hand.detectForVideo(request.bitmap, ts)), request.capturedAt);
-      handsRan = true;
+      return handResult(handModel.detectForVideo(request.bitmap, ts));
     } catch (e) {
       warnings.push("Гарын кадр боловсруулагдсангүй; өмнөх гар байрлалыг ашиглав.");
       console.warn("worker hand detect", e);
+      return null;
     }
+  };
+  if (options.modelGating && options.modelGating !== "off") {
+    return gatedModels.detect({
+      mode: options.modelGating,
+      capturedAt: request.capturedAt,
+      handMaxAgeMs: options.handMaxAgeMs,
+      face: () => faceResult(faceModel.detectForVideo(request.bitmap, ts)),
+      pose: () => poseResult(poseModel.detectForVideo(request.bitmap, ts)),
+      hand: handModel && (request.runHands || options.modelGating === "alternate") ? detectHands : undefined,
+    });
+  }
+  let handsRan = false;
+  let handMs = 0;
+  if (handModel && request.runHands) {
+    const handStarted = performance.now();
+    const hands = detectHands();
+    if (hands) {
+      handCache.store(hands, request.capturedAt);
+      handsRan = true;
+    }
+    handMs = performance.now() - handStarted;
   }
   const cached = handCache.read(request.capturedAt, options.handMaxAgeMs);
+  const faceStarted = performance.now();
+  const faces = faceResult(face.detectForVideo(request.bitmap, ts));
+  const poseStarted = performance.now();
+  const poses = poseResult(pose.detectForVideo(request.bitmap, ts));
   return {
-    observation: {
-      faces: faceResult(face.detectForVideo(request.bitmap, ts)),
-      hands: cached.hands,
-      poses: poseResult(pose.detectForVideo(request.bitmap, ts)),
-    },
+    observation: { faces, hands: cached.hands, poses },
     handsRan,
     handsAgeMs: handsRan ? 0 : cached.ageMs,
+    timings: { faceMs: poseStarted - faceStarted, poseMs: performance.now() - poseStarted, handMs, faceRan: true, poseRan: true },
   };
 }
 
@@ -285,6 +365,7 @@ async function createStillLandmarkers(): Promise<void> {
       runningMode: "IMAGE",
       numFaces: STILL_PEOPLE,
       outputFaceBlendshapes: true,
+      outputFacialTransformationMatrixes: true,
     }),
   );
   const pose = await create((d) =>
@@ -311,32 +392,42 @@ async function createStillLandmarkers(): Promise<void> {
   stillHand = hand;
 }
 
-function detectStill(request: FrameRequest): { observation: RawObservation; handsRan: boolean; handsAgeMs: number } {
+function detectStill(request: FrameRequest): DetectedFrame {
   if (!stillFace || !stillPose) throw new Error("Загвар бэлэн биш байна.");
   const runHands = !!stillHand && request.runHands;
+  const faceStarted = performance.now();
+  const faces = faceResult(stillFace.detect(request.bitmap));
+  const handStarted = performance.now();
+  const hands = runHands && stillHand ? handResult(stillHand.detect(request.bitmap)) : [];
+  const poseStarted = performance.now();
+  const poses = poseResult(stillPose.detect(request.bitmap));
   return {
-    observation: {
-      faces: faceResult(stillFace.detect(request.bitmap)),
-      hands: runHands && stillHand ? handResult(stillHand.detect(request.bitmap)) : [],
-      poses: poseResult(stillPose.detect(request.bitmap)),
-    },
+    observation: { faces, hands, poses },
     handsRan: runHands,
     handsAgeMs: 0,
+    timings: { faceMs: handStarted - faceStarted, handMs: poseStarted - handStarted, poseMs: performance.now() - poseStarted, faceRan: true, poseRan: true },
   };
 }
 
 async function handleFrame(request: FrameRequest): Promise<void> {
+  const receivedAt = epochNow();
   try {
     if (request.still) await ensureStillLandmarkers();
+    readWebglTransfers?.();
     const started = performance.now();
     const frame = request.still ? detectStill(request) : detect(request);
+    const inferenceMs = performance.now() - started;
+    const glTransfers = readWebglTransfers?.();
     const response: WorkerResponse = {
       type: "result",
       id: request.id,
       sessionId: request.sessionId,
       frameSeq: request.frameSeq,
       capturedAt: request.capturedAt,
-      inferenceMs: performance.now() - started,
+      inferenceMs,
+      timings: glTransfers ? { ...frame.timings, glTransfers } : frame.timings,
+      receivedAt,
+      returnedAt: epochNow(),
       handsRan: frame.handsRan,
       handsAgeMs: frame.handsAgeMs,
       observation: frame.observation,
@@ -373,12 +464,15 @@ scope.addEventListener("message", (event) => {
   if (request.type === "reset") {
     currentSession = request.sessionId;
     handCache.clear();
+    gatedModels.reset();
     return;
   }
   if (request.type === "close") {
     face?.close();
     pose?.close();
     hand?.close();
+    holistic?.close();
+    holistic = null;
     face = pose = hand = null;
     stillFace?.close();
     stillPose?.close();
@@ -386,6 +480,7 @@ scope.addEventListener("message", (event) => {
     stillFace = stillPose = stillHand = null;
     stillReady = null;
     handCache.clear();
+    gatedModels.reset();
     return;
   }
   if (request.type === "frame") {

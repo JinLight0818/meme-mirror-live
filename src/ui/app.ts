@@ -7,7 +7,7 @@ import {
   loadDemoShots,
   type DemoShot,
 } from "../catalog";
-import { CATEGORY_LABELS, DETECTION, FIRST_LOAD_MB, MIMIC, PRELOAD, SIGNALS } from "../config";
+import { cameraEngine, cameraStabilityOptions, CATEGORY_LABELS, DETECTION, FIRST_LOAD_MB, MIMIC, PRELOAD, RANKING, SIGNALS } from "../config";
 import type { FrameTracking, MemeTemplate, Observation, SearchIndex, SearchResult } from "../types";
 import { extractObservation, FEATURE_MODEL } from "../vision/features";
 import { communityIndexWith, COMMUNITY_NOTE, isCommunityTemplate, loadCommunityPack, type CommunityLoad } from "../community-pack";
@@ -19,7 +19,10 @@ import { MatchStabilizer, SequenceRecognizer } from "../vision/stabilizer";
 import { diversify, markShown, rankCandidates, rankPoints } from "../vision/ranking";
 import { SceneTracker, sceneTemplateFromMeme, searchScene } from "../vision/scene";
 import { VisionError, type LoadProgress } from "../vision/detector";
-import { VisionCancelledError, VisionRuntime } from "../vision/runtime";
+import { VisionCancelledError, VisionRuntime, type FrameResult } from "../vision/runtime";
+import { CameraVectorCatalog, loadVectorCatalog } from "../vision/vector-catalog";
+import { VectorFilter, VectorStabilizer } from "../vision/engine-v2/stability";
+import { extractVector, VECTOR_FEATURE_MODEL, type FeatureVector } from "../vision/engine-v2/vector";
 import { adaptDetectionProfile, handCadence, RollingStats, selectDetectionProfile, shouldRunHands } from "../vision/performance";
 import {
   captureProgress,
@@ -48,6 +51,20 @@ import { buildShortLoop } from "../export/short-loop";
 type Mode = "find" | "mimic";
 type CameraState = "idle" | "requesting" | "loading-models" | "live" | "error";
 type CameraErrorContext = "camera" | "model" | null;
+type EvaluationScope = "verified" | "all";
+
+type FrameProfile = FrameResult["timings"] & {
+  frameSeq: number;
+  capturedAt: number;
+  inferenceMs: number;
+  handsRan: boolean;
+  width: number;
+  height: number;
+  captureMs: number;
+  featureMs: number;
+  searchMs: number;
+  renderMs: number;
+};
 
 interface MimicSample {
   observation: Observation;
@@ -107,12 +124,24 @@ export class MemeMirrorApp {
   private firstMatchLatency = 0;
   private visionError: string | null = null;
   private stabilizer = new MatchStabilizer();
+  private readonly engine = cameraEngine(location.search);
+  private readonly useVideoFrames = this.engine === "v2" && new URLSearchParams(location.search).get("capture") !== "legacy";
+  private readonly decodePreloads = this.engine === "v2" && new URLSearchParams(location.search).get("decode") !== "0";
+  private readonly vectorFilter = new VectorFilter();
+  private readonly vectorStabilizer = new VectorStabilizer(cameraStabilityOptions(location.search));
+  private vectorRows: Awaited<ReturnType<typeof loadVectorCatalog>> = null;
+  private verifiedVectors: CameraVectorCatalog | null = null;
+  private publicVectors: { version: number; catalog: CameraVectorCatalog } | null = null;
+  private personalIndex: { source: SearchIndex; index: SearchIndex } | null = null;
+  private readonly profileFrames = new URLSearchParams(location.search).has("profile");
+  private readonly frameProfile: FrameProfile[] = [];
   private sequenceRecognizer = new SequenceRecognizer();
   private sceneTracker = new SceneTracker();
   private raf = 0;
   private lastInfer = 0;
   private inferInterval: number = DETECTION.intervalMs;
   private inputWidth: number = DETECTION.inputMaxWidth;
+  private actualInputWidth = 0;
   private busy = false;
   private sessionId = 0;
   private frameSeq = 0;
@@ -149,6 +178,7 @@ export class MemeMirrorApp {
   /** Default page: camera and the closest meme only. `?full=1` restores the full page. */
   private readonly simple = new URLSearchParams(location.search).get("full") !== "1";
   private readonly preloaded = new Map<string, HTMLImageElement>();
+  private readonly decoded = new WeakSet<HTMLImageElement>();
   /** The personal meme pack. Its memes are searched in place of, or next to, the public catalog. */
   private readonly pack = PrivatePack.inBrowser();
   /** Community memes (Imgflip hotlink), searched by the camera only. See src/community-pack.ts. */
@@ -168,6 +198,8 @@ export class MemeMirrorApp {
   private demoBusy = false;
   private modelProgress: LoadProgress | null = null;
   private rvfcHandle: number | null = null;
+  private overlayResize: ResizeObserver | null = null;
+  private overlaySize: { width: number; height: number } | null = null;
   private toastTimer: number | null = null;
   private destroyed = false;
   private cameraToken = 0;
@@ -188,6 +220,14 @@ export class MemeMirrorApp {
   async init(): Promise<void> {
     this.renderShell();
     this.bindShell();
+    const frame = $("#cameraFrame", this.root);
+    if (this.engine === "v2" && frame && typeof ResizeObserver === "function") {
+      this.overlayResize = new ResizeObserver(([entry]) => {
+        this.overlaySize = entry.contentRect;
+        this.drawOverlay();
+      });
+      this.overlayResize.observe(frame);
+    }
     this.packPanel = mountPackPanel(this.root, this.pack, import.meta.env.BASE_URL);
     void this.pack.load();
     this.renderCameraState();
@@ -425,6 +465,7 @@ export class MemeMirrorApp {
   private async loadCatalogAndShots(): Promise<void> {
     // Started first so it loads alongside the catalog. It never rejects: any failure means the verified catalog alone.
     const community = loadCommunityPack();
+    const vectors = this.engine === "v2" ? loadVectorCatalog() : null;
     try {
       this.index = await loadCatalog();
       document.title = `Meme Mirror — ${this.index.counts.cameraReady} мем`;
@@ -434,6 +475,9 @@ export class MemeMirrorApp {
     }
     this.demoShots = await loadDemoShots();
     this.setCommunity(await community);
+    this.vectorRows = await vectors;
+    if (this.index && this.vectorRows) this.verifiedVectors = new CameraVectorCatalog(this.vectorRows, this.index.templates);
+    this.publicVectorCatalog();
     this.initDailyFromUrl();
   }
 
@@ -727,17 +771,21 @@ export class MemeMirrorApp {
   /** Read-only runtime metrics used by the browser E2E/debug harness. */
   getMetrics(): Record<string, unknown> {
     return {
-      featureModel: FEATURE_MODEL,
+      featureModel: this.vectorRows ? VECTOR_FEATURE_MODEL : FEATURE_MODEL,
+      engine: this.engine,
+      vectorCatalogReady: !!this.verifiedVectors?.size,
+      frameProfile: this.profileFrames ? this.frameProfile : undefined,
       cameraState: this.cameraState,
       visionMode: this.runtime?.activeMode ?? null,
       backend: this.runtime?.activeDelegate ?? null,
+      modelPipeline: this.runtime?.activePipeline ?? null,
       // backend=CPU with gpuRequested=true means the GPU delegate failed; warnings says why.
       gpuRequested: !window.location.search.includes("cpu=1"),
       warnings: this.runtime?.warnings ?? [],
       handsModel: this.runtime?.hasHands ?? false,
       workerSupported: typeof Worker !== "undefined",
       sessionId: this.sessionId,
-      inputWidth: this.inputWidth,
+      inputWidth: this.actualInputWidth || this.inputWidth,
       inferInterval: this.inferInterval,
       previewFps: this.previewFps,
       inferFps: this.inferFps,
@@ -791,7 +839,7 @@ export class MemeMirrorApp {
    * the live camera, without changing the visible result panel. Used only by
    * the local evaluation harness.
    */
-  async evaluateImage(dataUrl: string): Promise<{
+  async evaluateImage(dataUrl: string, { scope = "verified" }: { scope?: EvaluationScope } = {}): Promise<{
     observation: { facePresent: boolean; bodyVisible: boolean; handsInFrame: number; faceCount: number };
     candidates: { id: string; score: number; panelIndex: number }[];
   }> {
@@ -815,11 +863,31 @@ export class MemeMirrorApp {
       still: true,
     });
     const observation = extractObservation(result.raw, canvas.width / canvas.height, result.capturedAt);
-    const candidates = searchCatalog(this.index, observation, 5).map((r) => ({
+    const summary = {
+      facePresent: observation.facePresent,
+      bodyVisible: observation.bodyVisible,
+      handsInFrame: observation.handsInFrame,
+      faceCount: observation.faceCount,
+    };
+    if (this.engine === "v2") {
+      const catalog = scope === "all" ? this.publicVectorCatalog() : this.verifiedVectors;
+      if (!catalog?.size) throw new Error("features-6 vector catalog unavailable");
+      const vector = extractVector(result.raw, observation.aspect, { observation });
+      const matches = vector ? catalog.search(vector, 10) : [];
+      return {
+        observation: summary,
+        candidates: matches.map((m) => ({ id: m.template.id, score: rankPoints(m), panelIndex: m.panelIndex })),
+      };
+    }
+    const ranked = scope === "all"
+      ? rankCandidates([searchCatalog(this.index, observation, 3), this.communityResults(observation)])
+      : searchCatalog(this.index, observation, 5);
+    const candidates = ranked.map((r) => ({
       id: r.template.id,
       score: r.score,
       panelIndex: r.panelIndex,
     }));
+    if (scope === "all") return { observation: summary, candidates };
     const debug = debugCandidates(this.index, observation, 10).map((c) => ({ id: c.id, score: c.score, panelIndex: 0 }));
     const merged = new Map<string, { id: string; score: number; panelIndex: number }>();
     for (const c of [...candidates, ...debug]) {
@@ -827,12 +895,7 @@ export class MemeMirrorApp {
       if (!prev || c.score > prev.score) merged.set(c.id, c);
     }
     return {
-      observation: {
-        facePresent: observation.facePresent,
-        bodyVisible: observation.bodyVisible,
-        handsInFrame: observation.handsInFrame,
-        faceCount: observation.faceCount,
-      },
+      observation: summary,
       candidates: [...merged.values()].sort((a, b) => b.score - a.score),
     };
   }
@@ -860,9 +923,11 @@ export class MemeMirrorApp {
     this.setStatus("Харааны загварууд ачаалж байна…", "loading", true);
     this.renderCameraState();
     const runtime = new VisionRuntime({
-      maxPeople: DETECTION.maxPeople,
+      maxPeople: this.engine === "v1" || !this.simple || new URLSearchParams(location.search).get("people") === "2"
+        ? DETECTION.maxPeople : 1,
       handMaxAgeMs: DETECTION.handMaxAgeMs,
       search: location.search,
+      engine: this.engine,
     });
     try {
       await runtime.load(import.meta.env.BASE_URL, (p) => {
@@ -912,7 +977,8 @@ export class MemeMirrorApp {
       devicePixelRatio: window.devicePixelRatio,
     });
     this.inputWidth = profile.inputMaxWidth;
-    this.inferInterval = profile.intervalMs;
+    this.actualInputWidth = 0;
+    this.inferInterval = this.engine === "v2" ? 0 : profile.intervalMs;
     this.frameSeq = 0;
     this.demoSeq = 0;
     this.inferTotal = 0;
@@ -926,6 +992,7 @@ export class MemeMirrorApp {
     this.searchStats.reset();
     this.stabilizeStats.reset();
     this.inferStats.reset();
+    this.frameProfile.length = 0;
     this.personTrackId = `person-${sessionId}-primary`;
     this.sceneTracker.reset();
     this.cameraState = "requesting";
@@ -1089,6 +1156,7 @@ export class MemeMirrorApp {
         this.lastPreviewFrame = now;
         if (this.debug) this.renderDebug();
       }
+      if (this.useVideoFrames) this.detectCameraFrame(video, now);
       if (this.stream) this.rvfcHandle = video.requestVideoFrameCallback!(tick);
     };
     this.rvfcHandle = video.requestVideoFrameCallback(tick);
@@ -1097,80 +1165,10 @@ export class MemeMirrorApp {
   private loop = (): void => {
     if (!this.stream || this.destroyed) return;
     const now = performance.now();
-    const video = this.video;
-    if (video && video.readyState >= 2 && !this.busy && now - this.lastInfer >= this.inferInterval) {
-      const frame = this.detectionFrame(video);
-      if (!frame) {
-        this.busy = false;
-      } else if (!this.runtime) {
-        this.busy = false;
-      } else {
-        this.busy = true;
-        const session = this.sessionId;
-        const frameSeq = ++this.frameSeq;
-        const handsAgeMs = this.lastHandsRunAt === null ? Infinity : now - this.lastHandsRunAt;
-        const runHands = shouldRunHands(frameSeq, this.inferInterval, handsAgeMs, DETECTION.handMaxAgeMs);
-        this.lastInfer = now;
-        this.runtime
-          .detect(frame, now, { frameSeq, runHands })
-          .then((result) => {
-            if (this.destroyed || !this.stream || this.sessionId !== session) return;
-            const featureStarted = performance.now();
-            const observation = extractObservation(
-              result.raw,
-              frame.width / Math.max(1, frame.height),
-              result.capturedAt,
-              [],
-              { handsAgeMs: result.handsAgeMs },
-            );
-            this.featureStats.push(performance.now() - featureStarted);
-            observation.tracking = {
-              sessionId: session,
-              frameSeq: result.frameSeq,
-              source: "camera",
-              personTrackId: observation.facePresent || observation.bodyVisible ? this.personTrackId : null,
-            };
-            this.lastObservation = observation;
-            this.inferFrames++;
-            this.inferTotal++;
-            this.inferStats.push(result.inferenceMs);
-            this.handsAgeMs = result.handsAgeMs;
-            if (result.handsRan) {
-              this.handTotal++;
-              this.lastHandsRunAt = result.capturedAt;
-            }
-            this.handleObservation(observation, result.capturedAt);
-            if (!this.firstMatchLatency && this.activeResult) {
-              this.firstMatchLatency = performance.now() - this.cameraStartedAt;
-            }
-            const profile = adaptDetectionProfile({
-              viewportWidth: window.innerWidth,
-              devicePixelRatio: window.devicePixelRatio,
-              currentWidth: this.inputWidth,
-              currentInterval: this.inferInterval,
-            }, this.inferStats.summary());
-            this.inputWidth = profile.inputMaxWidth;
-            this.inferInterval = profile.intervalMs;
-          })
-          .catch((e: unknown) => {
-            if (e instanceof VisionCancelledError) return;
-            console.error("inference", e);
-            if (this.cameraState === "live") {
-              this.setStatus("Кадр боловсруулахад алдаа гарлаа. Камерыг унтрааж дахин асаана уу.", "error");
-            }
-          })
-          .finally(() => {
-            this.busy = false;
-          });
-      }
-      if (now - this.lastStatsAt > 1000) {
-        this.inferFps = this.inferFrames;
-        this.inferFrames = 0;
-        this.lastStatsAt = now;
-        if (this.debug) this.renderDebug();
-      }
+    if (this.video && (!this.useVideoFrames || !this.video.requestVideoFrameCallback)) {
+      this.detectCameraFrame(this.video, now);
     }
-    this.drawOverlay();
+    if (!this.overlayResize) this.drawOverlay();
     if (this.mimic?.phase === "capture" && now >= this.mimic.captureEnd) this.finishMimic();
     if (this.mimic && (this.mimic.phase === "countdown" || this.mimic.phase === "capture")) {
       this.updateCountdownUi(now);
@@ -1178,7 +1176,114 @@ export class MemeMirrorApp {
     this.raf = requestAnimationFrame(this.loop);
   };
 
-  private handleObservation(observation: Observation, now: number): void {
+  private detectCameraFrame(video: HTMLVideoElement, now: number): void {
+    const runtime = this.runtime;
+    if (!runtime || video.readyState < 2 || this.busy || now - this.lastInfer < this.inferInterval) return;
+    const captureStarted = performance.now();
+    const frame = this.useVideoFrames ? video : this.detectionFrame(video);
+    if (!frame) return;
+    const captureMs = performance.now() - captureStarted;
+    this.busy = true;
+    const session = this.sessionId;
+    const frameSeq = ++this.frameSeq;
+    const handsAgeMs = this.lastHandsRunAt === null ? Infinity : now - this.lastHandsRunAt;
+    const runHands = shouldRunHands(frameSeq, this.inferInterval, handsAgeMs, DETECTION.handMaxAgeMs);
+    this.lastInfer = now;
+    runtime
+      .detect(frame, now, { frameSeq, runHands, resizeWidth: this.inputWidth })
+      .then((result) => {
+        if (this.destroyed || !this.stream || this.sessionId !== session) return;
+        const featureStarted = performance.now();
+        const observation = extractObservation(
+          result.raw,
+          result.width / Math.max(1, result.height),
+          result.capturedAt,
+          [],
+          { handsAgeMs: result.handsAgeMs },
+        );
+        const vector = this.vectorRows && this.mode === "find" && !this.pack.personalOnly()
+          ? extractVector(result.raw, observation.aspect, { observation, handsAgeMs: result.handsAgeMs })
+          : null;
+        const filtered = vector ? this.vectorFilter.update(vector, result.capturedAt) : null;
+        if (!filtered) this.vectorFilter.reset();
+        const featureMs = performance.now() - featureStarted;
+        this.featureStats.push(featureMs);
+        observation.tracking = {
+          sessionId: session,
+          frameSeq: result.frameSeq,
+          source: "camera",
+          personTrackId: observation.facePresent || observation.bodyVisible ? this.personTrackId : null,
+        };
+        this.lastObservation = observation;
+        this.inferFrames++;
+        this.inferTotal++;
+        this.actualInputWidth = result.width;
+        this.inferStats.push(result.inferenceMs);
+        this.handsAgeMs = result.handsAgeMs;
+        if (result.handsRan) {
+          this.handTotal++;
+          this.lastHandsRunAt = result.capturedAt;
+        }
+        const timings = this.profileFrames ? { searchMs: 0, renderMs: 0 } : undefined;
+        this.handleObservation(observation, result.capturedAt, filtered, timings);
+        if (this.overlayResize) {
+          const started = performance.now();
+          this.drawOverlay();
+          if (timings) timings.renderMs += performance.now() - started;
+        }
+        if (timings) {
+          this.frameProfile.push({
+            ...result.timings,
+            ...timings,
+            frameSeq,
+            capturedAt: result.capturedAt,
+            inferenceMs: result.inferenceMs,
+            handsRan: result.handsRan,
+            width: result.width,
+            height: result.height,
+            captureMs,
+            featureMs,
+          });
+          if (this.frameProfile.length > 1024) this.frameProfile.shift();
+        }
+        if (!this.firstMatchLatency && this.activeResult) {
+          this.firstMatchLatency = performance.now() - this.cameraStartedAt;
+        }
+        if (this.engine === "v1") {
+          const profile = adaptDetectionProfile({
+            viewportWidth: window.innerWidth,
+            devicePixelRatio: window.devicePixelRatio,
+            currentWidth: this.inputWidth,
+            currentInterval: this.inferInterval,
+          }, this.inferStats.summary());
+          this.inputWidth = profile.inputMaxWidth;
+          this.inferInterval = profile.intervalMs;
+        }
+      })
+      .catch((e: unknown) => {
+        if (e instanceof VisionCancelledError || this.sessionId !== session) return;
+        console.error("inference", e);
+        if (this.cameraState === "live") {
+          this.setStatus("Кадр боловсруулахад алдаа гарлаа. Камерыг унтрааж дахин асаана уу.", "error");
+        }
+      })
+      .finally(() => {
+        if (this.sessionId === session) this.busy = false;
+      });
+    if (now - this.lastStatsAt > 1000) {
+      this.inferFps = this.inferFrames;
+      this.inferFrames = 0;
+      this.lastStatsAt = now;
+      if (this.debug) this.renderDebug();
+    }
+  }
+
+  private handleObservation(
+    observation: Observation,
+    now: number,
+    vector: FeatureVector | null,
+    timings?: { searchMs: number; renderMs: number },
+  ): void {
     if (!this.index) return;
     if (this.mode === "find") {
       const searchStarted = performance.now();
@@ -1187,22 +1292,41 @@ export class MemeMirrorApp {
       // none; the screen shows the true score. A personal-only search has no community candidates.
       const personalOnly = this.pack.personalOnly();
       const verifiedIndex = this.pack.searchIndex(this.index) ?? this.index;
-      const verified = searchCatalog(verifiedIndex, observation, 3);
       const scene = personalOnly ? null : this.sceneCandidate(observation, now);
-      const community = personalOnly ? [] : this.communityResults(observation);
+      const catalog = personalOnly ? null : this.publicVectorCatalog();
+      const vectorMode = !!catalog?.size;
+      const publicResults = catalog && vector
+        ? catalog.search(vector, RANKING.poolSize).filter((r) => r.template.id !== scene?.template.id)
+        : [];
+      const community = !vectorMode && !personalOnly ? this.communityResults(observation) : [];
+      const verified = vectorMode
+        ? this.personalResults(verifiedIndex, observation)
+        : searchCatalog(verifiedIndex, observation, 3);
       this.searchCounts.frames++;
-      if (community.length) this.searchCounts.communityPool++;
-      const ranked = rankCandidates([scene ? [scene] : [], verified, community]);
-      const candidates = diversify(ranked, this.shownAt, now);
+      if (community.length || publicResults.some((r) => isCommunityTemplate(r.template))) this.searchCounts.communityPool++;
+      const sceneResults = scene ? [scene] : [];
+      const ranked = vectorMode
+        ? [...sceneResults, ...verified, ...publicResults].sort((a, b) => rankPoints(b) - rankPoints(a)).slice(0, RANKING.poolSize)
+        : rankCandidates([sceneResults, verified, community]);
+      const candidates = vectorMode ? ranked : diversify(ranked, this.shownAt, now);
       if (candidates[0] !== ranked[0]) this.searchCounts.diversified++;
-      this.preloadTop(candidates);
-      this.searchStats.push(performance.now() - searchStarted);
+      const searchMs = performance.now() - searchStarted;
+      this.searchStats.push(searchMs);
+      if (timings) timings.searchMs = searchMs;
       this.latestCandidates = candidates;
-      const person = observation.facePresent || observation.bodyVisible;
+      const person = !!vector || observation.facePresent || observation.bodyVisible;
       const stabilizeStarted = performance.now();
-      const out = this.stabilizer.update(candidates, now, person, this.activeScoreOf(observation));
-      markShown(this.shownAt, out.result, now);
+      const active = this.vectorStabilizer.current;
+      const activeScore = active && !active.sceneAssignments && !isPackTemplate(active.template) && catalog && vector
+        ? catalog.score(vector, active.template.id) ?? 0
+        : this.activeScoreOf(observation, active);
+      const out = vectorMode
+        ? this.vectorStabilizer.update(candidates, now, person, activeScore)
+        : this.stabilizer.update(candidates, now, person, this.activeScoreOf(observation, this.stabilizer.current));
+      if (!vectorMode) markShown(this.shownAt, out.result, now);
       this.stabilizeStats.push(performance.now() - stabilizeStarted);
+      const renderStarted = performance.now();
+      this.preloadTop(candidates);
       if (out.result) {
         const key = `${out.result.template.id}:${out.result.panelIndex}`;
         if (out.changed || key !== this.lastRenderedResultKey) {
@@ -1231,6 +1355,7 @@ export class MemeMirrorApp {
         this.lastRenderedResultKey = "";
       }
       if (out.cleared) this.activeResult = null;
+      if (timings) timings.renderMs = performance.now() - renderStarted;
     } else if (this.mimic) {
       this.updateMimic(observation, now);
     }
@@ -1240,8 +1365,7 @@ export class MemeMirrorApp {
    * The visible meme's score on this frame, so a stale score cannot hold or
    * trigger a switch. Scene matches need the whole scene and keep their last score.
    */
-  private activeScoreOf(observation: Observation): number | null {
-    const active = this.stabilizer.current;
+  private activeScoreOf(observation: Observation, active: SearchResult | null): number | null {
     if (!active || active.sceneAssignments) return null;
     const panel = scoreTemplate(active.template, observation).panels[active.panelIndex];
     return panel ? Math.round(panel.score) : null;
@@ -1946,9 +2070,28 @@ export class MemeMirrorApp {
     return community ? searchCatalog(community, observation, 3) : [];
   }
 
+  private publicVectorCatalog(): CameraVectorCatalog | null {
+    if (!this.index || !this.vectorRows) return null;
+    if (this.publicVectors?.version === this.communityVersion) return this.publicVectors.catalog;
+    const templates = [...this.index.templates, ...(this.communityIndex()?.templates ?? [])];
+    const catalog = new CameraVectorCatalog(this.vectorRows, templates);
+    this.publicVectors = { version: this.communityVersion, catalog };
+    return catalog;
+  }
+
+  private personalResults(index: SearchIndex, observation: Observation): SearchResult[] {
+    if (index === this.index) return [];
+    if (this.personalIndex?.source !== index) {
+      this.personalIndex = { source: index, index: { ...index, templates: index.templates.filter(isPackTemplate) } };
+    }
+    return searchCatalog(this.personalIndex.index, observation, 3);
+  }
+
   /** Clears the stabilizer and the diversity record together. */
   private resetStabilizer(): void {
     this.stabilizer.reset();
+    this.vectorStabilizer.reset();
+    this.vectorFilter.reset();
     this.shownAt.clear();
   }
 
@@ -1987,23 +2130,32 @@ export class MemeMirrorApp {
   /** Start fetching the top candidates' previews so a switch paints from cache. */
   private preloadTop(results: SearchResult[]): void {
     for (const [rank, r] of results.slice(0, PRELOAD.topN).entries()) {
-      // Imgflip is asked for a community image only for the top-ranked candidate, not for every near-top one.
-      if (rank > 0 && isCommunityTemplate(r.template)) continue;
+      // Legacy fetches just one community preview. The decode experiment warms all three.
+      if (!this.decodePreloads && rank > 0 && isCommunityTemplate(r.template)) continue;
       if (isPackTemplate(r.template)) {
-        this.pack.thumbs.url(packShaFromRef(r.template.image.preview)).catch(() => undefined);
+        this.pack.thumbs.url(packShaFromRef(r.template.image.preview)).then((url) => {
+          if (url && this.decodePreloads) this.preloadUrl(url);
+        }).catch(() => undefined);
         continue;
       }
       const url = assetUrl(r.template.image.preview);
-      if (this.preloaded.has(url)) continue;
-      const img = new Image();
-      img.decoding = "async";
-      if (isCommunityTemplate(r.template)) img.onerror = () => this.markCommunityUnavailable(r.template.id);
-      img.src = url;
-      this.preloaded.set(url, img);
-      if (this.preloaded.size > PRELOAD.maxCached) {
-        const oldest = this.preloaded.keys().next().value;
-        if (oldest !== undefined) this.preloaded.delete(oldest);
-      }
+      this.preloadUrl(url, isCommunityTemplate(r.template) ? r.template.id : undefined);
+    }
+  }
+
+  private preloadUrl(url: string, communityId?: string): void {
+    if (this.preloaded.has(url)) return;
+    const img = new Image();
+    img.decoding = "async";
+    if (communityId) img.onerror = () => this.markCommunityUnavailable(communityId);
+    img.src = url;
+    if (this.decodePreloads && typeof img.decode === "function") {
+      void img.decode().then(() => this.decoded.add(img), () => undefined);
+    }
+    this.preloaded.set(url, img);
+    if (this.preloaded.size > PRELOAD.maxCached) {
+      const oldest = this.preloaded.keys().next().value;
+      if (oldest !== undefined) this.preloaded.delete(oldest);
     }
   }
 
@@ -2063,6 +2215,15 @@ export class MemeMirrorApp {
         )
         .join("")}
     `;
+    if (this.decodePreloads && !isPackTemplate(t)) {
+      const ready = this.preloaded.get(assetUrl(t.image.preview));
+      const image = visual.querySelector("img");
+      if (ready && image && this.decoded.has(ready)) {
+        ready.alt = image.alt;
+        if (image.dataset.communityId) ready.dataset.communityId = image.dataset.communityId;
+        image.replaceWith(ready);
+      }
+    }
     const others = this.latestCandidates.filter((r) => r.template.id !== t.id);
     content.innerHTML = `
       <div class="result-meta">
@@ -2411,10 +2572,9 @@ export class MemeMirrorApp {
   private drawOverlay(): void {
     const video = this.video;
     const canvas = this.canvas;
-    const frame = $("#cameraFrame", this.root);
-    if (!video || !canvas || !frame) return;
-    const rect = frame.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
+    if (!video || !canvas) return;
+    const rect = this.overlayResize ? this.overlaySize : $("#cameraFrame", this.root)?.getBoundingClientRect();
+    if (!rect?.width || !rect.height) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const wantW = Math.round(rect.width * dpr);
     const wantH = Math.round(rect.height * dpr);
@@ -2704,6 +2864,7 @@ export class MemeMirrorApp {
 
   private dispose(): void {
     this.destroyed = true;
+    this.overlayResize?.disconnect();
     this.packPanel?.destroy();
     this.cameraToken++;
     if (this.stream) for (const track of this.stream.getTracks()) track.stop();

@@ -1,5 +1,7 @@
 import type { RawObservation } from "../types";
 import type { VisionDelegate } from "./delegate";
+import type { ModelGating } from "./model-gating";
+import type { WebglTransfers } from "./webgl-transfers";
 
 /** Options shared by the vision worker and the main-thread fallback. */
 export interface DetectorOptions {
@@ -9,6 +11,11 @@ export interface DetectorOptions {
   useGpu: boolean;
   /** Cached hand landmarks are reused for at most this long. */
   handMaxAgeMs: number;
+  engine?: "v1" | "v2";
+  modelGating?: ModelGating;
+  /** Profiling only. Requires a locally provisioned model asset. */
+  holistic?: boolean;
+  profileWebgl?: boolean;
 }
 
 export interface ResourceEntry {
@@ -74,6 +81,7 @@ export interface ReadyResponse {
   hand: boolean;
   resources: ResourceEntry[];
   offscreenCanvas: boolean;
+  pipeline?: "separate" | "holistic";
 }
 
 export interface ResultResponse {
@@ -83,10 +91,26 @@ export interface ResultResponse {
   frameSeq: number;
   capturedAt: number;
   inferenceMs: number;
+  timings: ModelTimings;
+  /** Epoch-relative performance clock, so window and worker can be compared. */
+  receivedAt: number;
+  returnedAt: number;
   handsRan: boolean;
   handsAgeMs: number;
   observation: RawObservation;
 }
+
+export interface ModelTimings {
+  faceMs: number;
+  poseMs: number;
+  handMs: number;
+  faceRan: boolean;
+  poseRan: boolean;
+  combined?: boolean;
+  glTransfers?: WebglTransfers;
+}
+
+export const epochNow = (): number => performance.timeOrigin + performance.now();
 
 export interface ErrorResponse {
   type: "error";

@@ -9,6 +9,8 @@ import { installWasmFetchCache, prefetchWasm, startModelFetches } from "./fetch-
 import { summarizeDelegates, type VisionDelegate } from "./delegate";
 import { poseCount } from "./landmarker-counts";
 import { faceResult, handResult, hardwareWebglAvailable, poseResult } from "./landmarks";
+import { GatedVideoModels, type ModelGating } from "./model-gating";
+import type { ModelTimings } from "./vision-protocol";
 
 export class VisionError extends Error {
   constructor(
@@ -36,6 +38,8 @@ export interface DetectorOptions {
   handMaxAgeMs?: number;
   /** The URL search string, used for the existing ?cpu=1 switch. */
   search?: string;
+  engine?: "v1" | "v2";
+  modelGating?: ModelGating;
 }
 
 export interface DetectOptions {
@@ -48,6 +52,7 @@ export interface DetailedObservation {
   inferenceMs: number;
   handsRan: boolean;
   handsAgeMs: number;
+  timings: ModelTimings;
 }
 
 type Source = HTMLVideoElement | HTMLCanvasElement | HTMLImageElement | ImageBitmap;
@@ -60,12 +65,15 @@ export class VisionDetector {
   private lastTimestamp = 0;
   private lastHands: RawHand[] = [];
   private lastHandsAt = 0;
+  private readonly gatedModels = new GatedVideoModels();
   private delegates = new Set<"GPU" | "CPU">();
   private options: Required<DetectorOptions> = {
     maxPeople: 1,
     useGpu: true,
     handMaxAgeMs: 1200,
     search: "",
+    engine: "v1",
+    modelGating: "off",
   };
   warnings: string[] = [];
 
@@ -143,6 +151,7 @@ export class VisionDetector {
           runningMode: this.runningMode,
           numFaces: maxPeople,
           outputFaceBlendshapes: true,
+          outputFacialTransformationMatrixes: this.runningMode === "IMAGE" || this.options.engine === "v2",
         }),
       );
     } catch (e) {
@@ -201,22 +210,46 @@ export class VisionDetector {
     if (this.runningMode === "IMAGE") {
       const still = source as HTMLCanvasElement | HTMLImageElement | ImageBitmap;
       const runHands = options.runHands !== false && !!this.hand;
-      const raw: RawObservation = {
-        faces: faceResult(this.face.detect(still)),
-        hands: runHands ? handResult(this.hand!.detect(still)) : [],
-        poses: poseResult(this.pose.detect(still)),
-      };
+      const faces = faceResult(this.face.detect(still));
+      const handStarted = performance.now();
+      const hands = runHands ? handResult(this.hand!.detect(still)) : [];
+      const poseStarted = performance.now();
+      const poses = poseResult(this.pose.detect(still));
+      const ended = performance.now();
       return {
-        raw,
-        inferenceMs: performance.now() - started,
+        raw: { faces, hands, poses },
+        inferenceMs: ended - started,
         handsRan: runHands,
         handsAgeMs: 0,
+        timings: { faceMs: handStarted - started, handMs: runHands ? poseStarted - handStarted : 0, poseMs: ended - poseStarted, faceRan: true, poseRan: true },
       };
     }
     const ts = Math.max(this.lastTimestamp + 1, Math.round(timestamp));
     this.lastTimestamp = ts;
+    if (this.options.modelGating !== "off") {
+      const face = this.face;
+      const pose = this.pose;
+      const hand = this.hand;
+      const runHands = hand && (options.runHands !== false || this.options.modelGating === "alternate");
+      const result = this.gatedModels.detect({
+        mode: this.options.modelGating,
+        capturedAt: timestamp,
+        handMaxAgeMs: this.options.handMaxAgeMs,
+        face: () => faceResult(face.detectForVideo(source, ts)),
+        pose: () => poseResult(pose.detectForVideo(source, ts)),
+        hand: runHands ? () => handResult(hand.detectForVideo(source, ts)) : undefined,
+      });
+      return {
+        raw: result.observation,
+        inferenceMs: performance.now() - started,
+        handsRan: result.handsRan,
+        handsAgeMs: result.handsAgeMs,
+        timings: result.timings,
+      };
+    }
     const runHands = options.runHands !== false && !!this.hand;
     let hands = this.lastHands;
+    const handStarted = performance.now();
     if (runHands) {
       hands = handResult(this.hand!.detectForVideo(source, ts));
       this.lastHands = hands;
@@ -225,22 +258,29 @@ export class VisionDetector {
       hands = [];
       this.lastHands = [];
     }
-    const raw: RawObservation = {
-      faces: faceResult(this.face.detectForVideo(source, ts)),
-      hands,
-      poses: poseResult(this.pose.detectForVideo(source, ts)),
-    };
+    const faceStarted = performance.now();
+    const faces = faceResult(this.face.detectForVideo(source, ts));
+    const poseStarted = performance.now();
+    const poses = poseResult(this.pose.detectForVideo(source, ts));
+    const ended = performance.now();
     return {
-      raw,
-      inferenceMs: performance.now() - started,
+      raw: { faces, hands, poses },
+      inferenceMs: ended - started,
       handsRan: runHands,
       handsAgeMs: runHands ? 0 : Math.max(0, timestamp - this.lastHandsAt),
+      timings: { faceMs: poseStarted - faceStarted, handMs: runHands ? faceStarted - handStarted : 0, poseMs: ended - poseStarted, faceRan: true, poseRan: true },
     };
   }
 
   /** Compatibility wrapper for the catalog extractor and older callers. */
   detect(source: Source, timestamp = performance.now()): RawObservation {
     return this.detectDetailed(source, timestamp).raw;
+  }
+
+  resetVideoSession(): void {
+    this.lastHands = [];
+    this.lastHandsAt = 0;
+    this.gatedModels.reset();
   }
 
   close(): void {
@@ -250,7 +290,6 @@ export class VisionDetector {
     this.face = null;
     this.pose = null;
     this.hand = null;
-    this.lastHands = [];
-    this.lastHandsAt = 0;
+    this.resetVideoSession();
   }
 }

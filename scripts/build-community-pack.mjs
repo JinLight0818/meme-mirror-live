@@ -27,6 +27,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { isNearDuplicate, mirrorGrey, pHash } from "../src/private-pack/hash.ts";
+import { parseCsv } from "./lib/pack-csv.mjs";
 
 const FEATURE_MODEL = "mediapipe-tasks-1.2.3/features-5";
 /**
@@ -61,44 +62,6 @@ const need = (name) => {
   if (!value) throw new Error(`Missing ${name}`);
   return resolve(root, value);
 };
-
-/** RFC 4180-style CSV. A row with a different field count stops the build. */
-function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let field = "";
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"') {
-        if (text[i + 1] === '"') {
-          field += '"';
-          i++;
-        } else quoted = false;
-      } else field += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ",") {
-      row.push(field);
-      field = "";
-    } else if (c === "\n" || c === "\r") {
-      if (c === "\r" && text[i + 1] === "\n") i++;
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = "";
-    } else field += c;
-  }
-  if (field.length || row.length) {
-    row.push(field);
-    rows.push(row);
-  }
-  const [header, ...body] = rows;
-  body.forEach((r, n) => {
-    if (r.length !== header.length) throw new Error(`CSV row ${n + 2} has ${r.length} fields, header has ${header.length}`);
-  });
-  return body.map((r) => Object.fromEntries(header.map((h, i) => [h, r[i]])));
-}
 
 const sha256 = (buffer) => createHash("sha256").update(buffer).digest("hex");
 

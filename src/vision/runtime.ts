@@ -2,10 +2,13 @@ import type { RawObservation } from "../types";
 import { VisionDetector, VisionError, type DetectorOptions, type LoadProgress } from "./detector";
 import { clearWasmFetchCache } from "./fetch-cache";
 import type { VisionDelegate } from "./delegate";
+import type { ModelGating } from "./model-gating";
+import { epochNow } from "./vision-protocol";
 import type {
   DetectorOptions as WorkerDetectorOptions,
   FrameRequest,
   InitRequest,
+  ModelTimings,
   ResourceEntry,
   WorkerResponse,
 } from "./vision-protocol";
@@ -28,6 +31,9 @@ export interface FrameResult {
   frameSeq: number;
   capturedAt: number;
   mode: VisionMode;
+  width: number;
+  height: number;
+  timings: ModelTimings & { bitmapMs: number; transferMs: number; returnMs: number };
 }
 
 export interface RuntimeOptions {
@@ -39,6 +45,15 @@ export interface RuntimeOptions {
   search?: string;
   /** Worker init timeout. A timeout falls back to the main thread. */
   initTimeoutMs?: number;
+  engine?: "v1" | "v2";
+}
+
+type FrameSource = HTMLVideoElement | HTMLCanvasElement | HTMLImageElement | ImageBitmap;
+
+function sourceDimensions(source: FrameSource) {
+  if ("videoWidth" in source) return { width: source.videoWidth, height: source.videoHeight };
+  if ("naturalWidth" in source) return { width: source.naturalWidth, height: source.naturalHeight };
+  return { width: source.width, height: source.height };
 }
 
 interface PendingFrame {
@@ -69,6 +84,7 @@ export class VisionRuntime {
   private detectorOptions: DetectorOptions = {};
   private worker: Worker | null = null;
   private pending: PendingFrame | null = null;
+  private preparingBitmap = false;
   private nextId = 1;
   private sessionId = 0;
   private ready = false;
@@ -76,6 +92,8 @@ export class VisionRuntime {
   private stages: { stage: string; atMs: number; detail?: string }[] = [];
   private loadStartedAt = 0;
   private options: Required<RuntimeOptions>;
+  private readonly modelGating: ModelGating;
+  private readonly resizeOverride: number | "native" | null;
   readonly warnings: string[] = [];
   readonly supported = workerRuntimeSupported();
   loadMs = 0;
@@ -87,7 +105,17 @@ export class VisionRuntime {
       forceMode: options.forceMode ?? "auto",
       search: options.search ?? (typeof location !== "undefined" ? location.search : ""),
       initTimeoutMs: options.initTimeoutMs ?? 90_000,
+      engine: options.engine ?? "v1",
     };
+    const params = new URLSearchParams(this.options.search);
+    const gating = params.get("modelGating");
+    this.modelGating = this.options.engine === "v2" && (gating === "visibility" || gating === "alternate") ? gating : "off";
+    const resize = params.get("width");
+    this.resizeOverride = this.options.engine !== "v2" ? null
+      : resize === "native" ? "native"
+      : resize === "256" || resize === "320" || resize === "384" ? Number(resize)
+      : null;
+    if (this.options.engine === "v2" && params.get("people") === "2") this.options.maxPeople = 2;
   }
 
   get isReady(): boolean {
@@ -103,6 +131,10 @@ export class VisionRuntime {
     return this.detector?.activeDelegate ?? "CPU";
   }
 
+  get activePipeline(): "separate" | "holistic" {
+    return this.mode === "worker" ? this.workerPipeline : "separate";
+  }
+
   get hasHands(): boolean {
     if (this.mode === "worker") return this.workerHasHands;
     return this.detector?.hasHands ?? false;
@@ -110,6 +142,7 @@ export class VisionRuntime {
 
   private workerDelegate: VisionDelegate = "CPU";
   private workerHasHands = true;
+  private workerPipeline: "separate" | "holistic" = "separate";
 
   async load(
     base = import.meta.env.BASE_URL,
@@ -149,6 +182,8 @@ export class VisionRuntime {
       maxPeople: this.options.maxPeople,
       handMaxAgeMs: this.options.handMaxAgeMs,
       search: this.options.search,
+      engine: this.options.engine,
+      modelGating: this.modelGating,
     };
     this.detectorBase = base;
     this.detectorOptions = detectorOptions;
@@ -176,10 +211,15 @@ export class VisionRuntime {
       });
     }
     this.worker = worker;
+    const params = new URLSearchParams(this.options.search);
     const options: WorkerDetectorOptions = {
       maxPeople: this.options.maxPeople,
       useGpu: !this.options.search.includes("cpu=1"),
       handMaxAgeMs: this.options.handMaxAgeMs,
+      engine: this.options.engine,
+      modelGating: this.modelGating,
+      holistic: this.options.engine === "v2" && params.get("profile") === "1" && params.get("landmarks") === "holistic",
+      profileWebgl: params.get("profile") === "1" && params.get("glCopies") === "1",
     };
     const request: InitRequest = { type: "init", base, options };
     await new Promise<void>((resolve, reject) => {
@@ -210,6 +250,7 @@ export class VisionRuntime {
         if (message.type === "ready") {
           this.workerDelegate = message.delegate;
           this.workerHasHands = message.hand;
+          this.workerPipeline = message.pipeline ?? "separate";
           this.resources = message.resources;
           for (const warning of message.warnings) this.warnings.push(warning);
           cleanup();
@@ -231,6 +272,7 @@ export class VisionRuntime {
   /** Start a new session. Pending frames from the old session are cancelled. */
   setSession(sessionId: number): void {
     this.sessionId = sessionId;
+    if (this.options.engine === "v2") this.detector?.resetVideoSession();
     if (this.pending) {
       this.pending.reject(new VisionCancelledError());
       this.pending = null;
@@ -253,29 +295,50 @@ export class VisionRuntime {
   }
 
   async detect(
-    source: HTMLVideoElement | HTMLCanvasElement | HTMLImageElement | ImageBitmap,
+    source: FrameSource,
     timestamp = performance.now(),
-    options: { runHands?: boolean; frameSeq?: number; still?: boolean } = {},
+    options: { runHands?: boolean; frameSeq?: number; still?: boolean; resizeWidth?: number } = {},
   ): Promise<FrameResult> {
     if (!this.ready) throw new VisionError("Загвар бэлэн биш байна.", "detect", "VisionRuntime.load() дуудагдаагүй.");
     const frameSeq = options.frameSeq ?? 0;
+    const resize = this.resizeOptions(source, options.resizeWidth, options.still === true);
     if (this.mode === "main-thread") {
+      const expectedSession = this.sessionId;
       const detector = options.still ? await this.ensureStillDetector() : this.detector;
       if (!detector) throw new VisionError("Main thread detector байхгүй.", "detect", "");
-      const detailed = detector.detectDetailed(source, timestamp, { runHands: options.runHands });
-      return {
-        ...detailed,
-        sessionId: this.sessionId,
-        frameSeq,
-        capturedAt: timestamp,
-        mode: "main-thread",
-      };
+      const started = performance.now();
+      const resized = resize && typeof createImageBitmap === "function" ? await createImageBitmap(source, resize) : null;
+      try {
+        if (expectedSession !== this.sessionId || !this.ready) throw new VisionCancelledError();
+        const frame = resized ?? source;
+        const bitmapMs = resized ? performance.now() - started : 0;
+        const detailed = detector.detectDetailed(frame, timestamp, { runHands: options.runHands });
+        return {
+          ...detailed,
+          ...sourceDimensions(frame),
+          timings: { ...detailed.timings, bitmapMs, transferMs: 0, returnMs: 0 },
+          sessionId: expectedSession,
+          frameSeq,
+          capturedAt: timestamp,
+          mode: "main-thread",
+        };
+      } finally {
+        resized?.close();
+      }
     }
     if (!this.worker) throw new VisionError("Worker байхгүй.", "detect", "");
-    if (this.pending) throw new VisionError("Өмнөх кадр боловсруулагдаж байна.", "busy", "Зөвхөн нэг кадр зөвшөөрнө.");
+    if (this.pending || this.preparingBitmap) throw new VisionError("Өмнөх кадр боловсруулагдаж байна.", "busy", "Зөвхөн нэг кадр зөвшөөрнө.");
 
     const expectedSession = this.sessionId;
-    const bitmap = source instanceof ImageBitmap ? source : await createImageBitmap(source);
+    const bitmapStarted = performance.now();
+    this.preparingBitmap = true;
+    let bitmap: ImageBitmap;
+    try {
+      bitmap = source instanceof ImageBitmap ? source : await createImageBitmap(source, resize);
+    } finally {
+      this.preparingBitmap = false;
+    }
+    const bitmapMs = performance.now() - bitmapStarted;
     if (expectedSession !== this.sessionId || !this.ready) {
       bitmap.close();
       throw new VisionCancelledError();
@@ -288,6 +351,7 @@ export class VisionRuntime {
       const pending: PendingFrame = { id, sessionId, frameSeq, capturedAt: timestamp, resolve, reject };
       this.pending = pending;
       const worker = this.worker!;
+      let sentAt = 0;
       const request: FrameRequest = {
         type: "frame",
         id,
@@ -320,6 +384,14 @@ export class VisionRuntime {
         resolve({
           raw: message.observation,
           inferenceMs: message.inferenceMs,
+          width,
+          height,
+          timings: {
+            ...message.timings,
+            bitmapMs,
+            transferMs: Math.max(0, message.receivedAt - sentAt),
+            returnMs: Math.max(0, epochNow() - message.returnedAt),
+          },
           handsRan: message.handsRan,
           handsAgeMs: message.handsAgeMs,
           sessionId: message.sessionId,
@@ -329,6 +401,7 @@ export class VisionRuntime {
         });
       };
       try {
+        sentAt = epochNow();
         worker.postMessage(request, [bitmap]);
       } catch (e) {
         this.pending = null;
@@ -337,6 +410,14 @@ export class VisionRuntime {
         reject(new VisionError("Кадрыг worker руу дамжуулж чадсангүй.", "worker", (e as Error).message));
       }
     });
+  }
+
+  private resizeOptions(source: FrameSource, defaultWidth: number | undefined, still: boolean): ImageBitmapOptions | undefined {
+    if (this.options.engine !== "v2" || still || !("videoWidth" in source) || this.resizeOverride === "native") return undefined;
+    const resizeWidth = this.resizeOverride ?? defaultWidth;
+    if (!resizeWidth || resizeWidth >= source.videoWidth) return undefined;
+    const resizeHeight = Math.max(1, Math.round(source.videoHeight * resizeWidth / source.videoWidth));
+    return { resizeWidth, resizeHeight, resizeQuality: "low" };
   }
 
   private restoreWorkerHandler(): void {
