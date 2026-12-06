@@ -18,6 +18,7 @@ import {
   scoreTemplate,
   templateActors,
 } from "./matcher";
+import { rankPoints } from "./ranking";
 
 export interface StabilizerOutput {
   result: SearchResult | null;
@@ -42,7 +43,8 @@ function keyOf(result: SearchResult): string {
  * A challenger must be top-1 in enough of the recent observations, for long
  * enough, and beat the active meme's current score by `minMargin`. No candidate
  * is ever invented. The active meme is scored on the current frame whenever it
- * can be re-scored.
+ * can be re-scored. Margins compare ranking points (the score plus the verified
+ * bonus, see RANKING), which equal the score when there is no bonus.
  */
 export class MatchStabilizer {
   private active: SearchResult | null = null;
@@ -88,8 +90,8 @@ export class MatchStabilizer {
     this.refreshActive(candidates, activeScore);
     const runnerUp = top ? candidates.find((candidate) => !this.sameCandidate(candidate, top)) : null;
     const strong = !!top && personPresent &&
-      (!runnerUp || top.score - runnerUp.score >= STABILITY.strongMargin) &&
-      (!this.active || top.score - this.active.score >= STABILITY.strongMargin);
+      (!runnerUp || rankPoints(top) - rankPoints(runnerUp) >= STABILITY.strongMargin) &&
+      (!this.active || rankPoints(top) - rankPoints(this.active) >= STABILITY.strongMargin);
     this.record(now, top ? keyOf(top) : null, strong);
 
     if (!top) {
@@ -153,7 +155,7 @@ export class MatchStabilizer {
     if (!strong && now - hits[0].t < STABILITY.holdMs) return false;
     if (this.active) {
       if (now - this.lastSwitch < (strong ? STABILITY.strongCooldownMs : STABILITY.switchCooldownMs)) return false;
-      if (top.score - this.active.score < STABILITY.minMargin) return false;
+      if (rankPoints(top) - rankPoints(this.active) < STABILITY.minMargin) return false;
     }
     return true;
   }
@@ -164,7 +166,11 @@ export class MatchStabilizer {
     if (!active) return;
     const current = candidates.find((c) => this.sameCandidate(active, c));
     let next = current ? { ...current, template: active.template } : active;
-    if (activeScore !== null) next = { ...next, score: Math.round(activeScore) };
+    if (activeScore !== null) {
+      // Keep the active meme's ranking offset (its verified bonus) on the fresh score.
+      const offset = rankPoints(active) - active.score;
+      next = { ...next, score: Math.round(activeScore), rankScore: Math.round(activeScore) + offset };
+    }
     this.active = next;
   }
 

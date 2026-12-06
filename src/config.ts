@@ -63,6 +63,39 @@ export const STABILITY = {
 } as const;
 
 /**
+ * Camera ranking across the verified catalog (personal memes included) and the
+ * community pack. A verified meme gets `verifiedBonus` ranking points; a community
+ * meme gets none. Ranking points set the order and the stabilizer's switching
+ * margins. The score that is shown never changes.
+ */
+export const RANKING = {
+  /**
+   * Chosen by measurement, see docs/blended-ranking.md. VITE_RANKING_VERIFIED_BONUS is a
+   * build-time override used only to build the measurement variants.
+   */
+  verifiedBonus: parseEnvInteger(import.meta.env.VITE_RANKING_VERIFIED_BONUS, "VITE_RANKING_VERIFIED_BONUS", 13, 0, 20),
+  /** Candidates within this many ranking points of the top are interchangeable. */
+  diversityBand: 3,
+  /**
+   * A meme shown this recently is not preferred again while a band-mate is fresh. 0 turns the
+   * rule off; VITE_RANKING_DIVERSITY_WINDOW_MS is a measurement-only build override.
+   */
+  diversityWindowMs: parseEnvInteger(import.meta.env.VITE_RANKING_DIVERSITY_WINDOW_MS, "VITE_RANKING_DIVERSITY_WINDOW_MS", 30_000, 0, 600_000),
+  /** Candidates kept for preload and the no-match list. */
+  poolSize: 6,
+} as const;
+
+/** A build-time setting: the fallback when unset, otherwise an integer in [min, max] or a build error. */
+function parseEnvInteger(raw: string | undefined, name: string, fallback: number, min: number, max: number): number {
+  if (raw === undefined || raw === "") return fallback;
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value < min || value > max) {
+    throw new Error(`${name} must be an integer from ${min} to ${max}, got "${raw}"`);
+  }
+  return value;
+}
+
+/**
  * First-visit transfer of the vision runtime: MediaPipe WASM loader, WASM and
  * the three task models, as gzip on the wire. Measured from GitHub Pages
  * Content-Length on 2026-12-04 (uncompressed on disk: ~32 MB).

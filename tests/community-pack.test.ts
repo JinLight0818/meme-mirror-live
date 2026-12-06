@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
+  COMMUNITY_SITES,
   communityIndexWith,
   imageUrlAllowed,
   isCommunityTemplate,
@@ -20,11 +21,23 @@ const first = pack.items[0];
 const respond = (body: unknown, ok = true) => ({ ok, json: async () => body }) as unknown as Response;
 
 describe("community pack: committed files", () => {
-  it("match this build's feature model, with unique ids on allowed Imgflip hosts", () => {
+  it("match this build's feature model, with unique ids on allowed community hosts", () => {
     expect(pack.featureModel).toBe(FEATURE_MODEL);
     expect(new Set(pack.items.map((i: { id: string }) => i.id)).size).toBe(pack.items.length);
-    expect(pack.items.every((i: { id: string }) => i.id.startsWith("imgflip-"))).toBe(true);
     expect(pack.items.every((i: { source_url: string }) => imageUrlAllowed(i.source_url))).toBe(true);
+    // Each item's id carries the prefix of its own site (COMMUNITY_SITES), never another site's.
+    for (const item of pack.items as { id: string; source_url: string }[]) {
+      const host = new URL(item.source_url).hostname;
+      const site = COMMUNITY_SITES.find((s) => s.hosts.includes(host));
+      expect(site, item.id).toBeDefined();
+      expect(item.id.startsWith(site!.idPrefix), item.id).toBe(true);
+    }
+  });
+
+  it("list both sites in the pack, and each site's items carry its rights tag", () => {
+    const sites = new Set(pack.items.map((i: { id: string }) => COMMUNITY_SITES.find((s) => i.id.startsWith(s.idPrefix))?.label));
+    expect(sites.has("imgflip.com")).toBe(true);
+    expect(sites.has("memegen.link")).toBe(true);
   });
 
   it("carry only id, name, image URL, size and features, never a hash, a source sha or a style", () => {
@@ -34,7 +47,7 @@ describe("community pack: committed files", () => {
     }
   });
 
-  it("parse with nothing dropped, as find-only Imgflip templates", () => {
+  it("parse with nothing dropped, as find-only community templates with their site's rights tag", () => {
     const load = parseCommunityPack(pack, removals);
     expect(load.reason).toBe("ok");
     expect(load.dropped).toBe(0);
@@ -42,7 +55,7 @@ describe("community pack: committed files", () => {
     for (const t of load.templates) {
       expect(isCommunityTemplate(t)).toBe(true);
       expect(t.modes).toEqual(["find"]);
-      expect(t.rightsBasis).toBe("imgflip-hotlink");
+      expect(t.rightsBasis).toBe(t.id.startsWith("memegen-") ? "memegen-hotlink" : "imgflip-hotlink");
       expect(t.rightsStatus).toBe("review-needed");
     }
   });
@@ -53,12 +66,31 @@ describe("community pack: committed files", () => {
 });
 
 describe("community pack: parsing rules", () => {
-  it("uses the image URL as the template image, and links back to imgflip.com", () => {
-    const [t] = parseCommunityPack(pack, removals).templates;
+  it("uses the image URL as the template image, and links back to the item's own site", () => {
+    const load = parseCommunityPack(pack, removals).templates;
+    const [t] = load;
     expect(t.image.preview).toBe(first.source_url);
     expect(t.image.thumb).toBe(first.source_url);
     expect(t.attribution.sourceUrl).toBe("https://imgflip.com");
+    expect(t.attribution.creditLine).toBe("imgflip.com");
     expect(t.attribution.license).toBe("imgflip.com");
+    const memegen = load.find((x) => x.id.startsWith("memegen-"));
+    expect(memegen, "the pack has memegen items").toBeDefined();
+    expect(memegen!.sourcePage).toBe("https://memegen.link");
+    expect(memegen!.attribution.sourceUrl).toBe("https://memegen.link");
+    expect(memegen!.attribution.creditLine).toBe("memegen.link");
+    expect(memegen!.source).toBe("memegen-candidate");
+  });
+
+  it("drops an item whose id belongs to another site than its image host", () => {
+    const memegen = pack.items.find((i: { id: string }) => i.id.startsWith("memegen-"));
+    const crossed = [
+      { ...first, id: "imgflip-on-memegen-host", source_url: memegen.source_url },
+      { ...memegen, id: "memegen-on-imgflip-host", source_url: first.source_url },
+    ];
+    const load = parseCommunityPack({ ...pack, items: crossed }, removals);
+    expect(load.templates).toHaveLength(0);
+    expect(load.dropped).toBe(2);
   });
 
   it("fails closed when pack.json is for another feature model", () => {
@@ -116,9 +148,11 @@ describe("community pack: parsing rules", () => {
     expect(load.dropped).toBe(3);
   });
 
-  it("accepts only https URLs on Imgflip hosts", () => {
+  it("accepts only https URLs on community hosts", () => {
     expect(imageUrlAllowed("https://i.imgflip.com/4/abc.jpg")).toBe(true);
     expect(imageUrlAllowed("https://imgflip.com/s/meme/Alarm-Clock.jpg")).toBe(true);
+    expect(imageUrlAllowed("https://api.memegen.link/images/buzz/hello.jpg")).toBe(true);
+    expect(imageUrlAllowed("https://memegen.link.example/a.jpg")).toBe(false);
     expect(imageUrlAllowed("https://evil.imgflip.com.example/a.jpg")).toBe(false);
     expect(imageUrlAllowed("http://i.imgflip.com/a.jpg")).toBe(false);
     expect(imageUrlAllowed("not a url")).toBe(false);

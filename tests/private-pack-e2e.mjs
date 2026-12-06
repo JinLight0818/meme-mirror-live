@@ -94,6 +94,8 @@ const sumOutcomes = (c) => c.added + c.duplicates + c.noPose + c.tooFew + c.erro
 ensureFixture();
 const server = liveBase ? { url: liveBase, close: async () => {} } : await startPagesServer({ dist, base, port });
 const siteOrigin = new URL(server.url).origin;
+// Image hosts of the community pack (COMMUNITY_SITES in src/community-pack.ts).
+const COMMUNITY_IMAGE_HOSTS = new Set(["i.imgflip.com", "imgflip.com", "api.memegen.link"]);
 let browser;
 try {
   browser = await puppeteer.launch({
@@ -519,17 +521,23 @@ try {
     check(bench.packThumbs.loads < 200, `bench: ${bench.packThumbs.loads} thumbnail reads while searching`);
   }
 
-  // 11. Privacy: no request made during an import sends a file, and every request stays on the site.
-  const privacy = { requests: 0, paths: [] };
+  // 11. Privacy: no request made during an import sends a file. Requests stay on the site, except GET image
+  // loads from the community hosts: a community meme can be on the camera while an import runs, and its image is
+  // loaded from its own site (no body, no user file). Any other host fails.
+  const privacy = { requests: 0, communityImageRequests: 0, paths: [] };
   const seen = new Set();
   for (const log of importLogs) {
     for (const req of log) {
       privacy.requests++;
       const path = new URL(req.url).pathname;
       if (seen.size < 15) seen.add(path);
+      const host = new URL(req.url).hostname;
+      const onSite = req.url.startsWith(siteOrigin);
+      const communityImage = !onSite && COMMUNITY_IMAGE_HOSTS.has(host);
+      if (communityImage) privacy.communityImageRequests++;
       if (req.method !== "GET" && req.method !== "HEAD") failures.push(`privacy: ${req.method} during an import: ${req.url}`);
       if (req.body) failures.push(`privacy: request with a body during an import: ${req.url}`);
-      if (!req.url.startsWith(siteOrigin)) failures.push(`privacy: request outside the site during an import: ${req.url}`);
+      if (!onSite && !communityImage) failures.push(`privacy: request outside the site and the community hosts during an import: ${req.url}`);
       for (const name of fileNames) {
         if (req.url.includes(name)) failures.push(`privacy: a picked file name is in a request URL: ${req.url}`);
       }
